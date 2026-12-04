@@ -1,4 +1,4 @@
-"""Rebuild the task-specific workspace maps from recorded native Office collision frames."""
+"""Reproduce the earlier single-device geometric screen from its archived collision frames."""
 
 import argparse
 from collections import Counter
@@ -15,7 +15,7 @@ from kinematics import trace
 
 ROOT = Path(__file__).resolve().parents[3]
 FRAMES = ROOT / "docs/variation/evidence/office_workspace/frames"
-MAPS = ROOT / "tasks/office_desk/workspace_maps"
+MAPS = ROOT / "outputs/office_single_device_screen"
 EVIDENCE = FRAMES.parent
 STEP = 0.04
 ROUTES = {
@@ -246,7 +246,7 @@ def build(task, probe):
     (MAPS / (data["device"] + ".json")).write_text(
         json.dumps(table, separators=(",", ":")) + "\n", encoding="utf-8"
     )
-    with (EVIDENCE / (task + "_screen.csv")).open("w", newline="", encoding="utf-8") as out:
+    with (MAPS / (task + "_screen.csv")).open("w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out)
         writer.writerow(
             (
