@@ -2,7 +2,7 @@
 
 右手吸液并退手后，左手从实际归架状态接续排液。枪、枪架、样品皿、试管和管架始终同桌。三站的 168 个边组均达到留边条件，沿用下表的粗筛矩形。世界 XY 以 mm 计，角度绕世界 +Z。[逐组分母、布局与决定](votes.json)
 
-[下载离线展示（10 张可切换主相机关键帧）](https://github.com/DennisXu626/DexArena-Variation/raw/refs/heads/pipette-transfer-position/docs/variation/evidence/pipette_workspace/boundary-review/index.html)
+[下载离线展示（范围图原件、三步证据及影像查档）](https://github.com/DennisXu626/DexArena-Variation/raw/refs/heads/pipette-transfer-position/docs/variation/evidence/pipette_workspace/boundary-review/index.html)
 
 ![五物同桌原生起姿。实线为实体占用包络，虚线为根坐标矩形，十字为标称根。](range.jpg)
 
@@ -24,7 +24,7 @@
 | 仅样品皿 X +5 mm | 150 / 170 / 312 | 352 | 665 / 未归架 |
 | 仅管架及试管 X −5 mm | 150 / 168 / 312 | 352 | 667 / 1239 |
 
-三例交接的五物、柱塞和任务标志读回最大分量差为 0。另有同一移架布局的独立动作于第 1241 步归架，保持至结束共 66 帧。公开图像取自表中的移架动作，含主相机的开场、吸液归架、交接两侧、排液归架和退手终帧。相机表保留每帧位姿、实例像素数、标定与 SHA-256。[原帧与逐帧读回](camera/frames.json)
+三例交接的五物、柱塞和任务标志读回最大分量差为 0。另有同一移架布局的独立动作于第 1241 步归架，保持至结束共 66 帧。历史图像由保存的移架状态补渲，覆盖开场、吸液归架、交接两侧、排液归架和退手终态。相机表保留每张图像对应的实测位姿、实例像素数、标定与 SHA-256。[补渲图像与位姿读回](camera/frames.json)
 
 ## 二、几何粗筛
 
@@ -46,19 +46,13 @@
 
 ## 人工复核与复现
 
-团队完整展示 `pipette-transfer.html` 可在 Edge 或 Chromium 离线播放。录像从 −5 mm 移架布局的冻结数值逐帧恢复五物、机器人关节与柱塞，保留第 352 步交接前后两张图。共 1,309 帧，20 fps。六张已归档关键帧的 RGB 与五物分割均逐像素一致。四张附加帧分别来自第 150 步入杯、第 168 步杯内按压、第 658 步入管、第 667 步管内按压。[视频、轨迹、原帧与读回 SHA-256](camera/replay.json)
+同期完整原视频缺失。移架用例的原始回执相机记录为空。已知缺项为第 0–352 步的原生起姿、吸液归架及右手退手，和第 352–1307 步的左手接续、排液归架及退手。已查本地、Pair Ceph2 的移液原始目录、压缩档与旧交付包。证据执行组可据查档回执继续追查同期录像。[查档位置、计数、原始回执与逐段缺项](original-video-audit.json)
 
-```text
-lyg0318:/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/showcase-v2/
-  pipette-transfer.html
-  pipette-showcase-evidence.zip
-```
-
-读取账号为 `lyt`。从压缩包取出 `verify_showcase.py`，在压缩包旁执行 `python -B verify_showcase.py pipette-showcase-evidence.zip`。Windows 和 Pair Linux 均已按此入口复算 52 项文件及六个轨迹事件。[展示、原件及浏览器验收索引](showcase-evidence.json)
+历史团队包 `showcase-v2` 保存 1,309 帧、20 fps、65.45 秒的重建回放，六张历史补渲图像的 RGB 与五物分割均逐像素一致。读取账号为 `lyt`。从包中取出 `verify_showcase.py`，与压缩包同目录执行 `python -B verify_showcase.py pipette-showcase-evidence.zip`。Windows 和 Pair Linux 已复算 52 项文件及六个物理轨迹事件。[历史归档位置与 SHA-256](showcase-evidence.json) · [重建来源与验证](camera/replay.json)
 
 Pair 任务源码基于 `8f0490538e22313c01d233704b847df1620a9fa3`。已将加载清单中的位置校验器与该提交逐字节比对，SHA 差异来自 LF/CRLF 转换。实验入口使用五物同桌子类、位置注入和有序回放，复核使用归档的命令、数值回执和原始冻结控制。正式接口见[工作空间入口](../README.md)，其[双向局部 reset](../paired-reset-20261127.json)有独立回执。
 
-团队档案通过 Pair `lyg0318` 读取，读取账号 `lyt`。文件定位、大小、哈希、SDK 以及最后角点的同槽读数见[证据索引](evidence.json)。将排液 ZIP 下载后可运行下列检查。包内每个布局有数值原帧、交接快照、冻结动作和相应回执。影像原件以相机条目为准。
+团队档案通过 Pair `lyg0318` 读取，读取账号 `lyt`。文件定位、大小、哈希、SDK 以及最后角点的同槽读数见[证据索引](evidence.json)。将排液 ZIP 下载后可运行下列检查。包内每个布局有数值原帧、交接快照、冻结动作和相应回执。同期影像查档和补渲图像来源见上文。
 
 ```sh
 python -B verify_edge_native.py five-edge-native-d013687b5d9a.zip
