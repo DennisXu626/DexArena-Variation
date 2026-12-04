@@ -1,0 +1,60 @@
+{
+  "job": "150164",
+  "backend": "physx_cpu",
+  "trial": 0,
+  "status": "completed",
+  "points": [
+    {
+      "id": "joint_polygon_extreme_019",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "requested_xyz_m": {
+        "box": [
+          -0.15,
+          -0.17,
+          0.10383625
+        ],
+        "apple": [
+          -0.12,
+          -0.17,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.29,
+          0.23,
+          0.012
+        ]
+      },
+      "status": "not_attempted",
+      "task_success": false,
+      "fit_grid": false,
+      "reason": "short action requires repair"
+    }
+  ],
+  "checker_sha256": "6fc4693848e87f4fd955d411d1c7631c2d0a638e3490cd129941dc256775be65",
+  "start_mode": "native reset, seed7, robot noise0; no mid-task state restore",
+  "bridge": "10-step hand release, 50-step joint-space return to native rest; no object relocation",
+  "short_reports_sha256": {
+    "open": "a8a086b9b6368a3e031120d0fcd6d9b53a55b66639c68569b6c27fb622f4a134",
+    "extract": "0585806d01cbacd6f64bd66e7e8c51136e19d89cceb8fa3499fa96261cb1d50d"
+  },
+  "park_left": true,
+  "extract_action_repeat": 1,
+  "fresh_scene_per_point": true,
+  "runtime": {
+    "SLURM_JOB_GPUS": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURMD_NODENAME": "lyg0295"
+  },
+  "software": {
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260408+cu128",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  }
+}
