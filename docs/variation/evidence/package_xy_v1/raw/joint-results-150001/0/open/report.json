@@ -1,0 +1,1240 @@
+{
+  "job": "150001",
+  "backend": "physx_cpu",
+  "status": "completed",
+  "stage": "open",
+  "source": "/mnt/ceph2/DexArena/data/sharpa/PackageOpeningOpenPackage-Sharpa-v1/replay/source_046d7099bebb974",
+  "demo_index": 0,
+  "source_meta": {
+    "contract": "teleop-pending-lerobot-replay-v2",
+    "git_sha": "b12caf48f056099c44101edfab36f57fabaadc2b",
+    "git_dirty": false,
+    "git_diff_sha256": null,
+    "code_fingerprint": "9f5110b2e174b2c23d4aabcdfd52049cb95af60fac4ed86dfe061a0718ca1ec7",
+    "auto_success_hold_frames": 8,
+    "auto_success_tail_steps": 20,
+    "env_id": "PackageOpeningOpenPackage-Sharpa-v1",
+    "task": "tasks.package_opening.package_opening_open_package",
+    "robot_uids": "panda_dual_sharpa_hand_angled_mobile_base",
+    "control_mode": "pd_joint_pos",
+    "obs_mode": "state",
+    "reward_mode": "normalized_dense",
+    "env_kwargs": "{\"robot_uids\":\"panda_dual_sharpa_hand_angled_mobile_base\"}",
+    "control_freq": 20,
+    "episode_seed": 88,
+    "state_order": "recorder_sorted_numeric_leaves_v1",
+    "action_order": "exact_flat_env_step_vector_v1",
+    "observation_shape": [
+      128
+    ],
+    "image_schema": {},
+    "action_dim": 58,
+    "action_encoding": {
+      "kind": "array",
+      "shape": [
+        58
+      ],
+      "source_dtype": "float32"
+    },
+    "action_names": [
+      "action_0",
+      "action_1",
+      "action_2",
+      "action_3",
+      "action_4",
+      "action_5",
+      "action_6",
+      "action_7",
+      "action_8",
+      "action_9",
+      "action_10",
+      "action_11",
+      "action_12",
+      "action_13",
+      "action_14",
+      "action_15",
+      "action_16",
+      "action_17",
+      "action_18",
+      "action_19",
+      "action_20",
+      "action_21",
+      "action_22",
+      "action_23",
+      "action_24",
+      "action_25",
+      "action_26",
+      "action_27",
+      "action_28",
+      "action_29",
+      "action_30",
+      "action_31",
+      "action_32",
+      "action_33",
+      "action_34",
+      "action_35",
+      "action_36",
+      "action_37",
+      "action_38",
+      "action_39",
+      "action_40",
+      "action_41",
+      "action_42",
+      "action_43",
+      "action_44",
+      "action_45",
+      "action_46",
+      "action_47",
+      "action_48",
+      "action_49",
+      "action_50",
+      "action_51",
+      "action_52",
+      "action_53",
+      "action_54",
+      "action_55",
+      "action_56",
+      "action_57"
+    ],
+    "recorded_as": {
+      "env_id": "SharpaPackageOpeningOpenPackage-v1",
+      "task": "package_opening_open_package",
+      "obj_id": 0,
+      "code_fingerprint": "111d728b691fb32fadd9cb2216ceff3919652480376ab2ad89ff387842748986",
+      "git_sha": "5693b1e8da6ccf65e1ad9f8d7855246e452b50be",
+      "git_dirty": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "checker_sha256": "3da21aabea54f866b9cb128721d06688c296c618fe48b8c29dc9e9f0ad47ba42",
+  "points": [
+    {
+      "id": "source",
+      "object": null,
+      "offset_cm": [
+        0.0,
+        0.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "demo_frame_zero",
+      "fit_grid": true,
+      "long_validate": true,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 8.792008884483948e-06,
+      "max_pose_ik_error_m": 0.0,
+      "action_sha256": "26c39894ecca9eff31787a45cfb096e6b7718dcfad4422e0c2735842770f2f8c",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.150582322850823,
+      "final_box_qpos": [
+        -0.012521548196673393,
+        0.1706622689962387
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          290
+        ],
+        "box_qpos": [
+          [
+            -0.012521548196673393,
+            0.1706622689962387
+          ]
+        ],
+        "box_delta": [
+          [
+            2.2112691402435303,
+            2.2001309394836426
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_000",
+      "object": "box",
+      "offset_cm": [
+        -9.0,
+        -7.5
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.21500000000000002,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.766150206364281e-06,
+      "action_sha256": "a8f0e6f1b416178f2f3d6257d96f9f68015bc60324dea3b21a4fe0ce1ef6129a",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.11141374707222,
+      "final_box_qpos": [
+        -0.26801809668540955,
+        0.3713496923446655
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.26801809668540955,
+            0.3713496923446655
+          ]
+        ],
+        "box_delta": [
+          [
+            1.9557725191116333,
+            2.400818347930908
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_001",
+      "object": "box",
+      "offset_cm": [
+        -4.0,
+        -7.5
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.21500000000000002,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 7.024959959453724e-07,
+      "action_sha256": "581770c40008d6bbfc30eecfdcf91ab04f78bbf29b371a1924e203269c7bb18e",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.119257651269436,
+      "final_box_qpos": [
+        -0.528559148311615,
+        0.3159063458442688
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.528559148311615,
+            0.3159063458442688
+          ]
+        ],
+        "box_delta": [
+          [
+            1.6952314376831055,
+            2.3453750610351562
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_002",
+      "object": "box",
+      "offset_cm": [
+        -4.0,
+        1.5
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.125,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 3.748116448628293e-07,
+      "action_sha256": "5afcc92780e6105f06f1195abb1a536f271bd411ea80857e299097c336743f48",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.080711409449577,
+      "final_box_qpos": [
+        0.036543071269989014,
+        0.24622049927711487
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            0.036543071269989014,
+            0.24622049927711487
+          ]
+        ],
+        "box_delta": [
+          [
+            2.260333776473999,
+            2.2756893634796143
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_003",
+      "object": "box",
+      "offset_cm": [
+        -9.0,
+        1.5
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.125,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.7242692385340686e-06,
+      "action_sha256": "b1b027efd1afc4fc76d1f59ffa6efb1d8ba7de5e39434653bdea20a2843ee609",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 185,
+      "steps": 204,
+      "wall_seconds": 5.022476822137833,
+      "final_box_qpos": [
+        -0.25442326068878174,
+        0.11693664640188217
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.25442326068878174,
+            0.11693664640188217
+          ]
+        ],
+        "box_delta": [
+          [
+            1.9693673849105835,
+            2.1464054584503174
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_004",
+      "object": "box",
+      "offset_cm": [
+        -6.5,
+        -3.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.24,
+          -0.17,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.23999999463558197,
+          -0.17000000178813934,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.1023140532243346e-06,
+      "action_sha256": "2d1c20b778405b6966bb5c4d675c9ef5bbb5634410cbef562fb40482cac2e49f",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.089970383793116,
+      "final_box_qpos": [
+        -0.24634751677513123,
+        0.23980019986629486
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.24634751677513123,
+            0.23980019986629486
+          ]
+        ],
+        "box_delta": [
+          [
+            1.9774430990219116,
+            2.2692689895629883
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_005",
+      "object": "box",
+      "offset_cm": [
+        0.0,
+        0.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.175,
+          -0.14,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.17499999701976776,
+          -0.14000000059604645,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 7.93102059895189e-06,
+      "action_sha256": "a711d9faede368b2c56d6fb7fd4f2a0698af5f919f1fad17a29a1de80d7bcf7f",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 204,
+      "wall_seconds": 5.1257048565894365,
+      "final_box_qpos": [
+        0.005322035402059555,
+        0.26372140645980835
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            0.005322035402059555,
+            0.26372140645980835
+          ]
+        ],
+        "box_delta": [
+          [
+            2.2291126251220703,
+            2.2931902408599854
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_006",
+      "object": "box",
+      "offset_cm": [
+        -9.5,
+        -13.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.6291230440050637e-06,
+      "action_sha256": "a2b5a891f26194ee43961781ca45ab0006c7cd4354b8a574dd864085a0b6b0ff",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 186,
+      "steps": 204,
+      "wall_seconds": 5.103780901059508,
+      "final_box_qpos": [
+        0.0785355269908905,
+        -0.2599347233772278
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            0.0785355269908905,
+            -0.2599347233772278
+          ]
+        ],
+        "box_delta": [
+          [
+            2.302326202392578,
+            1.7695341110229492
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_007",
+      "object": "box",
+      "offset_cm": [
+        2.5,
+        -3.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.15,
+          -0.17,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.15000000596046448,
+          -0.17000000178813934,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.0635873614070468e-06,
+      "action_sha256": "13dde3ebd4625ce4ab3049a5e049a0c8118cd90b9630e80033e9c2b52c3342ca",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 204,
+      "wall_seconds": 5.0992547534406185,
+      "final_box_qpos": [
+        -0.05373413860797882,
+        0.24284617602825165
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.05373413860797882,
+            0.24284617602825165
+          ]
+        ],
+        "box_delta": [
+          [
+            2.1700565814971924,
+            2.27231502532959
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_008",
+      "object": "box",
+      "offset_cm": [
+        2.5,
+        2.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.15,
+          -0.12000000000000001,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.15000000596046448,
+          -0.11999999731779099,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 4.543675656904821e-07,
+      "action_sha256": "3a794d2fa0be3cafd19358d09410680ced7292e28e67a1cff98c79e3d9ed0fa1",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.121794147416949,
+      "final_box_qpos": [
+        -0.010270470753312111,
+        0.1355619877576828
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.010270470753312111,
+            0.1355619877576828
+          ]
+        ],
+        "box_delta": [
+          [
+            2.2135202884674072,
+            2.1650307178497314
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_009",
+      "object": "box",
+      "offset_cm": [
+        -9.5,
+        2.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.12000000000000001,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.11999999731779099,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.3421187104783617e-05,
+      "action_sha256": "98f020bd807103233c52f016e1f2da61dc3a3f8a71f6645adf836b00b9da1935",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 185,
+      "steps": 204,
+      "wall_seconds": 5.078255707398057,
+      "final_box_qpos": [
+        -0.22438131272792816,
+        0.164840430021286
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.22438131272792816,
+            0.164840430021286
+          ]
+        ],
+        "box_delta": [
+          [
+            1.9994093179702759,
+            2.1943092346191406
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "joint_open_010",
+      "object": "box",
+      "offset_cm": [
+        -6.5,
+        -13.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.16176821291446686,
+          -0.13377845287322998,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.24,
+          -0.27,
+          0.10383625
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": false,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.23999999463558197,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.693952264197261e-06,
+      "action_sha256": "6e3616d621fb5c78f36104e7e14e1392d136343ebe98431594eb0152a727b636",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 204,
+      "wall_seconds": 5.244999390095472,
+      "final_box_qpos": [
+        -0.16202500462532043,
+        0.3237321078777313
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          204
+        ],
+        "box_qpos": [
+          [
+            -0.16202500462532043,
+            0.3237321078777313
+          ]
+        ],
+        "box_delta": [
+          [
+            2.061765670776367,
+            2.353200912475586
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          1
+        ],
+        "target_stage": [
+          0
+        ],
+        "subtask_progress": [
+          1.0
+        ]
+      }
+    }
+  ],
+  "start_mode": "recorded frame zero with explicitly relocated objects; not reset-start",
+  "limitations": [
+    "No feasibility shrink from one failed migrated trajectory",
+    "No collision certificate from IK; actual rollout recorded separately",
+    "Stage-dependent source/target translation is a motion proposal, not an optimal controller"
+  ],
+  "open_extension_deg": 0.0,
+  "open_extension_strategy": "rotate late contact segment about the flap hinge before release",
+  "native_reset_start_requested": true,
+  "grasp_approach_yaw_deg": 0.0,
+  "retarget_reference": "recorded achieved pose plus original joint tracking offset",
+  "fresh_scene_per_native_point": true,
+  "runtime": {
+    "SLURM_JOB_GPUS": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURMD_NODENAME": "lyg0295"
+  },
+  "software": {
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260408+cu128",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "current_source_sha256": {
+    "tasks/package_opening/appearance.py": "7a0830d87bbd546c35e828b0a982163a893426ced6f65f753e8e4ba1431d4b70",
+    "tasks/package_opening/package_opening_extract_apple.py": "dc8d2577c3e693ac372ee4cc1590306619833b889a2003da93c49dbc105b97c1",
+    "tasks/package_opening/package_opening_long.py": "78af2124115a20f475294553cdf61f1640768438a277d279004d4789fd72d971",
+    "tasks/package_opening/package_opening_open_package.py": "316830470eed9eba9f87737660a2cb1f66a60ab4810f7a9656c0fbe0a460ba49",
+    "tasks/package_opening/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tasks/config/code_fingerprint.py": "4066b9b78e60d95707f9ff0544f34f3eb1c6dd053de5cb0aacb7e1ace37a4d70",
+    "tasks/config/collection_targets.py": "43cd589b2fbb1904bcebbf9ea9befbad54e2cb62419c25aeffa8ae5f903c6ebf",
+    "tasks/config/contact_materials.py": "7b164cd063ce4353532ac510805c11b08512d19859aad672a4efbb7e05b386fa",
+    "tasks/config/energy_fence.py": "fb9344827b372b491daf5fe32e27acd49a2f40393faef1e437f98c4a2b6b3099",
+    "tasks/config/fingerprint_lineage.py": "a6a6c0ef474afbb42c4cc270187acc1dee9497ecc67c963e161d71af3d63c122",
+    "tasks/config/guidance_markers.py": "299f963e4834986fcbcf2b07a7477e75ebab4ddbc5f18ccc11e99001e264b95a",
+    "tasks/config/hands.py": "28ee1c670a80bfb73eeead124e1f9ad4c65f501386048e64b8d4a911a9b1e97c",
+    "tasks/config/layout_randomization.py": "4fd1e3caed613ecd4b595ed630260db1af7954c70c1b92cd528b8a68fcb305db",
+    "tasks/config/mass_properties.py": "91e7db6c781a2fd9366e0e645128621b2eadeedd718e70c69df12024fcff777c",
+    "tasks/config/object_materials.py": "49a9b2050ec27aea1c2bf68966f8e5f58765708713787abe52a5e329315ab9c3",
+    "tasks/config/sim_profiles.py": "cc91fd1985f72574a159b3e79cad38a44ef59a1c4abdeba43a3d619da1546191",
+    "tasks/config/task_state.py": "54663ace9db8c13899ecec5bf46be5b28c2352dc10b053d7253e80eecff8e711",
+    "tasks/config/workspace_rig.py": "4ef72264517d9500b995dbebb52c5c07e8b18e238b3aaf36c67b6f50bc93977f",
+    "tasks/config/__init__.py": "c00706d46b5c4da7e791e890e01729177f641ffdf2b4602b411ebec888aab4a7",
+    "tasks/robots/angled_mount.py": "3e7c463f4423f17d8e1421e6282e058f8c04822dc717417ea89a8871a0ea4740",
+    "tasks/robots/dual_arm_impedance_mixin.py": "65c982b84f6b8ade0d88e553e1eb0e798a19cc973cc510195f28cc515d7d8faa",
+    "tasks/robots/franka_joint_impedance_controller.py": "d705c01ea58d7109b737bd2dee5689b164e16f5dfc88a5ac5251192248238e89",
+    "tasks/robots/hand_controller_gains.py": "0d0b0bba6d2e1cc2f809a370cfecb3ca0a6dee96aa354bce05c37fbc0d06f0e0",
+    "tasks/robots/panda_base.py": "9bde96f2badc3a66b3c735201041b5faa38bf1fbd0681761bf4aa9297d3bb657",
+    "tasks/robots/panda_dual_gripper_mobile_base.py": "91c34337e8760885392dcf4d0e9715d71509fe7500f2adc84f238fd70af6acf2",
+    "tasks/robots/panda_dual_sharpa_hand.py": "19fba9459affa6668954561f7071acc6ef7ff2b0ccf862e861dd7eb41483bc82",
+    "tasks/robots/panda_dual_sharpa_hand_mobile_base.py": "00bf92e1851e8d153096218afc8c02af2798049f29b2ee452f397161f36fbda3",
+    "tasks/robots/panda_dual_wuji_hand.py": "9dcacce39f71b1d92e14518424369c39e51d4db6edc9340cf1a8e97e6b9d0e0f",
+    "tasks/robots/panda_dual_wuji_hand_mobile_base.py": "9ced25ed1ead4adcd518cce3b099415e588817d1d23dda74c07055af42af2e77",
+    "tasks/robots/panda_dual_xhand_hand.py": "9573f9ffbf8fe525ac809a22827bc3900e0ab005ebbe4285d65729903aed994c",
+    "tasks/robots/panda_dual_xhand_hand_mobile_base.py": "14c062fee161493e4db75f766363d5c8f16033cbdc1f732753405e017592fae1",
+    "tasks/robots/panda_gripper_left_mobile_base.py": "7ee19e81356442dfe6e86200628eea08d6a143085dbe96f67290b5574275d208",
+    "tasks/robots/panda_gripper_right_mobile_base.py": "f070dce37009835a83d6ac9e0057f1d3ec757d22e8ef62b7dc5e9eeea9971722",
+    "tasks/robots/panda_impedance.py": "99c42520e9a3161d4984e4d7d87e4dd773d25fb883f408bec6be361addd200d8",
+    "tasks/robots/panda_sharpa_hand_left_mobile_base.py": "3333aa65cd0b0c1bb0302acdc5146ac499d364d4099e689b493ba271bdd9f56a",
+    "tasks/robots/panda_sharpa_hand_right.py": "533b821942a7b834efcba3449f695b17494d73ee6b4e44393f72be4caf7d5801",
+    "tasks/robots/panda_sharpa_hand_right_mobile_base.py": "d36a5b7fb10e5c6c13f5b369e704959a135d7e23539331e9a633979b76cd4592",
+    "tasks/robots/panda_wuji_hand_left_mobile_base.py": "c3253ec752e611a7e85ff1874438dfc33409b7b7ccf2192e1a5562a063c29b83",
+    "tasks/robots/panda_wuji_hand_right.py": "b779fa8c4361964f11608c3564d5e68d67d69fcfb7ed9f0634d8ea3c14057f5b",
+    "tasks/robots/panda_wuji_hand_right_mobile_base.py": "3e82f5e13233abc9ce5b9f4aaadf53b976a519174e2ddf3d06ab416ae0ea5755",
+    "tasks/robots/panda_xhand_hand_left_mobile_base.py": "cc0ec17c811e19b297556c3460c543ff11a1030e28e147d8bcf94748b738c9c6",
+    "tasks/robots/panda_xhand_hand_right.py": "6c8b2b11baaaec32a79abd1404ce5df304b2be50b7d122b4569b9e0c488672a0",
+    "tasks/robots/panda_xhand_hand_right_mobile_base.py": "b5186a6eb14a8b2ab00f796d14bf9bf0c2ed18d8764d48a1defb9c840828ed22",
+    "tasks/robots/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "plan_sha256": "1c7f4d3442de59a6eab3f73f717e7ac48924aa6460497f4080011665da5fe5bb"
+}

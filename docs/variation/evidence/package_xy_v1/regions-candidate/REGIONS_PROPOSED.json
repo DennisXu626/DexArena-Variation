@@ -1,0 +1,254 @@
+{
+  "status": "candidate_requires_boundary_and_joint_validation",
+  "units": "cm",
+  "frame": "offset from native world XY; apple_local offset from box root",
+  "method": "largest supported simple orthogonal cell union with <=8 edges when available, compared with eight-normal convex search; not a global physical maximum proof",
+  "objects": {
+    "box": {
+      "applicable_tasks": [
+        "open",
+        "extract",
+        "long"
+      ],
+      "tested_points": 25,
+      "all_task_pass_points": 16,
+      "polygon": [
+        [
+          -9.5,
+          -13.0
+        ],
+        [
+          -6.5,
+          -13.0
+        ],
+        [
+          -6.5,
+          -8.0
+        ],
+        [
+          -3.5,
+          -8.0
+        ],
+        [
+          -3.5,
+          -3.0
+        ],
+        [
+          2.5,
+          -3.0
+        ],
+        [
+          2.5,
+          2.0
+        ],
+        [
+          -9.5,
+          2.0
+        ]
+      ],
+      "rectangle": {
+        "vertices": [
+          [
+            -9.0,
+            -7.5
+          ],
+          [
+            -4.0,
+            -7.5
+          ],
+          [
+            -4.0,
+            1.5
+          ],
+          [
+            -9.0,
+            1.5
+          ]
+        ],
+        "x": [
+          -9.0,
+          -4.0
+        ],
+        "y": [
+          -7.5,
+          1.5
+        ],
+        "area": 45.0,
+        "polygon_area": 105.0,
+        "inward_margin": 0.5,
+        "margin_metric": "L_inf",
+        "method": "maximum padded axis-aligned rectangle over all supported grid intervals"
+      },
+      "finite_cut_search": {
+        "nodes": 29,
+        "complete": true,
+        "limit": 50000
+      },
+      "retain_native": true,
+      "shape_kind": "orthogonal_simple",
+      "pose_quality_guard": null,
+      "area_cm2": 105.0
+    },
+    "plate": {
+      "applicable_tasks": [
+        "extract",
+        "long"
+      ],
+      "tested_points": 12,
+      "all_task_pass_points": 12,
+      "polygon": [
+        [
+          -11.5,
+          -9.0
+        ],
+        [
+          15.5,
+          -9.0
+        ],
+        [
+          15.5,
+          0.0
+        ],
+        [
+          6.5,
+          9.0
+        ],
+        [
+          -11.5,
+          9.0
+        ]
+      ],
+      "rectangle": {
+        "vertices": [
+          [
+            -10.99999999999999,
+            -8.499999999999998
+          ],
+          [
+            6.292893218813458,
+            -8.499999999999998
+          ],
+          [
+            6.292893218813458,
+            8.499999999999995
+          ],
+          [
+            -10.99999999999999,
+            8.499999999999995
+          ]
+        ],
+        "x": [
+          -10.99999999999999,
+          6.292893218813458
+        ],
+        "y": [
+          -8.499999999999998,
+          8.499999999999995
+        ],
+        "area": 293.9791847198285,
+        "polygon_area": 445.5,
+        "inward_margin": 0.5
+      },
+      "finite_cut_search": {
+        "nodes": 1,
+        "complete": true,
+        "limit": 50000
+      },
+      "retain_native": true,
+      "shape_kind": "convex",
+      "pose_quality_guard": {
+        "excluded_offset_corner_cm": [
+          15.5,
+          9.0
+        ],
+        "corner_pose_error_m": 0.027251417169709906,
+        "adjacent_pose_errors_m": [
+          0.00815804507104537,
+          0.0009443830065739001
+        ],
+        "normal": [
+          9.0,
+          9.0
+        ],
+        "bound": 139.5,
+        "reason": "conservative pose-quality guard; excluded corner did succeed at the native task predicate"
+      },
+      "area_cm2": 445.5
+    },
+    "apple_local": {
+      "applicable_tasks": [
+        "extract",
+        "long"
+      ],
+      "tested_points": 9,
+      "all_task_pass_points": 9,
+      "polygon": [
+        [
+          -3.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          -3.0,
+          3.0
+        ]
+      ],
+      "rectangle": {
+        "vertices": [
+          [
+            -2.5,
+            0.5
+          ],
+          [
+            2.5,
+            0.5
+          ],
+          [
+            2.5,
+            2.5
+          ],
+          [
+            -2.5,
+            2.5
+          ]
+        ],
+        "x": [
+          -2.5,
+          2.5
+        ],
+        "y": [
+          0.5,
+          2.5
+        ],
+        "area": 10.0,
+        "polygon_area": 18.0,
+        "inward_margin": 0.5,
+        "margin_metric": "L_inf",
+        "method": "maximum padded axis-aligned rectangle over all supported grid intervals"
+      },
+      "finite_cut_search": {
+        "nodes": 1,
+        "complete": true,
+        "limit": 50000
+      },
+      "retain_native": true,
+      "shape_kind": "orthogonal_simple",
+      "pose_quality_guard": null,
+      "area_cm2": 18.0
+    }
+  },
+  "extra_long_reports": [],
+  "fitter_sha256": "7100d170a7506d649fba318dd52d1bbc4cc459abfa57a572a84a4f66cd2f92f7",
+  "input_report_sha256": {
+    "refinement-results-149932/0/open/report.json": "fb1f3d868878941bf15bbec64a396699d12ab156003f5d85611b89c799203ed5",
+    "refinement-results-149932/0/extract/report.json": "a4d03360e6f8d766b14a35957a617e79e3a807fbbb3d7667bc5c91db61fc1122",
+    "refinement-results-149932/0/long/report.json": "91c7068ebcf674aec7e3bff9a9f0729a1b154730c55a1314ac316ecda6e8e513"
+  }
+}

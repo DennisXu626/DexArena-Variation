@@ -1,0 +1,202 @@
+{
+  "job": "150164",
+  "backend": "physx_cpu",
+  "trial": 0,
+  "status": "completed",
+  "points": [
+    {
+      "id": "joint_polygon_extreme_019",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "requested_xyz_m": {
+        "box": [
+          -0.15,
+          -0.17,
+          0.10383625
+        ],
+        "apple": [
+          -0.12,
+          -0.17,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.29,
+          0.23,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "fit_grid": false,
+      "initial_poses": {
+        "box": [
+          -0.15000000596046448,
+          -0.17000000178813934,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.11999999731779099,
+          -0.17000000178813934,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.28999999165534973,
+          0.23000000417232513,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "left_park": {
+        "target_xyz": [
+          -0.55,
+          0.55,
+          0.55
+        ],
+        "pose_ik_error_m": 1.4051336194611353e-09
+      },
+      "source_actions_sha256": {
+        "open": "13dde3ebd4625ce4ab3049a5e049a0c8118cd90b9630e80033e9c2b52c3342ca",
+        "extract": "724e9dee018abc68387bfda1b3aaae9d92f84b67778ab76dca52b65b5dfc4313"
+      },
+      "stage_after_open": 1,
+      "box_qpos_after_open": [
+        -0.05373413860797882,
+        0.24284617602825165
+      ],
+      "after_bridge": {
+        "apple_xyz": [
+          -0.11733526736497879,
+          -0.16896560788154602,
+          0.09849447011947632
+        ],
+        "left_palm_xyz": [
+          -0.5488717555999756,
+          0.5507829189300537,
+          0.5504734516143799
+        ],
+        "right_palm_xyz": [
+          -0.4482676088809967,
+          -0.45578837394714355,
+          0.2926633656024933
+        ],
+        "max_joint_target_error_rad": 0.01507580280303955
+      },
+      "final_success": true,
+      "max_stage": 2,
+      "steps": 569,
+      "final_apple_xyz": [
+        -0.29865404963493347,
+        0.24503158032894135,
+        0.04392031207680702
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          569
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "box_qpos": [
+          [
+            -0.053652554750442505,
+            0.2703000605106354
+          ]
+        ],
+        "box_delta": [
+          [
+            2.170138120651245,
+            2.2997689247131348
+          ]
+        ],
+        "box_opened": [
+          true
+        ],
+        "apple_task_completed": [
+          false
+        ],
+        "tcp_apple_dist": [
+          0.5706772804260254
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007090311497449875
+        ],
+        "apple_rim_clearance": [
+          -0.1576429307460785
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.017344769090414047
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          0
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          false
+        ]
+      }
+    }
+  ],
+  "checker_sha256": "6fc4693848e87f4fd955d411d1c7631c2d0a638e3490cd129941dc256775be65",
+  "start_mode": "native reset, seed7, robot noise0; no mid-task state restore",
+  "bridge": "10-step hand release, 50-step joint-space return to native rest; no object relocation",
+  "short_reports_sha256": {
+    "open": "a8a086b9b6368a3e031120d0fcd6d9b53a55b66639c68569b6c27fb622f4a134",
+    "extract": "18b0c593fb274d3710885fbfbd3d9387f9518b8b6aac41c852fb186dbd657598"
+  },
+  "park_left": true,
+  "extract_action_repeat": 1,
+  "fresh_scene_per_point": true,
+  "runtime": {
+    "SLURM_JOB_GPUS": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURMD_NODENAME": "lyg0295"
+  },
+  "software": {
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260408+cu128",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  }
+}
