@@ -1,0 +1,405 @@
+{
+  "LayFlatPanel": {
+    "nominal": {
+      "source": "step1-nominal/panel-1917-lane3/receipt.json",
+      "trace": "step1-nominal/panel-1917-lane3/LayFlatPanel_trace.json",
+      "trace_sha256": "00637fb8f47accec669892d324830ffac9e52d5fff5044a155b1a611b7f5df0f",
+      "receipt_sha256": "ee06dc63c3e1e554e7c59e20acb66777d71d5fa78ac09a96371911600a376f2b",
+      "robot_evidence": "step1-nominal/panel-1917-lane3/cold-robot.json",
+      "native_first": 142,
+      "stable_tail": 8,
+      "declared_rack": [
+        -0.13,
+        0.2,
+        0
+      ],
+      "declared_free_rail": [
+        -0.13,
+        -0.27,
+        0
+      ],
+      "individual_task_limit": 600,
+      "handed_from": null,
+      "frozen_tape": "35b2c89ebf7fdfe0d92bbd1aa65e522803aca171b380f5d31b3fc7833fa08235",
+      "active_xyz_m": [
+        -0.12999999523162842,
+        0.20000000298023224,
+        0.11050000041723251
+      ],
+      "fixed_mark_xy_m": [
+        -0.13,
+        -0.06
+      ],
+      "end_board_xyz_m": [
+        -0.12044601142406464,
+        -0.07040922343730927,
+        0.009000007063150406
+      ],
+      "events": {
+        "grasp_achieved": 47,
+        "extract_achieved": 62,
+        "success": 142
+      }
+    },
+    "moved": {
+      "source": "step1-confirm/rack-moved/1917/receipt.json",
+      "trace": "step1-confirm/rack-moved/1917/LayFlatPanel_trace.json",
+      "trace_sha256": "fde0e7f98074e455e052db8c71b871a3835fcb85d9c7eadae7a3fff790274684",
+      "receipt_sha256": "4706a78d4ad8fdecd999c8dc4b171e92d3a04113fa977e0ff26477aa8112056b",
+      "robot_evidence": "step1-confirm/rack-moved/1917/cold-robot.json",
+      "native_first": 151,
+      "stable_tail": 8,
+      "declared_rack": [
+        -0.10875,
+        0.22,
+        0.0
+      ],
+      "declared_free_rail": [
+        -0.13,
+        -0.27,
+        0
+      ],
+      "individual_task_limit": 600,
+      "handed_from": null,
+      "frozen_tape": "50d5d4450f2f0b0286596b3f35f2bbaf2e7023040ad50cb3ba8fc5a5586788e1",
+      "active_xyz_m": [
+        -0.10875000059604645,
+        0.2199999988079071,
+        0.11050000041723251
+      ],
+      "fixed_mark_xy_m": [
+        -0.13,
+        -0.06
+      ],
+      "end_board_xyz_m": [
+        -0.1270488202571869,
+        -0.05125017091631889,
+        0.009000005200505257
+      ],
+      "events": {
+        "grasp_achieved": 42,
+        "extract_achieved": 65,
+        "success": 151
+      }
+    },
+    "active_delta_mm": [
+      21.24999463558197,
+      19.999995827674866,
+      0.0
+    ],
+    "active_horizontal_delta_mm": 29.181537058888356
+  },
+  "InsertRail": {
+    "nominal": {
+      "source": "step1-nominal/carry-260-65-1917/trial/receipt.json",
+      "trace": "step1-nominal/carry-260-65-1917/trial/InsertRail_trace.json",
+      "trace_sha256": "f813675e3200186bda149932f4363597f27fe3524968805f6b98e2d8094d7f37",
+      "receipt_sha256": "bb8e981a05f1187d0c077803beaf49a6b97e2491b8651c3ceb5907c08e976c8a",
+      "robot_evidence": "step1-nominal/carry-260-65-1917/trial/cold-robot.json",
+      "native_first": 640,
+      "stable_tail": 8,
+      "declared_rack": [
+        -0.13,
+        0.2,
+        0
+      ],
+      "declared_free_rail": [
+        -0.13,
+        -0.27,
+        0
+      ],
+      "individual_task_limit": 700,
+      "handed_from": {
+        "path": "D:\\DexArena\\experiments\\three-family-position-20261203\\furniture\\step1-nominal\\panel-1917-lane3\\receipt.json",
+        "sha256": "ee06dc63c3e1e554e7c59e20acb66777d71d5fa78ac09a96371911600a376f2b",
+        "native_first": [
+          142
+        ],
+        "eligible": [
+          true
+        ]
+      },
+      "frozen_tape": "494e9c3cdcac81e28ee3004b9683c9afeb3ea60bb2b1204257cf940adf02252d",
+      "active_xyz_m": [
+        -0.13020926713943481,
+        -0.27017953991889954,
+        0.006000010296702385
+      ],
+      "board_pose": [
+        -0.12044601142406464,
+        -0.07040922343730927,
+        0.009000007063150406,
+        0.998946487903595,
+        -2.2926542442291975e-08,
+        8.96397978067398e-09,
+        -0.045890528708696365
+      ],
+      "active_in_board_xyz_m": [
+        0.008593680127686522,
+        -0.19982404539016965,
+        -0.003000005947921964
+      ],
+      "groove_axis_world": [
+        0.9957881188605295,
+        -0.09168436255004227,
+        -1.5804849514822843e-08
+      ],
+      "steel": {
+        "mouth_entries": [
+          268
+        ],
+        "continuous_mm": 360.0,
+        "to_stop": true,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          268
+        ],
+        "segments": [
+          {
+            "entry_step": 268,
+            "last_continuous_step": 653,
+            "distance_mm": 360.0,
+            "terminal_reasons": [
+              "episode ended while front remained engaged"
+            ]
+          }
+        ]
+      },
+      "events": {
+        "grasp_achieved": 66,
+        "lift_achieved": 103,
+        "align_achieved": 111,
+        "is_seated": 610,
+        "success": 640
+      }
+    },
+    "moved": {
+      "source": "frozen-three-robot/1917/receipt.json",
+      "trace": "frozen-three-robot/1917/InsertRail_trace.json",
+      "trace_sha256": "edd5ded0a75e7d525f11786218303d711c1357ed6ac6e7779fa043e0b7bb056e",
+      "receipt_sha256": "2603903abd2e3f054b257f67231510c0f9793856e914595dea31a1bed8206e7f",
+      "robot_evidence": "frozen-three-robot/1917/cold-robot.json",
+      "native_first": 642,
+      "stable_tail": 8,
+      "declared_rack": [
+        -0.13,
+        0.2,
+        0
+      ],
+      "declared_free_rail": [
+        -0.13,
+        -0.3,
+        0.0
+      ],
+      "individual_task_limit": 700,
+      "handed_from": null,
+      "frozen_tape": "e3efc275b8fbd89ad02dd2b0261faca8452227898e460baf773731b6e9294152",
+      "active_xyz_m": [
+        -0.13022278249263763,
+        -0.30021369457244873,
+        0.00600000936537981
+      ],
+      "board_pose": [
+        -0.12044601142406464,
+        -0.07040922343730927,
+        0.009000007063150406,
+        0.998946487903595,
+        -2.2926542442291975e-08,
+        8.96397978067398e-09,
+        -0.045890528708696365
+      ],
+      "active_in_board_xyz_m": [
+        0.011333884023685006,
+        -0.2297329389007366,
+        -0.003000008230512973
+      ],
+      "groove_axis_world": [
+        0.9957881188605295,
+        -0.09168436255004227,
+        -1.5804849514822843e-08
+      ],
+      "steel": {
+        "mouth_entries": [
+          244
+        ],
+        "continuous_mm": 359.954,
+        "to_stop": true,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          244
+        ],
+        "segments": [
+          {
+            "entry_step": 244,
+            "last_continuous_step": 649,
+            "distance_mm": 359.954,
+            "terminal_reasons": [
+              "episode ended while front remained engaged"
+            ]
+          }
+        ]
+      },
+      "events": {
+        "grasp_achieved": 66,
+        "lift_achieved": 103,
+        "align_achieved": 111,
+        "is_seated": 610,
+        "success": 642
+      }
+    },
+    "active_delta_mm": [
+      -0.013515353202819824,
+      -30.034154653549194,
+      -9.313225746154785e-07
+    ],
+    "active_horizontal_delta_mm": 30.034157694499825
+  },
+  "FastenScrew": {
+    "nominal": {
+      "source": "step1-nominal/carry-260-65-1917/screw/receipt.json",
+      "trace": "step1-nominal/carry-260-65-1917/screw/FastenScrew_trace.json",
+      "trace_sha256": "5a236de0756d557a05b0b629309a8dec8aa3d791021d42a508a33dfeb17a29dd",
+      "receipt_sha256": "146693c4eaa1f594999a1970b72c852d4d2f487206578dbb3d961c10ddedeac5",
+      "robot_evidence": "step1-nominal/carry-260-65-1917/screw/cold-robot.json",
+      "native_first": 158,
+      "stable_tail": 8,
+      "declared_rack": [
+        -0.13,
+        0.2,
+        0
+      ],
+      "declared_free_rail": [
+        -0.13,
+        -0.27,
+        0
+      ],
+      "individual_task_limit": 600,
+      "handed_from": {
+        "path": "D:\\DexArena\\experiments\\three-family-position-20261203\\furniture\\step1-nominal\\carry-260-65-1917\\trial\\receipt.json",
+        "sha256": "bb8e981a05f1187d0c077803beaf49a6b97e2491b8651c3ceb5907c08e976c8a",
+        "native_first": [
+          640
+        ]
+      },
+      "frozen_tape": "e96a6d6afd88bb5c76ff6ec882442ab4377afc1ca4f211bfd9f668071f9a0ebf",
+      "active_xyz_m": [
+        -0.2053179613000739,
+        -0.06510710686470274,
+        0.012500006252853864
+      ],
+      "axis_direction_world": [
+        2.084709946060637e-08,
+        4.018984195023286e-07,
+        -0.9999999999999193
+      ],
+      "seated_rail_pose": [
+        -0.09578078240156174,
+        -0.07518710941076279,
+        0.01600000448524952,
+        0.9989476203918457,
+        2.012158262232333e-07,
+        -1.1957513867955072e-09,
+        -0.045866459608078
+      ],
+      "panel_pose": [
+        -0.12044601142406464,
+        -0.07040922343730927,
+        0.009000007063150406,
+        0.998946487903595,
+        -2.293381839990616e-08,
+        8.847564458847046e-09,
+        -0.045890528708696365
+      ],
+      "from_angle_rad": 0.8106342554092407,
+      "to_angle_rad": 1.5707964897155762,
+      "events": {
+        "is_screw_touched": 101,
+        "success": 158
+      },
+      "contact_then_motion": {
+        "contact_turn": true,
+        "initial_angle_rad": 0.8106342554092407,
+        "physical_contact_step": 101,
+        "angle_before_first_contact_rad": 0.8109007477760315,
+        "first_stop_threshold_step": 158,
+        "final_eight_min_rad": 1.527193546295166
+      }
+    },
+    "moved": {
+      "source": "step1-confirm/axis-moved/1917/receipt.json",
+      "trace": "step1-confirm/axis-moved/1917/FastenScrew_trace.json",
+      "trace_sha256": "ff236b32323379772c560787bf86b7bc3b1a6b7a079d6fb07c72cc3c83f7d5c4",
+      "receipt_sha256": "18bd24d69aaf0862d95e743f88fe68e53cd9f10d2450e7ffdb31e67059ee2ad8",
+      "robot_evidence": "step1-confirm/axis-moved/1917/cold-robot.json",
+      "native_first": 143,
+      "stable_tail": 8,
+      "declared_rack": [
+        -0.13,
+        0.2,
+        0
+      ],
+      "declared_free_rail": [
+        -0.13,
+        -0.3,
+        0.0
+      ],
+      "individual_task_limit": 600,
+      "handed_from": {
+        "path": "D:\\DexArena\\experiments\\three-family-position-20261203\\furniture\\verify-cold\\1917-0.65-325-0.65--0.003-release0.035-0.6\\1917\\receipt.json",
+        "sha256": "ef77b020410f1b5b6fa30e685bb98d49b339e5184495f6a747516317c1180f60",
+        "native_first": [
+          636
+        ]
+      },
+      "frozen_tape": "8e73b94baeb6a188a34eed4b5dc36d666a8d71874dc8146b8b4645f2c8a57701",
+      "active_xyz_m": [
+        -0.19790877621489425,
+        -0.07346626944133039,
+        0.013016906646314292
+      ],
+      "axis_direction_world": [
+        0.0015442795380672144,
+        0.03956436735875106,
+        -0.9992158305572475
+      ],
+      "seated_rail_pose": [
+        -0.08801744133234024,
+        -0.07836984843015671,
+        0.01649533025920391,
+        0.999569296836853,
+        0.019798152148723602,
+        -0.00034341830178163946,
+        -0.021662095561623573
+      ],
+      "panel_pose": [
+        -0.11288832128047943,
+        -0.07485800981521606,
+        0.008999999612569809,
+        0.9997652173042297,
+        7.126800483092666e-09,
+        -2.3283064365386963e-10,
+        -0.02166767045855522
+      ],
+      "from_angle_rad": 0.862578809261322,
+      "to_angle_rad": 1.5697423219680786,
+      "events": {
+        "is_screw_touched": 53,
+        "success": 143
+      },
+      "contact_then_motion": {
+        "contact_turn": true,
+        "initial_angle_rad": 0.862578809261322,
+        "physical_contact_step": 53,
+        "angle_before_first_contact_rad": 0.862578809261322,
+        "first_stop_threshold_step": 143,
+        "final_eight_min_rad": 1.5219744443893433
+      }
+    },
+    "active_delta_mm": [
+      7.4091850851796535,
+      -8.359162576627652,
+      0.5169003934604282
+    ],
+    "active_horizontal_delta_mm": 11.170121870818638
+  }
+}

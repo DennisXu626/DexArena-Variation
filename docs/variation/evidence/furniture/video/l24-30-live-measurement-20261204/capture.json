@@ -1,0 +1,157 @@
+{
+  "method": "Live official camera capture after each real reset and step in the signed chain measurement.",
+  "fps": 20,
+  "frame_count": 1047,
+  "stages": [
+    {
+      "stage": "LayFlatPanel",
+      "frame_count": 160,
+      "first_global_frame": 0,
+      "measured_steps": 159,
+      "native_first": [
+        152
+      ],
+      "handoff_steps": {
+        "0": 159
+      },
+      "passed_rows": [
+        true
+      ],
+      "trace": {
+        "path": "LayFlatPanel_trace.json",
+        "sha256": "8251c6a0aa2cc3814757c84f6d4f0f6a466e10c57b4fcd2e224c1539440965fb"
+      },
+      "raw_rgb": {
+        "path": "LayFlatPanel_rgb.npz",
+        "sha256": "f80a302291259538974f6af7f45e8fbd87ff380d70331fa47d04d1479087f5e9"
+      },
+      "video": {
+        "path": "LayFlatPanel.mp4",
+        "sha256": "011a125f6e28689c86633774d34da4665063a2786386e3de3656c68f90b397c7",
+        "duration_s": 8.0
+      },
+      "measured_receipt_matches_all_recorded_frame_states": true,
+      "matches_previous_trace_bytes": true
+    },
+    {
+      "stage": "InsertRail",
+      "frame_count": 689,
+      "first_global_frame": 160,
+      "measured_steps": 688,
+      "native_first": [
+        537
+      ],
+      "handoff_steps": {
+        "0": 688
+      },
+      "passed_rows": [
+        true
+      ],
+      "trace": {
+        "path": "InsertRail_trace.json",
+        "sha256": "1fdc0b64a271ec8b93c4db5ba6aa85d0e21411a25e3385268d2671fcc3e81160"
+      },
+      "raw_rgb": {
+        "path": "InsertRail_rgb.npz",
+        "sha256": "ec6f122db3c21c7ce00fc7975bdb3690c0075dffd21ef5712c7b07f0dd47d68d"
+      },
+      "video": {
+        "path": "InsertRail.mp4",
+        "sha256": "d928fa62083ea58202ac2ed74d5c7ff8b3df887cad22f210a482e2758f53bc47",
+        "duration_s": 34.45
+      },
+      "measured_receipt_matches_all_recorded_frame_states": true,
+      "matches_previous_trace_bytes": true
+    },
+    {
+      "stage": "FastenScrew",
+      "frame_count": 198,
+      "first_global_frame": 849,
+      "measured_steps": 197,
+      "native_first": [
+        190
+      ],
+      "handoff_steps": {
+        "0": 197
+      },
+      "passed_rows": [
+        true
+      ],
+      "trace": {
+        "path": "FastenScrew_trace.json",
+        "sha256": "91d1a540e2b9d2402ffe96a6cd0320a9934c0de2753db307cc770cfbccc3fa51"
+      },
+      "raw_rgb": {
+        "path": "FastenScrew_rgb.npz",
+        "sha256": "8e67b697abb9f5f69c1bb6b4081113bca5a2ae7839fc523fbbf45ceec8f717d8"
+      },
+      "video": {
+        "path": "FastenScrew.mp4",
+        "sha256": "8dd5ac6154e39eec77efe8fd9cdb6e2b4a0b4e2c6eba3a8a5cc5513602926450",
+        "duration_s": 9.9
+      },
+      "measured_receipt_matches_all_recorded_frame_states": true,
+      "matches_previous_trace_bytes": true
+    }
+  ],
+  "all_three_stages_passed": true,
+  "camera": "FAMILY_CAMERA_RIGS[furniture].base",
+  "output_video": {
+    "path": "main-camera.mp4",
+    "sha256": "15ceb79e93c501b76e8ffad84219b7f43c6dc76506ae470e8cc435c3d45fb4e5",
+    "duration_s": 52.35
+  },
+  "raw_rgb_sha256": "b3939f8fe827557cc97a0d70632c91430911eacd107ac1d8dd20fcd2de78cd34",
+  "source_commit": "bf842da45ddec39f074c3300cac3ca3de0ae1f96",
+  "system": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:57:13) [MSC v.1944 64 bit (AMD64)]",
+  "sapien": "3.0.3",
+  "mani_skill": "3.0.0b22",
+  "recorder_sha256": "c91ef033d8e4cf6a411c9de747e64cc07d00817823c6c2122c9fe1b74cefb363",
+  "measurement": {
+    "path": "receipt.json",
+    "sha256": "6c1817339491d273d7616479429eb7edff4e68c5adebbca5596b227a07e948d3"
+  },
+  "historical_receipt_sha256": "6c1817339491d273d7616479429eb7edff4e68c5adebbca5596b227a07e948d3",
+  "native_reset_image": {
+    "path": "nominal-main-camera.png",
+    "sha256": "68ce87600726883b3248c298cab6e36bd3749d323396bb400e4e070708c7955f",
+    "source_sha256": "ab50fe5bb3700a5c54da344c447275351bcb53e6180ceedcae28a4e638e95c61",
+    "seed": 717,
+    "rack_panel_rail": {
+      "rack": [
+        [
+          -0.12999999523162842,
+          0.20000000298023224,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "panel": [
+        [
+          -0.12999999523162842,
+          0.20000000298023224,
+          0.11050000041723251,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          0.0
+        ]
+      ],
+      "rail": [
+        [
+          -0.12999999523162842,
+          -0.27000001072883606,
+          0.006000000052154064,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  }
+}
