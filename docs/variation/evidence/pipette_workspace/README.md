@@ -1,5 +1,7 @@
 # Pipette Transfer 工作空间与遥操前实测
 
+五物同桌的原生移动、粗筛矩形及吸液至排液细筛见[五物同桌位置边界](boundary-review/README.md)。
+
 AspirateLiquid 用右手从支架取管、移到样品皿后归还。DispenseLiquid 用左手取管、移到架中试管后归还。Long 在一张桌面上给两只手选同一个停放位。三者在各自注册的 Sharpa 机器人上建立位置表，在线 reset 只采表和计算连续坐标。
 
 ## 算法与入口
