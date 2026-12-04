@@ -26,10 +26,10 @@
     }
   ],
   "archive": {
-    "file": "pipette-synchronous-439a515d24c9.zip",
-    "bytes": 101943876,
-    "sha256": "ba9b6cdadd6446f0f67292731f5442479cde9bf65a4b98ec8e1d868faf02c3c6",
-    "verified_files": 13,
+    "file": "pipette-synchronous-648ccb6c5e62.zip",
+    "bytes": 102344496,
+    "sha256": "648ccb6c5e62891c5b17fc4bd5089935e3fb786f84500978b7b1570304e38f47",
+    "verified_files": 28,
     "files_sha256": {
       "camera-frames.npz": "a936cd817fc437a0faacb44fad0e4ee5fbc4ad297becb2d13feab1a69c3b49d3",
       "receipt.json": "c541b11ba9a9412b865cc9b6929631cfa5abd96324ced3ff3c1b14e25c8b9c82",
@@ -43,7 +43,187 @@
       "record_synchronous.py": "4ac03ef41f2b5b4c376282b1fffdad5db4bd0eb2d453fa3a876b2b7e9142a7a3",
       "single_five.py": "81bfb7fd76869a9df151eee75634954ef5ba0b576449325412fe77d2baea4282",
       "historical-video-audit.json": "28d286f3ce02a3ce06f2b763d9b11f57e0d917042eda0164124bd72d0492bc29",
-      "historical-slurm-allocations.psv": "e63a5628656858e15b51203f7881f025870ad6ec19416188b57e1f9c49fb85f7"
+      "historical-slurm-allocations.psv": "e63a5628656858e15b51203f7881f025870ad6ec19416188b57e1f9c49fb85f7",
+      "verification.json": "cc98c4daeb4c5e2ab3acd608d59471ea3b3f148d9509f04a87b9f1216ba4cfa5",
+      "media-playback-check.json": "09e49abf8024bd5529f75b94fbad771aca56e00a58c252feb61f1f235b73212a",
+      "verify_synchronous.py": "15a2fdcd2181ba6e864801e2939d769da520b0383e1d780ac26c682fc4ca62cc",
+      "right_initial.png": "5a476776812539df1b244407c6cb3827afc93d8c262cb07d19f70fa3db57a835",
+      "right_initial.npz": "fbb4cf8d077ad0d56e3532cd57aaf250a2caa59c375af76dd3e8bd910accd78d",
+      "right_native_return.png": "71d1909fdda8872b4ad0de2eabdc2b7decf16e6515f35c0bf1830a2703957a3c",
+      "right_native_return.npz": "a2a1e14a62117879a053a4adb5a32c7c2f32cd914b7106b2f403d00c92c4f38c",
+      "right_before_handoff.png": "52f7dd81ce6e6ccd7c8a9636f32a2b998c985859107c47f8c8885a93f880862c",
+      "right_before_handoff.npz": "e07c06a30c409322b4bd17085d693b20044823ab12e7384c1369494fe92265ce",
+      "left_true_handoff.png": "a8253a1714ef175baee5aca22234e06a2d9dcfc098494bb08b626516e36c976f",
+      "left_true_handoff.npz": "cc6ad268f18730339af53624dfa3dab866c5372ddea76f4411d0129edf3ec807",
+      "left_native_final.png": "61e162e7db06223cd592e396b275c2bda9b20ffdde574d77397855f37b25a9c3",
+      "left_native_final.npz": "2970891473e156e664ea69e99c6760827b1d413ccd6bb7da222d7cef74cb9880",
+      "left_after_withdrawal.png": "817e29cb97b620cc6fdbb18956104bc022a304bfe51562a76ae7c382b6c1229f",
+      "left_after_withdrawal.npz": "112e8dc8e3756509d9ee52c652f7f38bdd7135643d4eeaf099dfb9ff81b4dcb4"
+    },
+    "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/synchronous-video/pipette-synchronous-648ccb6c5e62.zip",
+    "reader": "lyt",
+    "host": "lyg0318",
+    "team_files_verified": 28
+  },
+  "original_playback": {
+    "tested_utc": "2026-12-04T15:58:12.092Z",
+    "browser": "158.0.4370.45",
+    "offline": true,
+    "fullNaturalPlayback": true,
+    "files": [
+      {
+        "file": "aspiration.mp4",
+        "duration": 17.65,
+        "finalTime": 17.65,
+        "ended": true,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "dispense.mp4",
+        "duration": 47.8,
+        "finalTime": 47.8,
+        "ended": true,
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "frame_verification": {
+    "checked_utc": "2026-12-04T15:56:43.189672+00:00",
+    "complete_decoded_movies": [
+      {
+        "file": "aspiration.mp4",
+        "first_global_step": 0,
+        "last_global_step": 352,
+        "frames": 353,
+        "fps": 20,
+        "duration_seconds": 17.65,
+        "sha256": "d9e10c54107ce23518ffe22a2115a0ed1fd68463e0eda0042e6a7aeb4131fc8b",
+        "rgb_sha256": "a371f30e71de5134f72851fc510bdf74ccc8948276bb153507a3f41ddc8f80e8",
+        "decoded_frames": 353,
+        "dimensions": [
+          256,
+          256
+        ],
+        "mean_h264_rgb_absolute_error": 2.6573851299916273
+      },
+      {
+        "file": "dispense.mp4",
+        "first_global_step": 352,
+        "last_global_step": 1307,
+        "frames": 956,
+        "fps": 20,
+        "duration_seconds": 47.8,
+        "sha256": "297a28055edb186ea697ff03edb967b5c2c5df8d91c2e7beec82b3f6a1c8ec50",
+        "rgb_sha256": "84a11cac5fb9846dd4c8002a1309ad2296f33ad76f16777bbbf8507dd43ee467",
+        "decoded_frames": 956,
+        "dimensions": [
+          256,
+          256
+        ],
+        "mean_h264_rgb_absolute_error": 2.6266761258389977
+      }
+    ],
+    "original_camera_snapshot_checks": {
+      "right_initial": {
+        "frame_index": 0,
+        "phase": 0,
+        "step": 0,
+        "rgb_sha256": "5a476776812539df1b244407c6cb3827afc93d8c262cb07d19f70fa3db57a835",
+        "mask_sha256": "fbb4cf8d077ad0d56e3532cd57aaf250a2caa59c375af76dd3e8bd910accd78d"
+      },
+      "right_native_return": {
+        "frame_index": 312,
+        "phase": 0,
+        "step": 312,
+        "rgb_sha256": "71d1909fdda8872b4ad0de2eabdc2b7decf16e6515f35c0bf1830a2703957a3c",
+        "mask_sha256": "a2a1e14a62117879a053a4adb5a32c7c2f32cd914b7106b2f403d00c92c4f38c"
+      },
+      "right_before_handoff": {
+        "frame_index": 352,
+        "phase": 0,
+        "step": 352,
+        "rgb_sha256": "52f7dd81ce6e6ccd7c8a9636f32a2b998c985859107c47f8c8885a93f880862c",
+        "mask_sha256": "e07c06a30c409322b4bd17085d693b20044823ab12e7384c1369494fe92265ce"
+      },
+      "left_true_handoff": {
+        "frame_index": 353,
+        "phase": 1,
+        "step": 352,
+        "rgb_sha256": "a8253a1714ef175baee5aca22234e06a2d9dcfc098494bb08b626516e36c976f",
+        "mask_sha256": "cc6ad268f18730339af53624dfa3dab866c5372ddea76f4411d0129edf3ec807"
+      },
+      "left_native_final": {
+        "frame_index": 1240,
+        "phase": 1,
+        "step": 1239,
+        "rgb_sha256": "61e162e7db06223cd592e396b275c2bda9b20ffdde574d77397855f37b25a9c3",
+        "mask_sha256": "2970891473e156e664ea69e99c6760827b1d413ccd6bb7da222d7cef74cb9880"
+      },
+      "left_after_withdrawal": {
+        "frame_index": 1308,
+        "phase": 1,
+        "step": 1307,
+        "rgb_sha256": "817e29cb97b620cc6fdbb18956104bc022a304bfe51562a76ae7c382b6c1229f",
+        "mask_sha256": "112e8dc8e3756509d9ee52c652f7f38bdd7135643d4eeaf099dfb9ff81b4dcb4"
+      }
+    },
+    "capture_timestamps_non_decreasing": true,
+    "adjacent_frames_with_same_clock_tick": 39,
+    "handoff_max_component_difference": 0.0,
+    "capture_manifest_sha256": "439a515d24c911af6a8a9651c52ad598c7124e0324becd43079ddcfa0cf80a92",
+    "independent_windows_reference": {
+      "receipt_sha256": "694607a1bc98d995cceec13992b6ac2506b3ab98e83aced88e74324557b9eb02",
+      "arrays": {
+        "physical.npz": {
+          "array_count": 21,
+          "arrays_exact": {
+            "stage": true,
+            "success": true,
+            "first_press": true,
+            "second_press": true,
+            "plunger_worked": true,
+            "tip_was_in_cup": true,
+            "pipette_returned": true,
+            "tip_in_cup": true,
+            "tip_in_tube": true,
+            "plunger": true,
+            "tcp_pipette": true,
+            "cup": true,
+            "stand": true,
+            "rack": true,
+            "tube": true,
+            "pipette": true,
+            "qpos": true,
+            "qvel": true,
+            "pipette_velocity": true,
+            "pipette_angular_velocity": true,
+            "stage_neighbor_impulse": true
+          },
+          "capture_sha256": "0d5b71cea00ec6d84bd46232db009bdcf86313672271a7dd2893ef0d8f1db9f0",
+          "reference_sha256": "0d5b71cea00ec6d84bd46232db009bdcf86313672271a7dd2893ef0d8f1db9f0"
+        },
+        "true-right-end.npz": {
+          "array_count": 12,
+          "arrays_exact": {
+            "actors__table-workspace": true,
+            "actors__sample_cup_0": true,
+            "actors__tube_rack_0": true,
+            "actors__test_tube_0": true,
+            "actors__pipette_stand_0": true,
+            "actors__sample_cup": true,
+            "actors__test_tube": true,
+            "actors__tube_rack": true,
+            "actors__pipette_stand": true,
+            "articulations__pipette_0": true,
+            "articulations__pipette": true,
+            "flags": true
+          },
+          "capture_sha256": "84bb78ce7b54f5dee47a6560f7fab140868ef956b56418054a64895fe45decec",
+          "reference_sha256": "84bb78ce7b54f5dee47a6560f7fab140868ef956b56418054a64895fe45decec"
+        }
+      }
     }
   },
   "measured": {
