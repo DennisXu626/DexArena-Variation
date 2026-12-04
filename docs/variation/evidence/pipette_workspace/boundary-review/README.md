@@ -2,13 +2,17 @@
 
 右手吸液并退手后，左手从实际归架状态接续排液。枪、枪架、样品皿、试管和管架始终同桌。三站的 168 个边组均达到留边条件，沿用下表的粗筛矩形。世界 XY 以 mm 计，角度绕世界 +Z。[逐组分母、布局与决定](votes.json)
 
-| 移动站位 | 粗筛及最终 X / Y（mm） | 去重 XY（边框 / 内部） | 冻结布局 | 吸液 / 排液保边组 |
-|---|---|---:|---:|---:|
-| 枪架与枪 | [−341, −149] / [−313, −189] | 30（24 / 6） | 106 | 28 / 28 |
-| 样品皿 | [−361, −67] / [−31, 50] | 31（26 / 5） | 109 | 28 / 28 |
-| 试管架与试管 | [−350, −29] / [189, 503] | 80（44 / 36） | 256 | 28 / 28 |
+[下载离线展示（10 张可切换主相机关键帧）](https://github.com/DennisXu626/DexArena-Variation/raw/refs/heads/pipette-transfer-position/docs/variation/evidence/pipette_workspace/boundary-review/index.html)
 
-![试管架 X 移动 −5 mm 后，左手开始前的真实交接读回](camera/left_true_handoff.png)
+![五物同桌原生起姿。实线为实体占用包络，虚线为根坐标矩形，十字为标称根。](range.jpg)
+
+| 移动站位 | 粗筛 X / Y（mm） | 最终 X / Y（mm） | 最终面积（cm²） | 边框 / 内部 XY | 吸液 / 排液保边 |
+|---|---|---|---:|---:|---:|
+| 样品杯 | [−361, −67] / [−31, 50] | 原框 | 238.14 | 26 / 5 | 28 / 28 |
+| 试管架与试管 | [−350, −29] / [189, 503] | 原框 | 1007.94 | 44 / 36 | 28 / 28 |
+| 枪架与枪 | [−341, −149] / [−313, −189] | 原框 | 238.08 | 24 / 6 | 28 / 28 |
+
+绿色为样品杯，蓝色为试管和试管架，橙色为枪和枪架。用原生起姿主相机的标定，将整件物体候选平移和偏航下的占用投影叠在原实景上。[投影点、标定与 SHA-256](range-source.json)
 
 ## 一、原生成功移动
 
@@ -40,7 +44,17 @@
 
 ![按站位和偏航显示已观测到的原生阶段](sampling.png)
 
-## 证据与接手
+## 人工复核与复现
+
+团队完整展示 `pipette-transfer.html` 可在 Edge 或 Chromium 离线播放。录像从 −5 mm 移架布局的冻结数值逐帧恢复五物、机器人关节与柱塞，保留第 352 步交接前后两张图。共 1,309 帧，20 fps。六张已归档关键帧的 RGB 与五物分割均逐像素一致。四张附加帧分别来自第 150 步入杯、第 168 步杯内按压、第 658 步入管、第 667 步管内按压。[视频、轨迹、原帧与读回 SHA-256](camera/replay.json)
+
+```text
+lyg0318:/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/showcase-v2/
+  pipette-transfer.html
+  pipette-showcase-evidence.zip
+```
+
+读取账号为 `lyt`。从压缩包取出 `verify_showcase.py`，在压缩包旁执行 `python -B verify_showcase.py pipette-showcase-evidence.zip`。Windows 和 Pair Linux 均已按此入口复算 52 项文件及六个轨迹事件。[展示、原件及浏览器验收索引](showcase-evidence.json)
 
 Pair 任务源码基于 `8f0490538e22313c01d233704b847df1620a9fa3`。已将加载清单中的位置校验器与该提交逐字节比对，SHA 差异来自 LF/CRLF 转换。实验入口使用五物同桌子类、位置注入和有序回放，复核使用归档的命令、数值回执和原始冻结控制。正式接口见[工作空间入口](../README.md)，其[双向局部 reset](../paired-reset-20261127.json)有独立回执。
 
@@ -50,4 +64,4 @@ Pair 任务源码基于 `8f0490538e22313c01d233704b847df1620a9fa3`。已将加�
 python -B verify_edge_native.py five-edge-native-d013687b5d9a.zip
 ```
 
-最后一份见证为作业 155712 的单环境 CPU 执行，分配物理卡 0，SDK 收尾及同槽读回已打开核对，本家族队列已退出。排液包中 78 个 Windows CPU 回执缺逐例 SDK 读回，涉及 SDK 的判断限有签名的 Pair 回执。证据组可按原始本机存档补核 Windows SDK。Slurm 历史库拒绝连接，历史调度终态、退出码和分配 GPU 秒待执行组从可用的调度记录补核。边界结论来自冻结布局与角度的成功见证及留边票数。人工遥操、真实吸排液量、跨后端整框重复及正式入口扩大后的双向局部 reset，由任务维护者在下一阶段验证。
+最后一份见证为作业 155712 的单环境 PhysX CPU 执行，分配物理卡 0 的一个分片，记账终态 `COMPLETED`、退出码 `0:0`、105 分片秒。SDK 收尾及同槽读回已核对，本家族队列已退出。排液包中 78 个 Windows CPU 回执缺逐例 SDK 读回，涉及 SDK 的判断限有签名的 Pair 回执。证据组可按原始本机存档补核 Windows SDK。人工遥操、真实吸排液量、跨后端整框重复及正式入口扩大后的双向局部 reset，由任务维护者在下一阶段验证。[记账与读取条件](showcase-evidence.json)
