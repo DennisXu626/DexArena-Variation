@@ -1,4 +1,4 @@
-"""Office task-specific, path-screened distributions for opt-in resets."""
+"""Sample the retained shared-desk rectangles, or replay a fixed boundary layout."""
 
 import json
 import math
@@ -11,19 +11,31 @@ from sys import float_info
 import numpy as np
 
 
+@lru_cache(maxsize=1)
+def shared_desk_bounds():
+    return json.loads(Path(__file__).with_name("shared_desk_bounds.json").read_text(encoding="utf-8"))
+
+
 @lru_cache(maxsize=3)
 def workspace_table(device):
-    path = Path(__file__).with_name("workspace_maps") / f"{device}.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    bounds = shared_desk_bounds()
+    table = bounds["devices"][device]
+    x, y, X, Y = np.asarray(table["rect_mm"]) / 1000
+    cx, cy = (x + X) / 2, (y + Y) / 2
+    presets = {"near": [x, cy, 0], "far": [X, cy, 0], "left": [cx, Y, 0],
+               "right": [cx, y, 0], "reference": [cx, cy, 0]}
+    return dict(table, version=bounds["version"], yaw_deg=bounds["regular_yaw_deg"], presets=presets)
 
 
 def cell_at(table, xy, yaw):
-    """Test the closed union, retaining only decimal-edge float32 roundoff."""
-    for cell in table["cells"].get(str(yaw), []):
-        x, y = cell[:2]
-        step = cell[2]
-        if x - 2e-8 <= xy[0] <= x + step + 2e-8 and y - 2e-8 <= xy[1] <= y + step + 2e-8:
-            return cell
+    """Return the accepted rectangle (mm), allowing only float32 edge roundoff."""
+    rect = table["rect_mm"]
+    x, y, X, Y = (mm / 1000 for mm in rect)
+    if yaw in table["yaw_deg"] and x - 2e-8 <= xy[0] <= X + 2e-8 and y - 2e-8 <= xy[1] <= Y + 2e-8:
+        return rect
+    if str(yaw) in shared_desk_bounds()["near_passive_lid_deg"]:
+        if any(abs(px - xy[0]) <= 2e-8 and abs(py - xy[1]) <= 2e-8 for px, py in table["near_xy_m"]):
+            return rect
     return None
 
 
@@ -31,10 +43,6 @@ class OfficeWorkspace:
     def __init__(self, device, num_envs):
         self.device = device
         self.table = workspace_table(device)
-        self.cell_weights = {
-            yaw: np.cumsum([cell[2] ** 2 for cell in cells])
-            for yaw, cells in self.table["cells"].items()
-        }
         self.seeds = [0] * num_envs
         self.counts = [0] * num_envs
         self.episodes = [None] * num_envs
@@ -57,7 +65,7 @@ class OfficeWorkspace:
             or any(isinstance(x, bool) or not isinstance(x, Real) or not -float_info.max <= x <= float_info.max for x in xy)
             or isinstance(yaw, bool)
             or not isinstance(yaw, Real)
-            or yaw not in self.table["yaw_deg"]
+            or yaw not in (*self.table["yaw_deg"], *map(int, shared_desk_bounds()["near_passive_lid_deg"]))
             or cell_at(self.table, xy, int(yaw)) is None
         ):
             raise ValueError(f"Outside screened {self.device} workspace")
@@ -66,11 +74,8 @@ class OfficeWorkspace:
     def draw(self, seed, index, count):
         rng = np.random.default_rng(np.random.SeedSequence([int(seed), index, count, 0x4F4646]))
         yaw = int(rng.choice(self.table["yaw_deg"]))
-        cells = self.table["cells"][str(yaw)]
-        cumulative = self.cell_weights[str(yaw)]
-        cell = int(np.searchsorted(cumulative, rng.random() * cumulative[-1], side="right"))
-        x, y, step = cells[cell][:3]
-        xy = np.asarray((x, y)) + step * rng.random(2)
+        x, y, X, Y = self.table["rect_mm"]
+        xy = rng.uniform((x, y), (X, Y)) / 1000
         return tuple(map(float, xy)), yaw
 
     def prepare(self, selected, seed, options):

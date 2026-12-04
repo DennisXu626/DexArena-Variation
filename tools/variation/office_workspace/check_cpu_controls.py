@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2])]
 
 from capture import capture
-from build import OfficeScreen
+from build import OfficeScreen, ROUTES
 from verify import checks, options_for
 import gymnasium as gym
 import numpy as np
@@ -69,7 +69,8 @@ def main(output):
                 pose = api.episodes[0]
                 from tasks.office_desk.position_workspace import cell_at
 
-                routes = cell_at(api.table, pose["xy_m"], pose["yaw_offset_deg"])[3]
+                assert cell_at(api.table, pose["xy_m"], pose["yaw_offset_deg"]) is not None
+                routes = ROUTES[task]
                 start = frame["controls"].get("lid", {}).get("angles_deg", [0])[0]
                 measured = {}
                 for route in routes:

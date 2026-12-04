@@ -564,6 +564,8 @@ class OfficeDeskClickMouseEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_sensor_configs(self):
+        if self.position_workspace is not None:
+            return [self._workspace_main_camera("base_camera")]
         pose = sapien_utils.look_at(
             eye=[0.30 + WORLD_X_OFFSET, -0.30, 0.48],
             target=[float(MOUSE_SPAWN_CENTER[0]), float(MOUSE_SPAWN_CENTER[1]), 0.08],
@@ -582,6 +584,8 @@ class OfficeDeskClickMouseEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_human_render_camera_configs(self):
+        if self.position_workspace is not None:
+            return self._workspace_main_camera("render_camera")
         pose = sapien_utils.look_at(
             eye=[0.48 + WORLD_X_OFFSET, 0.58, 0.45],
             target=[float(MOUSE_SPAWN_CENTER[0]), float(MOUSE_SPAWN_CENTER[1]), 0.08],
@@ -878,6 +882,7 @@ class OfficeDeskClickMouseEnv(OfficeResetScopeMixin, BaseEnv):
             float(geometry["half_short"]),
             device=self.device,
         )
+        self._load_workspace_neighbours()
 
     def _after_reconfigure(self, options: dict):
         mouse_z = []
@@ -1051,6 +1056,7 @@ class OfficeDeskClickMouseEnv(OfficeResetScopeMixin, BaseEnv):
 
         if self._mouse_appearance is not None:
             self._mouse_appearance.finish_reset(env_idx, options)
+        self._reset_workspace_neighbours(env_idx, options)
 
     def _ensure_buffers(self):
         if hasattr(self, "press_started"):

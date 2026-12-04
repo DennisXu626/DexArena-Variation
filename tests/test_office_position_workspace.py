@@ -14,16 +14,23 @@ spec.loader.exec_module(workspace)
 
 
 class OfficeWorkspaceTests(unittest.TestCase):
-    def test_area_weighted_cells_are_disjoint_and_presets_are_members(self):
+    def test_retained_rectangles_and_presets(self):
+        expected = {"mouse": [-335, -792, -109, -575], "keyboard": [-240, 355, -60, 777],
+                    "laptop": [-85, -246, 145, -135]}
         for device in ("mouse", "laptop", "keyboard"):
             api = workspace.OfficeWorkspace(device, 2)
-            for yaw, cells in api.table["cells"].items():
-                for i, (x, y, size, routes) in enumerate(cells):
-                    self.assertTrue(routes)
-                    for other_x, other_y, other_size, _ in cells[i + 1 :]:
-                        overlap_x = min(x + size, other_x + other_size) - max(x, other_x)
-                        overlap_y = min(y + size, other_y + other_size) - max(y, other_y)
-                        self.assertFalse(overlap_x > 1e-8 and overlap_y > 1e-8)
+            self.assertEqual(api.table["rect_mm"], expected[device])
+            x,y,X,Y = np.asarray(expected[device]) / 1000
+            for yaw in (-30, 0, 30):
+                for xy in ((x,y),(x,Y),(X,y),(X,Y)):
+                    self.assertIsNotNone(workspace.cell_at(api.table, xy, yaw))
+                for xy in ((x-.0001,y),(x,Y+.0001),(X+.0001,y),(x,y-.0001)):
+                    self.assertIsNone(workspace.cell_at(api.table, xy, yaw))
+            for yaw in (-15,15):
+                for xy in api.table["near_xy_m"]:
+                    self.assertEqual(api.fixed({device+"_xy_m":xy,device+"_yaw_offset_deg":yaw}),(tuple(xy),yaw))
+                self.assertIsNone(workspace.cell_at(api.table, ((x+X)/2,(y+Y)/2), yaw))
+            self.assertEqual({api.draw(717, 0, i)[1] for i in range(128)}, {-30, 0, 30})
             for name in api.table["presets"]:
                 xy, yaw = api.fixed(name)
                 self.assertIsNotNone(workspace.cell_at(api.table, xy, yaw))

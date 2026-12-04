@@ -48,24 +48,16 @@ def options_for(task, backend):
 
 
 def boundaries(table, device):
+    lower = np.asarray(table["rect_mm"][:2]) / 1000
+    upper = np.asarray(table["rect_mm"][2:]) / 1000
     for yaw in table["yaw_deg"]:
-        cells = table["cells"][str(yaw)]
-        for axis, side in ((0, -1), (0, 1), (1, -1), (1, 1)):
-
-            def face(cell):
-                return cell[axis] + (cell[2] if side == 1 else 0.0)
-
-            cell = min(cells, key=lambda c: -side * face(c))
-            xy = np.array(cell[:2]) + cell[2] / 2
-            xy[axis] = face(cell)
+        for axis, side in ((0,-1),(0,1),(1,-1),(1,1)):
             for displacement, name in ((0.0, "boundary"), (0.0002, "exterior")):
-                point = xy.copy()
-                point[axis] += side * displacement
-                yield (
-                    f"{yaw}_{axis}_{side}_{name}",
-                    {f"{device}_xy_m": point.tolist(), f"{device}_yaw_offset_deg": yaw},
-                    name == "exterior",
-                )
+                point = (lower + upper) / 2
+                point[axis] = (lower if side < 0 else upper)[axis] + side * displacement
+                yield (f"{yaw}_{axis}_{side}_{name}",
+                       {f"{device}_xy_m":point.tolist(), f"{device}_yaw_offset_deg":yaw},
+                       name == "exterior")
 
 
 def predict_controls(nominal, root, xy, yaw):
@@ -171,7 +163,7 @@ def run(task, backend, out):
         pathset = [
             *HERE.glob("*.py"),
             *list((checks.ROOT / "tasks/office_desk").glob("*.py")),
-            checks.ROOT / "tasks/office_desk/workspace_maps" / (device + ".json"),
+            checks.ROOT / "tasks/office_desk/shared_desk_bounds.json",
         ]
         info_report["inputs_sha256"] = {
             p.relative_to(checks.ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

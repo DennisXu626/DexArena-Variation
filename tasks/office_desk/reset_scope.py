@@ -24,6 +24,21 @@ def office_capacity_config(config, kwargs):
 
 
 class OfficeResetScopeMixin(FurnitureResetScopeMixin):
+    def _workspace_main_camera(self, uid):
+        from utils.camera_configs import build_family_base_camera
+        camera = build_family_base_camera("office", width=768, height=768)
+        camera.uid = uid
+        return camera
+
+    def _load_workspace_neighbours(self):
+        if self.position_workspace is not None:
+            from tasks.office_desk.workspace_neighbours import WorkspaceNeighbours
+            self._workspace_neighbours = WorkspaceNeighbours(self, self.position_workspace)
+
+    def _reset_workspace_neighbours(self, env_idx, options):
+        if self.position_workspace is not None:
+            self._workspace_neighbours.reset(env_idx, options)
+
     def _configure_position_workspace(self, kwargs, num_envs, supported):
         enabled = kwargs.pop('position_workspace', False)
         if not isinstance(enabled, bool) or (enabled and not supported):

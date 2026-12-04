@@ -722,7 +722,7 @@ class OfficeDeskTypeKeysEnv(OfficeResetScopeMixin, BaseEnv):
             target=[0.02 + WORLD_X_OFFSET, 0.0, 0.055],
         )
         return [
-            CameraConfig(
+            self._workspace_main_camera("base_camera") if self.position_workspace is not None else CameraConfig(
                 "base_camera",
                 base_pose,
                 320,
@@ -744,6 +744,8 @@ class OfficeDeskTypeKeysEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_human_render_camera_configs(self):
+        if self.position_workspace is not None:
+            return self._workspace_main_camera("render_camera")
         pose = sapien_utils.look_at(
             eye=[0.56 + WORLD_X_OFFSET, 0.68, 0.56],
             target=[0.02 + WORLD_X_OFFSET, 0.0, 0.10],
@@ -1075,6 +1077,7 @@ class OfficeDeskTypeKeysEnv(OfficeResetScopeMixin, BaseEnv):
         self.release_counter = torch.zeros_like(
             self.press_hold_counter
         )
+        self._load_workspace_neighbours()
 
     def _after_reconfigure(self, options: dict):
         keyboard_zs = []
@@ -1266,6 +1269,7 @@ class OfficeDeskTypeKeysEnv(OfficeResetScopeMixin, BaseEnv):
 
         if self._office_devices_appearance is not None:
             self._office_devices_appearance.finish_reset(env_idx, options)
+        self._reset_workspace_neighbours(env_idx, options)
 
     # ------------------------------------------------------------------
     # State quantities

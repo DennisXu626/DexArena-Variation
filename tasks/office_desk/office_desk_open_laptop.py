@@ -669,6 +669,8 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_sensor_configs(self):
+        if self.position_workspace is not None:
+            return [self._workspace_main_camera("base_camera")]
         pose = sapien_utils.look_at(
             eye=[0.35 + WORLD_X_OFFSET, -0.35, 0.55],
             target=[float(LAPTOP_SPAWN_CENTER[0]), 0.0, 0.16],
@@ -687,6 +689,8 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_human_render_camera_configs(self):
+        if self.position_workspace is not None:
+            return self._workspace_main_camera("render_camera")
         pose = sapien_utils.look_at(
             eye=[0.55 + WORLD_X_OFFSET, 0.65, 0.55],
             target=[float(LAPTOP_SPAWN_CENTER[0]), 0.0, 0.18],
@@ -804,6 +808,7 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
             self._screen_links.append(links[-1])
         self.laptop = Articulation.merge(self._laptops, name="laptop", merge_links=True)
         self.add_to_state_dict_registry(self.laptop)
+        self._load_workspace_neighbours()
 
 
     def _after_reconfigure(self, options: dict):
@@ -998,6 +1003,7 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
 
         if self._office_devices_appearance is not None:
             self._office_devices_appearance.finish_reset(env_idx, options)
+        self._reset_workspace_neighbours(env_idx, options)
 
     def _ensure_buffers(self):
         if hasattr(self, "reached_once"):
