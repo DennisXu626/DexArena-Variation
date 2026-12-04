@@ -395,7 +395,7 @@ class OfficeDeskLongEnv(BaseEnv):
         self._load_keyboard()
         self._load_mouse()
 
-    def _load_laptop(self):
+    def _load_laptop(self, scene_idx=0, name=None):
         cfg = LAPTOP_MODELS[LAPTOP_MODEL_ID]
         urdf_path = LAPTOP_ASSET_DIR / LAPTOP_MODEL_ID / "mobility.urdf"
         if not urdf_path.is_file():
@@ -412,9 +412,9 @@ class OfficeDeskLongEnv(BaseEnv):
             raise RuntimeError(f"No articulation parsed from {urdf_path}")
         builder = builders[0]
         _use_simplified_laptop_collisions(builder, float(cfg["scale"]), urdf_path)
-        builder.set_scene_idxs([0])
+        builder.set_scene_idxs([scene_idx])
         builder.initial_pose = sapien.Pose(p=[LAPTOP_X, 0.0, 0.0])
-        self.laptop = builder.build(name="laptop-0")
+        self.laptop = builder.build(name=name or "laptop-0")
         self.remove_from_state_dict_registry(self.laptop)
         _configure_task_articulation(self.laptop)
         apply_laptop_masses(self.laptop)
@@ -435,7 +435,7 @@ class OfficeDeskLongEnv(BaseEnv):
         self.laptop_cfg = cfg
         self.laptop_urdf_path = urdf_path
 
-    def _load_keyboard(self):
+    def _load_keyboard(self, scene_idx=0, name=None):
         cfg = KEYBOARD_MODELS["13106"]
         urdf_path = KEYBOARD_ASSET_DIR / "13106" / "mobility.urdf"
         if not urdf_path.is_file():
@@ -467,9 +467,9 @@ class OfficeDeskLongEnv(BaseEnv):
         builder.disable_self_collisions = True
         for lb in builder.link_builders:
             lb.collision_groups[2] |= 1 << 29
-        builder.set_scene_idxs([0])
+        builder.set_scene_idxs([scene_idx])
         builder.initial_pose = sapien.Pose(p=[KEYBOARD_X, 0.0, 0.0])
-        self.keyboard = builder.build(name="keyboard-0")
+        self.keyboard = builder.build(name=name or "keyboard-0")
         self.remove_from_state_dict_registry(self.keyboard)
         _configure_task_articulation(self.keyboard)
         self.add_to_state_dict_registry(self.keyboard)
@@ -501,7 +501,7 @@ class OfficeDeskLongEnv(BaseEnv):
         self.target_key_links = [self.keyboard.links_map[name] for name in TARGET_KEY_LINKS]
         self.target_key_indices = [joint_names.index(jn) for jn in TARGET_KEYS]
 
-    def _load_mouse(self):
+    def _load_mouse(self, scene_idx=0, name=None):
         cfg = MOUSE_MODEL
         urdf_path = MOUSE_ASSET_DIR / cfg["model_id"] / "mobility.urdf"
         if not urdf_path.is_file():
@@ -522,11 +522,11 @@ class OfficeDeskLongEnv(BaseEnv):
         builder.disable_self_collisions = True
         for lb in builder.link_builders:
             lb.collision_groups[2] |= 1 << 29
-        builder.set_scene_idxs([0])
+        builder.set_scene_idxs([scene_idx])
         yaw = float(cfg.get("yaw_offset", 0.0))
         mouse_q = [float(np.cos(0.5 * yaw)), 0.0, 0.0, float(np.sin(0.5 * yaw))]
         builder.initial_pose = sapien.Pose(p=[MOUSE_X, MOUSE_Y, 0.0], q=mouse_q)
-        self.mouse = builder.build(name="mouse-0")
+        self.mouse = builder.build(name=name or "mouse-0")
         self.remove_from_state_dict_registry(self.mouse)
         _configure_task_articulation(self.mouse)
         self.add_to_state_dict_registry(self.mouse)

@@ -27,6 +27,7 @@ from tasks.robots.panda_wuji_hand_right_mobile_base import (
 
 from mani_skill.envs.sapien_env import BaseEnv
 from tasks.office_desk.reset_scope import OfficeResetScopeMixin, is_full_reset, office_capacity_config
+from tasks.office_desk.position_layout import apply_position_layout
 from tasks.office_desk.devices_appearance import OfficeDevicesAppearance, appearance_enabled
 from mani_skill.sensors.camera import CameraConfig
 from mani_skill.utils import common, sapien_utils
@@ -550,6 +551,9 @@ def _configure_task_articulation(articulation) -> None:
 class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
     """Open the laptop lid and keep it above the target angle for 0.2 s."""
 
+    _position_device_name = "laptop"
+    _position_center = (LAPTOP_X, 0.0)
+
     SUPPORTED_ROBOTS = [
         "panda_gripper_right_mobile_base",
         "panda_sharpa_hand_right_mobile_base",
@@ -645,6 +649,14 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
             reconfiguration_freq = 1 if num_envs == 1 else 0
 
         self.show_guidance_markers = pop_guidance_marker_flag(kwargs)
+        profile = LAPTOP_MODELS[MODEL_ID]
+        self._configure_position_workspace(
+            kwargs, num_envs, robot_uids == DEFAULT_ROBOT_UID and self.target_finger_id == 1
+            and 0 <= self.robot_init_qpos_noise <= .02 and collision_decomposition == "simplified"
+            and cfg["scale"] == profile["scale"]
+            and cfg["start_angle_min_deg"] >= profile["start_angle_min_deg"]
+            and cfg["start_angle_max_deg"] <= profile["start_angle_max_deg"],
+        )
         super().__init__(
             *args,
             robot_uids=robot_uids,
@@ -663,6 +675,8 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_sensor_configs(self):
+        if self.position_workspace is not None:
+            return [self._workspace_main_camera("base_camera")]
         pose = sapien_utils.look_at(
             eye=[0.35 + WORLD_X_OFFSET, -0.35, 0.55],
             target=[float(LAPTOP_SPAWN_CENTER[0]), 0.0, 0.16],
@@ -681,6 +695,8 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
 
     @property
     def _default_human_render_camera_configs(self):
+        if self.position_workspace is not None:
+            return self._workspace_main_camera("render_camera")
         pose = sapien_utils.look_at(
             eye=[0.55 + WORLD_X_OFFSET, 0.65, 0.55],
             target=[float(LAPTOP_SPAWN_CENTER[0]), 0.0, 0.18],
@@ -802,6 +818,7 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
             self._screen_links.append(links[-1])
         self.laptop = Articulation.merge(self._laptops, name="laptop", merge_links=True)
         self.add_to_state_dict_registry(self.laptop)
+        self._load_workspace_neighbours()
 
 
     def _after_reconfigure(self, options: dict):
@@ -912,6 +929,7 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
                 * 2.0
                 - 1.0
             ) * self.laptop_yaw_noise
+            apply_position_layout(options, env_idx, xyz, yaw)
 
             quaternion = torch.zeros(
                 (batch_size, 4),
@@ -997,6 +1015,7 @@ class OfficeDeskOpenLaptopEnv(OfficeResetScopeMixin, BaseEnv):
             self._office_devices_appearance.finish_reset(env_idx, options)
         if self._office_keyboard_appearance is not None:
             self._office_keyboard_appearance.finish_reset(env_idx, options)
+        self._reset_workspace_neighbours(env_idx, options)
 
     def _ensure_buffers(self):
         if hasattr(self, "reached_once"):
