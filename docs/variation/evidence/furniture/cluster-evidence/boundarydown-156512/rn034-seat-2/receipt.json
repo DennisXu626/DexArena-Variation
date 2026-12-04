@@ -1,0 +1,828 @@
+{
+  "rack": [
+    -0.0225,
+    0.22,
+    0.0
+  ],
+  "rail": [
+    -0.025,
+    -0.3,
+    0.0
+  ],
+  "seeds": [
+    1917
+  ],
+  "backend": "physx_cpu",
+  "stages": [
+    {
+      "task_id": "FurnitureAssemblyInsertRail-Sharpa-v1",
+      "limit": 700,
+      "table": [
+        [
+          0.18000000715255737,
+          0.0
+        ],
+        [
+          0.6044999957084657,
+          1.2089999914169314
+        ],
+        0.0
+      ],
+      "initial": {
+        "rack": [
+          [
+            -0.02250000089406967,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.15090876817703247,
+            -0.04629461467266083,
+            0.008999991230666637,
+            0.9975149631500244,
+            -1.2048985809087753e-08,
+            9.080395102500916e-09,
+            -0.07045473903417587
+          ]
+        ],
+        "rail": [
+          [
+            -0.025118228048086166,
+            -0.3001863658428192,
+            0.005999998189508915,
+            1.0,
+            -1.6600573360392445e-07,
+            -1.220561607340187e-08,
+            -0.00015121175965759903
+          ]
+        ],
+        "rail_q": [
+          [
+            4.6777369533401725e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            -1.0673238648450933e-05
+          ]
+        ],
+        "rail_lin": [
+          [
+            -1.4057432053959928e-06,
+            3.738422265087138e-07,
+            -6.409403795260005e-06
+          ]
+        ],
+        "rail_ang": [
+          [
+            -5.7323239161632955e-05,
+            3.3792366593843326e-05,
+            -1.0508279046916869e-05
+          ]
+        ]
+      },
+      "initial_success": [
+        false
+      ],
+      "initial_robot": [
+        [
+          -0.5040834546089172,
+          -0.204829603433609,
+          0.0025784459430724382,
+          -2.5890986919403076,
+          0.004422759171575308,
+          2.3971822261810303,
+          0.7702024579048157,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "actual_receiving_components": [
+        {
+          "rigid_pose": {
+            "rack": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            },
+            "panel": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            },
+            "rail": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            }
+          },
+          "wing_coordinates": {
+            "rail_q": 0.0,
+            "rail_qvel": 0.0
+          },
+          "rail_base": {
+            "rail_lin": {
+              "prior": [
+                -1.4057432053959928e-06,
+                3.738422265087138e-07,
+                -6.409403795260005e-06
+              ],
+              "following": [
+                -1.4057432053959928e-06,
+                3.738422265087138e-07,
+                -6.409403795260005e-06
+              ],
+              "component_delta": 0.0
+            },
+            "rail_ang": {
+              "prior": [
+                -5.7323239161632955e-05,
+                3.3792366593843326e-05,
+                -1.0508279046916869e-05
+              ],
+              "following": [
+                -5.7323239161632955e-05,
+                3.3792366593843326e-05,
+                -1.0508279046916869e-05
+              ],
+              "component_delta": 0.0
+            }
+          },
+          "native_fixed_reference": "panel",
+          "outgoing_root_speed_before_fixed_fixture": {
+            "panel_lin": 2.1767423633393314e-06,
+            "panel_ang": 1.8838084499747963e-06
+          },
+          "all_transferable_components_within_tolerance": true,
+          "fixed_root_velocity_components": {
+            "panel_lin": {
+              "source_xyz": [
+                -2.164306351915002e-07,
+                -2.1636624296661466e-06,
+                -9.96493199068027e-08
+              ],
+              "receiver_raw_xyz": null,
+              "receiver_effective_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "delta_xyz": [
+                2.164306351915002e-07,
+                2.1636624296661466e-06,
+                9.96493199068027e-08
+              ],
+              "max_abs_component": 2.1636624296661466e-06,
+              "delta_norm": 2.1767423633393314e-06,
+              "tolerance_norm": 1e-05,
+              "below_tolerance": true,
+              "exactly_equal_to_effective": false
+            },
+            "panel_ang": {
+              "source_xyz": [
+                6.388062843143416e-07,
+                -1.1460149096365058e-07,
+                -1.7684816384644364e-06
+              ],
+              "receiver_raw_xyz": null,
+              "receiver_effective_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "delta_xyz": [
+                -6.388062843143416e-07,
+                1.1460149096365058e-07,
+                1.7684816384644364e-06
+              ],
+              "max_abs_component": 1.7684816384644364e-06,
+              "delta_norm": 1.8838084499747963e-06,
+              "tolerance_norm": 1e-05,
+              "below_tolerance": true,
+              "exactly_equal_to_effective": false
+            }
+          },
+          "all_assembly_state_within_tolerance": true,
+          "shared_raw_components_exact": true,
+          "all_measured_and_effective_components_exact": false,
+          "receiving_velocity_exposed": false
+        }
+      ],
+      "accepted_upstream_before_fixed_root_check": [
+        true
+      ],
+      "tape": "/data/home/lyt/three-family-position-20261203/furniture/boundary-resume-rn034-seat-202701/card-2/rail-retargeted.npz",
+      "tape_sha256": "5dbd25c9cd4367f9133c0d97ee3d61fa666a9952ab9b883a545621c85648d814",
+      "eligible": [
+        true
+      ],
+      "unintended_contacts_max_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "handoff": {
+        "rack": [
+          [
+            -0.02250000089406967,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.15090876817703247,
+            -0.04629461467266083,
+            0.008999991230666637,
+            0.9975149631500244,
+            -1.2048985809087753e-08,
+            9.080395102500916e-09,
+            -0.07045473903417587
+          ]
+        ],
+        "rail": [
+          [
+            -0.1333688646554947,
+            -0.04716251790523529,
+            0.015999989584088326,
+            0.9972791075706482,
+            -3.569384787738272e-08,
+            1.22555263715185e-08,
+            -0.07371823489665985
+          ]
+        ],
+        "rail_q": [
+          [
+            0.009876596741378307
+          ]
+        ],
+        "rail_qvel": [
+          [
+            4.127691681787837e-06
+          ]
+        ],
+        "rail_lin": [
+          [
+            1.0511394066270441e-07,
+            -4.828098553844029e-06,
+            -1.4249899322749116e-06
+          ]
+        ],
+        "rail_ang": [
+          [
+            1.557914629302104e-06,
+            -5.433365458884509e-06,
+            4.175752110313624e-06
+          ]
+        ]
+      },
+      "handoff_steps": {
+        "0": 679
+      },
+      "passed_rows": [
+        true
+      ],
+      "original_native_eight": {
+        "0": 670
+      },
+      "first_quiet_handoff_after_native_eight": {
+        "0": 679
+      },
+      "terminal": {
+        "rack": [
+          [
+            -0.02250000089406967,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.15090876817703247,
+            -0.04629461467266083,
+            0.008999991230666637,
+            0.9975149631500244,
+            -1.2048985809087753e-08,
+            9.080395102500916e-09,
+            -0.07045473903417587
+          ]
+        ],
+        "rail": [
+          [
+            -0.1333688646554947,
+            -0.04716251790523529,
+            0.015999989584088326,
+            0.9972791075706482,
+            -3.569384787738272e-08,
+            1.22555263715185e-08,
+            -0.07371823489665985
+          ]
+        ],
+        "rail_q": [
+          [
+            0.009876596741378307
+          ]
+        ],
+        "rail_qvel": [
+          [
+            4.127691681787837e-06
+          ]
+        ],
+        "rail_lin": [
+          [
+            1.0511394066270441e-07,
+            -4.828098553844029e-06,
+            -1.4249899322749116e-06
+          ]
+        ],
+        "rail_ang": [
+          [
+            1.557914629302104e-06,
+            -5.433365458884509e-06,
+            4.175752110313624e-06
+          ]
+        ]
+      },
+      "steps": 679,
+      "native_first": [
+        663
+      ],
+      "stable_tail": [
+        17
+      ],
+      "protected_max_m_rad": {
+        "rack": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "task_id": "FurnitureAssemblyFastenScrew-Sharpa-v1",
+      "limit": 600,
+      "table": [
+        [
+          0.18000000715255737,
+          0.0
+        ],
+        [
+          0.6044999957084657,
+          1.2089999914169314
+        ],
+        0.0
+      ],
+      "initial": {
+        "rack": [
+          [
+            -0.02250000089406967,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.15090876817703247,
+            -0.04629461467266083,
+            0.008999991230666637,
+            0.9975149631500244,
+            -1.2048985809087753e-08,
+            9.080395102500916e-09,
+            -0.07045473903417587
+          ]
+        ],
+        "rail": [
+          [
+            -0.1333688646554947,
+            -0.04716251790523529,
+            0.015999989584088326,
+            0.9972791075706482,
+            -3.569384787738272e-08,
+            1.22555263715185e-08,
+            -0.07371823489665985
+          ]
+        ],
+        "rail_q": [
+          [
+            0.009876596741378307
+          ]
+        ],
+        "rail_qvel": [
+          [
+            4.127691681787837e-06
+          ]
+        ],
+        "rail_lin": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "initial_success": [
+        false
+      ],
+      "initial_robot": [
+        [
+          -0.5040834546089172,
+          -0.204829603433609,
+          0.0025784459430724382,
+          -2.5890986919403076,
+          0.004422759171575308,
+          2.3971822261810303,
+          0.7702024579048157,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "actual_receiving_components": [
+        {
+          "rigid_pose": {
+            "rack": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            },
+            "panel": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            },
+            "rail": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            }
+          },
+          "wing_coordinates": {
+            "rail_q": 0.0,
+            "rail_qvel": 0.0
+          },
+          "rail_base": {
+            "rail_lin": {
+              "prior": [
+                1.0511394066270441e-07,
+                -4.828098553844029e-06,
+                -1.4249899322749116e-06
+              ],
+              "following": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "component_delta": 5.03509492395499e-06
+            },
+            "rail_ang": {
+              "prior": [
+                1.557914629302104e-06,
+                -5.433365458884509e-06,
+                4.175752110313624e-06
+              ],
+              "following": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "component_delta": 7.027479198744132e-06
+            }
+          },
+          "native_fixed_reference": "rail",
+          "outgoing_root_speed_before_fixed_fixture": {
+            "rail_lin": 5.03509492395499e-06,
+            "rail_ang": 7.027479198744132e-06
+          },
+          "all_transferable_components_within_tolerance": true,
+          "fixed_root_velocity_components": {
+            "rail_lin": {
+              "source_xyz": [
+                1.0511394066270441e-07,
+                -4.828098553844029e-06,
+                -1.4249899322749116e-06
+              ],
+              "receiver_raw_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_effective_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "delta_xyz": [
+                -1.0511394066270441e-07,
+                4.828098553844029e-06,
+                1.4249899322749116e-06
+              ],
+              "max_abs_component": 4.828098553844029e-06,
+              "delta_norm": 5.03509492395499e-06,
+              "tolerance_norm": 1e-05,
+              "below_tolerance": true,
+              "exactly_equal_to_effective": false
+            },
+            "rail_ang": {
+              "source_xyz": [
+                1.557914629302104e-06,
+                -5.433365458884509e-06,
+                4.175752110313624e-06
+              ],
+              "receiver_raw_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_effective_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "delta_xyz": [
+                -1.557914629302104e-06,
+                5.433365458884509e-06,
+                -4.175752110313624e-06
+              ],
+              "max_abs_component": 5.433365458884509e-06,
+              "delta_norm": 7.027479198744132e-06,
+              "tolerance_norm": 1e-05,
+              "below_tolerance": true,
+              "exactly_equal_to_effective": false
+            }
+          },
+          "all_assembly_state_within_tolerance": true,
+          "shared_raw_components_exact": false,
+          "all_measured_and_effective_components_exact": false,
+          "receiving_velocity_exposed": true
+        }
+      ],
+      "accepted_upstream_before_fixed_root_check": [
+        true
+      ],
+      "tape": "/data/home/lyt/three-family-position-20261203/furniture/boundary-resume-rn034-seat-202701/card-2/screw-retargeted.npz",
+      "tape_sha256": "b78eded1abc2f4d9cf302cca74093d8624380bf70b8b3273f9bca060b09e1d3a",
+      "eligible": [
+        true
+      ],
+      "unintended_contacts_max_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "handoff": {
+        "rack": [
+          [
+            -0.02250000089406967,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.15090876817703247,
+            -0.04629461467266083,
+            0.008999991230666637,
+            0.9975149631500244,
+            -1.2048985809087753e-08,
+            9.080395102500916e-09,
+            -0.07045473903417587
+          ]
+        ],
+        "rail": [
+          [
+            -0.1333688646554947,
+            -0.04716251790523529,
+            0.015999989584088326,
+            0.9972791075706482,
+            -3.569384787738272e-08,
+            1.22555263715185e-08,
+            -0.07371823489665985
+          ]
+        ],
+        "rail_q": [
+          [
+            1.4880445003509521
+          ]
+        ],
+        "rail_qvel": [
+          [
+            -1.1641532182693481e-09
+          ]
+        ],
+        "rail_lin": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "handoff_steps": {},
+      "passed_rows": [
+        false
+      ],
+      "original_native_eight": {},
+      "first_quiet_handoff_after_native_eight": null,
+      "terminal": {
+        "rack": [
+          [
+            -0.02250000089406967,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.15090876817703247,
+            -0.04629461467266083,
+            0.008999991230666637,
+            0.9975149631500244,
+            -1.2048985809087753e-08,
+            9.080395102500916e-09,
+            -0.07045473903417587
+          ]
+        ],
+        "rail": [
+          [
+            -0.1333688646554947,
+            -0.04716251790523529,
+            0.015999989584088326,
+            0.9972791075706482,
+            -3.569384787738272e-08,
+            1.22555263715185e-08,
+            -0.07371823489665985
+          ]
+        ],
+        "rail_q": [
+          [
+            1.4880445003509521
+          ]
+        ],
+        "rail_qvel": [
+          [
+            -1.1641532182693481e-09
+          ]
+        ],
+        "rail_lin": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "steps": 294,
+      "native_first": [
+        null
+      ],
+      "stable_tail": [
+        0
+      ],
+      "protected_max_m_rad": {
+        "rack": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rail": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "passed": false
+    }
+  ],
+  "natural_root_policy": {
+    "root_held_frames": 1,
+    "tolerances": {
+      "position_norm_m": 1e-05,
+      "rotation_rad": 0.0001,
+      "hinge_position_rad": 1e-05,
+      "hinge_velocity_rad_s": 1e-05,
+      "root_linear_norm_m_s": 1e-05,
+      "root_angular_norm_rad_s": 1e-05
+    },
+    "action_extension": "All slots receive the same frozen controls. After the final action all slots retain that command through the registered upstream limit."
+  },
+  "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+  "rail_builder": "tasks.furniture_assembly.furniture_assembly_fasten_screw.build_wing_screw_rail on all three stages",
+  "module_sha256": {
+    "furniture_assembly_lay_flat_panel.py": "b3071d39d0ea9491c4bfbdbdc63a36ccae00269e6f27cc0bc7676b80521a77c9",
+    "furniture_assembly_insert_rail.py": "75c59438e4d1de924d788713e85572200dfe654337ab8ef58e107b060252ae84",
+    "furniture_assembly_fasten_screw.py": "553509d9b86632fe892c1fb3e3b4418e571ac4594fb25ae0d9fe11dfbb6d8716"
+  },
+  "predecessor": {
+    "path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/furniture/boundary-155598/rn034/rows/rn034.json",
+    "sha256": "9328c85a774f9d3fee8556763a188a04f708f5d3e8b0bfd9090c1091115dc9d7",
+    "native_first": [
+      152
+    ],
+    "trace_sha256": "c5b95dc04ca57cbaa7bc63c262974a730220f31e042880750709784e7d8195b1",
+    "eligible": [
+      true
+    ]
+  }
+}
