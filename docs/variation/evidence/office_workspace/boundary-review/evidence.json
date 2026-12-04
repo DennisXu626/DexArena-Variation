@@ -1,0 +1,1180 @@
+{
+  "tested_task_commit": "449eb497f4d4f8710e4310e522b89967e64c57ec",
+  "windows_sdk": {
+    "mani_skill": "3.0.0b22",
+    "torch": "2.6.0+cu124",
+    "sapien": "3.0.3+dexarena.gpu1.wininterop5"
+  },
+  "native_sources_sha256": {
+    "tasks/office_desk/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tasks/office_desk/devices_appearance.py": "cd0328592fadff99ff033749b51ab8640b44881721f244355ec0fe48fd63aa02",
+    "tasks/office_desk/mouse_appearance.py": "da2b6cb549fe4e6cacbe2a6ddab8058cdc5fd3dc2066b9289e721caef7d5709c",
+    "tasks/office_desk/office_desk_click_mouse.py": "a124777d2abb96286f0c36b5bcefd2219a14e526c880defa2bd87bd3643671e8",
+    "tasks/office_desk/office_desk_long.py": "42dbb44534dababa7ca4546728b4304b28be8e29908500887baf7ce8e1e45f97",
+    "tasks/office_desk/office_desk_open_laptop.py": "080bbb8d605244a6bdd429da03d1c043e70ee4d879e102dd291b8c7474bdba71",
+    "tasks/office_desk/office_desk_type_keys.py": "cbd098879ce1f1a33ebb4946a8c0d1f46b6d9e6d14631beff4803500153971d1",
+    "tasks/office_desk/position_layout.py": "42b8f5eb8dbdce92125e42935b5e9685353979b9000c68f6d73b80c3b3e6cc76",
+    "tasks/office_desk/position_workspace.py": "0470deeab035dc4acea6bb0b0c05c5cb4da164bd085bd009662dca4e4a38b6cd",
+    "tasks/office_desk/reset_scope.py": "9c2d652919b94592a9b75eed3447823ab1dec1ce96450405863152004cdd22e5"
+  },
+  "native_windows_binary_sha256": "3422ea7b91c0bbbbb5bb2dd4b200bdff258eac7220a889a3f8e9ab16b8ad10f9",
+  "artifact_manifest": "review/asset-readback.json",
+  "reproduction": "python -B coarse-grid-20261203/verify_boundary.py",
+  "relocated": {
+    "laptop": [
+      {
+        "source": "range-optimization-handoff\\evidence\\stage-two\\l-v0_l-v0\\laptop_517_0.000_-0.184_0_new_0.0_0.0_0.0_0.0_0.0.json",
+        "sha256": "c90e699f83066dd03015f482616f196d499fb92dab225ad14ea032e56b85abbb",
+        "fixture": {
+          "laptop": [
+            0.0,
+            -0.184,
+            0
+          ],
+          "keyboard": [
+            -0.1601076156746417,
+            0.3653621743564233,
+            -12.0
+          ],
+          "mouse": [
+            -0.21831885303021353,
+            -0.6457640120815544,
+            15.0
+          ]
+        },
+        "seed": 517,
+        "frames": 161,
+        "lid": [
+          43.52745056152344,
+          92.45598602294922
+        ],
+        "passive_lid": null,
+        "keys": [],
+        "left": 0,
+        "target": {
+          "lid edge": [
+            -0.09138818085193634,
+            -0.1558128446340561,
+            0.1444002240896225
+          ]
+        }
+      },
+      {
+        "source": "range-optimization-handoff\\evidence\\stage-two\\l-v2_l-v2\\laptop_517_-0.154_-0.248_10_new_0.0_0.0_0.0_0.0_0.0.json",
+        "sha256": "d9341e0ea21d3293bcd48e8501c8238656b878140bc2ae630f45a1604c70b497",
+        "fixture": {
+          "laptop": [
+            -0.154,
+            -0.248,
+            10
+          ],
+          "keyboard": [
+            -0.1601076156746417,
+            0.3653621743564233,
+            -12.0
+          ],
+          "mouse": [
+            -0.21831885303021353,
+            -0.6457640120815544,
+            15.0
+          ]
+        },
+        "seed": 517,
+        "frames": 189,
+        "lid": [
+          43.455528259277344,
+          91.221435546875
+        ],
+        "passive_lid": null,
+        "keys": [],
+        "left": 0,
+        "target": {
+          "lid edge": [
+            -0.24889442324638367,
+            -0.23611047863960266,
+            0.1444002240896225
+          ]
+        }
+      }
+    ],
+    "keyboard": [
+      {
+        "source": "range-optimization-handoff\\evidence\\stage-two\\k-v1_k-v1\\keyboard_617_-0.103_0.360_30_new_0.0_0.0_0.0_0.0_0.0.json",
+        "sha256": "82d5da29889b1e482caddfc530c8eb8bbabfdc63c526682f0d2b5e67d7f26960",
+        "fixture": {
+          "laptop": [
+            -0.14931209705313958,
+            -0.22423048799267742,
+            8.0
+          ],
+          "keyboard": [
+            -0.10322796254503194,
+            0.3604711338939872,
+            30
+          ],
+          "mouse": [
+            -0.21831885303021353,
+            -0.6457640120815544,
+            15.0
+          ]
+        },
+        "seed": 617,
+        "frames": 503,
+        "lid": [],
+        "passive_lid": [
+          89.999999989059,
+          89.999999989059
+        ],
+        "keys": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "left": 0,
+        "target": {
+          "P": [
+            -0.05483193219038346,
+            0.26714096835698764,
+            0.018339357432757136
+          ],
+          "A": [
+            -0.19763928420238155,
+            0.4715337766813199,
+            0.015479007083815029
+          ],
+          "I": [
+            -0.08321093446814833,
+            0.31629486007818214,
+            0.018339347776077597
+          ],
+          "R": [
+            -0.13996898489057386,
+            0.4146026299810033,
+            0.018339345021350307
+          ],
+          "ENTER": [
+            -0.03623872485122516,
+            0.1919798227203817,
+            0.015478951403873103
+          ]
+        }
+      },
+      {
+        "source": "range-optimization-handoff\\evidence\\stage-two\\k-v2_k-v2\\keyboard_617_-0.213_0.336_-30_new_0.0_0.0_0.0_0.0_0.0.json",
+        "sha256": "c4f379b491f73f284c36193d584bf072ec461a41d1e3441ac851fcd41f5ddb5a",
+        "fixture": {
+          "laptop": [
+            -0.14931209705313958,
+            -0.22423048799267742,
+            8.0
+          ],
+          "keyboard": [
+            -0.213,
+            0.336,
+            -30
+          ],
+          "mouse": [
+            -0.21831885303021353,
+            -0.6457640120815544,
+            15.0
+          ]
+        },
+        "seed": 617,
+        "frames": 499,
+        "lid": [],
+        "passive_lid": [
+          89.999999989059,
+          89.999999989059
+        ],
+        "keys": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "left": 0,
+        "target": {
+          "P": [
+            -0.2696282543759041,
+            0.24742275684544324,
+            0.01833935043976048
+          ],
+          "A": [
+            -0.1640225682849415,
+            0.4732939244760286,
+            0.015479019257486026
+          ],
+          "I": [
+            -0.24124921193714582,
+            0.29657663829217784,
+            0.018339343271691178
+          ],
+          "R": [
+            -0.18449118948316118,
+            0.3948844028067007,
+            0.018339354338238023
+          ],
+          "ENTER": [
+            -0.3254231313321956,
+            0.1937399907497454,
+            0.015478951636507457
+          ]
+        }
+      }
+    ],
+    "mouse": [
+      {
+        "source": "range-optimization-handoff\\evidence\\stage-two\\m-v0_m-v0\\mouse_717_-0.156_-0.620_10_new_0.0_0.0_0.0_0.0_0.0.json",
+        "sha256": "9d250cd98c2b398b1d9331ae20eed98cad86307b0f414a8b858773159dc426f0",
+        "fixture": {
+          "laptop": [
+            -0.14931209705313958,
+            -0.22423048799267742,
+            8.0
+          ],
+          "keyboard": [
+            -0.1601076156746417,
+            0.3653621743564233,
+            -12.0
+          ],
+          "mouse": [
+            -0.156,
+            -0.62,
+            10
+          ]
+        },
+        "seed": 717,
+        "frames": 84,
+        "lid": [],
+        "passive_lid": [
+          89.999999989059,
+          89.999999989059
+        ],
+        "keys": [],
+        "left": 1.0,
+        "target": {
+          "left button": [
+            -0.1223311796784401,
+            -0.5962599515914917,
+            0.03219617158174515
+          ]
+        }
+      },
+      {
+        "source": "range-optimization-handoff\\evidence\\stage-two\\m-v1_m-v1\\mouse_717_-0.334_-0.663_-30_new_0.0_0.0_0.0_0.0_0.0.json",
+        "sha256": "51b3294507f021ebc0a09d5ff3b8c7fb112ff471298db271829fb6c1c1147166",
+        "fixture": {
+          "laptop": [
+            -0.14931209705313958,
+            -0.22423048799267742,
+            8.0
+          ],
+          "keyboard": [
+            -0.1601076156746417,
+            0.3653621743564233,
+            -12.0
+          ],
+          "mouse": [
+            -0.334,
+            -0.663,
+            -30
+          ]
+        },
+        "seed": 717,
+        "frames": 87,
+        "lid": [],
+        "passive_lid": [
+          89.999999989059,
+          89.999999989059
+        ],
+        "keys": [],
+        "left": 1.0,
+        "target": {
+          "left button": [
+            -0.29294833540916443,
+            -0.666455864906311,
+            0.03219618648290634
+          ]
+        }
+      }
+    ]
+  },
+  "coarse": "coarse-grid-20261203/coarse-input.json",
+  "camera": "short-rectangles/range-camera.json",
+  "point_sources": "coarse-grid-20261203/boundary-majority/point-evidence.json",
+  "decisions": {
+    "totals": {
+      "groups": 440,
+      "current_groups": 60,
+      "singleton_groups": 0
+    },
+    "distinct_conditions": 763,
+    "decisions_sha256": "d181044a3f8b07a1296f0a65108e7fd3f79251076afcf04a534935135cb67aa5",
+    "evidence_sha256": "4bdcc82c8e54431486702b632a0c9387ac9507e8808ab92230434a7ef30c7339",
+    "queue_sha256": "a1b389cdbf906bd1833b77b918ec952a579236fe3f3f2d71e19075f153b2bd76",
+    "tasks": {
+      "laptop": {
+        "rectangle_mm": [
+          -85,
+          -246,
+          145,
+          -135
+        ],
+        "retained_edges": [
+          "xmin",
+          "ymin",
+          "xmax",
+          "ymax"
+        ],
+        "moves_mm": [
+          [
+            "xmax",
+            230,
+            225
+          ],
+          [
+            "xmax",
+            225,
+            220
+          ],
+          [
+            "xmax",
+            220,
+            215
+          ],
+          [
+            "xmax",
+            215,
+            210
+          ],
+          [
+            "xmax",
+            210,
+            205
+          ],
+          [
+            "xmax",
+            205,
+            200
+          ],
+          [
+            "xmax",
+            200,
+            195
+          ],
+          [
+            "xmax",
+            195,
+            190
+          ],
+          [
+            "xmax",
+            190,
+            185
+          ],
+          [
+            "xmax",
+            185,
+            180
+          ],
+          [
+            "xmax",
+            180,
+            175
+          ],
+          [
+            "xmax",
+            175,
+            170
+          ],
+          [
+            "xmax",
+            170,
+            165
+          ],
+          [
+            "xmax",
+            165,
+            160
+          ],
+          [
+            "xmax",
+            160,
+            155
+          ],
+          [
+            "xmax",
+            155,
+            150
+          ],
+          [
+            "xmax",
+            150,
+            145
+          ]
+        ]
+      },
+      "keyboard": {
+        "rectangle_mm": [
+          -240,
+          355,
+          -60,
+          777
+        ],
+        "retained_edges": [
+          "xmin",
+          "ymin",
+          "xmax",
+          "ymax"
+        ],
+        "moves_mm": []
+      },
+      "mouse": {
+        "rectangle_mm": [
+          -335,
+          -792,
+          -109,
+          -575
+        ],
+        "retained_edges": [
+          "xmin",
+          "ymin",
+          "xmax",
+          "ymax"
+        ],
+        "moves_mm": []
+      }
+    }
+  },
+  "runtime_archive": {
+    "host": "lyg0295",
+    "reader": "lyt",
+    "remote_path": "/data/home/lyt/office-coarse-grid-20261203/human-review-20261204/office-desk-evidence.zip",
+    "sha256": "e06f14ce4d257bd1bbafc4d63d7357a2ac6533f3685b0116c6dbdcd0331c5e91",
+    "bytes": 45711556,
+    "read_only_mode": "0o444",
+    "members_read": 6681,
+    "manifest_sha256": "a19f848005c593b678461240c4e9dae5dba73646646cfa7542bd340bc1dc70c0",
+    "verified_original_videos": [
+      "laptop_145d1_-135d1_regular_0__v18",
+      "keyboard_-60d1_777d1_regular_0__v16",
+      "mouse_-109d1_-575d1_near_15__v0"
+    ],
+    "votes": {
+      "groups": 440,
+      "current_groups": 60,
+      "singleton_groups": 0
+    },
+    "distinct_conditions": 763,
+    "independent_linux_verification": {
+      "python": "3.10.12",
+      "exit_code": 0,
+      "stdout": "{'groups': 440, 'current_groups': 60, 'singleton_groups': 0} 763 conditions; 0 actionable",
+      "matching_published_results": true
+    }
+  },
+  "offline_page": {
+    "path": "/data/home/lyt/office-coarse-grid-20261203/human-review-20261204/office-desk.html",
+    "bytes": 4881857,
+    "videos": 3,
+    "sha256": "b506890910795aa70d10585da05491c67e69001f10858067698c210bb3d389e9",
+    "mode": "0o444"
+  },
+  "browser_playback": [
+    {
+      "full": true,
+      "keyframes": 17,
+      "movies": 3,
+      "mobile_width": 390
+    },
+    {
+      "full": false,
+      "keyframes": 17,
+      "movies": 0,
+      "mobile_width": 390
+    }
+  ],
+  "representatives": [
+    {
+      "id": "laptop_145d1_-135d1_regular_0__v18",
+      "xy_m": [
+        0.145,
+        -0.135
+      ],
+      "yaw_deg": 0,
+      "camera": "build_family_base_camera(office)",
+      "source_frames": 381,
+      "fps": 20,
+      "video_sha256": "f0a9822fe11266137609c3160d2a8dcbaa607ad5381e6b033253901abc806fcd",
+      "observations": [
+        {
+          "backend": "cpu-717",
+          "seed": 717,
+          "slot": 0,
+          "first": 176,
+          "native": true,
+          "clean_full": true,
+          "job": null,
+          "actual_poses": {
+            "laptop": [
+              0.14499999582767487,
+              -0.13500000536441803,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.1420000046491623,
+              0.39500001072883606,
+              0.014531663618981838,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199999988079071,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/cpu-717/laptop_145d1_-135d1_regular_0__v18.json"
+        },
+        {
+          "backend": "cpu-1917",
+          "seed": 1917,
+          "slot": 0,
+          "first": 175,
+          "native": true,
+          "clean_full": true,
+          "job": null,
+          "actual_poses": {
+            "laptop": [
+              0.14499999582767487,
+              -0.13500000536441803,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.1420000046491623,
+              0.39500001072883606,
+              0.014531663618981838,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199999988079071,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/cpu-1917/laptop_145d1_-135d1_regular_0__v18.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 717,
+          "slot": 0,
+          "first": 176,
+          "native": true,
+          "clean_full": true,
+          "job": "154798",
+          "actual_poses": {
+            "laptop": [
+              0.14499998092651367,
+              -0.13500022888183594,
+              0.01322800014168024,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.1420001983642578,
+              0.39499998092651367,
+              0.014531663618981838,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199997901916504,
+              -0.6219997406005859,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/laptop_145d1_-135d1_regular_0__v18.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 1917,
+          "slot": 1,
+          "first": 176,
+          "native": true,
+          "clean_full": true,
+          "job": "154798",
+          "actual_poses": {
+            "laptop": [
+              0.14499998092651367,
+              -0.13500022888183594,
+              0.01322800014168024,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.1419999599456787,
+              0.39499998092651367,
+              0.014531663618981838,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2200000286102295,
+              -0.6219997406005859,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/laptop_145d1_-135d1_regular_0__v18.json"
+        }
+      ],
+      "row_file": "coarse-grid-20261203/rows/laptop_145d1_-135d1_regular_0__v18.json",
+      "tape_sha256": "90dfd4f6a988d23f5f30cd0844bbe06f0640d5a2661b18b5f8114881f65ddd79"
+    },
+    {
+      "id": "keyboard_-60d1_777d1_regular_0__v16",
+      "xy_m": [
+        -0.06,
+        0.777
+      ],
+      "yaw_deg": 0,
+      "camera": "build_family_base_camera(office)",
+      "source_frames": 647,
+      "fps": 20,
+      "video_sha256": "e254ccb96c8ca5239f03aa5bed637441b31a80dd7ce559e3b6c8bb67d9d2febd",
+      "observations": [
+        {
+          "backend": "cpu-717",
+          "seed": 717,
+          "slot": 0,
+          "first": 637,
+          "native": true,
+          "clean_full": true,
+          "job": null,
+          "actual_poses": {
+            "laptop": [
+              -0.009999999776482582,
+              -0.1550000011920929,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.05999999865889549,
+              0.7770000100135803,
+              0.014531663618981838,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199999988079071,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/cpu-717/keyboard_-60d1_777d1_regular_0__v16.json"
+        },
+        {
+          "backend": "cpu-1917",
+          "seed": 1917,
+          "slot": 0,
+          "first": 637,
+          "native": true,
+          "clean_full": true,
+          "job": null,
+          "actual_poses": {
+            "laptop": [
+              -0.009999999776482582,
+              -0.1550000011920929,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.05999999865889549,
+              0.7770000100135803,
+              0.014531663618981838,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199999988079071,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/cpu-1917/keyboard_-60d1_777d1_regular_0__v16.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 717,
+          "slot": 0,
+          "first": 637,
+          "native": true,
+          "clean_full": true,
+          "job": "150187",
+          "actual_poses": {
+            "laptop": [
+              -0.009999990463256836,
+              -0.1549999713897705,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.059999942779541016,
+              0.7769999504089355,
+              0.01453164592385292,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2200000286102295,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/keyboard_-60d1_777d1_regular_0__v16.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 1917,
+          "slot": 1,
+          "first": 637,
+          "native": true,
+          "clean_full": true,
+          "job": "150187",
+          "actual_poses": {
+            "laptop": [
+              -0.009999999776482582,
+              -0.1549999713897705,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.05999999865889549,
+              0.7769999504089355,
+              0.01453164592385292,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199999988079071,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/keyboard_-60d1_777d1_regular_0__v16.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 1917,
+          "slot": 0,
+          "first": 637,
+          "native": true,
+          "clean_full": true,
+          "job": "150187",
+          "actual_poses": {
+            "laptop": [
+              -0.009999990463256836,
+              -0.1549999713897705,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.059999942779541016,
+              0.7769999504089355,
+              0.01453164592385292,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2200000286102295,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/keyboard_-60d1_777d1_regular_0__v16.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 717,
+          "slot": 1,
+          "first": 637,
+          "native": true,
+          "clean_full": true,
+          "job": "150187",
+          "actual_poses": {
+            "laptop": [
+              -0.009999999776482582,
+              -0.1549999713897705,
+              0.013228001073002815,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "keyboard": [
+              -0.05999999865889549,
+              0.7769999504089355,
+              0.01453164592385292,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mouse": [
+              -0.2199999988079071,
+              -0.621999979019165,
+              0.015476783737540245,
+              6.123234262925839e-17,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/keyboard_-60d1_777d1_regular_0__v16.json"
+        }
+      ],
+      "row_file": "coarse-grid-20261203/rows/keyboard_-60d1_777d1_regular_0__v16.json",
+      "tape_sha256": "513ca6a2dd61f08c67a13113e9c3c50531bb5ae3c61dcd3e0ffb59ec02ac6ac5"
+    },
+    {
+      "id": "mouse_-109d1_-575d1_near_15__v0",
+      "xy_m": [
+        -0.109,
+        -0.575
+      ],
+      "yaw_deg": 15,
+      "camera": "build_family_base_camera(office)",
+      "source_frames": 151,
+      "fps": 20,
+      "video_sha256": "ed142016c1daf0aa62a0f86d7998971c28a015476a03d2eb7a28af1dd1d8c676",
+      "observations": [
+        {
+          "backend": "cpu-717",
+          "seed": 717,
+          "slot": 0,
+          "first": 99,
+          "native": true,
+          "clean_full": true,
+          "job": null,
+          "actual_poses": {
+            "laptop": [
+              -0.08500000089406967,
+              -0.2460000067949295,
+              0.013228001073002815,
+              0.9702957272529602,
+              0.0,
+              0.0,
+              -0.24192190170288086
+            ],
+            "keyboard": [
+              -0.22200000286102295,
+              0.35499998927116394,
+              0.014531663618981838,
+              0.9743700623512268,
+              0.0,
+              0.0,
+              0.22495105862617493
+            ],
+            "mouse": [
+              -0.10899999737739563,
+              -0.574999988079071,
+              0.015476776286959648,
+              -0.13052621483802795,
+              0.0,
+              0.0,
+              0.9914448857307434
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/cpu-717/mouse_-109d1_-575d1_near_15__v0.json"
+        },
+        {
+          "backend": "cpu-1917",
+          "seed": 1917,
+          "slot": 0,
+          "first": 99,
+          "native": true,
+          "clean_full": true,
+          "job": null,
+          "actual_poses": {
+            "laptop": [
+              -0.08500000089406967,
+              -0.2460000067949295,
+              0.013228001073002815,
+              0.9702957272529602,
+              0.0,
+              0.0,
+              -0.24192190170288086
+            ],
+            "keyboard": [
+              -0.22200000286102295,
+              0.35499998927116394,
+              0.014531663618981838,
+              0.9743700623512268,
+              0.0,
+              0.0,
+              0.22495105862617493
+            ],
+            "mouse": [
+              -0.10899999737739563,
+              -0.574999988079071,
+              0.015476776286959648,
+              -0.13052621483802795,
+              0.0,
+              0.0,
+              0.9914448857307434
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/cpu-1917/mouse_-109d1_-575d1_near_15__v0.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 717,
+          "slot": 0,
+          "first": 99,
+          "native": true,
+          "clean_full": true,
+          "job": "148216",
+          "actual_poses": {
+            "laptop": [
+              -0.08500000089406967,
+              -0.2460000067949295,
+              0.013228001073002815,
+              0.9702957272529602,
+              0.0,
+              0.0,
+              -0.24192190170288086
+            ],
+            "keyboard": [
+              -0.22200000286102295,
+              0.35499998927116394,
+              0.014531663618981838,
+              0.9743700623512268,
+              0.0,
+              0.0,
+              0.22495105862617493
+            ],
+            "mouse": [
+              -0.10899999737739563,
+              -0.574999988079071,
+              0.015476773492991924,
+              -0.13052621483802795,
+              0.0,
+              0.0,
+              0.9914448857307434
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/mouse_-109d1_-575d1_near_15__v0.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 1917,
+          "slot": 1,
+          "first": 99,
+          "native": true,
+          "clean_full": true,
+          "job": "148216",
+          "actual_poses": {
+            "laptop": [
+              -0.08500003814697266,
+              -0.2460000067949295,
+              0.013228001073002815,
+              0.9702957272529602,
+              0.0,
+              0.0,
+              -0.24192190170288086
+            ],
+            "keyboard": [
+              -0.2220001220703125,
+              0.35499998927116394,
+              0.014531663618981838,
+              0.9743700623512268,
+              0.0,
+              0.0,
+              0.22495105862617493
+            ],
+            "mouse": [
+              -0.10899996757507324,
+              -0.574999988079071,
+              0.015476773492991924,
+              -0.13052621483802795,
+              0.0,
+              0.0,
+              0.9914448857307434
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/mouse_-109d1_-575d1_near_15__v0.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 1917,
+          "slot": 0,
+          "first": 99,
+          "native": true,
+          "clean_full": true,
+          "job": "148216",
+          "actual_poses": {
+            "laptop": [
+              -0.08500000089406967,
+              -0.2460000067949295,
+              0.013228001073002815,
+              0.9702957272529602,
+              0.0,
+              0.0,
+              -0.24192190170288086
+            ],
+            "keyboard": [
+              -0.22200000286102295,
+              0.35499998927116394,
+              0.014531663618981838,
+              0.9743700623512268,
+              0.0,
+              0.0,
+              0.22495105862617493
+            ],
+            "mouse": [
+              -0.10899999737739563,
+              -0.574999988079071,
+              0.015476773492991924,
+              -0.13052621483802795,
+              0.0,
+              0.0,
+              0.9914448857307434
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/mouse_-109d1_-575d1_near_15__v0.json"
+        },
+        {
+          "backend": "gpu",
+          "seed": 717,
+          "slot": 1,
+          "first": 99,
+          "native": true,
+          "clean_full": true,
+          "job": "148216",
+          "actual_poses": {
+            "laptop": [
+              -0.08500003814697266,
+              -0.2460000067949295,
+              0.013228001073002815,
+              0.9702957272529602,
+              0.0,
+              0.0,
+              -0.24192190170288086
+            ],
+            "keyboard": [
+              -0.2220001220703125,
+              0.35499998927116394,
+              0.014531663618981838,
+              0.9743700623512268,
+              0.0,
+              0.0,
+              0.22495105862617493
+            ],
+            "mouse": [
+              -0.10899996757507324,
+              -0.574999988079071,
+              0.015476773492991924,
+              -0.13052621483802795,
+              0.0,
+              0.0,
+              0.9914448857307434
+            ]
+          },
+          "raw_file": "coarse-grid-20261203/gpu/mouse_-109d1_-575d1_near_15__v0.json"
+        }
+      ],
+      "row_file": "coarse-grid-20261203/rows/mouse_-109d1_-575d1_near_15__v0.json",
+      "tape_sha256": "fdd72ef506080b4cf904b01558f8053aef7db9cde33874d25a7b1494dad228df"
+    }
+  ],
+  "scheduler": {
+    "distinct_submission_tickets": 1285,
+    "raw": "review/scheduler-readback.json",
+    "sacct": 1,
+    "accounting": "sacct could not connect to slurmdbd. Terminal state, exit code and allocated GPU seconds unavailable."
+  }
+}
