@@ -1,0 +1,342 @@
+{
+  "schema": "dexarena.media-provenance.v1",
+  "family": "Furniture Assembly",
+  "reviewed_local_date": "2026-12-05",
+  "published_family_acceptance": "pending",
+  "current_pr": {
+    "number": 42,
+    "head": "80f04166d61588f39a10352228436679993587c8",
+    "base": "main@00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+    "tested_source_commit": "bf842da45ddec39f074c3300cac3ca3de0ae1f96"
+  },
+  "reference_pr43": {
+    "pr": 43,
+    "head": "558bef0a9b33539aff0e3be89190140257c547ea",
+    "published_page": "docs/variation/evidence/office_workspace/boundary-review/index.html",
+    "page_clip_entry_count": 3,
+    "page_switchable_keyframe_count": 17,
+    "page_has_full_mp4_source": false,
+    "full_original_videos_in_team_archive": {
+      "host": "lyg0295",
+      "reader": "lyt",
+      "remote_path": "/data/home/lyt/office-coarse-grid-20261203/human-review-20261204/office-desk-evidence.zip",
+      "archive_bytes": 45711556,
+      "archive_sha256": "e06f14ce4d257bd1bbafc4d63d7357a2ac6533f3685b0116c6dbdcd0331c5e91",
+      "members_read": 6681,
+      "verified_video_ids": [
+        "laptop_145d1_-135d1_regular_0__v18",
+        "keyboard_-60d1_777d1_regular_0__v16",
+        "mouse_-109d1_-575d1_near_15__v0"
+      ],
+      "frame_counts_20fps": [
+        381,
+        647,
+        151
+      ]
+    }
+  },
+  "media_classification": "live official-camera capture recorded synchronously during a fresh full physics replay of the frozen action tape",
+  "input_and_runtime": {
+    "source_commit": "bf842da45ddec39f074c3300cac3ca3de0ae1f96",
+    "seed": 717,
+    "backend": "physx_cpu",
+    "system": "Windows-10-10.0.26200-SP0",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "camera": "FAMILY_CAMERA_RIGS[furniture].base",
+    "receipt": {
+      "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\receipt.json",
+      "available": true,
+      "bytes": 27435,
+      "sha256": "6c1817339491d273d7616479429eb7edff4e68c5adebbca5596b227a07e948d3"
+    },
+    "historical_receipt_sha256": "6c1817339491d273d7616479429eb7edff4e68c5adebbca5596b227a07e948d3"
+  },
+  "capture_manifest": {
+    "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\capture.json",
+    "available": true,
+    "bytes": 4714,
+    "sha256": "2cb00b50d57bcf3d360d0d3cc86566747e82e87489ed6d1306302110893e233d"
+  },
+  "movie_manifest": {
+    "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\movie.json",
+    "available": true,
+    "bytes": 3325,
+    "sha256": "26ad97739f7312ed43e0283f4b9d1af3155dde17c03f04b87eccd27510cf3cbb"
+  },
+  "video": {
+    "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\main-camera.mp4",
+    "sha256": "15ceb79e93c501b76e8ffad84219b7f43c6dc76506ae470e8cc435c3d45fb4e5",
+    "bytes": 418740,
+    "frames": 1047,
+    "fps": 20,
+    "duration_s": 52.35,
+    "embedded_in_family_page": true,
+    "standalone_mp4_in_family_worktree": true,
+    "same_sha_in_l24_30_complete": true,
+    "combined_uncompressed_rgb_sha256": "b3939f8fe827557cc97a0d70632c91430911eacd107ac1d8dd20fcd2de78cd34",
+    "family_worktree_file": {
+      "path": "family-work/furniture-position/docs/variation/evidence/furniture/video/l24-30-live-measurement-20261204/main-camera.mp4",
+      "available": true,
+      "bytes": 418740,
+      "sha256": "15ceb79e93c501b76e8ffad84219b7f43c6dc76506ae470e8cc435c3d45fb4e5"
+    }
+  },
+  "stages": [
+    {
+      "stage": "LayFlatPanel",
+      "native_first": [
+        152
+      ],
+      "frames": 160,
+      "measured_steps": 159,
+      "handoff_steps": {
+        "0": 159
+      },
+      "passed": true,
+      "raw_rgb": {
+        "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\LayFlatPanel_rgb.npz",
+        "available": true,
+        "bytes": 13916797,
+        "sha256": "f80a302291259538974f6af7f45e8fbd87ff380d70331fa47d04d1479087f5e9",
+        "in_family_worktree": false,
+        "in_experiment_archive": true
+      },
+      "raw_rgb_manifest_sha256": "f80a302291259538974f6af7f45e8fbd87ff380d70331fa47d04d1479087f5e9",
+      "trace": {
+        "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\LayFlatPanel_trace.json",
+        "available": true,
+        "bytes": 124401,
+        "sha256": "8251c6a0aa2cc3814757c84f6d4f0f6a466e10c57b4fcd2e224c1539440965fb",
+        "in_family_worktree": false,
+        "in_experiment_archive": true
+      },
+      "trace_manifest_sha256": "8251c6a0aa2cc3814757c84f6d4f0f6a466e10c57b4fcd2e224c1539440965fb",
+      "receipt_frame_match": true,
+      "previous_trace_byte_match": true
+    },
+    {
+      "stage": "InsertRail",
+      "native_first": [
+        537
+      ],
+      "frames": 689,
+      "measured_steps": 688,
+      "handoff_steps": {
+        "0": 688
+      },
+      "passed": true,
+      "raw_rgb": {
+        "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\InsertRail_rgb.npz",
+        "available": true,
+        "bytes": 59947724,
+        "sha256": "ec6f122db3c21c7ce00fc7975bdb3690c0075dffd21ef5712c7b07f0dd47d68d",
+        "in_family_worktree": false,
+        "in_experiment_archive": true
+      },
+      "raw_rgb_manifest_sha256": "ec6f122db3c21c7ce00fc7975bdb3690c0075dffd21ef5712c7b07f0dd47d68d",
+      "trace": {
+        "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\InsertRail_trace.json",
+        "available": true,
+        "bytes": 528845,
+        "sha256": "1fdc0b64a271ec8b93c4db5ba6aa85d0e21411a25e3385268d2671fcc3e81160",
+        "in_family_worktree": false,
+        "in_experiment_archive": true
+      },
+      "trace_manifest_sha256": "1fdc0b64a271ec8b93c4db5ba6aa85d0e21411a25e3385268d2671fcc3e81160",
+      "receipt_frame_match": true,
+      "previous_trace_byte_match": true
+    },
+    {
+      "stage": "FastenScrew",
+      "native_first": [
+        190
+      ],
+      "frames": 198,
+      "measured_steps": 197,
+      "handoff_steps": {
+        "0": 197
+      },
+      "passed": true,
+      "raw_rgb": {
+        "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\FastenScrew_rgb.npz",
+        "available": true,
+        "bytes": 17655350,
+        "sha256": "8e67b697abb9f5f69c1bb6b4081113bca5a2ae7839fc523fbbf45ceec8f717d8",
+        "in_family_worktree": false,
+        "in_experiment_archive": true
+      },
+      "raw_rgb_manifest_sha256": "8e67b697abb9f5f69c1bb6b4081113bca5a2ae7839fc523fbbf45ceec8f717d8",
+      "trace": {
+        "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-live-measurement-20261204\\FastenScrew_trace.json",
+        "available": true,
+        "bytes": 92595,
+        "sha256": "91d1a540e2b9d2402ffe96a6cd0320a9934c0de2753db307cc770cfbccc3fa51",
+        "in_family_worktree": false,
+        "in_experiment_archive": true
+      },
+      "trace_manifest_sha256": "91d1a540e2b9d2402ffe96a6cd0320a9934c0de2753db307cc770cfbccc3fa51",
+      "receipt_frame_match": true,
+      "previous_trace_byte_match": true
+    }
+  ],
+  "readback": {
+    "experiment_file": {
+      "path": "experiments\\three-family-position-20261203\\furniture\\video\\l24-30-complete\\original-frame-readback.json",
+      "available": true,
+      "bytes": 7305,
+      "sha256": "d249c837713895aa68b3fd20c1a96d6d71d81ac47ae436c95455dfa5e5b5c525"
+    },
+    "family_worktree_copy": {
+      "path": "family-work\\furniture-position\\docs\\variation\\evidence\\furniture\\video\\l24-30-live-measurement-20261204\\original-frame-readback.json",
+      "available": true,
+      "bytes": 7305,
+      "sha256": "d249c837713895aa68b3fd20c1a96d6d71d81ac47ae436c95455dfa5e5b5c525"
+    },
+    "compared_frames": 111,
+    "rgb_and_segmentation_exact": true
+  },
+  "recorder": {
+    "experiment_file": {
+      "path": "experiments\\three-family-position-20261203\\furniture\\boundary-s045-receiver\\record_chain_camera.py",
+      "available": true,
+      "bytes": 8637,
+      "sha256": "c91ef033d8e4cf6a411c9de747e64cc07d00817823c6c2122c9fe1b74cefb363"
+    },
+    "sha256_matches_manifest": true,
+    "family_worktree_file_present": true,
+    "available_family_replay_source": {
+      "path": "family-work\\furniture-position\\docs\\variation\\evidence\\furniture\\render_strict.py",
+      "available": true,
+      "bytes": 8915,
+      "sha256": "2ae7d3f8e502703ce21244f971d879026137b18d5f85b6f7dd6d4a37fffeb9e9"
+    },
+    "family_worktree_file": {
+      "path": "family-work/furniture-position/docs/variation/evidence/furniture/video/l24-30-live-measurement-20261204/record_chain_camera.py",
+      "available": true,
+      "bytes": 8637,
+      "sha256": "c91ef033d8e4cf6a411c9de747e64cc07d00817823c6c2122c9fe1b74cefb363"
+    }
+  },
+  "source_run_without_movie": {
+    "path": "experiments\\three-family-position-20261203\\furniture\\boundary-resume-cpu-20261204\\l24_30\\717",
+    "movie_files": [],
+    "movie_found": false,
+    "available_files": [
+      "cold-robot.json",
+      "FastenScrew_trace.json",
+      "InsertRail_trace.json",
+      "LayFlatPanel_trace.json",
+      "receipt.json"
+    ]
+  },
+  "capture_time": {
+    "explicit_utc_start_end_in_manifest": false,
+    "file_write_time_observed_local": "2026-12-04 23:54:19–23:54:45 +08",
+    "use_as_capture_time": false,
+    "manifest_last_write_local_range": [
+      "2026-12-04 23:54:19 +08",
+      "2026-12-04 23:54:45 +08"
+    ],
+    "manifest_warning": "These are filesystem write times, not the actual camera capture start/end."
+  },
+  "reproduction_inputs": [
+    {
+      "path": "experiments/three-family-position-20261203/furniture/boundary-s045-receiver/record_chain_camera.py",
+      "sha256": "c91ef033d8e4cf6a411c9de747e64cc07d00817823c6c2122c9fe1b74cefb363",
+      "available_in_experiment_archive": true,
+      "bytes": 8637
+    },
+    {
+      "path": "experiments/three-family-position-20261203/furniture/common-corner-six-v1/panel.npz",
+      "sha256": "29282040338cd5ef54a3a8bb05e820640b113d9d3f295f8971d289de30264fdb",
+      "available_in_experiment_archive": true,
+      "bytes": 24558
+    },
+    {
+      "path": "experiments/three-family-position-20261203/furniture/common-upper-receivers/l24_30/mouth-tail-6/rail.npz",
+      "sha256": "15473f6e588d932db5dc26842d9f54e08cb7b8069a85c9613c83731e1d8617bc",
+      "available_in_experiment_archive": true,
+      "bytes": 29910
+    },
+    {
+      "path": "experiments/three-family-position-20261203/furniture/common-corner-six-v1/screw.npz",
+      "sha256": "0caf965ef4432f7b270071644e26261bcd0f9b388e7a4795420140c94b1d4206",
+      "available_in_experiment_archive": true,
+      "bytes": 6412
+    }
+  ],
+  "family_worktree_gaps": [
+    "The 91,519,871 bytes of per-stage RGB NPZs and the 60,880 bytes of action tapes remain in the experiment archive; their hashes and paths are indexed here.",
+    "The full video is a replay capture; the first source trajectory folder has no MP4.",
+    "The capture manifest records no UTC start/end timestamp. Filesystem write times are approximate only."
+  ],
+  "pr43_template_evidence_check": {
+    "reference_template": "Office Desk PR #43 published page, body, and PR #51 repository template",
+    "items": [
+      "tested source commit and target PR head/base",
+      "backend, seed, camera registration, frozen input/receipt hash",
+      "complete media hash, frame count, frame rate, and event sequence",
+      "raw camera frames or a precise missing-data statement",
+      "representative frame/mask readback and archive access path",
+      "replay-vs-original distinction and remaining limits"
+    ],
+    "coverage": "Covered by this index; media is a synchronized replay capture, not the original first-run movie."
+  },
+  "raw_archive_sizes": {
+    "per_stage_rgb_npz_bytes": [
+      13916797,
+      59947724,
+      17655350
+    ],
+    "per_stage_rgb_npz_total_bytes": 91519871,
+    "standalone_mp4_bytes": 418740,
+    "per_stage_rgb_npz_in_family_worktree": false,
+    "per_stage_rgb_npz_in_experiment_archive": true,
+    "standalone_mp4_in_family_worktree": true
+  },
+  "offline_browser_check": {
+    "experiment_report": "experiments/three-family-position-20261203/furniture/showcase-structural-20261205.json",
+    "report_bytes": 1057,
+    "report_sha256": "b8e7caa6fc7e1633c8aede81179382c530486344ba4ec4ec5c0065887e7f436a",
+    "checked_utc": "2026-12-04T20:52:10.435Z",
+    "tested_widths": [
+      1230,
+      390
+    ],
+    "offline": true,
+    "no_page_errors": true,
+    "links_in_main": [
+      49,
+      49
+    ],
+    "frames": [
+      1047,
+      1047
+    ],
+    "playback": [
+      {
+        "duration": 52.35,
+        "endTime": 52.35,
+        "ended": true
+      },
+      {
+        "duration": 52.35,
+        "endTime": 52.35,
+        "ended": true
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "experiments/three-family-position-20261203/furniture/showcase-structural-20261205-1230.png",
+        "bytes": 446407,
+        "sha256": "aa3f155b7fe74edf8f6cf50b70a0468d53e957bdf5c0684f1c9572cc83a4f37e"
+      },
+      {
+        "path": "experiments/three-family-position-20261203/furniture/showcase-structural-20261205-390.png",
+        "bytes": 159389,
+        "sha256": "194bbf10981a97d4b93121209ddb5238402cad5f0b51825baf055063fa6389b0"
+      }
+    ]
+  }
+}

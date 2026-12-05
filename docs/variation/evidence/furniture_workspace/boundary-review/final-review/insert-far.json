@@ -1,0 +1,296 @@
+{
+  "task": "FurnitureAssemblyInsertRail-Sharpa-v1",
+  "seed": 717,
+  "conditions": "public workspace preset",
+  "public_preset": "far",
+  "reset_roots": {
+    "panel": [
+      [
+        -0.12999999523162842,
+        -0.05999999865889549,
+        0.008999999612569809,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "rail": [
+      [
+        -0.12999999523162842,
+        -0.3540000021457672,
+        0.006000000052154064,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "requested_layout": null,
+  "archive": "experiments/three-family-position-20261203/furniture/video/l24-30-live-measurement-20261204/receipt.json",
+  "archive_sha256": "6c1817339491d273d7616479429eb7edff4e68c5adebbca5596b227a07e948d3",
+  "source_sha256": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+  "tape_sha256": "15473f6e588d932db5dc26842d9f54e08cb7b8069a85c9613c83731e1d8617bc",
+  "archived_first_native": [
+    537
+  ],
+  "actual_first_native": null,
+  "steps": 552,
+  "actual_reset_root_pose_deltas": {
+    "panel": 0.020336603745818138,
+    "rail": 0.26728275418281555
+  },
+  "first_flags": {
+    "is_grasped": null,
+    "is_lifted": null,
+    "align_achieved": null,
+    "is_seated": null
+  },
+  "minimum_stop_error_m": 0.002177925780415535,
+  "minimum_stop_error_step": 33,
+  "last_grasp": null,
+  "robot_initial_qpos_delta": 0.0,
+  "archive_used_different_screw": true,
+  "archive_rack_present": true,
+  "probe_rack_present": false,
+  "physical_trace": "insert-far-trace.json",
+  "physical_trace_sha256": "f9df77a7b27aa610cd6180eb2b961b6f1a3740241733d0e51161156091331a34",
+  "key_rows": [
+    {
+      "step": 33,
+      "grasped": false,
+      "rail_local_pos": [
+        0.022822074592113495,
+        -0.2895188331604004,
+        -0.0029998868703842163
+      ],
+      "rail_to_seated": [
+        0.0021779239177703857,
+        0.2895188331604004,
+        0.009999886155128479
+      ],
+      "axis_align": 0.9983400702476501,
+      "up_align": 1.0,
+      "stop_error": 0.002177925780415535,
+      "panel_contact_count": 0.0,
+      "rail_speed_m_s": 0.10035055875778198,
+      "tcp": [
+        -0.3441525399684906,
+        -0.46564194560050964,
+        0.07835543900728226,
+        -0.6490287780761719,
+        0.03212723881006241,
+        -0.7591737508773804,
+        -0.03721337020397186
+      ],
+      "is_static": false,
+      "is_released": false,
+      "is_seated": false,
+      "touches": [
+        {
+          "links": [
+            "rail_body",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.012662399560213089
+        },
+        {
+          "links": [
+            "rail_body",
+            "right_thumb_DP"
+          ],
+          "max_impulse_Ns": 0.013265885412693024
+        },
+        {
+          "links": [
+            "rail_body",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0006241176160983741
+        },
+        {
+          "links": [
+            "rail_body",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0004205431032460183
+        }
+      ]
+    },
+    {
+      "step": 196,
+      "grasped": false,
+      "rail_local_pos": [
+        0.12512320280075073,
+        -0.14281520247459412,
+        -0.00028671976178884506
+      ],
+      "rail_to_seated": [
+        -0.10012319684028625,
+        0.14281520247459412,
+        0.007286719046533108
+      ],
+      "axis_align": 0.9816495180130005,
+      "up_align": -0.9998248815536499,
+      "stop_error": 0.10012320429086685,
+      "panel_contact_count": 0.0,
+      "rail_speed_m_s": 0.00011446349526522681,
+      "tcp": [
+        -0.11692675948143005,
+        -0.07484026998281479,
+        0.16391907632350922,
+        -0.3970643877983093,
+        -0.4265427589416504,
+        -0.7025164365768433,
+        0.4084995985031128
+      ],
+      "is_static": true,
+      "is_released": true,
+      "is_seated": false,
+      "touches": [
+        {
+          "links": [
+            "screw_head",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0018394688377156854
+        },
+        {
+          "links": [
+            "rail_body",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0008751118439249694
+        }
+      ]
+    },
+    {
+      "step": 537,
+      "grasped": false,
+      "rail_local_pos": [
+        0.12506046891212463,
+        -0.14287257194519043,
+        -0.0002859942615032196
+      ],
+      "rail_to_seated": [
+        -0.10006046295166016,
+        0.14287257194519043,
+        0.007285993546247482
+      ],
+      "axis_align": 0.9815899729728699,
+      "up_align": -0.9998250007629395,
+      "stop_error": 0.10006047040224075,
+      "panel_contact_count": 0.0,
+      "rail_speed_m_s": 3.414988532313146e-05,
+      "tcp": [
+        -0.2805960774421692,
+        -0.2830830216407776,
+        0.16486606001853943,
+        0.28941646218299866,
+        0.16859054565429688,
+        -0.9417198300361633,
+        -0.03129220008850098
+      ],
+      "is_static": true,
+      "is_released": true,
+      "is_seated": false,
+      "touches": [
+        {
+          "links": [
+            "screw_head",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0018180350307375193
+        },
+        {
+          "links": [
+            "rail_body",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0009444559109397233
+        },
+        {
+          "links": [
+            "screw_head",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 1.342251016467344e-05
+        }
+      ]
+    },
+    {
+      "step": 552,
+      "grasped": false,
+      "rail_local_pos": [
+        0.12505146861076355,
+        -0.1428789347410202,
+        -0.00028592534363269806
+      ],
+      "rail_to_seated": [
+        -0.10005146265029907,
+        0.1428789347410202,
+        0.007285924628376961
+      ],
+      "axis_align": 0.9815828204154968,
+      "up_align": -0.9998250007629395,
+      "stop_error": 0.10005147010087967,
+      "panel_contact_count": 0.0,
+      "rail_speed_m_s": 0.00010991314775310457,
+      "tcp": [
+        -0.2793087661266327,
+        -0.28444331884384155,
+        0.16369566321372986,
+        0.29534804821014404,
+        0.17096583545207977,
+        -0.9387292861938477,
+        -0.04824742674827576
+      ],
+      "is_static": true,
+      "is_released": true,
+      "is_seated": false,
+      "touches": [
+        {
+          "links": [
+            "panda_link5",
+            "scene-0_drawer_panel"
+          ],
+          "max_impulse_Ns": 0.009762570261955261
+        },
+        {
+          "links": [
+            "screw_head",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0018318035872653127
+        },
+        {
+          "links": [
+            "rail_body",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 0.0009442573064006865
+        },
+        {
+          "links": [
+            "screw_head",
+            "scene-0_table-workspace"
+          ],
+          "max_impulse_Ns": 2.483925527485553e-07
+        }
+      ]
+    }
+  ],
+  "guide_waypoints": [
+    260,
+    300,
+    350,
+    395,
+    485,
+    520
+  ],
+  "roll_feedback": false,
+  "raised_feed": true,
+  "generated_tape": "insert-far.npy",
+  "generated_tape_sha256": "7f3972b6ed1300e1e1ce687c20c025c1b54c89a35c0ddb603526182ecd1bb034"
+}

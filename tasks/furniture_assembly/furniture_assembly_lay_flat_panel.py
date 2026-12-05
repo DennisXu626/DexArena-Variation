@@ -925,6 +925,13 @@ class FurnitureAssemblyLayFlatPanelEnv(FurnitureWorkspaceMixin, DeclarativeTaskS
             self.scene, visual_detail=self.visual_detail,
             appearance=self._furniture_appearance,
         )
+        if self._shared_table_workspace:
+            from .furniture_assembly_fasten_screw import build_wing_screw_rail
+
+            self.rail = build_wing_screw_rail(
+                self.scene, name="slider_rail", defer_drive_target=self.gpu_sim_enabled,
+            )
+            set_task_object_energy_fence(self.rail)
         self.place_marker = (
             build_place_marker(self.scene, self.PLACE_REGION_HALF_SIZE)
             if self.show_place_marker
@@ -946,6 +953,11 @@ class FurnitureAssemblyLayFlatPanelEnv(FurnitureWorkspaceMixin, DeclarativeTaskS
         if self._furniture_appearance is not None:
             for env_id in range(self.num_envs):
                 self._furniture_appearance.bind(self, env_id)
+
+    def _after_reconfigure(self, options: dict):
+        super()._after_reconfigure(options)
+        if self._shared_table_workspace and self.gpu_sim_enabled:
+            self.rail.active_joints_map["screw_joint"].set_drive_velocity_target(0.0)
 
     def _reset_agent(self, b: int, env_idx=None):
         if self.robot_uids in MOBILE_ROBOT_UIDS:
@@ -1030,6 +1042,26 @@ class FurnitureAssemblyLayFlatPanelEnv(FurnitureWorkspaceMixin, DeclarativeTaskS
             self.panel.set_pose(Pose.create_from_pq(p=panel_pos, q=q_panel))
             self.panel.set_linear_velocity(torch.zeros((b, 3), device=self.device))
             self.panel.set_angular_velocity(torch.zeros((b, 3), device=self.device))
+
+            if self._shared_table_workspace:
+                from .furniture_assembly_insert_rail import RAIL_REST_Z
+                from .workspace import shared_lay_layout
+
+                if self._placement is None:
+                    reference = shared_lay_layout("reference")
+                    rows = [{"rail": [*reference["rail_xy_m"], np.deg2rad(reference["rail_yaw_deg"])]}] * b
+                else:
+                    rows = position_rows
+                rail_xy_yaw = role_pose_tensor(rows, "rail", rack_pos)
+                rail_pos = rack_pos.clone()
+                rail_pos[:, :2] = rail_xy_yaw[:, :2]
+                rail_pos[:, 2] = RAIL_REST_Z
+                self.rail.set_pose(Pose.create_from_pq(p=rail_pos, q=yaw_to_quat_wxyz(rail_xy_yaw[:, 2])))
+                zeros = torch.zeros((b, 3), device=self.device)
+                self.rail.set_root_linear_velocity(zeros)
+                self.rail.set_root_angular_velocity(zeros)
+                self.rail.set_qpos(zeros[:, :1])
+                self.rail.set_qvel(zeros[:, :1])
 
             # Drop zone.
             place = torch.zeros((b, 3), device=self.device)

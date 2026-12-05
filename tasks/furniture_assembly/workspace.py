@@ -1,5 +1,6 @@
 """Screened Furniture placements. The offline table is native to this family."""
 from collections.abc import Mapping
+from copy import deepcopy
 from functools import lru_cache
 import json
 import math
@@ -15,6 +16,30 @@ from .reset_scope import FurnitureResetScopeMixin
 
 TABLE = Path(__file__).with_name("position_workspace.json")
 ROLES = {"LayFlatPanel": ("rack",), "InsertRail": ("panel", "rail"), "FastenScrew": ("panel",)}
+
+
+@lru_cache(maxsize=1)
+def shared_lay_catalog():
+    return json.loads(TABLE.with_name("shared_lay_layouts.json").read_bytes())
+
+
+def shared_lay_layout(item):
+    catalog = shared_lay_catalog()
+    rows = catalog["layouts"]
+    if isinstance(item, str) and item in catalog["presets"]:
+        return deepcopy(rows[catalog["presets"][item]])
+    if isinstance(item, Mapping):
+        if (set(item) == {"rack_xy_m", "rack_yaw_deg", "rail_xy_m", "rail_yaw_deg"}
+                and all(isinstance(item[key], (list, tuple)) and len(item[key]) == 2
+                        for key in ("rack_xy_m", "rail_xy_m"))):
+            query = [*item["rack_xy_m"], item["rack_yaw_deg"], *item["rail_xy_m"], item["rail_yaw_deg"]]
+            if all(not isinstance(x, bool) and isinstance(x, Real)
+                   and -float_info.max <= x <= float_info.max for x in query):
+                for row in rows:
+                    values = [*row["rack_xy_m"], row["rack_yaw_deg"], *row["rail_xy_m"], row["rail_yaw_deg"]]
+                    if np.allclose(values, query, atol=1e-9, rtol=0):
+                        return deepcopy(row)
+    raise ValueError("shared-table LayFlatPanel requires a recorded layout or preset")
 
 
 def rotate(xy, angle):
@@ -85,8 +110,11 @@ class FurnitureWorkspaceMixin(FurnitureResetScopeMixin):
     """Limit workspace handling to the three Furniture short-task classes."""
 
     def __init__(self, *args, position_workspace=False, **kwargs):
-        if not isinstance(position_workspace, bool):
-            raise ValueError("position_workspace must be boolean")
+        self._shared_table_workspace = isinstance(position_workspace, str) and position_workspace == "shared_table"
+        if not isinstance(position_workspace, bool) and not self._shared_table_workspace:
+            raise ValueError("position_workspace must be boolean or 'shared_table'")
+        if self._shared_table_workspace and self.WORKSPACE_TASK != "LayFlatPanel":
+            raise ValueError("shared_table currently supports registered LayFlatPanel")
         self.position_workspace = position_workspace
         self._placement = None
         self._workspace_zero_step = None
@@ -131,7 +159,8 @@ class FurnitureWorkspaceMixin(FurnitureResetScopeMixin):
             requests = options["workspace_placement"]
             if not isinstance(requests, Mapping) or set(requests) != {str(i) for i in indices}:
                 raise ValueError("workspace_placement needs one string key per selected environment")
-            fixed = {i: fixed_layout(kind, requests[str(i)]) for i in indices}
+            fixed = {i: (shared_lay_layout(requests[str(i)]) if self._shared_table_workspace
+                         else fixed_layout(kind, requests[str(i)])) for i in indices}
         stream = dict(self._workspace_stream)
         if (full and seed is not None) or not stream:
             seeds = np.atleast_1d(seed) if seed is not None else [int(np.random.SeedSequence().entropy)]
@@ -140,18 +169,24 @@ class FurnitureWorkspaceMixin(FurnitureResetScopeMixin):
             stream = {i: (int(seeds[0 if len(seeds) == 1 else i]), 0) for i in range(self.num_envs)}
         records = {}
         if not replay:
+            shared = shared_lay_catalog() if self._shared_table_workspace else None
+            roles = ("rack", "rail") if shared is not None else ROLES[kind]
+            version = shared["version"] if shared is not None else workspace(kind)[0]
             for i in indices:
                 base, count = stream[i]
                 if has_request:
                     layout = fixed[i]
                 else:
                     rng = np.random.default_rng(np.random.SeedSequence([base, i, count, 0x4655524e]))
-                    layout = draw(kind, rng)
+                    if shared is not None:
+                        layout = deepcopy(shared["layouts"][int(rng.integers(len(shared["layouts"])))])
+                    else:
+                        layout = draw(kind, rng)
                     stream[i] = base, count + 1
-                records[i] = dict(version=workspace(kind)[0], seed=base, draw_index=count,
+                records[i] = dict(version=version, seed=base, draw_index=count,
                                   mode="fixed" if has_request else "random", layout=layout)
             self._placement = {i: {role: [*r["layout"][role+"_xy_m"], math.radians(r["layout"][role+"_yaw_deg"])]
-                                   for role in ROLES[kind]} for i, r in records.items()}
+                                   for role in roles} for i, r in records.items()}
         previous_mask = self._workspace_zero_step
         mask = (previous_mask.clone() if previous_mask is not None
                 else torch.zeros(self.num_envs, dtype=torch.bool, device=self.device))
