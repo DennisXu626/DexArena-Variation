@@ -2,7 +2,7 @@
 
 OpenLaptop、TypeKeys、ClickMouse。三设备共桌，分别从三个任务的原生起姿进入正式矩形。
 
-60 组保边。三个正式入口代表动作为 176／637／99 步。最终候选的 R2 检查器误报已修复，Windows CUDA 三任务六个局部 reset 方向均通过。
+Pair 163134 按原 R2 条件完成 Linux CUDA 工程复跑。三个任务六个 reset 方向中，未选物理状态、控制目标和相机原帧均保持一致。正式审阅待维护者回执。
 
 [打开离线展示](index.html) · [媒体来源与校验](sources.json)
 
@@ -26,6 +26,8 @@ Windows PhysX CPU · seed 717 · 团队归档三条独立短任务录像。样�
 
 ## 验证与证据
 
+Pair 163134 按原 R2 条件完成 Linux CUDA 工程复跑。三个任务六个 reset 方向中，未选物理状态、控制目标和相机原帧均保持一致。正式审阅待维护者回执。 [补测与原件](followup/README.md)
+
 [完整逐点票表](boundary-votes.csv) · [原生成功见证](boundary-successes.csv) · [各组票数与门槛](boundary-groups.json)
 
 | 用例与状态 | 实际受测版本和条件 | 判据与实测值 | 原始回执／原帧入口 |
@@ -33,7 +35,7 @@ Windows PhysX CPU · seed 717 · 团队归档三条独立短任务录像。样�
 | 三任务正式入口与代表动作 | 受测源码 3f2f6b8。Windows PhysX CPU 与同卡双 CUDA | 三个代表点首成 176／637／99 步。范围采用正式工作表。 | [原件](integration/README.md) |
 | TypeKeys 绿色标记原触发条件 | Windows CUDA 修后作者原件。旧 Linux 反例作业 144137 | 两方向各四路未选行 RGB 无变化，标记到目标键帽预期点最大分量误差 5.96×10⁻⁸ m。 | [原件](review-evidence/typekeys-review/README.md) |
 | TypeKeys 归档原件重新读回 | 对作者实测树 441d5bef 的八对原图重新校验哈希并逐像素比较 | 两个方向中未选键盘位姿及目标标记读数相同，选中行均移动，八对图像差均为 0。独立运行待指定审验人完成。 | [原件](typekeys-archive-recheck.json) |
-| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | 60 组保边。三个正式入口代表动作为 176／637／99 步。最终候选的 R2 检查器误报已修复，Windows CUDA 三任务六个局部 reset 方向均通过。 | [原件](final-review/README.md) |
+| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | Pair 163134 按原 R2 条件完成 Linux CUDA 工程复跑。三个任务六个 reset 方向中，未选物理状态、控制目标和相机原帧均保持一致。正式审阅待维护者回执。 | [原件](final-review/README.md) |
 
 ## 人工复核与复现
 
