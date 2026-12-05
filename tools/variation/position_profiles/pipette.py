@@ -52,6 +52,7 @@ def layout(stage, profile, draw):
         draw.used.add("cell")
         index = draw.request.get("cell", None)
         if index is None:
+            draw.sampled = True
             index = int(draw.rng.integers(len(catalog)))
         if isinstance(index, bool) or not isinstance(index, Integral) or not 0 <= index < len(catalog):
             raise UnavailableLayout("Unknown joint cell")
