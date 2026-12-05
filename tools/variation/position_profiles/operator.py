@@ -46,11 +46,13 @@ def main():
             if "reset_to_env_states" not in options:
                 if args.point is not None:
                     options["profile_layout"] = {"0": deepcopy(args.point)}
-                if seed is not None or args.point is not None:
+                if seed is not None or getattr(self, "_fixed_operator_trial", True):
                     seed = args.seed
             obs, info = super().reset(seed=seed, options=options)
             if "profile_layout" in info:
-                print(json.dumps(info["profile_layout"]["0"], sort_keys=True), flush=True)
+                record = info["profile_layout"]["0"]
+                self._fixed_operator_trial = record["mode"] == "fixed"
+                print(json.dumps(record, sort_keys=True), flush=True)
             return obs, info
 
     suffix = sha256(json.dumps([args.seed, args.point], sort_keys=True).encode()).hexdigest()[:12]

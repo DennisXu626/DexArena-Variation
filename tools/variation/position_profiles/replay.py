@@ -11,6 +11,7 @@ import sapien
 import torch
 
 from . import PROFILES, families, register
+from .geometry import UnavailableLayout
 from .review import evidence_directory
 
 
@@ -38,20 +39,28 @@ def replay(family, profile, case):
                    "reset_success": bool(info["success"].item()), "first_step": {}}
             rows.append(row)
             if trial["transfer"]:
-                if previous is None or not rows[-2]["final_success"]:
-                    row["blocked"] = "Previous stage finished without native success"
+                if previous is None or not rows[-2]["passed"]:
+                    row["blocked"] = "Previous stage did not meet its replay requirements"
                     break
-                row["handoff"] = previous.unwrapped.transfer_to(env)
+                try:
+                    row["handoff"] = previous.unwrapped.transfer_to(env)
+                except UnavailableLayout as exc:
+                    row["blocked"] = str(exc)
+                    break
             actions = tapes[trial["tape"]]
             if actions.ndim != 2 or actions.shape[1:] != env.action_space.shape[-1:] or not np.isfinite(actions).all():
                 raise ValueError(f"Invalid command array for {uid}")
             measure_guides = getattr(base.family_spec, "tube_guide_margins", None)
             if measure_guides:
+                row["guide_at_start"] = all(measure_guides(base))
+                row["first_guide_failure_step"] = None if row["guide_at_start"] else 0
                 row["tube_guide_frames"] = {"axis_inside_both": 0, "outer_wall_inside_both": 0}
             for step, action in enumerate(actions, 1):
                 _, _, _, truncated, info = env.step(torch.as_tensor(action[None], dtype=torch.float32))
                 if measure_guides:
                     axis, wall = measure_guides(base)
+                    if not (axis and wall) and row["first_guide_failure_step"] is None:
+                        row["first_guide_failure_step"] = step
                     row["tube_guide_frames"]["axis_inside_both"] += int(axis)
                     row["tube_guide_frames"]["outer_wall_inside_both"] += int(wall)
                 for key in trial["milestones"]:
@@ -60,10 +69,13 @@ def replay(family, profile, case):
                 if bool(truncated.item()):
                     break
             row["duration"] = step
-            row["final_success"] = bool(info["success"].item())
+            row["native_success"] = row["final_success"] = bool(info["success"].item())
+            row["guide_passed"] = (row["first_guide_failure_step"] is None) if measure_guides else None
+            row["passed"] = row["native_success"] and row["guide_passed"] is not False and step == len(actions)
             print(uid, "first native success", row["first_step"].get("success"), "final", row["final_success"], flush=True)
             previous = env
-    return {"family": family, "profile": profile, "case": case, "trials": len(trials), "rows": rows,
+    return {"passed": len(rows) == len(trials) and all(r.get("passed", False) for r in rows),
+            "family": family, "profile": profile, "case": case, "trials": len(trials), "rows": rows,
             "actions_sha256": manifest["actions_sha256"], "sapien": sapien.__version__, "torch": str(torch.__version__),
             "sapien_binding_sha256": sha256(Path(sapien.pysapien.__file__).read_bytes()).hexdigest()}
 
@@ -79,8 +91,11 @@ def main():
     if args.output:
         args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     successes = sum(row.get("final_success", False) for row in result["rows"])
-    print(f"Final native success {successes}/{result['trials']}")
-    return int(successes != result["trials"])
+    executed = sum("native_success" in row for row in result["rows"])
+    print(f"Final native success {successes}/{executed} executed stages")
+    complete = sum(row.get("passed", False) for row in result["rows"])
+    print(f"Met replay requirements {complete}/{result['trials']}")
+    return int(not result["passed"])
 
 
 if __name__ == "__main__":

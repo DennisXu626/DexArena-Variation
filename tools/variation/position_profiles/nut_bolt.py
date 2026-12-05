@@ -3,8 +3,6 @@ import math
 from numbers import Integral
 
 import numpy as np
-import sapien
-import torch
 
 from tasks.nut_bolt import nut_bolt_pick_bolt, nut_bolt_seat_nut, nut_bolt_turn_nut
 from tasks.nut_bolt.workspace import _shared_receiving_catalog, shared_pick_catalog
@@ -36,6 +34,7 @@ def donor_row(stage, draw):
     draw.used.add("donor_index")
     index = draw.request.get("donor_index")
     if index is None:
+        draw.sampled = True
         index = int(draw.rng.integers(len(choices)))
     if isinstance(index, bool) or not isinstance(index, Integral) or not 0 <= index < len(choices):
         raise UnavailableLayout("Unknown receiving-state index")
@@ -152,28 +151,6 @@ class ApplyLayout:
             return super()._requested_position_layout(indices, options)
         rows = [self.profile_rows[i] for i in indices]
         return {k: [math.radians(r[k]) if k.endswith("_deg") else r[k] for r in rows] for k in rows[0]}
-
-    def _bolt_placement_state(self):
-        candidate, *rest = super()._bolt_placement_state()
-        xy = self.bolt.pose.p[:, :2]
-        if self.profile == "wide":
-            inside = torch.linalg.norm(xy - xy.new_tensor(CENTER), dim=-1) <= RADIUS + 2e-8
-        else:
-            inside = ((xy >= xy.new_tensor(AXIS[0]) - 2e-8) & (xy <= xy.new_tensor(AXIS[1]) + 2e-8)).all(-1)
-        return candidate & inside, *rest
-
-    def _load_bolt_place_region_marker(self):
-        builder = self.scene.create_actor_builder()
-        material = sapien.render.RenderMaterial(base_color=[.05,.8,.10,1.], roughness=.8)
-        if self.profile == "wide":
-            builder.add_cylinder_visual(pose=sapien.Pose([*CENTER,.0006],[.7071068,0,-.7071068,0]),
-                                        radius=RADIUS, half_length=.0005, material=material)
-        else:
-            center, half = AXIS.mean(0), (AXIS[1] - AXIS[0]) / 2
-            builder.add_box_visual(pose=sapien.Pose([*center,.0006]), half_size=[*half,.0005], material=material)
-        builder.initial_pose = sapien.Pose()
-        self.bolt_place_region_marker = builder.build_static(name="bolt_placement_region")
-        self.remove_from_state_dict_registry(self.bolt_place_region_marker)
 
     def _publish_profile_record(self, i, record, info):
         self._nut_workspace.records[i] = {k: record[k] for k in ("profile","seed","draw_index","mode","layout")}

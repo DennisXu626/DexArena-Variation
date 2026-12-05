@@ -924,6 +924,7 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
                 self._threaded_depth = torch.zeros_like(self._cum_rotation)
                 self._nut_yaw_prev = torch.zeros_like(self._cum_rotation)
                 self._nut_aligned = torch.zeros_like(self._stage_bolt_placed)
+                self._alignment_last_step = torch.zeros_like(self._success_last_eval_step)
                 self._nut_aligned_exit_streak = torch.zeros_like(
                     self._cum_rotation
                 )
@@ -947,6 +948,7 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
             self._nut_engage_last_eval_step[env_idx] = 0
             self._nut_yaw_prev[env_idx] = 0.0
             self._nut_aligned_exit_streak[env_idx] = 0.0
+            self._alignment_last_step[env_idx] = self._elapsed_steps[env_idx]
 
     def _initialize_workspace(self, env_idx: torch.Tensor):
         with torch.device(self.device):
@@ -1616,12 +1618,15 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
             | (tilt_cos < self.nut_tilt_cos_exit)
             | (z_gap > self.nut_seat_z_window_exit)
         )
+        # A reset, observation or state read may evaluate the same control frame twice.
+        new_step = self._elapsed_steps != self._alignment_last_step
+        next_streak = torch.where(outside_exit, self._nut_aligned_exit_streak + 1.0, 0.0)
         self._nut_aligned_exit_streak = self._reset_scoped_value(
-            self._nut_aligned_exit_streak, torch.where(
-                outside_exit,
-                self._nut_aligned_exit_streak + 1.0,
-                torch.zeros_like(self._nut_aligned_exit_streak),
-            )
+            self._nut_aligned_exit_streak,
+            torch.where(new_step, next_streak, self._nut_aligned_exit_streak),
+        )
+        self._alignment_last_step = self._reset_scoped_value(
+            self._alignment_last_step, self._elapsed_steps.clone()
         )
         exit_now = self._nut_aligned_exit_streak >= self.nut_aligned_exit_steps
         self._nut_aligned = self._reset_scoped_value(
@@ -1948,6 +1953,7 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
         self._nut_yaw_prev[restore_idx] = task_state[:, 16].to(torch.float32)
         self._nut_aligned[restore_idx] = task_state[:, 17].bool()
         self._nut_aligned_exit_streak[restore_idx] = task_state[:, 18].to(torch.float32)
+        self._alignment_last_step[restore_idx] = self._elapsed_steps[restore_idx]
         if legacy_task_state:
             self._nut_engaged[restore_idx] = False
         else:

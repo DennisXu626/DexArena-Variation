@@ -1,0 +1,206 @@
+[
+  {
+    "stage": "SeatNut",
+    "profiles": [
+      "wide"
+    ],
+    "case": "axis rim",
+    "request": {
+      "axis_uv": [
+        1,
+        0.5
+      ],
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  },
+  {
+    "stage": "SeatNut",
+    "profiles": [
+      "wide"
+    ],
+    "case": "bounding-box corner",
+    "request": {
+      "axis_uv": [
+        1,
+        1
+      ],
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "expected": false
+  },
+  {
+    "stage": "SeatNut",
+    "profiles": [
+      "rectangular"
+    ],
+    "case": "axis rim",
+    "request": {
+      "axis_uv": [
+        1,
+        0.5
+      ],
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  },
+  {
+    "stage": "SeatNut",
+    "profiles": [
+      "rectangular"
+    ],
+    "case": "bounding-box corner",
+    "request": {
+      "axis_uv": [
+        1,
+        1
+      ],
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  },
+  {
+    "stage": "TurnNut",
+    "profiles": [
+      "wide"
+    ],
+    "case": "axis rim",
+    "request": {
+      "axis_uv": [
+        1,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  },
+  {
+    "stage": "TurnNut",
+    "profiles": [
+      "wide"
+    ],
+    "case": "bounding-box corner",
+    "request": {
+      "axis_uv": [
+        1,
+        1
+      ],
+      "donor_index": 0
+    },
+    "expected": false
+  },
+  {
+    "stage": "TurnNut",
+    "profiles": [
+      "rectangular"
+    ],
+    "case": "axis rim",
+    "request": {
+      "axis_uv": [
+        1,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  },
+  {
+    "stage": "TurnNut",
+    "profiles": [
+      "rectangular"
+    ],
+    "case": "bounding-box corner",
+    "request": {
+      "axis_uv": [
+        1,
+        1
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  },
+  {
+    "stage": "SeatNut",
+    "profiles": [
+      "wide"
+    ],
+    "case": "outer split versus receiving disc",
+    "request": {
+      "axis_uv": [
+        1,
+        0.65
+      ],
+      "donor_index": 0,
+      "nut_uv": [
+        0.5,
+        0.5
+      ]
+    },
+    "expected": false
+  },
+  {
+    "stage": "SeatNut",
+    "profiles": [
+      "rectangular"
+    ],
+    "case": "outer split versus receiving disc",
+    "request": {
+      "axis_uv": [
+        1,
+        0.65
+      ],
+      "donor_index": 0,
+      "nut_uv": [
+        0.5,
+        0.5
+      ]
+    },
+    "expected": true
+  },
+  {
+    "stage": "TurnNut",
+    "profiles": [
+      "wide"
+    ],
+    "case": "outer split versus receiving disc",
+    "request": {
+      "axis_uv": [
+        1,
+        0.65
+      ],
+      "donor_index": 0
+    },
+    "expected": false
+  },
+  {
+    "stage": "TurnNut",
+    "profiles": [
+      "rectangular"
+    ],
+    "case": "outer split versus receiving disc",
+    "request": {
+      "axis_uv": [
+        1,
+        0.65
+      ],
+      "donor_index": 0
+    },
+    "expected": true
+  }
+]

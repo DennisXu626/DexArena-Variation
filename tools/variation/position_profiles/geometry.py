@@ -30,9 +30,11 @@ class Draw:
         self.used = set()
         self.applied = {}
         self.bounds = {}
+        self.sampled = False
 
     def parameter(self, name, low, high):
         self.used.add(name)
+        self.sampled |= name not in self.request and low != high
         value = number(self.request[name]) if name in self.request else self.rng.uniform(low, high)
         if not low <= value <= high:
             raise UnavailableLayout(f"{name}={value} outside [{low}, {high}]")
@@ -54,6 +56,7 @@ class Draw:
                 raise UnavailableLayout(f"{xy_key}={xy.tolist()} outside {bounds}")
             uv = np.clip(uv, 0, 1)
         else:
+            self.sampled |= uv_key not in self.request
             uv = pair(self.request[uv_key]) if uv_key in self.request else self.rng.random(2)
             if np.any((uv < 0) | (uv > 1)):
                 raise UnavailableLayout(f"{uv_key} must be in [0,1] on each axis")
