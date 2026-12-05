@@ -537,8 +537,9 @@ class PipetteTransferLongEnv(FurnitureResetScopeMixin, BaseEnv):
     def __init__(self,*a,robot_init_qpos_noise=ARM_INIT_QPOS_NOISE_STD,
                  pipette_appearance=None,pipette_rendering=None,position_workspace=False,**kw):
         num_envs=kw.get("num_envs",a[0] if a else 1)
-        if type(position_workspace) is not bool:
-            raise ValueError("position_workspace must be a boolean")
+        self._shared_table_workspace = isinstance(position_workspace, str) and position_workspace == "shared_table"
+        if type(position_workspace) is not bool and not self._shared_table_workspace:
+            raise ValueError("position_workspace must be a boolean or 'shared_table'")
         self._workspace_task = None
         if position_workspace:
             self._workspace_task = ('Long' if self.LOAD_CUP and self.LOAD_RACK else
@@ -546,6 +547,10 @@ class PipetteTransferLongEnv(FurnitureResetScopeMixin, BaseEnv):
             expected = {'Long': ROBOT_UID, 'AspirateLiquid': RIGHT_ROBOT_UID, 'DispenseLiquid': LEFT_ROBOT_UID}
             if kw.get('robot_uids', ROBOT_UID) != expected[self._workspace_task]:
                 raise ValueError("position_workspace requires the task's registered Sharpa rig")
+            if self._shared_table_workspace:
+                if self._workspace_task not in workstation.SHARED_TASKS:
+                    raise ValueError("shared_table requires a registered single-arm Pipette task")
+                self.LOAD_CUP = self.LOAD_RACK = self.LOAD_TUBE = True
             self._workspace_streams = {}
             self._workspace_counters = {}
             self._workspace_seeds = {}
@@ -607,7 +612,11 @@ class PipetteTransferLongEnv(FurnitureResetScopeMixin, BaseEnv):
             entries = request['workspace_placement']
             if not isinstance(entries, dict) or set(entries) != set(map(str, selected)):
                 raise ValueError('workspace_placement requires exactly one string key per selected env')
-            placements = {i: workstation.resolve(workspace_task, entries[str(i)]) for i in selected}
+            if self._shared_table_workspace:
+                placements = {i: workstation.shared_layout(entries[str(i)], PIPETTE_MIN_STAND_CUP_GAP)
+                              for i in selected}
+            else:
+                placements = {i: workstation.resolve(workspace_task, entries[str(i)]) for i in selected}
         if "position_layout" in request:
             requested_layout(self, request, selected, PIPETTE_MIN_STAND_CUP_GAP)
         if self._pipette_appearance is not None and "reset_to_env_states" not in request:
@@ -682,9 +691,15 @@ class PipetteTransferLongEnv(FurnitureResetScopeMixin, BaseEnv):
                     stream = deepcopy(self._workspace_streams[i])
                 record = None
                 if explicit is None:
-                    row = (self._workspace_fixed[i] if self._workspace_fixed is not None
-                           else workstation.sample(self._workspace_task, stream))
-                    record = {'version': workstation.workspace(self._workspace_task)[-1], 'env_idx': i,
+                    if self._shared_table_workspace:
+                        version = workstation.shared_table()["version"]
+                        row = (self._workspace_fixed[i] if self._workspace_fixed is not None
+                               else workstation.sample_shared_table(stream, PIPETTE_MIN_STAND_CUP_GAP))
+                    else:
+                        version = workstation.workspace(self._workspace_task)[-1]
+                        row = (self._workspace_fixed[i] if self._workspace_fixed is not None
+                               else workstation.sample(self._workspace_task, stream))
+                    record = {'version': version, 'env_idx': i,
                               'seed': initial_seed, 'draw_index': count, 'layout': row,
                               'mode': 'random' if self._workspace_fixed is None else 'fixed'}
                     count += int(self._workspace_fixed is None)
