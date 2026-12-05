@@ -1,0 +1,186 @@
+"""Free-object centres and the shared pick/seat/turn receiving domain."""
+import math
+from numbers import Integral
+
+import numpy as np
+import sapien
+import torch
+
+from tasks.nut_bolt import nut_bolt_pick_bolt, nut_bolt_seat_nut, nut_bolt_turn_nut
+from tasks.nut_bolt.workspace import _shared_receiving_catalog, shared_pick_catalog
+from tasks.nut_bolt.nut_bolt_long import NutBoltLongEnv
+from .geometry import UnavailableLayout, clear_table, footprint
+
+STAGES = {s: f"NutBolt{s}-Sharpa-v1" for s in ("PickBolt", "SeatNut", "TurnNut")}
+OVERVIEW = "PickBolt"
+BOLT = [[-.362,-.566],[-.184,1.014]]
+NUT = [[-.085,-.425],[.161,-.119]]
+AXIS = np.array([[-.171,-.054],[-.069,.056]])
+CENTER = np.asarray(NutBoltLongEnv.bolt_place_center_xy)
+RADIUS = NutBoltLongEnv.bolt_place_radius - NutBoltLongEnv.hex_head_circumradius
+TABLE = [[-.4245,-1.209],[.7845,1.209]]
+
+
+def workspace_mode(stage):
+    return "shared_table"
+
+
+def axis_inside(profile, xy):
+    if profile == "wide":
+        return float(np.linalg.norm(xy - CENTER)) <= RADIUS + 2e-8
+    return bool(np.all(xy >= AXIS[0] - 2e-8) and np.all(xy <= AXIS[1] + 2e-8))
+
+
+def donor_row(stage, draw):
+    choices = _shared_receiving_catalog()[stage]["layouts"]
+    draw.used.add("donor_index")
+    index = draw.request.get("donor_index")
+    if index is None:
+        index = int(draw.rng.integers(len(choices)))
+    if isinstance(index, bool) or not isinstance(index, Integral) or not 0 <= index < len(choices):
+        raise UnavailableLayout("Unknown receiving-state index")
+    draw.applied["donor_index"] = int(index)
+    return choices[index]
+
+
+def layout(stage, profile, draw):
+    draw.used.add("component")
+    component = draw.request.get("component", "table")
+    draw.applied["component"] = component
+    if component == "recorded":
+        # Settling can move a free nut a fraction of a millimetre past its spawn box.
+        # Replay the original receiving state exactly, including that displacement.
+        catalog = shared_pick_catalog() if stage == "PickBolt" else _shared_receiving_catalog()[stage]
+        preset = draw.request.get("preset")
+        if not isinstance(preset, str) or preset not in catalog["presets"]:
+            raise UnavailableLayout("Recorded replay requires a public preset")
+        draw.used.add("preset")
+        draw.applied["preset"] = preset
+        from copy import deepcopy
+        return deepcopy(catalog["layouts"][catalog["presets"][preset]])
+    if component != "table":
+        raise UnavailableLayout("Unknown nut and bolt component")
+    row, outlines = {}, {}
+    if stage == "PickBolt":
+        xy = draw.xy("bolt", BOLT)
+        yaw = draw.parameter("bolt_yaw_deg", -30, 30)
+        row.update(bolt_spawn_xy_m=xy.tolist(), bolt_spawn_yaw_deg=yaw)
+        # At the native 90-degree spawn tilt the bolt's local axis is horizontal.
+        radius = NutBoltLongEnv.hex_head_circumradius
+        # The head ends at -height/2. Only the tapered tip extends beyond +height/2.
+        half = NutBoltLongEnv.bolt_height / 2
+        outlines["bolt"] = footprint(xy, yaw, [-half,-radius,half + NutBoltLongEnv.bolt_tip_height,radius])
+    else:
+        source = donor_row(stage, draw)
+        bounds = AXIS if profile == "rectangular" else [CENTER - RADIUS, CENTER + RADIUS]
+        xy = draw.xy("axis", bounds)
+        if not axis_inside(profile, xy):
+            raise UnavailableLayout("Bolt head extends outside the receiving disc")
+        row.update(upright_bolt_xy_m=xy.tolist(), upright_bolt_yaw_deg=source["upright_bolt_yaw_deg"])
+        r = NutBoltLongEnv.hex_head_circumradius
+        outlines["axis"] = footprint(xy, 0, [-r,-r,r,r])
+        if stage == "TurnNut":
+            row["threaded_nut_relative_yaw_deg"] = source["threaded_nut_relative_yaw_deg"]
+    if stage in ("PickBolt","SeatNut"):
+        xy = draw.xy("nut", NUT)
+        row["table_nut_xy_m"] = xy.tolist()
+        if stage == "PickBolt":
+            row["free_nut_yaw_deg"] = draw.parameter("nut_yaw_deg", -30, 30)
+        else:
+            # XY may move; height, quaternion and both velocities remain the exact donor state.
+            row["free_nut_yaw_deg"] = source["free_nut_yaw_deg"]
+            row["free_nut_handoff"] = list(source["free_nut_handoff"])
+        r = NutBoltLongEnv.nut_circumradius
+        outlines["nut"] = footprint(xy, 0, [-r,-r,r,r])
+    clear_table(outlines, TABLE)
+    return row
+
+
+def overview_layout(profile, draw, row):
+    if draw.applied["component"] == "recorded":
+        raise UnavailableLayout("Recorded presets belong to individual short tasks")
+    other = layout("TurnNut", profile, draw)
+    axis = np.array(other["upright_bolt_xy_m"])
+    nut = np.array(row["table_nut_xy_m"])
+    if np.linalg.norm(axis - nut) <= 2 * NutBoltLongEnv.nut_circumradius:
+        raise UnavailableLayout("Loose nut overlaps the example assembly")
+    if np.linalg.norm(axis - row["bolt_spawn_xy_m"]) <= .055 + NutBoltLongEnv.nut_circumradius:
+        raise UnavailableLayout("Loose bolt overlaps the example assembly")
+    return other
+
+
+def transfer_channels(source, target, candidate):
+    from .handoff import physical_objects
+    state, channels = physical_objects(source, candidate)
+    lock = source._bolt_lock_pose[0, :2].detach().cpu().numpy()
+    if not bool(source._bolt_locked[0]) or not axis_inside(source.profile, lock):
+        raise UnavailableLayout("Donor lock is outside the receiver domain")
+    if target.stage == "SeatNut":
+        xy = source.nut.pose.p[0,:2].detach().cpu().numpy()
+        if np.any(xy < np.array(NUT[0]) - .001) or np.any(xy > np.array(NUT[1]) + .001):
+            raise UnavailableLayout("Loose nut left its spawn domain by more than 1 mm")
+    elif not bool(source._nut_engaged[0]):
+        raise UnavailableLayout("Threaded nut must be engaged before turning")
+    # Keep receiver phase, elapsed-clock bookkeeping and stage-local success counters.
+    physical = candidate["screwing_task_state"]
+    physical[:,2:4] = state["screwing_task_state"][:,2:4]
+    physical[:,6:21] = state["screwing_task_state"][:,6:21]
+    physical[:,22] = state["screwing_task_state"][:,22]
+    return channels + [("screwing_task_state", None)], "Physical lock, loose or engaged nut, joint and velocities; receiver phase and clock retained."
+
+
+class ApplyLayout:
+    def _load_scene(self, options):
+        super()._load_scene(options)
+        if self.overview:
+            from .preview import visual_copy
+            self.example_bolt = visual_copy(self, self.bolt, "assembly_bolt")
+            self.example_nut = visual_copy(self, self.nut, "assembly_nut")
+
+    def _initialize_episode(self, env_idx, options):
+        super()._initialize_episode(env_idx, options)
+        if self.overview and self.profile_rows:
+            from .preview import upright
+            row = self.profile_rows[0]
+            xy, yaw = row["upright_bolt_xy_m"], row["upright_bolt_yaw_deg"]
+            self.example_bolt.set_pose(upright(xy, self.bolt_height/2, yaw))
+            self.example_nut.set_pose(upright(xy, self.platform_start_z + self.nut_half_height,
+                                               yaw + row["threaded_nut_relative_yaw_deg"]))
+
+    def _requested_position_layout(self, indices, options):
+        if not self.profile_rows:
+            return super()._requested_position_layout(indices, options)
+        rows = [self.profile_rows[i] for i in indices]
+        return {k: [math.radians(r[k]) if k.endswith("_deg") else r[k] for r in rows] for k in rows[0]}
+
+    def _bolt_placement_state(self):
+        candidate, *rest = super()._bolt_placement_state()
+        xy = self.bolt.pose.p[:, :2]
+        if self.profile == "wide":
+            inside = torch.linalg.norm(xy - xy.new_tensor(CENTER), dim=-1) <= RADIUS + 2e-8
+        else:
+            inside = ((xy >= xy.new_tensor(AXIS[0]) - 2e-8) & (xy <= xy.new_tensor(AXIS[1]) + 2e-8)).all(-1)
+        return candidate & inside, *rest
+
+    def _load_bolt_place_region_marker(self):
+        builder = self.scene.create_actor_builder()
+        material = sapien.render.RenderMaterial(base_color=[.05,.8,.10,1.], roughness=.8)
+        if self.profile == "wide":
+            builder.add_cylinder_visual(pose=sapien.Pose([*CENTER,.0006],[.7071068,0,-.7071068,0]),
+                                        radius=RADIUS, half_length=.0005, material=material)
+        else:
+            center, half = AXIS.mean(0), (AXIS[1] - AXIS[0]) / 2
+            builder.add_box_visual(pose=sapien.Pose([*center,.0006]), half_size=[*half,.0005], material=material)
+        builder.initial_pose = sapien.Pose()
+        self.bolt_place_region_marker = builder.build_static(name="bolt_placement_region")
+        self.remove_from_state_dict_registry(self.bolt_place_region_marker)
+
+    def _publish_profile_record(self, i, record, info):
+        self._nut_workspace.records[i] = {k: record[k] for k in ("profile","seed","draw_index","mode","layout")}
+        self._nut_workspace.records[i].update(version="position-profile-1", env_idx=i)
+
+    def profile_objects(self, i):
+        objects = {k: (getattr(self, k, None), i) for k in ("bolt","nut","threaded_nut","platform")}
+        if self.overview:
+            objects.update(assembly_bolt=(self.example_bolt,i), assembly_nut=(self.example_nut,i))
+        return objects

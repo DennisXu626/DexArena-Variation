@@ -1,0 +1,2535 @@
+{
+  "original_pr": 45,
+  "upstream_head": "3e26ccb9176c6895e78572ca4d9f1ecc10eb358b",
+  "reference_pr57": "8e0d029a27f3f1c31f2521e5706def18b02059e1",
+  "runtime": "Linux single-scene PhysX CPU actions and two-scene PhysX CUDA isolation",
+  "totals": {
+    "original": {
+      "passed": 9,
+      "measured": 9
+    },
+    "resets": {
+      "passed": 158,
+      "measured": 168
+    },
+    "bad": {
+      "passed": 18,
+      "measured": 18
+    },
+    "same_seed": {
+      "passed": 18,
+      "measured": 18
+    },
+    "post_hold": {
+      "passed": 18,
+      "measured": 18
+    },
+    "portable": {
+      "passed": 30,
+      "measured": 30
+    },
+    "later_draw_before": {
+      "passed": 0,
+      "measured": 12
+    },
+    "later_draw_after": {
+      "passed": 12,
+      "measured": 12
+    },
+    "endpoints_before": {
+      "passed": 4,
+      "measured": 6
+    },
+    "endpoints_after": {
+      "passed": 6,
+      "measured": 6
+    },
+    "conditional": {
+      "passed": 10,
+      "measured": 10
+    },
+    "paired": {
+      "passed": 12,
+      "measured": 12
+    },
+    "actions": {
+      "passed": 6,
+      "measured": 6
+    },
+    "handoffs": {
+      "passed": 4,
+      "measured": 4
+    },
+    "viewer": {
+      "passed": 2,
+      "measured": 2
+    },
+    "difficult_cases": {
+      "passed": 2,
+      "measured": 2
+    },
+    "difficult_actions": {
+      "passed": 2,
+      "measured": 2
+    },
+    "difficult_handoffs": {
+      "passed": 0,
+      "measured": 0
+    },
+    "entries": {
+      "passed": 6,
+      "measured": 6
+    },
+    "operator_points": {
+      "passed": 12,
+      "measured": 12
+    },
+    "human": {
+      "passed": 0,
+      "measured": 7
+    },
+    "stock": {
+      "passed": 72,
+      "measured": 72
+    },
+    "geometric_proposals": {
+      "passed": 4485,
+      "measured": 4800
+    },
+    "restore_physical": {
+      "passed": 9,
+      "measured": 9
+    },
+    "restore_strict": {
+      "passed": 0,
+      "measured": 9
+    },
+    "restore_same_task_deltas_as_native": {
+      "passed": 6,
+      "measured": 6
+    }
+  },
+  "native_public_invalid_refusals": {
+    "passed": 3,
+    "measured": 3
+  },
+  "profile_cpu_cases": {
+    "PickBolt wide": {
+      "seed_replay": {
+        "passed": 3,
+        "measured": 3
+      },
+      "boundary": {
+        "passed": 18,
+        "measured": 18
+      },
+      "interpolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "extrapolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "max_readback_errors_m_deg": [
+        5.928909676160412e-08,
+        1.229315188311375e-06
+      ],
+      "invalid_refused": {
+        "passed": 3,
+        "measured": 3
+      }
+    },
+    "PickBolt rectangular": {
+      "seed_replay": {
+        "passed": 3,
+        "measured": 3
+      },
+      "boundary": {
+        "passed": 18,
+        "measured": 18
+      },
+      "interpolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "extrapolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "max_readback_errors_m_deg": [
+        5.928909676160412e-08,
+        1.229315188311375e-06
+      ],
+      "invalid_refused": {
+        "passed": 3,
+        "measured": 3
+      }
+    },
+    "SeatNut wide": {
+      "seed_replay": {
+        "passed": 3,
+        "measured": 3
+      },
+      "boundary": {
+        "passed": 14,
+        "measured": 18
+      },
+      "interpolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "extrapolation": {
+        "passed": 5,
+        "measured": 6
+      },
+      "max_readback_errors_m_deg": [
+        1.4862965245777437e-08,
+        2.2889776687406993e-06
+      ],
+      "invalid_refused": {
+        "passed": 3,
+        "measured": 3
+      }
+    },
+    "SeatNut rectangular": {
+      "seed_replay": {
+        "passed": 3,
+        "measured": 3
+      },
+      "boundary": {
+        "passed": 18,
+        "measured": 18
+      },
+      "interpolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "extrapolation": {
+        "passed": 6,
+        "measured": 6
+      },
+      "max_readback_errors_m_deg": [
+        1.4862965245777437e-08,
+        2.2889776687406993e-06
+      ],
+      "invalid_refused": {
+        "passed": 3,
+        "measured": 3
+      }
+    },
+    "TurnNut wide": {
+      "seed_replay": {
+        "passed": 3,
+        "measured": 3
+      },
+      "boundary": {
+        "passed": 5,
+        "measured": 9
+      },
+      "interpolation": {
+        "passed": 3,
+        "measured": 3
+      },
+      "extrapolation": {
+        "passed": 2,
+        "measured": 3
+      },
+      "max_readback_errors_m_deg": [
+        5.16849615974851e-09,
+        3.0019620567145466e-06
+      ],
+      "invalid_refused": {
+        "passed": 3,
+        "measured": 3
+      }
+    },
+    "TurnNut rectangular": {
+      "seed_replay": {
+        "passed": 3,
+        "measured": 3
+      },
+      "boundary": {
+        "passed": 9,
+        "measured": 9
+      },
+      "interpolation": {
+        "passed": 3,
+        "measured": 3
+      },
+      "extrapolation": {
+        "passed": 3,
+        "measured": 3
+      },
+      "max_readback_errors_m_deg": [
+        5.649937668930204e-09,
+        3.0019620567145466e-06
+      ],
+      "invalid_refused": {
+        "passed": 3,
+        "measured": 3
+      }
+    }
+  },
+  "geometry_single_proposals": {
+    "PickBolt wide": {
+      "candidates": 800,
+      "accepted": 800,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "PickBolt rectangular": {
+      "candidates": 800,
+      "accepted": 800,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "SeatNut wide": {
+      "candidates": 800,
+      "accepted": 643,
+      "rejected": 157,
+      "reasons": {
+        "Bolt head extends outside the receiving disc": 157
+      }
+    },
+    "SeatNut rectangular": {
+      "candidates": 800,
+      "accepted": 800,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "TurnNut wide": {
+      "candidates": 800,
+      "accepted": 642,
+      "rejected": 158,
+      "reasons": {
+        "Bolt head extends outside the receiving disc": 158
+      }
+    },
+    "TurnNut rectangular": {
+      "candidates": 800,
+      "accepted": 800,
+      "rejected": 0,
+      "reasons": {}
+    }
+  },
+  "original_default_resets_by_task": {
+    "PickBolt": 24,
+    "SeatNut": 24,
+    "TurnNut": 24
+  },
+  "first_hold_robot_object_penetration_over_0_1_mm": {
+    "original": {
+      "with_penetration": 0,
+      "measured": 24
+    },
+    "wide": {
+      "with_penetration": 0,
+      "measured": 24
+    },
+    "rectangular": {
+      "with_penetration": 0,
+      "measured": 24
+    }
+  },
+  "fixed_operator_layout_and_seed_checks": [
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "case": "center",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "case": "far-bolt",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "case": "unseeded resets",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "case": "replay random draw 1",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "case": "replay random draw 2",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "case": "center",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "case": "far-bolt",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "case": "unseeded resets",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "case": "replay random draw 1",
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "case": "replay random draw 2",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "case": "center",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "case": "recorded-boundary",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "case": "unseeded resets",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "case": "replay random draw 1",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "case": "replay random draw 2",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "case": "center",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "case": "recorded-boundary",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "case": "unseeded resets",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "case": "replay random draw 1",
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "case": "replay random draw 2",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "case": "center",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "case": "axis-rim",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "case": "unseeded resets",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "case": "replay random draw 1",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "case": "replay random draw 2",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "case": "center",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "case": "axis-corner",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "case": "unseeded resets",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "case": "replay random draw 1",
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "case": "replay random draw 2",
+      "passed": true
+    }
+  ],
+  "conditional_checks": [
+    {
+      "accepted": true,
+      "applied": {
+        "upright_bolt_xy_m": [
+          -0.043999999999999984,
+          0.0
+        ],
+        "upright_bolt_yaw_deg": 37.01641082690586,
+        "table_nut_xy_m": [
+          0.03799999999999999,
+          -0.272
+        ],
+        "free_nut_yaw_deg": -29.999319511697912,
+        "free_nut_handoff": [
+          0.008000019937753677,
+          0.9659274220466614,
+          8.485254454626556e-08,
+          4.1330278577333956e-07,
+          -0.2588132917881012,
+          1.826397783588618e-05,
+          1.3604908417619299e-05,
+          -7.299677236005664e-07,
+          -3.1673207558924332e-06,
+          0.00036563153844326735,
+          0.0005251863622106612
+        ]
+      },
+      "case": "axis rim",
+      "stage": "SeatNut",
+      "profile": "wide",
+      "requested": {
+        "axis_uv": [
+          1,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "expected": true,
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "reason": "SeatNut env 0, seed 17, draw 0, request {'axis_uv': [1, 1], 'nut_uv': [0.5, 0.5], 'donor_index': 0}: Bolt head extends outside the receiving disc",
+      "rollback": true,
+      "case": "bounding-box corner",
+      "stage": "SeatNut",
+      "profile": "wide",
+      "requested": {
+        "axis_uv": [
+          1,
+          1
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "expected": false,
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "applied": {
+        "upright_bolt_xy_m": [
+          -0.069,
+          0.0010000000000000009
+        ],
+        "upright_bolt_yaw_deg": 37.01641082690586,
+        "table_nut_xy_m": [
+          0.03799999999999999,
+          -0.272
+        ],
+        "free_nut_yaw_deg": -29.999319511697912,
+        "free_nut_handoff": [
+          0.008000019937753677,
+          0.9659274220466614,
+          8.485254454626556e-08,
+          4.1330278577333956e-07,
+          -0.2588132917881012,
+          1.826397783588618e-05,
+          1.3604908417619299e-05,
+          -7.299677236005664e-07,
+          -3.1673207558924332e-06,
+          0.00036563153844326735,
+          0.0005251863622106612
+        ]
+      },
+      "case": "axis rim",
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "requested": {
+        "axis_uv": [
+          1,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "expected": true,
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "applied": {
+        "upright_bolt_xy_m": [
+          -0.069,
+          0.056
+        ],
+        "upright_bolt_yaw_deg": 37.01641082690586,
+        "table_nut_xy_m": [
+          0.03799999999999999,
+          -0.272
+        ],
+        "free_nut_yaw_deg": -29.999319511697912,
+        "free_nut_handoff": [
+          0.008000019937753677,
+          0.9659274220466614,
+          8.485254454626556e-08,
+          4.1330278577333956e-07,
+          -0.2588132917881012,
+          1.826397783588618e-05,
+          1.3604908417619299e-05,
+          -7.299677236005664e-07,
+          -3.1673207558924332e-06,
+          0.00036563153844326735,
+          0.0005251863622106612
+        ]
+      },
+      "case": "bounding-box corner",
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "requested": {
+        "axis_uv": [
+          1,
+          1
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "expected": true,
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "applied": {
+        "upright_bolt_xy_m": [
+          -0.043999999999999984,
+          0.0
+        ],
+        "upright_bolt_yaw_deg": 48.27599132691541,
+        "threaded_nut_relative_yaw_deg": -28.344764709472656
+      },
+      "case": "axis rim",
+      "stage": "TurnNut",
+      "profile": "wide",
+      "requested": {
+        "axis_uv": [
+          1,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "expected": true,
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "reason": "TurnNut env 0, seed 17, draw 0, request {'axis_uv': [1, 1], 'donor_index': 0}: Bolt head extends outside the receiving disc",
+      "rollback": true,
+      "case": "bounding-box corner",
+      "stage": "TurnNut",
+      "profile": "wide",
+      "requested": {
+        "axis_uv": [
+          1,
+          1
+        ],
+        "donor_index": 0
+      },
+      "expected": false,
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "applied": {
+        "upright_bolt_xy_m": [
+          -0.069,
+          0.0010000000000000009
+        ],
+        "upright_bolt_yaw_deg": 48.27599132691541,
+        "threaded_nut_relative_yaw_deg": -28.344764709472656
+      },
+      "case": "axis rim",
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "requested": {
+        "axis_uv": [
+          1,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "expected": true,
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "applied": {
+        "upright_bolt_xy_m": [
+          -0.069,
+          0.056
+        ],
+        "upright_bolt_yaw_deg": 48.27599132691541,
+        "threaded_nut_relative_yaw_deg": -28.344764709472656
+      },
+      "case": "bounding-box corner",
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "requested": {
+        "axis_uv": [
+          1,
+          1
+        ],
+        "donor_index": 0
+      },
+      "expected": true,
+      "passed": true
+    },
+    {
+      "case": "original preset state channels",
+      "stage": "SeatNut",
+      "profile": "wide",
+      "matched": 7,
+      "compared": 7,
+      "changed": [],
+      "passed": true
+    },
+    {
+      "case": "original preset state channels",
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "matched": 7,
+      "compared": 7,
+      "changed": [],
+      "passed": true
+    }
+  ],
+  "independent_random_draw_replay_before": [
+    {
+      "stage": "PickBolt",
+      "mode": "wide",
+      "draw": 1,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_left_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "wide",
+      "draw": 2,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_left_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "rectangular",
+      "draw": 1,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_left_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "rectangular",
+      "draw": 2,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_left_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "wide",
+      "draw": 1,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "wide",
+      "draw": 2,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "rectangular",
+      "draw": 1,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "rectangular",
+      "draw": 2,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "wide",
+      "draw": 1,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "wide",
+      "draw": 2,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "rectangular",
+      "draw": 1,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "rectangular",
+      "draw": 2,
+      "seed": 17,
+      "changed_channels": [
+        "/articulations/panda_sharpa_hand_right_angled_mobile_base"
+      ],
+      "passed": false
+    }
+  ],
+  "independent_random_draw_replay_after": [
+    {
+      "stage": "PickBolt",
+      "mode": "wide",
+      "draw": 1,
+      "seed": 2787212839,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "wide",
+      "draw": 2,
+      "seed": 2960983579,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "rectangular",
+      "draw": 1,
+      "seed": 2787212839,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "rectangular",
+      "draw": 2,
+      "seed": 2960983579,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "wide",
+      "draw": 1,
+      "seed": 2787212839,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "wide",
+      "draw": 2,
+      "seed": 2960983579,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "rectangular",
+      "draw": 1,
+      "seed": 2787212839,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "rectangular",
+      "draw": 2,
+      "seed": 2960983579,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "wide",
+      "draw": 1,
+      "seed": 2787212839,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "wide",
+      "draw": 2,
+      "seed": 2960983579,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "rectangular",
+      "draw": 1,
+      "seed": 2787212839,
+      "changed_channels": [],
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "rectangular",
+      "draw": 2,
+      "seed": 2960983579,
+      "changed_channels": [],
+      "passed": true
+    }
+  ],
+  "single_scene_restore": [
+    {
+      "stage": "PickBolt",
+      "mode": "original",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "23": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "wide",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "23": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "mode": "rectangular",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "23": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "original",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "18": 1.0,
+          "21": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": false
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "wide",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "18": 1.0,
+          "21": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": false
+    },
+    {
+      "stage": "SeatNut",
+      "mode": "rectangular",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "18": 1.0,
+          "21": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": false
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "original",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "1": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "wide",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "1": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "mode": "rectangular",
+      "max_delta": 1.0,
+      "moved_before_restore": true,
+      "max_actor_and_articulation_delta": 0.0,
+      "task_field_deltas": {
+        "screwing_task_state": {
+          "1": 1.0
+        }
+      },
+      "profile_stream_preserved": true,
+      "strict_full_state_match": false,
+      "passed": true
+    }
+  ],
+  "desktop_space_key": [
+    {
+      "pr": 45,
+      "profile": "wide",
+      "exit": 0,
+      "layouts": 2,
+      "pass_space": true
+    },
+    {
+      "pr": 45,
+      "profile": "rectangular",
+      "exit": 0,
+      "layouts": 2,
+      "pass_space": true
+    }
+  ],
+  "headset_software_dry_runs": [
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "operator": true,
+      "mirror": true,
+      "same_poses": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "operator": true,
+      "mirror": true,
+      "same_poses": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "operator": true,
+      "mirror": true,
+      "same_poses": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "operator": true,
+      "mirror": true,
+      "same_poses": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "operator": true,
+      "mirror": true,
+      "same_poses": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "operator": true,
+      "mirror": true,
+      "same_poses": true
+    }
+  ],
+  "two_scene_isolation": [
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "selected": 0,
+      "held_channels": 20,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "state/actors/bolt",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "selected": 1,
+      "held_channels": 20,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "controller/hand",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "selected": 0,
+      "held_channels": 20,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "state/actors/bolt",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "selected": 1,
+      "held_channels": 20,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "controller/hand",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "selected": 0,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "selected": 1,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "controller/hand",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "selected": 0,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "selected": 1,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "controller/hand",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "selected": 0,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "object/threaded_nut",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/nut_revolute",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "selected": 1,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "controller/hand",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "object/threaded_nut",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/nut_revolute",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "selected": 0,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "object/threaded_nut",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/nut_revolute",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "selected": 1,
+      "held_channels": 19,
+      "held_changes": [],
+      "selected_changes": [
+        "camera/base_camera/rgb",
+        "camera/task_wrist_camera/rgb",
+        "camera/wrist_camera/rgb",
+        "controller/arm",
+        "controller/hand",
+        "elapsed",
+        "object/bolt",
+        "object/nut",
+        "object/platform",
+        "object/threaded_nut",
+        "state/actors/bolt",
+        "state/actors/invisible_bolt_plate",
+        "state/actors/nut",
+        "state/articulations/nut_revolute",
+        "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+        "state/screwing_task_state"
+      ],
+      "passed": true,
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "native_binding_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693"
+    }
+  ],
+  "action_archive_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+  "action_replay": {
+    "wide": {
+      "sapien": "3.0.3",
+      "torch": "2.12.0.dev20260407+cu128",
+      "native_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "final_success": {
+        "passed": 3,
+        "measured": 3
+      },
+      "stages": [
+        {
+          "stage": "PickBolt",
+          "seed": 14,
+          "point": {
+            "bolt_yaw_deg": 12.293643791214066,
+            "nut_yaw_deg": -2.7060697283284867,
+            "bolt_xy_m": [
+              -0.20503751933574677,
+              -0.19403110444545746
+            ],
+            "nut_xy_m": [
+              -0.085,
+              -0.20720016956329346
+            ]
+          },
+          "initial_success": false,
+          "first_steps": {
+            "success": 133,
+            "bolt_locked": 133
+          },
+          "duration": 133,
+          "final_success": true
+        },
+        {
+          "stage": "SeatNut",
+          "seed": 56,
+          "point": {
+            "donor_index": 97,
+            "axis_xy_m": [
+              -0.1569436937570572,
+              -0.007713356986641884
+            ],
+            "nut_xy_m": [
+              -0.08317919820547104,
+              -0.20717786252498627
+            ]
+          },
+          "initial_success": false,
+          "first_steps": {
+            "nut_released": 1,
+            "bolt_locked": 1,
+            "nut_geometric": 127,
+            "nut_threading_geometric": 127,
+            "success": 129
+          },
+          "duration": 148,
+          "final_success": true,
+          "handoff": {
+            "source": "PickBolt",
+            "target": "SeatNut",
+            "donor_step": 133,
+            "channels_max_abs_error": {
+              "actors/table-workspace": 0.0,
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "representation": "Physical lock, loose or engaged nut, joint and velocities; receiver phase and clock retained.",
+            "poses_xyz_wxyz": {
+              "bolt": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.03999999910593033,
+                0.46651193499565125,
+                0.0,
+                0.0,
+                0.8845149278640747
+              ],
+              "nut": [
+                -0.08509211987257004,
+                -0.20729894936084747,
+                0.008000021800398827,
+                0.9997277855873108,
+                2.96616704531516e-08,
+                3.990948727050636e-08,
+                -0.02333703637123108
+              ],
+              "threaded_nut": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "platform": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "TurnNut",
+          "seed": 5,
+          "point": {
+            "donor_index": 15,
+            "axis_xy_m": [
+              -0.11811770498752594,
+              -0.04438120499253273
+            ]
+          },
+          "initial_success": false,
+          "first_steps": {
+            "success": 161
+          },
+          "duration": 175,
+          "final_success": true,
+          "handoff": {
+            "source": "SeatNut",
+            "target": "TurnNut",
+            "donor_step": 148,
+            "channels_max_abs_error": {
+              "actors/table-workspace": 0.0,
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "representation": "Physical lock, loose or engaged nut, joint and velocities; receiver phase and clock retained.",
+            "poses_xyz_wxyz": {
+              "bolt": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.03999999910593033,
+                0.46651193499565125,
+                0.0,
+                0.0,
+                0.8845149278640747
+              ],
+              "nut": [
+                3.885780586188048e-16,
+                2.7755575615628914e-17,
+                5.0,
+                1.000000238418579,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "threaded_nut": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.06800000369548798,
+                0.9924174547195435,
+                -4.5628294031985206e-08,
+                -8.651205973819742e-08,
+                0.12291301786899567
+              ],
+              "platform": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "rectangular": {
+      "sapien": "3.0.3",
+      "torch": "2.12.0.dev20260407+cu128",
+      "native_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "final_success": {
+        "passed": 3,
+        "measured": 3
+      },
+      "stages": [
+        {
+          "stage": "PickBolt",
+          "seed": 14,
+          "point": {
+            "bolt_yaw_deg": 12.293643791214066,
+            "nut_yaw_deg": -2.7060697283284867,
+            "bolt_xy_m": [
+              -0.20503751933574677,
+              -0.19403110444545746
+            ],
+            "nut_xy_m": [
+              -0.085,
+              -0.20720016956329346
+            ]
+          },
+          "initial_success": false,
+          "first_steps": {
+            "success": 133,
+            "bolt_locked": 133
+          },
+          "duration": 133,
+          "final_success": true
+        },
+        {
+          "stage": "SeatNut",
+          "seed": 56,
+          "point": {
+            "donor_index": 97,
+            "axis_xy_m": [
+              -0.1569436937570572,
+              -0.007713356986641884
+            ],
+            "nut_xy_m": [
+              -0.08317919820547104,
+              -0.20717786252498627
+            ]
+          },
+          "initial_success": false,
+          "first_steps": {
+            "nut_released": 1,
+            "bolt_locked": 1,
+            "nut_geometric": 127,
+            "nut_threading_geometric": 127,
+            "success": 129
+          },
+          "duration": 148,
+          "final_success": true,
+          "handoff": {
+            "source": "PickBolt",
+            "target": "SeatNut",
+            "donor_step": 133,
+            "channels_max_abs_error": {
+              "actors/table-workspace": 0.0,
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "representation": "Physical lock, loose or engaged nut, joint and velocities; receiver phase and clock retained.",
+            "poses_xyz_wxyz": {
+              "bolt": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.03999999910593033,
+                0.46651193499565125,
+                0.0,
+                0.0,
+                0.8845149278640747
+              ],
+              "nut": [
+                -0.08509211987257004,
+                -0.20729894936084747,
+                0.008000021800398827,
+                0.9997277855873108,
+                2.96616704531516e-08,
+                3.990948727050636e-08,
+                -0.02333703637123108
+              ],
+              "threaded_nut": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "platform": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "TurnNut",
+          "seed": 5,
+          "point": {
+            "donor_index": 15,
+            "axis_xy_m": [
+              -0.11811770498752594,
+              -0.04438120499253273
+            ]
+          },
+          "initial_success": false,
+          "first_steps": {
+            "success": 161
+          },
+          "duration": 175,
+          "final_success": true,
+          "handoff": {
+            "source": "SeatNut",
+            "target": "TurnNut",
+            "donor_step": 148,
+            "channels_max_abs_error": {
+              "actors/table-workspace": 0.0,
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "representation": "Physical lock, loose or engaged nut, joint and velocities; receiver phase and clock retained.",
+            "poses_xyz_wxyz": {
+              "bolt": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.03999999910593033,
+                0.46651193499565125,
+                0.0,
+                0.0,
+                0.8845149278640747
+              ],
+              "nut": [
+                3.885780586188048e-16,
+                2.7755575615628914e-17,
+                5.0,
+                1.000000238418579,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "threaded_nut": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.06800000369548798,
+                0.9924174547195435,
+                -4.5628294031985206e-08,
+                -8.651205973819742e-08,
+                0.12291301786899567
+              ],
+              "platform": [
+                -0.1447281390428543,
+                -0.03366240859031677,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "difficult_replays": [
+    {
+      "family": "nut_bolt",
+      "profile": "wide",
+      "case": "recorded-boundary",
+      "trials": 1,
+      "rows": [
+        {
+          "stage": "SeatNut",
+          "env_id": "NutBoltSeatNutWide-Sharpa-v1",
+          "reset": {
+            "profile": "wide",
+            "stage": "SeatNut",
+            "mode": "fixed",
+            "seed": 717,
+            "draw_index": 0,
+            "attempts": 1,
+            "request": {
+              "component": "recorded",
+              "preset": "boundary"
+            },
+            "coordinates": {
+              "component": "recorded",
+              "preset": "boundary"
+            },
+            "bounds_m": {},
+            "layout": {
+              "upright_bolt_xy_m": [
+                -0.13509440422058105,
+                -0.012390566989779472
+              ],
+              "upright_bolt_yaw_deg": 37.01641082690586,
+              "table_nut_xy_m": [
+                0.16093823313713074,
+                -0.4253183603286743
+              ],
+              "free_nut_yaw_deg": -29.99184221643647,
+              "free_nut_handoff": [
+                0.008000013418495655,
+                0.9659443497657776,
+                9.728479000159496e-08,
+                2.547854478507361e-07,
+                -0.2587502598762512,
+                4.558195541903842e-06,
+                2.9592971259262413e-05,
+                7.5734460551757365e-06,
+                0.00040529784746468067,
+                0.00015413039363920689,
+                0.001455925521440804
+              ]
+            },
+            "native_reset_seed": 717,
+            "poses_xyz_wxyz": {
+              "bolt": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.03999999910593033,
+                0.9482781887054443,
+                0.0,
+                0.0,
+                0.3174404799938202
+              ],
+              "nut": [
+                0.16093823313713074,
+                -0.4253183603286743,
+                0.008000013418495655,
+                0.9659443497657776,
+                9.728479000159496e-08,
+                2.547854478507361e-07,
+                -0.2587502598762512
+              ],
+              "threaded_nut": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "platform": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "reset_success": false,
+          "first_step": {
+            "bolt_locked": 1,
+            "nut_released": 1,
+            "nut_geometric": 553,
+            "nut_threading_geometric": 553,
+            "success": 555,
+            "nut_ready": 555,
+            "stage_nut_placed": 555
+          },
+          "duration": 560,
+          "final_success": true
+        }
+      ],
+      "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+      "sapien": "3.0.3",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c"
+    },
+    {
+      "family": "nut_bolt",
+      "profile": "rectangular",
+      "case": "recorded-boundary",
+      "trials": 1,
+      "rows": [
+        {
+          "stage": "SeatNut",
+          "env_id": "NutBoltSeatNutRectangular-Sharpa-v1",
+          "reset": {
+            "profile": "rectangular",
+            "stage": "SeatNut",
+            "mode": "fixed",
+            "seed": 717,
+            "draw_index": 0,
+            "attempts": 1,
+            "request": {
+              "component": "recorded",
+              "preset": "boundary"
+            },
+            "coordinates": {
+              "component": "recorded",
+              "preset": "boundary"
+            },
+            "bounds_m": {},
+            "layout": {
+              "upright_bolt_xy_m": [
+                -0.13509440422058105,
+                -0.012390566989779472
+              ],
+              "upright_bolt_yaw_deg": 37.01641082690586,
+              "table_nut_xy_m": [
+                0.16093823313713074,
+                -0.4253183603286743
+              ],
+              "free_nut_yaw_deg": -29.99184221643647,
+              "free_nut_handoff": [
+                0.008000013418495655,
+                0.9659443497657776,
+                9.728479000159496e-08,
+                2.547854478507361e-07,
+                -0.2587502598762512,
+                4.558195541903842e-06,
+                2.9592971259262413e-05,
+                7.5734460551757365e-06,
+                0.00040529784746468067,
+                0.00015413039363920689,
+                0.001455925521440804
+              ]
+            },
+            "native_reset_seed": 717,
+            "poses_xyz_wxyz": {
+              "bolt": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.03999999910593033,
+                0.9482781887054443,
+                0.0,
+                0.0,
+                0.3174404799938202
+              ],
+              "nut": [
+                0.16093823313713074,
+                -0.4253183603286743,
+                0.008000013418495655,
+                0.9659443497657776,
+                9.728479000159496e-08,
+                2.547854478507361e-07,
+                -0.2587502598762512
+              ],
+              "threaded_nut": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "platform": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "reset_success": false,
+          "first_step": {
+            "bolt_locked": 1,
+            "nut_released": 1,
+            "nut_geometric": 553,
+            "nut_threading_geometric": 553,
+            "success": 555,
+            "nut_ready": 555,
+            "stage_nut_placed": 555
+          },
+          "duration": 560,
+          "final_success": true
+        }
+      ],
+      "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+      "sapien": "3.0.3",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c"
+    }
+  ],
+  "world_coordinate_endpoint_replay": {
+    "before": [
+      {
+        "endpoint": "low",
+        "offset_m": 0.0,
+        "request": {
+          "donor_index": 0,
+          "axis_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ]
+        },
+        "first": {
+          "upright_bolt_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "replay": {
+          "upright_bolt_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "passed": true
+      },
+      {
+        "endpoint": "low",
+        "offset_m": 2.5e-08,
+        "error": "TurnNut env 0, seed 17, draw 0, request {'donor_index': 0, 'axis_xy_m': [-0.171000025, 0.0010000000000000009]}: Bolt head extends outside the receiving disc",
+        "passed": false
+      },
+      {
+        "endpoint": "low",
+        "offset_m": 1e-06,
+        "error": "TurnNut env 0, seed 17, draw 0, request {'donor_index': 0, 'axis_xy_m': [-0.17100100000000001, 0.0010000000000000009]}: axis_xy_m=[-0.17100100000000001, 0.0010000000000000009] outside [[-0.171 -0.054]\n [-0.069  0.056]]",
+        "passed": true
+      },
+      {
+        "endpoint": "high",
+        "offset_m": 0.0,
+        "request": {
+          "donor_index": 0,
+          "axis_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ]
+        },
+        "first": {
+          "upright_bolt_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "replay": {
+          "upright_bolt_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "passed": true
+      },
+      {
+        "endpoint": "high",
+        "offset_m": 2.5e-08,
+        "error": "TurnNut env 0, seed 17, draw 0, request {'donor_index': 0, 'axis_xy_m': [-0.068999975, 0.0010000000000000009]}: Bolt head extends outside the receiving disc",
+        "passed": false
+      },
+      {
+        "endpoint": "high",
+        "offset_m": 1e-06,
+        "error": "TurnNut env 0, seed 17, draw 0, request {'donor_index': 0, 'axis_xy_m': [-0.068999, 0.0010000000000000009]}: axis_xy_m=[-0.068999, 0.0010000000000000009] outside [[-0.171 -0.054]\n [-0.069  0.056]]",
+        "passed": true
+      }
+    ],
+    "final": [
+      {
+        "endpoint": "low",
+        "offset_m": 0.0,
+        "request": {
+          "donor_index": 0,
+          "axis_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ]
+        },
+        "first": {
+          "upright_bolt_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "replay": {
+          "upright_bolt_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "passed": true
+      },
+      {
+        "endpoint": "low",
+        "offset_m": 2.5e-08,
+        "request": {
+          "donor_index": 0,
+          "axis_xy_m": [
+            -0.171000025,
+            0.0010000000000000009
+          ]
+        },
+        "first": {
+          "upright_bolt_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "replay": {
+          "upright_bolt_xy_m": [
+            -0.171,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "passed": true
+      },
+      {
+        "endpoint": "low",
+        "offset_m": 1e-06,
+        "error": "TurnNut env 0, seed 17, draw 0, request {'donor_index': 0, 'axis_xy_m': [-0.17100100000000001, 0.0010000000000000009]}: axis_xy_m=[-0.17100100000000001, 0.0010000000000000009] outside [[-0.171 -0.054]\n [-0.069  0.056]]",
+        "passed": true
+      },
+      {
+        "endpoint": "high",
+        "offset_m": 0.0,
+        "request": {
+          "donor_index": 0,
+          "axis_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ]
+        },
+        "first": {
+          "upright_bolt_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "replay": {
+          "upright_bolt_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "passed": true
+      },
+      {
+        "endpoint": "high",
+        "offset_m": 2.5e-08,
+        "request": {
+          "donor_index": 0,
+          "axis_xy_m": [
+            -0.068999975,
+            0.0010000000000000009
+          ]
+        },
+        "first": {
+          "upright_bolt_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "replay": {
+          "upright_bolt_xy_m": [
+            -0.069,
+            0.0010000000000000009
+          ],
+          "upright_bolt_yaw_deg": 48.27599132691541,
+          "threaded_nut_relative_yaw_deg": -28.344764709472656
+        },
+        "passed": true
+      },
+      {
+        "endpoint": "high",
+        "offset_m": 1e-06,
+        "error": "TurnNut env 0, seed 17, draw 0, request {'donor_index': 0, 'axis_xy_m': [-0.068999, 0.0010000000000000009]}: axis_xy_m=[-0.068999, 0.0010000000000000009] outside [[-0.171 -0.054]\n [-0.069  0.056]]",
+        "passed": true
+      }
+    ]
+  },
+  "historical_regressions": {
+    "independent_recorded_boundary": {
+      "profile": "wide",
+      "stage": "SeatNut",
+      "mode": "fixed",
+      "seed": 717,
+      "draw_index": 0,
+      "attempts": 1,
+      "request": {
+        "component": "recorded",
+        "preset": "boundary"
+      },
+      "coordinates": {
+        "component": "recorded",
+        "preset": "boundary"
+      },
+      "bounds_m": {},
+      "layout": {
+        "upright_bolt_xy_m": [
+          -0.13509440422058105,
+          -0.012390566989779472
+        ],
+        "upright_bolt_yaw_deg": 37.01641082690586,
+        "table_nut_xy_m": [
+          0.16093823313713074,
+          -0.4253183603286743
+        ],
+        "free_nut_yaw_deg": -29.99184221643647,
+        "free_nut_handoff": [
+          0.008000013418495655,
+          0.9659443497657776,
+          9.728479000159496e-08,
+          2.547854478507361e-07,
+          -0.2587502598762512,
+          4.558195541903842e-06,
+          2.9592971259262413e-05,
+          7.5734460551757365e-06,
+          0.00040529784746468067,
+          0.00015413039363920689,
+          0.001455925521440804
+        ]
+      },
+      "native_reset_seed": 717,
+      "poses_xyz_wxyz": {
+        "bolt": [
+          -0.13509440422058105,
+          -0.012390566989779472,
+          0.03999999910593033,
+          0.9482781887054443,
+          0.0,
+          0.0,
+          0.3174404799938202
+        ],
+        "nut": [
+          0.16093823313713074,
+          -0.4253183603286743,
+          0.008000013418495655,
+          0.9659443497657776,
+          9.728479000159496e-08,
+          2.547854478507361e-07,
+          -0.2587502598762512
+        ],
+        "threaded_nut": [
+          0.0,
+          0.0,
+          5.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "platform": [
+          -0.13509440422058105,
+          -0.012390566989779472,
+          0.05700000002980232,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "linux_retargeted_alternative_p161_actions": {
+      "passed": 0,
+      "measured": 8
+    },
+    "p161_feedback_alternatives": {
+      "passed": 0,
+      "measured": 51
+    },
+    "sweep_then_grasp_search": {
+      "passed": 3,
+      "measured": 13
+    },
+    "cold_sweep_then_grasp": {
+      "original": {
+        "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+        "initial_success": false,
+        "steps": 560,
+        "final_success": true,
+        "first_steps": {
+          "bolt_locked": 1,
+          "nut_released": 1,
+          "nut_geometric": 553,
+          "nut_threading_geometric": 553,
+          "success": 555,
+          "nut_ready": 555,
+          "stage_nut_placed": 555
+        },
+        "loose_nut_before_m": [
+          0.16093823313713074,
+          -0.4253183603286743,
+          0.008000013418495655
+        ],
+        "bolt_before_m": [
+          -0.13509440422058105,
+          -0.012390566989779472,
+          0.03999999910593033
+        ],
+        "peak_lift_before_engagement_m": 0.11949795484542847,
+        "closest_axis_before_engagement_m": 0.0005567207117564976,
+        "max_bolt_displacement_m": 0.0
+      },
+      "wide": {
+        "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+        "initial_success": false,
+        "steps": 560,
+        "final_success": true,
+        "first_steps": {
+          "bolt_locked": 1,
+          "nut_released": 1,
+          "nut_geometric": 553,
+          "nut_threading_geometric": 553,
+          "success": 555,
+          "nut_ready": 555,
+          "stage_nut_placed": 555
+        },
+        "loose_nut_before_m": [
+          0.16093823313713074,
+          -0.4253183603286743,
+          0.008000013418495655
+        ],
+        "bolt_before_m": [
+          -0.13509440422058105,
+          -0.012390566989779472,
+          0.03999999910593033
+        ],
+        "peak_lift_before_engagement_m": 0.11949795484542847,
+        "closest_axis_before_engagement_m": 0.0005567207117564976,
+        "max_bolt_displacement_m": 0.0
+      },
+      "rectangular": {
+        "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+        "initial_success": false,
+        "steps": 560,
+        "final_success": true,
+        "first_steps": {
+          "bolt_locked": 1,
+          "nut_released": 1,
+          "nut_geometric": 553,
+          "nut_threading_geometric": 553,
+          "success": 555,
+          "nut_ready": 555,
+          "stage_nut_placed": 555
+        },
+        "loose_nut_before_m": [
+          0.16093823313713074,
+          -0.4253183603286743,
+          0.008000013418495655
+        ],
+        "bolt_before_m": [
+          -0.13509440422058105,
+          -0.012390566989779472,
+          0.03999999910593033
+        ],
+        "peak_lift_before_engagement_m": 0.11949795484542847,
+        "closest_axis_before_engagement_m": 0.0005567207117564976,
+        "max_bolt_displacement_m": 0.0
+      }
+    },
+    "published_original_archive_check": {
+      "base": "3e26ccb9176c6895e78572ca4d9f1ecc10eb358b",
+      "archived_command_path": "experiments/three-family-position-20261203/nut/inward/nut-right-p161/runs/inward-p161-nut-060--30--pairseate24c568e1f622h59b1.0_1.0r1.65-clear148/shared/cpu-717/SeatNut.npz",
+      "archived_command_sha256": "a693a986eaeec3796e2a58e61a7507e20af2eb91b1b0e5dd0ebdc3df0e13e865",
+      "tracked_npz_and_zip_npz_sha256": {
+        "docs/variation/evidence/nut/inward/bolt-bottom-m566/sources/inward-m566-bolt-000-+15-near--original9ec3c788/commands.npz": "606ce7a3f73bc13530ac7e13690755860d93ce98769c914719255b7505dc6254",
+        "docs/variation/evidence/nut/inward/nut-right-p161/sources/inward-p161-nut-060--15-near--faceta740ec058/commands.npz": "39300c7efe255fe7357d5c24378df366536e0566897add0e5b4edb91861d1eef",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!nut/short-repairs/short-axis-004-+30-edgeorderedb635347c6b/commands.npz": "3011de1fa2527e5ae301b8ca8be439e68c5666378435f9d0d6d388a38fc86d32",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/PickBolt-segmentation.npz": "b23988c4a5433237ca6369247afdc904afbe5cabae1b87cb6ceda4e45056626d",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/PickBolt-event-state.npz": "b7718a258dfdd2fce8af879b17b80e1477d170d745472fcd0d10f2244959ba32",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/PickBolt-initial.npz": "c936025f5c03a6b89c68cb00c0262d6d4948dd86eba48b301b9bfa97e9a5bcdb",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/PickBolt.npz": "7a6ea90e0e70e1a54d678ea90ed59a89c9c898f36158c006bba8fb01756304e1",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-event-state.npz": "2843d8c34619ecf4ac00b56207e3de69fc6d0a8150525bed31784ca65fa27756",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-initial.npz": "c378a9d0db96de8e8584588db741f4be6236773d7bc89e8ba9bfcee5f760728e",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-readback.npz": "c378a9d0db96de8e8584588db741f4be6236773d7bc89e8ba9bfcee5f760728e",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-source.npz": "b7718a258dfdd2fce8af879b17b80e1477d170d745472fcd0d10f2244959ba32",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut.npz": "946a40c0fe19f9a41ce642812e5989a1c8121e70aabb8fda5515c0e5db7c19a9",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-event-state.npz": "94081f69fd16ddcb72007ddc27f0cf1dacc5908e6e40632b8c6aacc14656147d",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-initial.npz": "8fc71092b86bad0bb4d5b82fed6562643dc4652e626f9a8fad628c4010060049",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-readback.npz": "8fc71092b86bad0bb4d5b82fed6562643dc4652e626f9a8fad628c4010060049",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-source.npz": "2843d8c34619ecf4ac00b56207e3de69fc6d0a8150525bed31784ca65fa27756",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/replay/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut.npz": "9fe97605796b13b80dc369a90a918719c54f5d146689118127a7fd526f65b225",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/SeatNut-segmentation.npz": "9473942057ba034aa517419eaad9a6f5ce0f97ae6ef8910bf204a95e93b89b6f",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/TurnNut-open-tail-segmentation.npz": "ccf3fb2d6315933f23067c726ddc63a70754aff2db2cd692059ea9fe04960725",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/camera/TurnNut-segmentation.npz": "e2c745e6f90c53545f74abb913f814038f144ddcc974ce79a9218bb85e97e872",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/PickBolt-event-state.npz": "b7718a258dfdd2fce8af879b17b80e1477d170d745472fcd0d10f2244959ba32",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/PickBolt-initial.npz": "c936025f5c03a6b89c68cb00c0262d6d4948dd86eba48b301b9bfa97e9a5bcdb",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/PickBolt.npz": "7a6ea90e0e70e1a54d678ea90ed59a89c9c898f36158c006bba8fb01756304e1",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-event-state.npz": "2843d8c34619ecf4ac00b56207e3de69fc6d0a8150525bed31784ca65fa27756",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-initial.npz": "c378a9d0db96de8e8584588db741f4be6236773d7bc89e8ba9bfcee5f760728e",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-readback.npz": "c378a9d0db96de8e8584588db741f4be6236773d7bc89e8ba9bfcee5f760728e",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut-source.npz": "b7718a258dfdd2fce8af879b17b80e1477d170d745472fcd0d10f2244959ba32",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/SeatNut.npz": "946a40c0fe19f9a41ce642812e5989a1c8121e70aabb8fda5515c0e5db7c19a9",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-event-state.npz": "94081f69fd16ddcb72007ddc27f0cf1dacc5908e6e40632b8c6aacc14656147d",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-initial.npz": "8fc71092b86bad0bb4d5b82fed6562643dc4652e626f9a8fad628c4010060049",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-readback.npz": "8fc71092b86bad0bb4d5b82fed6562643dc4652e626f9a8fad628c4010060049",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut-source.npz": "2843d8c34619ecf4ac00b56207e3de69fc6d0a8150525bed31784ca65fa27756",
+        "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip!review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/TurnNut.npz": "9fe97605796b13b80dc369a90a918719c54f5d146689118127a7fd526f65b225"
+      },
+      "matching_npz": [],
+      "compared": 33,
+      "found": 0,
+      "public_trace_rows": 685,
+      "public_trace_sha256": "71fb1a987e4f9b972d725d6b50918954a1f7e85068b511c9b6ca1d38659e8ec3",
+      "public_trace_first_success": 685
+    },
+    "source_boundary_commands": {
+      "recorded_action_file": "experiments/three-family-position-20261203/nut/inward/nut-right-p161/runs/inward-p161-nut-060--30--pairseate24c568e1f622h59b1.0_1.0r1.65-clear148/shared/cpu-717/SeatNut.npz",
+      "recorded_action_sha256": "a693a986eaeec3796e2a58e61a7507e20af2eb91b1b0e5dd0ebdc3df0e13e865"
+    },
+    "source_platform": "Windows PhysX CPU",
+    "archived_public_success_step": 685
+  },
+  "human_trials": 0
+}
