@@ -1,5 +1,7 @@
 # Office desk position profiles
 
+R2 passed 6/6 native and profile directions with the active keyboard, link, marker, controller callbacks and original pixels. The frozen outer-edge actions completed 4/10 sampled placements. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+
 The laptop, keyboard and mouse are present together. OpenLaptop uses the right hand, TypeKeys uses the left and ClickMouse uses the right. Each stage starts independently with its own native task and device state.
 
 | Device | Rectangular centre domain in world mm | Wide domain |

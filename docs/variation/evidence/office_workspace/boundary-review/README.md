@@ -1,5 +1,11 @@
 # Office Desk · 共桌位置边界
 
+## Wide and rectangular profiles
+
+R2 passed 6/6 native and profile directions with the active keyboard, link, marker, controller callbacks and original pixels. The frozen outer-edge actions completed 4/10 sampled placements. The expanded point ledger records 529 expected acceptances, 7 expected refusals and 0 mismatches in 536 real reset cases. [Current verification](../../../position_profiles/office/verification/README.md) · [Point ledger](../../../position_profiles/office/verification/points.csv) · [Independent XY and yaw figures](../../../position_profiles/office/verification/figures.md) · [Source and evidence index](review-manifest.json)
+
+## Earlier native workspace review
+
 OpenLaptop、TypeKeys、ClickMouse。三设备共桌，分别从三个任务的原生起姿进入正式矩形。
 
 Pair 163134 按原 R2 条件完成 Linux CUDA 工程复跑。三个任务六个 reset 方向中，未选物理状态、控制目标和相机原帧均保持一致。正式审阅待维护者回执。
