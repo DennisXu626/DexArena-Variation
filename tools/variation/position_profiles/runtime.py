@@ -1,0 +1,120 @@
+"""A row-local, replayable source of layouts for normal Gym resets."""
+from copy import deepcopy
+from numbers import Integral
+import secrets
+
+import numpy as np
+
+from .geometry import Draw, UnavailableLayout
+
+
+class PositionProfile:
+    def __init__(self, *args, **kwargs):
+        self.profile_rows = {}
+        if self.overview and (kwargs.get("num_envs", 1) != 1 or kwargs.get("sim_backend", "auto") not in
+                              ("auto", "cpu", "physx_cpu")):
+            raise ValueError("The desktop overview uses one CPU scene")
+        self.profile_records = {}
+        self._profile_streams = {}
+        self._profile_entropy = secrets.randbits(32)
+        super().__init__(*args, position_workspace=self.family_spec.workspace_mode(self.stage), **kwargs)
+
+    def reset(self, seed=None, options=None):
+        options = dict(options or {})
+        requests = options.pop("profile_layout", None)
+        selection = options.get("env_idx")
+        if selection is None:
+            options.pop("env_idx", None)
+            selection = range(self.num_envs)
+        if hasattr(selection, "tolist"):
+            selection = selection.tolist()
+        if not isinstance(selection, (list, tuple, range)):
+            raise ValueError("env_idx must be a sequence of row indices")
+        indices = list(selection)
+        if (not indices or any(isinstance(i, bool) or not isinstance(i, Integral) or
+                               not 0 <= i < self.num_envs for i in indices) or len(set(indices)) != len(indices)):
+            raise ValueError("Invalid profile environment selection")
+        indices.sort()
+        if "env_idx" in options:
+            options["env_idx"] = indices
+        if {"workspace_placement", "position_layout"} & options.keys():
+            raise ValueError("Use profile_layout for a profiled environment")
+        restoring = "reset_to_env_states" in options
+        if restoring and requests is not None:
+            raise ValueError("State restoration cannot also request a profile layout")
+        if restoring:
+            state_option = options["reset_to_env_states"]
+            if not isinstance(state_option, dict) or state_option.get("env_states") is None:
+                raise ValueError("State restoration requires env_states")
+            self.profile_rows = {}
+            result = super().reset(seed=seed, options=options)
+            for i in indices:
+                self.profile_records.pop(i, None)
+            return result
+        if requests is not None and (not isinstance(requests, dict) or set(requests) != {str(i) for i in indices}):
+            raise ValueError("profile_layout needs one string key per selected environment")
+        seeds = None
+        if seed is not None:
+            seeds = np.asarray(seed).reshape(-1).tolist()
+            if len(indices) != self.num_envs or len(seeds) not in (1, self.num_envs) or any(
+                isinstance(s, bool) or not isinstance(s, Integral) or not 0 <= s < 2**32 for s in seeds
+            ):
+                raise ValueError("Reseeding requires a full reset with unsigned 32-bit integer seeds")
+        streams = self._profile_streams.copy()
+        rows, records = {}, {}
+        for i in indices:
+            base, count = streams.get(i, (self._profile_entropy, 0))
+            if seeds is not None:
+                base, count = seeds[0 if len(seeds) == 1 else i], 0
+            rng = np.random.default_rng(np.random.SeedSequence([base, i, count, 0x504F53]))
+            request = {} if requests is None else requests[str(i)]
+            for attempt in range(1, 129):
+                draw = Draw(request, rng)
+                try:
+                    rows[i] = self.family_spec.layout(self.stage, self.profile, draw)
+                    if self.overview and hasattr(self.family_spec, "overview_layout"):
+                        rows[i].update(self.family_spec.overview_layout(self.profile, draw, rows[i]))
+                except UnavailableLayout as exc:
+                    if request or attempt == 128:
+                        raise UnavailableLayout(f"{self.stage} env {i}, seed {base}, draw {count}, "
+                                                f"request {request}: {exc}") from exc
+                    continue
+                draw.finish()
+                break
+            records[i] = dict(profile=self.profile, stage="overview" if self.overview else self.stage,
+                              mode="random" if requests is None else "fixed", seed=int(base), draw_index=int(count),
+                              attempts=attempt, request=deepcopy(request), coordinates=draw.applied,
+                              bounds_m=draw.bounds, layout=deepcopy(rows[i]))
+            streams[i] = (base, count + int(requests is None))
+        native_seed = seed
+        if self.num_envs == 1:
+            record = records[0]
+            if seeds is None:
+                # Native tasks also randomize arm posture and device joints. Give a
+                # later draw a reusable reset seed, including in a fresh process.
+                entropy = [record["seed"], record["draw_index"], 0x41524D]
+                native_seed = int(np.random.SeedSequence(entropy).generate_state(1)[0])
+            else:
+                native_seed = int(seeds[0])
+            record["native_reset_seed"] = native_seed
+        self.profile_rows = rows
+        try:
+            obs, info = super().reset(seed=native_seed, options=options)
+        finally:
+            self.profile_rows = {}
+        for i in indices:
+            records[i]["poses_xyz_wxyz"] = {
+                k: obj.pose.raw_pose[j].detach().cpu().tolist()
+                for k, (obj, j) in self.profile_objects(i).items() if obj is not None
+            }
+        self._profile_streams = streams
+        for i, record in records.items():
+            self._publish_profile_record(i, record, info)
+        self.profile_records.update(records)
+        info["profile_layout"] = {str(i): deepcopy(records[i]) for i in indices}
+        return obs, info
+
+    def transfer_to(self, receiver):
+        """Transfer compatible physical channels from a completed stage into a fresh receiver."""
+        from .handoff import transfer
+        return transfer(self, receiver.unwrapped)

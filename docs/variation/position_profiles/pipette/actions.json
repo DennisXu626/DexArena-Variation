@@ -1,0 +1,241 @@
+{
+  "actions_sha256": "b94f9fb77694a3398eecc82e1bfc26c0e6f8648b414e9715bf78a87294db7643",
+  "cases": {
+    "representative": [
+      {
+        "stage": "AspirateLiquid",
+        "seed": 101,
+        "point": {
+          "stand_yaw_deg": 91.1899899524746,
+          "stand_xy_m": [
+            -0.1623748391866684,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.16177302598953247,
+            -0.018403034657239914
+          ],
+          "rack_xy_m": [
+            -0.17650271952152252,
+            0.25059986114501953
+          ]
+        },
+        "transfer": false,
+        "tape": "AspirateLiquid",
+        "source_before_retargeting": {
+          "file": "source_89c9b7757ba8b16/episode.npz",
+          "sha256": "89c9b7757ba8b16d7a7c4d2ed83536a9da425ebbefb277deb85f5aad4a2a2ba7"
+        },
+        "command_shape": [
+          505,
+          29
+        ],
+        "milestones": [
+          "success",
+          "first_press",
+          "pipette_returned",
+          "tip_in_cup",
+          "tip_in_tube",
+          "second_press"
+        ]
+      },
+      {
+        "stage": "DispenseLiquid",
+        "seed": 42,
+        "point": {
+          "stand_yaw_deg": 91.1899899524746,
+          "stand_xy_m": [
+            -0.1623748391866684,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.16177302598953247,
+            -0.018403034657239914
+          ],
+          "rack_xy_m": [
+            -0.17650271952152252,
+            0.25059986114501953
+          ]
+        },
+        "transfer": true,
+        "tape": "retained-tube-1",
+        "source_before_retargeting": {
+          "file": "source_c34cd95f497a2f3/episode.npz",
+          "sha256": "c34cd95f497a2f3ed41664e7aeda65f70a4903c2626d6631954b78c45b8214c8"
+        },
+        "command_shape": [
+          506,
+          29
+        ],
+        "milestones": [
+          "success",
+          "pipette_returned",
+          "tip_in_cup",
+          "first_press",
+          "tip_in_tube",
+          "second_press"
+        ]
+      }
+    ],
+    "northwest-23-101": [
+      {
+        "stage": "AspirateLiquid",
+        "seed": 23,
+        "point": {
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35000000000000003,
+            0.503
+          ],
+          "stand_yaw_deg": 105
+        },
+        "transfer": false,
+        "tape": "northwest-full-aspirate",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/pipette_workspace/boundary-review/followup/archive-13-0-grip-130-0--55-tip-thumb-integral-return-0.014-prime-24-issued.npz",
+          "sha256": "6c6f0f2b742b6e3361dc76eb864c6154afa37b2143d4e8581c5cd8b33983e52a"
+        },
+        "command_shape": [
+          597,
+          29
+        ],
+        "milestones": [
+          "success",
+          "first_press",
+          "pipette_returned",
+          "tip_in_cup",
+          "tip_in_tube",
+          "second_press"
+        ]
+      },
+      {
+        "stage": "DispenseLiquid",
+        "seed": 101,
+        "point": {
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35000000000000003,
+            0.503
+          ],
+          "stand_yaw_deg": 105
+        },
+        "transfer": true,
+        "tape": "northwest-park-4",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/pipette_workspace/boundary-review/followup/archive-13-0-grip-130-0--55-tip-thumb-integral-return-0.014-prime-24-issued.npz",
+          "sha256": "6c6f0f2b742b6e3361dc76eb864c6154afa37b2143d4e8581c5cd8b33983e52a",
+          "retarget": "Track the actual pipette and centre its axis in the stand on return."
+        },
+        "command_shape": [
+          734,
+          29
+        ],
+        "milestones": [
+          "success",
+          "pipette_returned",
+          "tip_in_cup",
+          "first_press",
+          "tip_in_tube",
+          "second_press"
+        ]
+      }
+    ],
+    "northwest": [
+      {
+        "stage": "AspirateLiquid",
+        "seed": 1917,
+        "point": {
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35000000000000003,
+            0.503
+          ],
+          "stand_yaw_deg": 105
+        },
+        "transfer": false,
+        "tape": "northwest-1917-0-AspirateLiquid",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/pipette_workspace/boundary-review/followup/archive-13-0-grip-130-0--55-tip-thumb-integral-return-0.014-prime-24-issued.npz",
+          "sha256": "6c6f0f2b742b6e3361dc76eb864c6154afa37b2143d4e8581c5cd8b33983e52a",
+          "lead_in_joint_targets": 5,
+          "lead_in_reference_seed": 23,
+          "lead_in_generator_sha256": "1942c8f83a18c1b1602f7f3d3c42010567cc4821959bd2078b437a66b078c4b2"
+        },
+        "command_shape": [
+          602,
+          29
+        ],
+        "milestones": [
+          "success",
+          "tip_in_cup",
+          "first_press",
+          "tip_in_tube",
+          "second_press",
+          "pipette_returned"
+        ]
+      },
+      {
+        "stage": "DispenseLiquid",
+        "seed": 1917,
+        "point": {
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35000000000000003,
+            0.503
+          ],
+          "stand_yaw_deg": 105
+        },
+        "transfer": true,
+        "tape": "northwest-1917-0-DispenseLiquid",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/pipette_workspace/boundary-review/followup/archive-13-0-grip-130-0--55-tip-thumb-integral-return-0.014-prime-24-issued.npz",
+          "sha256": "6c6f0f2b742b6e3361dc76eb864c6154afa37b2143d4e8581c5cd8b33983e52a",
+          "retarget": "Track the actual pipette and centre its axis in the stand on return.",
+          "lead_in_joint_targets": 4,
+          "lead_in_reference_seed": 101,
+          "lead_in_generator_sha256": "1942c8f83a18c1b1602f7f3d3c42010567cc4821959bd2078b437a66b078c4b2"
+        },
+        "command_shape": [
+          738,
+          29
+        ],
+        "milestones": [
+          "success",
+          "tip_in_cup",
+          "first_press",
+          "tip_in_tube",
+          "second_press",
+          "pipette_returned"
+        ]
+      }
+    ]
+  }
+}
