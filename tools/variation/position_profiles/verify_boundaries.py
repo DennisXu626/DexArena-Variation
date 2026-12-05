@@ -215,7 +215,9 @@ def main():
                     if point:
                         kw["options"] = {"profile_layout": {"0": point}}
                     row = dict(uid=uid, stage=stage, profile=mode, env_idx=0, kind=kind, role=role, case=label,
-                               seed=seed, reset=json.dumps(kw), expected_accept=bool(expected))
+                               seed=seed, constructor=json.dumps(KW), reset=json.dumps(kw),
+                               xy_tolerance_m=XY_TOL_M, yaw_tolerance_deg=YAW_TOL_DEG,
+                               expected_accept=bool(expected))
                     try:
                         _, info = env.reset(**kw)
                     except ValueError as exc:
