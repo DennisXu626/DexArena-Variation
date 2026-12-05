@@ -1114,7 +1114,13 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
                     yaw = torch.tensor(layout["free_nut_yaw_deg"])
                 else:
                     yaw.zero_()
-            self._set_nut_pose(xyz, quaternion_about_z(yaw))
+            if layout is not None and "free_nut_handoff" in layout:
+                # SeatNut starts from the measured loose nut left by the preceding task.
+                handoff = torch.as_tensor(layout["free_nut_handoff"], dtype=xyz.dtype, device=xyz.device)
+                xyz[:, 2] = handoff[:, 0]
+                self.nut.set_state(torch.cat((xyz, handoff[:, 1:]), dim=-1))
+            else:
+                self._set_nut_pose(xyz, quaternion_about_z(yaw))
             self._park_threaded_nut(env_idx, b)
 
     def _place_nut_on_platform(self, env_idx: torch.Tensor, b: int, layout=None):

@@ -2,7 +2,7 @@
 
 PickBolt、SeatNut、TurnNut。躺栓、自由螺母及装配轴的位置和接续条件。
 
-60 组保边。真实三段链 142／310／92 步。套母困难点公开起姿短动作未完成，同点螺母完整交接状态可复现第 685 步原生成功。
+SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary 第 685 步完成，另外三个公开起姿分别于 222、160 和 93 步成功。
 
 [打开离线展示](index.html) · [媒体来源与校验](sources.json)
 
@@ -26,6 +26,8 @@ Windows PhysX CPU · seed 717 · 装配轴西北 axis004。依次记录锁栓、
 
 ## 验证与证据
 
+SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary 第 685 步完成，另外三个公开起姿分别于 222、160 和 93 步成功。 [补测与原件](followup/README.md)
+
 [完整逐点票表](boundary-votes.csv) · [原生成功见证](boundary-successes.csv) · [各组票数与门槛](boundary-groups.json)
 
 | 用例与状态 | 实际受测版本和条件 | 判据与实测值 | 原始回执／原帧入口 |
@@ -35,7 +37,7 @@ Windows PhysX CPU · seed 717 · 装配轴西北 axis004。依次记录锁栓、
 | 四个独立起姿动作 | Windows PhysX CPU · seed 717 · 正式 reset 两预设，逐案配对归档动作及同点交接 | 套母 reference 第 222 步成功，boundary 未达；旋母 reference／boundary 第 160／93 步成功。套母 boundary 的真实前驱对照第 685 步完成。 | [原件](receiving-motion/summary.json) |
 | 套母困难点同点补测 | 保持合法初态，对照自然沉降、渐入、退手阶段腕位修正及末尾 40 步保持 | 原轨迹在独立起姿未有效起吊。渐入后可抬升，释放时仍偏离轴心。补测均未触发原生啮合。 | [原件](receiving-motion/correct-release-hold/summary.json) |
 | 接收阶段双向局部 reset | Pair A800 作业 162832，单次 18 分片秒，两个环境 | 两个任务各两个方向、每方向两个预设，未选行状态与 RGB 逐项相同。32 张原帧。 | [原件](review-evidence/nut-receiving-gpu/readback.json) |
-| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | 60 组保边。真实三段链 142／310／92 步。套母困难点公开起姿短动作未完成，同点螺母完整交接状态可复现第 685 步原生成功。 | [原件](final-review/README.md) |
+| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary 第 685 步完成，另外三个公开起姿分别于 222、160 和 93 步成功。 | [原件](final-review/README.md) |
 
 ## 人工复核与复现
 

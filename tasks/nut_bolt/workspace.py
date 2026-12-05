@@ -12,6 +12,8 @@ import numpy as np
 
 from .position_layout import FIELDS
 
+FREE_NUT_HANDOFF = "free_nut_handoff"
+
 
 @lru_cache(maxsize=1)
 def _catalog():
@@ -71,8 +73,9 @@ class NutWorkspace:
                 return deepcopy(layouts[self.shared_layouts["presets"][request]])
             if isinstance(request, Mapping):
                 for row in layouts:
-                    if set(row) == set(request) and all(
-                        self._same_coordinate(request[name], value) for name, value in row.items()
+                    legacy_keys = row.keys() - {FREE_NUT_HANDOFF}
+                    if (set(request) == row.keys() or set(request) == legacy_keys) and all(
+                        self._same_coordinate(value, row[name]) for name, value in request.items()
                     ):
                         return deepcopy(row)
             raise ValueError(f"shared-table {self.task} requires a recorded layout or preset")
