@@ -1,5 +1,7 @@
 # Pipette transfer position profiles
 
+Northwest seed 1917 completed both stages with 602/602 and 738/738 guided frames. A measured out-of-guide frame now gives CLI exit 1 while retaining the true native aspiration result. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+
 Both hands see five physical objects. The right hand takes the pipette from the stand, aspirates at the sample cup and returns it. The left hand then takes the parked pipette, dispenses into the racked tube and returns it. The tube inherits the rack offset. Liquid transfer is represented by the native plunger and six evaluator channels.
 
 | Station | Rectangular centre domain in world mm | Orientation |

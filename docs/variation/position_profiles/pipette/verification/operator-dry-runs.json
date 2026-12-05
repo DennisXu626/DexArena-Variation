@@ -1,0 +1,1159 @@
+{
+  "sha": "8219e9611f1540a21242e0fb52c172ef169ae515",
+  "teleop_source": "SoftHandGrasping_variation",
+  "teleop_checkout": "de6581d4850f219d2704a8310e3c4952035a3fec",
+  "source_hashes": {
+    "data_gen/teleop/manus_teleop.py": "f999d00a10c6ec4310e36ecff6240ed1dd3b2081b3d613ca3dac3a0f0927094c",
+    "data_gen/teleop/vr_native/mirror.py": "288db5d36010a1e485e1c0b2789bc8de1d9ae88ccb8eb3b5d6ad0921490bc99f"
+  },
+  "rows": [
+    {
+      "stage": "AspirateLiquid",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-AspirateLiquid-operator",
+        "command": "python -m tools.variation.position_profiles.operator pipette wide AspirateLiquid --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.819,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "AspirateLiquid"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-AspirateLiquid-mirror",
+        "command": "python -m tools.variation.position_profiles.operator pipette wide AspirateLiquid --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 2.819,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "AspirateLiquid"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "AspirateLiquid",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-AspirateLiquid-operator",
+        "command": "python -m tools.variation.position_profiles.operator pipette rectangular AspirateLiquid --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.869,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "AspirateLiquid"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-AspirateLiquid-mirror",
+        "command": "python -m tools.variation.position_profiles.operator pipette rectangular AspirateLiquid --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 2.819,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "AspirateLiquid"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "DispenseLiquid",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-DispenseLiquid-operator",
+        "command": "python -m tools.variation.position_profiles.operator pipette wide DispenseLiquid --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.818,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "DispenseLiquid"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-DispenseLiquid-mirror",
+        "command": "python -m tools.variation.position_profiles.operator pipette wide DispenseLiquid --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 2.919,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "DispenseLiquid"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "DispenseLiquid",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-DispenseLiquid-operator",
+        "command": "python -m tools.variation.position_profiles.operator pipette rectangular DispenseLiquid --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 5.724,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "DispenseLiquid"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-DispenseLiquid-mirror",
+        "command": "python -m tools.variation.position_profiles.operator pipette rectangular DispenseLiquid --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 2.969,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "cup": [
+              [
+                -0.361,
+                -0.031
+              ],
+              [
+                -0.067,
+                0.05
+              ]
+            ],
+            "rack": [
+              [
+                -0.35,
+                0.189
+              ],
+              [
+                -0.029,
+                0.503
+              ]
+            ],
+            "stand": [
+              [
+                -0.341,
+                -0.313
+              ],
+              [
+                -0.149,
+                -0.189
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "cup_xy_m": [
+              -0.214,
+              0.009500000000000001
+            ],
+            "rack_xy_m": [
+              -0.1895,
+              0.346
+            ],
+            "stand_xy_m": [
+              -0.245,
+              -0.251
+            ],
+            "stand_yaw_deg": 90.0
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "pipette": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette_stand": [
+              -0.24500000476837158,
+              -0.25099998712539673,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.21400000154972076,
+              0.009499999694526196,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "test_tube": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.18950000405311584,
+              0.34599998593330383,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "cup_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "stand_yaw_deg": 90
+          },
+          "seed": 17,
+          "stage": "DispenseLiquid"
+        }
+      },
+      "passed": true
+    }
+  ]
+}
