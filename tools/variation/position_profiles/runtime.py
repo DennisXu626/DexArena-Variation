@@ -16,6 +16,7 @@ class PositionProfile:
             raise ValueError("The desktop overview uses one CPU scene")
         self.profile_records = {}
         self._profile_streams = {}
+        self._successful_step = None
         self._profile_entropy = secrets.randbits(32)
         super().__init__(*args, position_workspace=self.family_spec.workspace_mode(self.stage), **kwargs)
 
@@ -48,6 +49,7 @@ class PositionProfile:
                 raise ValueError("State restoration requires env_states")
             self.profile_rows = {}
             result = super().reset(seed=seed, options=options)
+            self._successful_step = None
             for i in indices:
                 self.profile_records.pop(i, None)
             return result
@@ -75,17 +77,18 @@ class PositionProfile:
                     if self.overview and hasattr(self.family_spec, "overview_layout"):
                         rows[i].update(self.family_spec.overview_layout(self.profile, draw, rows[i]))
                 except UnavailableLayout as exc:
-                    if request or attempt == 128:
+                    if (request and not draw.sampled) or attempt == 128:
                         raise UnavailableLayout(f"{self.stage} env {i}, seed {base}, draw {count}, "
                                                 f"request {request}: {exc}") from exc
                     continue
                 draw.finish()
                 break
+            mode = "random" if not request else ("partial" if draw.sampled else "fixed")
             records[i] = dict(profile=self.profile, stage="overview" if self.overview else self.stage,
-                              mode="random" if requests is None else "fixed", seed=int(base), draw_index=int(count),
+                              mode=mode, seed=int(base), draw_index=int(count),
                               attempts=attempt, request=deepcopy(request), coordinates=draw.applied,
                               bounds_m=draw.bounds, layout=deepcopy(rows[i]))
-            streams[i] = (base, count + int(requests is None))
+            streams[i] = (base, count + int(mode != "fixed"))
         native_seed = seed
         if self.num_envs == 1:
             record = records[0]
@@ -107,12 +110,24 @@ class PositionProfile:
                 k: obj.pose.raw_pose[j].detach().cpu().tolist()
                 for k, (obj, j) in self.profile_objects(i).items() if obj is not None
             }
+        self._successful_step = None
         self._profile_streams = streams
         for i, record in records.items():
             self._publish_profile_record(i, record, info)
         self.profile_records.update(records)
         info["profile_layout"] = {str(i): deepcopy(records[i]) for i in indices}
         return obs, info
+
+    def step(self, action):
+        result = super().step(action)
+        if self.num_envs == 1 and not self.gpu_sim_enabled:
+            self._successful_step = int(self.elapsed_steps.item()) if result[4]["success"].item() else None
+        return result
+
+    def set_state_dict(self, state, env_idx=None):
+        result = super().set_state_dict(state, env_idx=env_idx)
+        self._successful_step = None
+        return result
 
     def transfer_to(self, receiver):
         """Transfer compatible physical channels from a completed stage into a fresh receiver."""

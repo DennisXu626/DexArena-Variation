@@ -50,6 +50,7 @@ def layout(stage, profile, draw):
     if component == "native_cell" and profile == "wide":
         catalog = cells(stage)
         index = draw.request.get("cell")
+        draw.sampled |= index is None
         index = int(draw.rng.integers(len(catalog))) if index is None else index
         if isinstance(index, bool) or not isinstance(index, Integral) or not 0 <= index < len(catalog):
             raise UnavailableLayout("Unknown furniture cell")
@@ -183,28 +184,6 @@ class ApplyLayout:
             pos = values.clone()
             pos[:,2] = 0
             self.profile_rack.set_pose(Pose.create_from_pq(p=pos, q=lay.yaw_to_quat_wxyz(torch.deg2rad(values[:,2]))))
-
-    def _task_quantities(self):
-        q = super()._task_quantities()
-        if self.stage == "LayFlatPanel":
-            rot = self.panel.pose.to_transformation_matrix()
-            yaw = torch.rad2deg(torch.atan2(rot[:,1,0], rot[:,0,0]))
-            limit = RECTANGLE_ANGLE if self.profile == "rectangular" else math.degrees(lay.PANEL_YAW_TOL)
-            inside = yaw.abs() <= limit + .00001
-            delta = (self.panel.pose.p[:,:2] - self.place_center[:,:2]).abs()
-            if self.profile == "rectangular":
-                half = delta.new_tensor(panel_half("rectangular", 0))
-            else:
-                # The receiver starts flat. A tilted donor must still fit after flattening.
-                rad = torch.deg2rad(yaw)
-                c, s = rad.cos().abs(), rad.sin().abs()
-                half = delta.new_tensor(ZONE) - torch.stack(
-                    (c * PANEL[0] + s * PANEL[1], s * PANEL[0] + c * PANEL[1]), dim=1
-                )
-            inside &= (delta <= half + 2e-7).all(-1)
-            q["in_place_region"] = q["in_place_region"] & inside
-            q["placed_now"] = q["placed_now"] & inside
-        return q
 
     def _publish_profile_record(self, i, record, info):
         native = {key: record[key] for key in ("profile","seed","draw_index","mode")}

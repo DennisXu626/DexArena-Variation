@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 
 import gymnasium as gym
+import numpy as np
+from scipy.spatial.transform import Rotation
 import torch
 
 from . import PROFILES, families, register
@@ -48,30 +50,117 @@ def snapshot(base, observation, index):
     return values
 
 
+def actor_pose(base, row, name):
+    actor, index = base.profile_objects(row)[name]
+    return actor.pose.raw_pose[index].detach().cpu().double().numpy()
+
+
+# The active task frame may be attached to a fixture rather than a free actor.
+TARGETS = {
+    "LayFlatPanel": ("rack", "rack"), "InsertRail": ("rail", "rail"),
+    "FastenScrew": ("panel", "panel"), "OpenLaptop": ("laptop", "laptop"),
+    "TypeKeys": ("keyboard", "keyboard"), "ClickMouse": ("mouse", "mouse"),
+    "AspirateLiquid": ("cup", "sample_cup"), "DispenseLiquid": ("rack", "tube_rack"),
+    "PickBolt": ("bolt", "bolt"), "SeatNut": ("nut", "nut"), "TurnNut": ("axis", "bolt"),
+}
+
+
+def pose_errors(pose, xy, reference, stage, yaw):
+    quaternion = pose[3:]
+    reference_q = reference[3:]
+    # q and -q describe the same physical rotation.
+    orientation = float(min(np.linalg.norm(quaternion - reference_q), np.linalg.norm(quaternion + reference_q)))
+    xy_error = float(np.linalg.norm(pose[:2] - xy))
+    yaw_error = None
+    if yaw is not None:
+        matrix = Rotation.from_quat(quaternion[[1, 2, 3, 0]]).as_matrix()
+        axis = matrix[:, 2 if stage == "PickBolt" else 0]
+        actual_deg = np.degrees(np.arctan2(axis[1], axis[0]))
+        expected = yaw + (180 if stage == "ClickMouse" else 0)
+        yaw_error = float(abs((actual_deg - expected + 180) % 360 - 180))
+    reference_xyz = float(np.linalg.norm(pose[:3] - reference[:3]))
+    return dict(xy_m=xy_error, full_reset_xyz_m=reference_xyz, full_reset_quaternion_l2=orientation,
+                yaw_deg=yaw_error, passed=xy_error < 3e-5 and reference_xyz < 3e-5 and
+                orientation < 2e-5 and (yaw_error is None or yaw_error < .002))
+
+
 def check_pairs(env, point):
     base = env.unwrapped
-    obs, info = env.reset(seed=17, options={"profile_layout": {"0": point, "1": point}})
     if not base.gpu_sim_enabled:
         raise RuntimeError("Two-scene verification needs PhysX CUDA")
+    initial = {"0": point, "1": point}
+    _, info = env.reset(seed=17, options={"profile_layout": initial})
+    role, actor = TARGETS[base.stage]
+    lo, hi = np.asarray(info["profile_layout"]["0"]["bounds_m"][role])
     results = []
     for selected in (0, 1):
+        held = 1 - selected
+        move = deepcopy(point)
+        move.pop(role + "_uv")
+        xy = lo + (hi - lo) * np.array([.7 if selected else .3, .55])
+        move[role + "_xy_m"] = xy.tolist()
+        angle = role + "_yaw_deg"
+        yaw = None
+        if angle in move:
+            yaw = move[angle] = 3. if selected else -3.
+        full = {**initial, str(selected): move}
+        env.reset(seed=17, options={"profile_layout": full})
+        reference = actor_pose(base, selected, actor).copy()
+
+        env.reset(seed=17, options={"profile_layout": initial})
         group = base.agent.controller
         action = group.from_action_dict({k: base.agent.robot.qpos[:, c.active_joint_indices].clone()
                                          for k, c in group.controllers.items()})
         action[:, group.action_mapping["arm"][0]] += action.new_tensor([.055, -.055])
-        obs, _, _, _, info = env.step(action)
+        obs, _, _, _, _ = env.step(action)
         before = [snapshot(base, obs, i) for i in (0, 1)]
-        move = deepcopy(point)
-        role = next(k for k in move if k.endswith("_uv"))
-        move[role] = [.7 if selected else .3, .55]
+        before_pose = actor_pose(base, selected, actor).copy()
+        held_record = deepcopy(base.profile_records[held])
+        streams = dict(base._profile_streams)
         obs, info = env.reset(options={"env_idx": [selected], "profile_layout": {str(selected): move}})
         after = [snapshot(base, obs, i) for i in (0, 1)]
-        changed = [{k for k in (a.keys() | b.keys()) if a.get(k) != b.get(k)} for a, b in zip(before, after)]
-        result = {"selected": selected, "held_channels": len(before[1-selected]),
-                  "held_changes": sorted(changed[1-selected]), "selected_changes": sorted(changed[selected])}
-        result["passed"] = (not result["held_changes"] and any(k.startswith("object/") for k in changed[selected])
-                            and any(k.startswith("camera/") and k.endswith("/rgb") for k in changed[selected]))
-        results.append(result)
+        changed = [sorted(k for k in (a.keys() | b.keys()) if a.get(k) != b.get(k)) for a, b in zip(before, after)]
+        actual = actor_pose(base, selected, actor)
+        errors = pose_errors(actual, xy, reference, base.stage, yaw)
+        perturbed = actual.copy()
+        perturbed[0] += .010
+        wrong_pose = pose_errors(perturbed, xy, reference, base.stage, yaw)
+        marker = []
+        if base.stage == "TypeKeys":
+            from tasks.office_desk.office_desk_type_keys import _key_target_marker_pose
+            for i, links in enumerate(base._target_links):
+                slot = int(base.sequence_index[i])
+                key = links[slot]
+                target = _key_target_marker_pose(key, pose=key.pose.sp).p
+                measured = base.key_target_marker.pose.p[i].tolist()
+                marker.append(dict(key=key.name, slot=slot, expected_xyz_m=target.tolist(),
+                                   measured_xyz_m=measured, error_m=float(np.linalg.norm(target - measured))))
+        row = dict(selected=selected, held=held, request=move, active_actor=actor, before=before_pose.tolist(),
+                   full_reset_reference=reference.tolist(), actual=actual.tolist(), pose_errors=errors,
+                   displaced_by_10mm=wrong_pose, selected_changes=changed[selected], held_changes=changed[held],
+                   held_channels=len(before[held]), held_hashes_before=before[held], held_hashes_after=after[held],
+                   held_record_preserved=held_record == base.profile_records[held],
+                   streams_preserved=streams == base._profile_streams, key_markers=marker)
+        row["passed"] = (errors["passed"] and not wrong_pose["passed"] and not changed[held] and
+                         np.linalg.norm(actual[:2] - before_pose[:2]) > .001 and
+                         any(k.startswith("camera/") and k.endswith("/rgb") for k in changed[selected]) and
+                         all(m and m["error_m"] < 2e-6 for m in marker) and
+                         row["held_record_preserved"] and row["streams_preserved"])
+        row["passed"] = bool(row["passed"])
+        # Interleave a partially fixed draw on the selected row and retain the other stream.
+        partial = deepcopy(point)
+        partial.pop(role + "_uv")
+        initial_streams = dict(base._profile_streams)
+        partial_draws = []
+        for _ in range(3):
+            _, info = env.reset(options={"env_idx": [selected], "profile_layout": {str(selected): partial}})
+            partial_draws.append(info["profile_layout"][str(selected)]["draw_index"])
+        start = initial_streams[selected][1]
+        held_stream = base._profile_streams[held] == initial_streams[held]
+        row.update(partial_request=partial, partial_draws=partial_draws, held_stream_preserved=held_stream)
+        row["passed"] &= (partial_draws == list(range(start, start + 3)) and held_stream and
+                          base._profile_streams[selected][1] == start + 3)
+        results.append(row)
     return results
 
 

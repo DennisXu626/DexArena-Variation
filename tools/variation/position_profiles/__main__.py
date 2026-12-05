@@ -28,9 +28,13 @@ def main():
     with closing(gym.make(uid, sim_backend="physx_cpu", reconfiguration_freq=0,
                           render_backend="none" if args.headless else "sapien_cuda",
                           render_mode="human" if not args.headless else "rgb_array")) as env:
+        fixed = False
         def reset(seed=None):
-            _, info = env.reset(seed=args.seed if args.point is not None else seed, options=options)
-            print(json.dumps(info["profile_layout"]["0"], sort_keys=True), flush=True)
+            nonlocal fixed
+            _, info = env.reset(seed=args.seed if fixed else seed, options=options)
+            record = info["profile_layout"]["0"]
+            fixed = record["mode"] == "fixed"
+            print(json.dumps(record, sort_keys=True), flush=True)
         reset(args.seed)
         if args.headless:
             for _ in range((args.count or 1) - 1):
