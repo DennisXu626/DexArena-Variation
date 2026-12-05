@@ -2,7 +2,7 @@
 
 LayFlatPanel、InsertRail、FastenScrew。板架、板件及散轨的阶段条件与共桌范围。
 
-282 组保边。铺板第 323 步。十字槽在测得初态第 537 步成功，翼钉从独立 reference 第 194 步成功。两个公开插轨预设均完成真实初态和隔离验证，动作复演在抓持环节受阻。
+公开 reference 和 far 的十字槽插轨冷启动分别在第 484 和 511 步成功。通过正常 reset 初始化，随后仅回放冻结机器人动作。
 
 [打开离线展示](index.html) · [媒体来源与校验](sources.json)
 
@@ -25,6 +25,8 @@ Windows PhysX CPU · seed 717 · l24-30 冻结布局同步录像。插轨与紧�
 
 ## 验证与证据
 
+公开 reference 和 far 的十字槽插轨冷启动分别在第 484 和 511 步成功。通过正常 reset 初始化，随后仅回放冻结机器人动作。 [补测与原件](followup/README.md)
+
 [完整逐点票表](boundary-votes.csv) · [原生成功见证](boundary-successes.csv) · [各组票数与门槛](boundary-groups.json)
 
 | 用例与状态 | 实际受测版本和条件 | 判据与实测值 | 原始回执／原帧入口 |
@@ -35,7 +37,7 @@ Windows PhysX CPU · seed 717 · l24-30 冻结布局同步录像。插轨与紧�
 | 沿槽路点加横滚反馈 | 同起姿及路点，实际横滚误差做限幅反馈 | 第 532 步上向余弦从 0.476 增至 0.775，止挡误差为 122.22 mm，未入槽。 | [原件](native-insert-roll-feedback.json) |
 | 十字槽抬高进给对照 | Windows PhysX CPU · seed 717 · 注册任务按归档初态复跑。推进段路点单调整高度 +5 mm。 | 低位路点失败。抬高后第 533 步入槽并释放，第 537 步原生成功，552 步末态静稳且距挡 0.657 mm。带板架与冻结动作重播得到同一逐步数据。 | [原件](native-insert-raised-feed-replay.json) |
 | 原生翼钉独立紧钉 | Windows PhysX CPU · 正常注册 reset reference · 按板根变换重定向归档动作 | 第 194 步原生成功，实际最大角 89.05°。归档翼钉夹具对照在第 190 步成功。已测十字槽的板轨末态不直接作为翼钉关节状态。 | [原件](fasten-native-stage-v2.json) |
-| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | 282 组保边。铺板第 323 步。十字槽在测得初态第 537 步成功，翼钉从独立 reference 第 194 步成功。两个公开插轨预设均完成真实初态和隔离验证，动作复演在抓持环节受阻。 | [原件](final-review/README.md) |
+| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | 公开 reference 和 far 的十字槽插轨冷启动分别在第 484 和 511 步成功。通过正常 reset 初始化，随后仅回放冻结机器人动作。 | [原件](final-review/README.md) |
 
 ## 人工复核与复现
 
