@@ -19,7 +19,7 @@ def transfer(source, target):
         raise ValueError("Physical transfer supports single-scene CPU tasks")
     if int(target.elapsed_steps.item()) != 0 or 0 not in target.profile_records:
         raise ValueError("Reset the receiver before transferring a scene")
-    if 0 not in source.profile_records or int(source.elapsed_steps.item()) == 0 or not bool(source.evaluate()["success"].item()):
+    if 0 not in source.profile_records or source._successful_step != int(source.elapsed_steps.item()):
         raise UnavailableLayout("The donor must reach native success through its task entry point")
     before = deepcopy(target.get_state_dict())
     candidate = deepcopy(before)

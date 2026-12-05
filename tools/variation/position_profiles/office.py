@@ -45,6 +45,7 @@ def layout(stage, profile, draw):
                 rect[0, 0], rect[1, 0] = .145, .180
             angle = name + "_yaw_deg"
             if branch == "outer" and angle not in draw.request:
+                draw.sampled = True
                 heading = float(draw.rng.choice([-30, 30]))
                 yaw = draw.parameter(angle, heading, heading)
             else:
@@ -75,8 +76,20 @@ class ApplyLayout:
     def _reset_workspace_neighbours(self, env_idx, options):
         if not self.profile_rows:
             return super()._reset_workspace_neighbours(env_idx, options)
-        # Initialize passive joints, drive targets and the lid at the regular angle.
-        super()._reset_workspace_neighbours(env_idx, {**options, "position_layout": {}})
+        # The original near-neighbour witnesses include a specific passive lid opening.
+        active = ACTIVE[self.stage]
+        spec = DEVICES[active]
+        near = {}
+        for i in env_idx.tolist():
+            row = self.profile_rows[i]
+            x, y, yaw = row[active]
+            if yaw not in (-15., 15.):
+                continue
+            at_witness = np.isclose(spec["near_xy_m"], [x,y], atol=3e-8, rtol=0).all(axis=1).any()
+            if at_witness and all(np.allclose(row[k], pose, atol=3e-8, rtol=0)
+                                  for k, pose in spec["neighbours_m_deg"]["near"].items()):
+                near[str(i)] = ([x,y], math.radians(yaw))
+        super()._reset_workspace_neighbours(env_idx, {**options, "position_layout": near})
         for i in env_idx.tolist():
             for name, actors in self._workspace_neighbours.devices.items():
                 x, y, deg = self.profile_rows[i][name]
@@ -87,6 +100,11 @@ class ApplyLayout:
     def _publish_profile_record(self, i, record, info):
         name = ACTIVE[self.stage]
         x, y, yaw = record["layout"][name]
+        if name != "laptop":
+            neighbours = self._workspace_neighbours
+            hinge = neighbours.laptop_cfg["hinge_joint_index"]
+            angle = neighbours.devices["laptop"][i].qpos[0, hinge].item()
+            record["passive_lid_deg"] = math.degrees(angle - neighbours.laptop_cfg["qpos_closed"])
         self.position_workspace.episodes[i] = dict(version="position-profile-1", profile=self.profile,
             seed=record["seed"], draw_index=record["draw_index"], mode=record["mode"], xy_m=[x,y], yaw_offset_deg=yaw)
 
