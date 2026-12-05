@@ -1,5 +1,11 @@
 # Nut & Bolt · 共桌位置边界
 
+## Wide and rectangular profiles
+
+A bolt at (−55, 0) mm locks on step 3 and correctly misses the rectangular receiver. Nine restores match physical state. Strict full-state equality is 0/9 with fresh-episode evaluation clocks. The expanded point ledger records 272 expected acceptances, 22 expected refusals and 0 mismatches in 294 real reset cases. [Current verification](../../../position_profiles/nut_bolt/verification/README.md) · [Point ledger](../../../position_profiles/nut_bolt/verification/points.csv) · [Independent XY and yaw figures](../../../position_profiles/nut_bolt/verification/figures.md) · [Source and evidence index](review-manifest.json)
+
+## Earlier native workspace review
+
 PickBolt、SeatNut、TurnNut。躺栓、自由螺母及装配轴的位置和接续条件。
 
 SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary 第 685 步完成，另外三个公开起姿分别于 222、160 和 93 步成功。

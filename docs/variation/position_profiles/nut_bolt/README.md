@@ -1,5 +1,7 @@
 # Nut and bolt position profiles
 
+A bolt at (−55, 0) mm locks on step 3 and correctly misses the rectangular receiver. Nine restores match physical state. Strict full-state equality is 0/9 with fresh-episode evaluation clocks. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+
 The left hand picks up and releases the bolt upright. The right hand seats the loose nut on the locked axis and then turns the engaged nut. The overview shows a loose bolt, a loose nut and a separate upright assembly at the receiving position.
 
 | Object or frame | Rectangular centre domain in world mm | Wide domain |
@@ -8,7 +10,7 @@ The left hand picks up and releases the bolt upright. The right hand seats the l
 | Free nut | X −85 to 161, Y −425 to −119, initial pick yaw −30 to 30 degrees | Same loose-nut rectangle. SeatNut obtains the recorded nut orientation and velocities from its donor. |
 | Locked bolt and assembly axis | X −171 to −69, Y −54 to 56 | Centre (−120, 0), radius 76 after subtracting the hex head's support radius. An out-of-disc corner of the bounding box is rejected. |
 
-The target marking, PickBolt placement check and SeatNut and TurnNut samplers share the receiving domain. `donor_index` fixes the receiving-state template. The actual seated root yaw, free nut height, quaternion and velocities or threaded joint angle are recorded. `component=recorded` and `preset=boundary` restore a published independent short-task preset, including the sub-millimetre displacement of a settled free nut from its spawn rectangle.
+PickBolt uses its native painted placement region and native lock predicate. SeatNut and TurnNut sample the receiving axis in the profile domain. The live handoff checks the measured lock against that domain. `donor_index` fixes the receiving-state template. The actual seated root yaw, free nut height, quaternion and velocities or threaded joint angle are recorded. `component=recorded` and `preset=boundary` restore a published independent short-task preset, including the sub-millimetre displacement of a settled free nut from its spawn rectangle.
 
 `pick.unwrapped.transfer_to(seat)` and `seat.unwrapped.transfer_to(turn)` carry the measured lock, object poses and velocities, and the engaged joint into the native receiving arm's start. Stage-local phase and success clocks start in the receiver. For a GPU pair, use the Nut-specific SAPIEN build with indexed writeback, lock synchronization and batched visibility.
 

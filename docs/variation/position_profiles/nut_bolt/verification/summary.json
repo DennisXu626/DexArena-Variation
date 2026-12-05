@@ -1,0 +1,105 @@
+{
+  "family": "nut_bolt",
+  "base_main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "previous_profile_head": "ac291d27dca7677d79eea73af37920722178272e",
+  "runtime_sha": "8eaba3e580def147d870f6771a9343b157a70465",
+  "runtime_tree": "210b664f19ec70f13b75e4871b1b80f5a47a901b",
+  "figures_sha": "a32ef5b90dbed754020fe1819f5cd391e6ac688e",
+  "figures_tree": "79ce83e63562db2a520076d64007f3b0874912ed",
+  "point_ledger_sha": "7fd03c39f70997bca33794e1d554a187fc85b3e5",
+  "point_ledger_tree": "41e2eccb9b1c7f12573d25db3580c40b3366d073",
+  "point_counts": {
+    "seed_replay": {
+      "expected_acceptance": 18,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "boundary": {
+      "expected_acceptance": 82,
+      "expected_rejection": 8,
+      "mismatch": 0
+    },
+    "interpolation": {
+      "expected_acceptance": 30,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "extrapolation": {
+      "expected_acceptance": 28,
+      "expected_rejection": 2,
+      "mismatch": 0
+    },
+    "xy_only": {
+      "expected_acceptance": 82,
+      "expected_rejection": 8,
+      "mismatch": 0
+    },
+    "yaw_only": {
+      "expected_acceptance": 12,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "operator": {
+      "expected_acceptance": 12,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "joint": {
+      "expected_acceptance": 8,
+      "expected_rejection": 4,
+      "mismatch": 0
+    }
+  },
+  "original_grid": {
+    "accepted": 158,
+    "expected_rejections": 10,
+    "mismatches": 0,
+    "total": 168
+  },
+  "expanded_reset_grid": {
+    "accepted": 272,
+    "expected_rejections": 22,
+    "mismatches": 0,
+    "total": 294
+  },
+  "paired": {
+    "passed": 12,
+    "measured": 12,
+    "largest_requested_xy_error_m": 1.0318174363213718e-07,
+    "held_channel_changes": 0,
+    "displaced_pose_rejected": 12
+  },
+  "sampling": {
+    "passed": 10,
+    "fixed_reset_controls": 30
+  },
+  "native_actions": {
+    "stages": 6,
+    "met": 6,
+    "handoffs": 4
+  },
+  "additional_actions": {
+    "stages": 2,
+    "met": 2,
+    "handoffs": 0
+  },
+  "software_operator_mirror_pairs": 6,
+  "human": {
+    "completed": 0,
+    "named_rows": 7,
+    "applicable_profile_cases": 12
+  },
+  "unit_regressions": [
+    {
+      "command": "python -m unittest discover -s tests -p test_nut_bolt_appearance.py",
+      "tests": 28,
+      "passed": true
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_nut_bolt_gpu_hold.py",
+      "tests": 7,
+      "passed": true
+    }
+  ],
+  "asset_command": "PYTHONPATH=. python docs/variation/position_profiles/nut_bolt/verification/reproduce/runtime_assets.py nut_bolt docs/variation/position_profiles/nut_bolt/verification/assets.json"
+}
