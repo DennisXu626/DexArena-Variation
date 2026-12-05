@@ -1,6 +1,7 @@
 """Nut & Bolt joint placement domains compiled from the native Sharpa scene."""
 
 from collections.abc import Mapping
+from copy import deepcopy
 from functools import lru_cache
 import json
 from math import isfinite, radians
@@ -17,10 +18,24 @@ def _catalog():
     return json.loads(Path(__file__).with_name("workspace_cells.json").read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def shared_pick_catalog():
+    return json.loads(Path(__file__).with_name("shared_pick_layouts.json").read_bytes())
+
+
+@lru_cache(maxsize=1)
+def _shared_receiving_catalog():
+    return json.loads(Path(__file__).with_name("shared_receiving_layouts.json").read_bytes())
+
+
 class NutWorkspace:
-    def __init__(self, task, num_envs):
+    def __init__(self, task, num_envs, *, shared_table=False):
         catalog = _catalog()
-        self.version = catalog["version"]
+        self.shared_layouts = None
+        if shared_table:
+            self.shared_layouts = (shared_pick_catalog() if task == "PickBolt"
+                                   else _shared_receiving_catalog()[task])
+        self.version = self.shared_layouts["version"] if shared_table else catalog["version"]
         self.task = task
         spec = catalog["tasks"][task]
         self.size = np.array(spec["cell_size_mm"])
@@ -39,6 +54,9 @@ class NutWorkspace:
         return {"upright_bolt_xy_m": xy[:2].tolist(), "table_nut_xy_m": (xy[:2] + xy[2:]).tolist()}
 
     def sample(self, rng):
+        if self.shared_layouts is not None:
+            rows = self.shared_layouts["layouts"]
+            return deepcopy(rows[int(rng.integers(len(rows)))])
         # Compile-time cells have equal volume within a task. Each cell
         # appears once, even when several grasp routes passed.
         yaw = int(rng.choice(list(self.cells)))
@@ -47,6 +65,17 @@ class NutWorkspace:
         return self.row(yaw, point)
 
     def resolve(self, request):
+        if self.shared_layouts is not None:
+            layouts = self.shared_layouts["layouts"]
+            if isinstance(request, str) and request in self.shared_layouts["presets"]:
+                return deepcopy(layouts[self.shared_layouts["presets"][request]])
+            if isinstance(request, Mapping):
+                for row in layouts:
+                    if set(row) == set(request) and all(
+                        self._same_coordinate(request[name], value) for name, value in row.items()
+                    ):
+                        return deepcopy(row)
+            raise ValueError(f"shared-table {self.task} requires a recorded layout or preset")
         if isinstance(request, str) and request in self.presets:
             yaw, *point = self.presets[request]
             return self.row(yaw, point)
@@ -83,6 +112,14 @@ class NutWorkspace:
             raise ValueError(f"outside {self.task} workspace")
         return row
 
+    @staticmethod
+    def _same_coordinate(value, reference):
+        values = value if isinstance(reference, list) else [value]
+        expected = reference if isinstance(reference, list) else [reference]
+        return (isinstance(values, (tuple, list)) and len(values) == len(expected)
+                and all(not isinstance(x, bool) and isinstance(x, Real) and y - 1e-9 <= x <= y + 1e-9
+                        for x, y in zip(values, expected)))
+
     def prepare(self, options, selected, seed):
         """Validate the whole batch, then stage copies for commit after reset."""
         raw = options.get("workspace_placement")
@@ -109,7 +146,10 @@ class NutWorkspace:
             if "reset_to_env_states" in options
             else "explicit" if "position_layout" in options else "fixed" if fixed is not None else "sample"
         )
-        columns = {key: [] for key in FIELDS[self.task]} if mode in ("fixed", "sample") else None
+        fields = FIELDS[self.task]
+        if self.shared_layouts is not None:
+            fields = self.shared_layouts["layouts"][0].keys()
+        columns = {key: [] for key in fields} if mode in ("fixed", "sample") else None
         for i in selected:
             record = {
                 "version": self.version,

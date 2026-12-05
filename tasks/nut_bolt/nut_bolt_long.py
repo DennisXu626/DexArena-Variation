@@ -310,8 +310,9 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
                     'Screwing freezes the Plant configuration; only positive integer '
                     'GPU memory capacities may be overridden'
                 )
-        if not isinstance(position_workspace, bool):
-            raise ValueError("position_workspace must be a boolean")
+        self._shared_table_workspace = isinstance(position_workspace, str) and position_workspace == "shared_table"
+        if not isinstance(position_workspace, bool) and not self._shared_table_workspace:
+            raise ValueError("position_workspace must be a boolean or 'shared_table'")
         self._nut_workspace = None
         if position_workspace:
             from tasks.nut_bolt.workspace import NutWorkspace
@@ -320,7 +321,9 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
             required = SCREWING_DEFAULT_ROBOT_UID_LEFT if stage == "PickBolt" else SCREWING_DEFAULT_ROBOT_UID_RIGHT
             if stage not in ("PickBolt", "SeatNut", "TurnNut") or robot_uids != required:
                 raise ValueError("position_workspace requires the registered Nut & Bolt short-task Sharpa")
-            self._nut_workspace = NutWorkspace(stage, num_envs)
+            if self._shared_table_workspace:
+                self.has_nut = self.has_platform = True
+            self._nut_workspace = NutWorkspace(stage, num_envs, shared_table=self._shared_table_workspace)
         if nut_bolt_appearance is not None:
             validate_per_env(nut_bolt_appearance, num_envs)
         self.show_guidance_markers = pop_guidance_marker_flag(kwargs)
@@ -1020,7 +1023,10 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
                     xyz[:, :2] = torch.tensor(layout["upright_bolt_xy_m"])
                     # Explicit handoffs use the native snapped, supported lock pose.
                     xyz[:, 2] = self.bolt_height / 2
-                    yaw.zero_()
+                    if "upright_bolt_yaw_deg" in layout:
+                        yaw = torch.tensor(layout["upright_bolt_yaw_deg"])
+                    else:
+                        yaw.zero_()
                 quat = quaternion_about_z(yaw)
             else:
                 # Sample the bolt in a disc and lay it down at a large random
@@ -1104,7 +1110,10 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
             yaw = self._reset_random((b,)) * 2 * np.pi - np.pi
             if layout is not None:
                 xyz[:, :2] = torch.tensor(layout["table_nut_xy_m"])
-                yaw.zero_()
+                if "free_nut_yaw_deg" in layout:
+                    yaw = torch.tensor(layout["free_nut_yaw_deg"])
+                else:
+                    yaw.zero_()
             self._set_nut_pose(xyz, quaternion_about_z(yaw))
             self._park_threaded_nut(env_idx, b)
 

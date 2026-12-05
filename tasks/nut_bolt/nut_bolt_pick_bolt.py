@@ -50,6 +50,10 @@ class NutBoltPickBoltEnv(NutBoltLongEnv):
             self._reset_episode_buffers(env_idx, "bolt_pick_place")
             self._initialize_workspace(env_idx)
             self._place_bolt(env_idx, b, already_placed=False, layout=layout)
+            if getattr(self, "_shared_table_workspace", False):
+                passive = layout if layout is not None and "table_nut_xy_m" in layout else None
+                self._place_nut_on_table(env_idx, b, layout=passive)
+                self._update_platform_pose(env_idx)
             # Reconcile the kinematic hold with the lock masks this reset just
             # set (see NutBoltLongEnv._refresh_hold_state).
             self._refresh_hold_state()
