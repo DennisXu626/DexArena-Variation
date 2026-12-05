@@ -1,4 +1,4 @@
-"""Render one reproducible boundary sheet per stage, profile and independently moved group."""
+"""Draw a separate XY or yaw boundary sheet for each controllable stage frame."""
 import argparse
 import csv
 import json
@@ -8,84 +8,124 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.patches import Polygon, Rectangle
+from matplotlib.patches import Circle, Polygon, Rectangle
 import numpy as np
 
 from .geometry import rotation
 
+BLUE, RED, GREY = "#206797", "#a33236", "#88919a"
 
-def draw(out, rows, geo, uid, role):
-    controls = [r for r in rows if r["uid"] == uid and r["role"] == role]
-    xy = [r for r in controls if r["kind"] == "xy_only"]
-    angles = [r for r in controls if r["kind"] == "yaw_only"]
-    nominal = next(r for r in xy if r["case"] == "X9")
-    positions = json.loads(nominal["actual_xy_m_yaw_deg"])
-    low, high = np.array(geo["nominal"]["bounds_m"][role]) * 1000
-    table_low, table_high = np.array(geo["table"]) * 1000
-    outlines = {}
-    for k, (x, y, heading) in positions.items():
-        outlines[k] = (np.asarray(geo["shapes"][k]) @ rotation(heading).T + [x, y]) * 1000
-    fig = plt.figure(figsize=(11.7, 8.3), layout="constrained")
-    grid = fig.add_gridspec(2, 2, width_ratios=[1, 1.25], height_ratios=[3, 1])
-    full, zoom, yaw_ax = fig.add_subplot(grid[:, 0]), fig.add_subplot(grid[0, 1]), fig.add_subplot(grid[1, 1])
-    tone = "#066a70"
-    fig.suptitle(f'{geo["stage"]}   /   {geo["profile"]}   /   {role}', fontsize=18)
+
+def sheet(directory, pdf, geo, prior, role, visible, positions, yaw_only):
+    stage, mode = geo["stage"], geo["profile"]
+    xy0 = np.asarray(positions[role][:2]) * 1000
+    q0 = positions[role][2]
+    low, high = np.asarray(geo["nominal"]["bounds_m"][role]) * 1000
+    lo, hi = np.asarray(geo["table"]) * 1000
+    shapes = {k: np.asarray(vertices) * 1000 for k, vertices in geo["shapes"].items()}
+    reference = prior["reference"].get(role)
+    historical = [s["poses"][role] for s in prior["samples"] if role in s["poses"]]
+    fig, (full, zoom) = plt.subplots(1, 2, figsize=(11.6, 7), gridspec_kw={"width_ratios": [1, 1.35]})
+    fig.subplots_adjust(top=.865, bottom=.20, left=.08, right=.98, wspace=.32)
+    variable = "Yaw" if yaw_only else "XY"
+    fig.suptitle(f"{stage}  /  {mode}  /  {role} {variable}", y=.975, fontsize=16)
+    fig.text(.5, .927, "Nominal table layout and world-frame measurements after Gym reset", ha="center", fontsize=10)
+    local = []
     for ax in (full, zoom):
-        ax.add_patch(Rectangle(table_low, *(table_high-table_low), fc="#f4f4ed", ec="#aaa99b"))
-        for k, vertices in outlines.items():
-            ax.add_patch(Polygon(vertices, closed=True, fc=tone if k == role else "#82939d", alpha=.35))
-        if geo["stage"] == "LayFlatPanel":
-            ax.add_patch(Rectangle((-355, -195), 450, 270, fc="none", ec="#8b5d35", ls=":"))
-        ax.add_patch(Rectangle(low, *(high-low), fill=False, ec=tone, ls="--", lw=1))
-        for row in xy:
+        ax.add_patch(Rectangle(lo, *(hi-lo), facecolor="#f6f4ea", edgecolor="#454741", lw=1.2))
+        for k, (x, y, angle) in positions.items():
+            shape = shapes[k] @ rotation(angle).T + 1000*np.array([x, y])
+            ax.add_patch(Polygon(shape, closed=True, facecolor=BLUE if k == role else GREY, alpha=.20, edgecolor="#354753"))
+            if k == role:
+                local.extend(shape)
+            if ax is full:
+                ax.annotate(k, (x*1000, y*1000), xytext=(5, 2), textcoords="offset points", fontsize=8)
+        if stage == "LayFlatPanel":
+            ax.add_patch(Rectangle((-355, -195), 450, 270, fill=False, ec="#8b5d35", ls=":"))
+        if not yaw_only:
+            ax.add_patch(Rectangle(low, *(high-low), fill=False, edgecolor=BLUE, ls="--", lw=1.1))
+            if role == "axis" and mode == "wide":
+                ax.add_patch(Circle((low+high)/2, (high[0]-low[0])/2, fill=False, ec=BLUE, lw=1.2))
+            if historical:
+                previous = np.asarray(historical)[:, :2]*1000
+                ax.scatter(previous[:, 0], previous[:, 1], s=9, color=GREY, alpha=.75)
+        for idx, row in enumerate(visible):
             accepted = row["accepted"] == "True"
-            uv = json.loads(row["reset"])["options"]["profile_layout"]["0"][role + "_uv"]
-            pt = (np.array(json.loads(row["actual_xy_m_yaw_deg"])[role][:2])*1000 if accepted else
-                  low + np.array(uv) * (high - low))
-            ax.scatter(*pt, s=23, marker="o" if accepted else "x", color=tone if accepted else "#ab493a", zorder=5)
+            request = json.loads(row["reset"])["options"]["profile_layout"]["0"]
+            if yaw_only:
+                angle = request[role + "_yaw_deg"] + (180 if role == "mouse" else 0)
+                shape = shapes[role] @ rotation(angle).T + xy0
+                local.extend(shape)
+                ax.add_patch(Polygon(shape, closed=True, fill=False, ec=BLUE if accepted else RED,
+                                     ls=("-", ":", "--")[idx % 3], lw=1.1))
+                vertex = np.argmax(shapes[role][:, 0] + .12*shapes[role][:, 1])
+                pt = shape[vertex]
+                label = f'{row["case"]} {request[role + "_yaw_deg"]:g}°'
+            else:
+                uv = request[role + "_uv"]
+                pt = (np.asarray(json.loads(row["actual_xy_m_yaw_deg"])[role][:2]) * 1000 if accepted
+                      else low + np.asarray(uv)*(high-low))
+                local.append(pt)
+                label = row["case"]
+            if accepted:
+                ax.scatter(*pt, s=24, facecolor="white", edgecolor=BLUE, zorder=5)
+            else:
+                ax.scatter(*pt, s=25, marker="x", color=RED, zorder=5)
             if ax is zoom:
-                ax.annotate(row["case"], pt, xytext=(4, 4), textcoords="offset points", fontsize=8)
+                ax.annotate(label, pt, xytext=(3, 4 if idx != 1 or not yaw_only else -12),
+                            textcoords="offset points", fontsize=8, zorder=7)
+        if reference is not None:
+            ref = 1000*np.asarray(reference[:2])
+            ax.scatter(*ref, s=32, marker="o", color=RED, zorder=6)
+        ax.scatter(*xy0, s=22, marker="+", color=BLUE, zorder=7)
         ax.set_aspect("equal", adjustable="box")
         ax.set_xlabel("World X (mm)")
         ax.set_ylabel("World Y (mm)")
-        ax.grid(ls=":", alpha=.25)
-    for k, (x, y, _) in positions.items():
-        full.annotate(k, (1000*x, 1000*y), xytext=(5, 4), textcoords="offset points", fontsize=9)
-    margin = np.maximum((high-low)*.19, 12)
-    zoom.set(xlim=(low[0]-margin[0], high[0]+margin[0]), ylim=(low[1]-margin[1], high[1]+margin[1]),
-             title="XY at the nominal heading")
-    full.set(xlim=(table_low[0]-65, table_high[0]+65), ylim=(table_low[1]-65, table_high[1]+65),
-             title="Table and nominal collision projections")
-    if angles:
-        for j, row in enumerate(angles):
-            value = json.loads(row["reset"])["options"]["profile_layout"]["0"][role + "_yaw_deg"]
-            accepted = row["accepted"] == "True"
-            yaw_ax.scatter(value, 0, marker="o" if accepted else "x", color=tone if accepted else "#ab493a", s=40)
-            yaw_ax.annotate(f'{row["case"]} ({value:g}°)', (value, 0), xytext=(0, 8), ha="center",
-                            textcoords="offset points", fontsize=8)
-        yaw_ax.margins(x=.24)
-        yaw_ax.set(ylim=(-.6, .6), yticks=[], xlabel="Requested heading (degrees), centre fixed")
-        yaw_ax.grid(axis="x", alpha=.25)
-    else:
-        yaw_ax.axis("off")
-        yaw_ax.text(.5, .5, "Heading follows the fixture or receiving state.", transform=yaw_ax.transAxes, ha="center")
-    gaps = [float(r["projected_gap_m"])*1000 for r in xy if r["projected_gap_m"]]
-    yaw_ax.set_title(f"Smallest projected clearance on accepted XY samples: {min(gaps):.2f} mm", fontsize=10)
-    fig.text(.025, .013, "Dots: accepted    Crosses: expected refusals    Dashed box: requested centre envelope    X9: nominal centre",
-             fontsize=8)
-    out.savefig(fig)
+        ax.grid(ls=":", alpha=.23)
+    full.set(xlim=(lo[0]-60, hi[0]+60), ylim=(lo[1]-60, hi[1]+60), title="Whole table")
+    extent = np.asarray(local)
+    mn, mx = extent.min(0), extent.max(0)
+    pad = np.maximum((mx-mn)*.15, 15)
+    zoom.set(xlim=(mn[0]-pad[0], mx[0]+pad[0]), ylim=(mn[1]-pad[1], mx[1]+pad[1]), title="Equal-scale detail")
+    tight = min((r for r in visible if r["projected_gap_m"]), key=lambda r: float(r["projected_gap_m"]))
+    fixed = "   ".join(f"{k} ({p[0]*1000:.1f}, {p[1]*1000:.1f}, {p[2]:.1f}°)" for k, p in positions.items())
+    fig.text(.06, .127, "Scene centres (mm) and world headings at X9:   " + fixed, fontsize=9)
+    fig.text(.06, .091, f'Tightest accepted projected gap: {float(tight["projected_gap_m"])*1000:.2f} mm at {tight["case"]}'
+             f' ({tight["nearest_pair"]}).  CSV IDs share this stage, profile and role.', fontsize=9)
+    fig.text(.06, .051, "Grey dots: prior workspace draws    Red: prior reference when present    Blue +: profile centre    "
+             "White: accepted    Red ×: refused", fontsize=8.5)
+    if yaw_only:
+        fig.text(.06, .022, "Outlines rotate one collision envelope at fixed XY. Labels follow the same hull vertex.", fontsize=8.5)
+    filename = f"{stage}-{mode}-{role}-{variable.lower()}.png"
+    fig.savefig(directory / filename, dpi=108)
+    pdf.savefig(fig)
     plt.close(fig)
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    args = parser.parse_args()
-    with (args.directory / "points.csv").open() as f:
+    directory = parser.parse_args().directory
+    with (directory / "points.csv").open() as f:
         rows = list(csv.DictReader(f))
-    geometry = json.loads((args.directory / "geometry.json").read_text())
-    with PdfPages(args.directory / "boundaries.pdf") as out:
+    geometry = json.loads((directory / "geometry.json").read_text())
+    native = json.loads((directory / "native-reference.json").read_text())
+    figures = directory / "figures"
+    figures.mkdir(exist_ok=True)
+    count = 0
+    with PdfPages(directory / "boundaries.pdf") as out:
         for uid, geo in geometry.items():
             for role in geo["groups"]:
-                draw(out, rows, geo, uid, role)
-    print("Boundary sheets", sum(len(g["groups"]) for g in geometry.values()))
+                controls = [r for r in rows if r["uid"] == uid and r["role"] == role]
+                nominal = next(r for r in controls if r["case"] == "X9")
+                positions = json.loads(nominal["actual_xy_m_yaw_deg"])
+                for kind in ("xy_only", "yaw_only"):
+                    visible = [r for r in controls if r["kind"] == kind]
+                    if visible:
+                        sheet(figures, out, geo, native[geo["stage"]], role, visible, positions, kind == "yaw_only")
+                        count += 1
+    print("Boundary sheets", count)
+
+
+if __name__ == "__main__":
+    main()
