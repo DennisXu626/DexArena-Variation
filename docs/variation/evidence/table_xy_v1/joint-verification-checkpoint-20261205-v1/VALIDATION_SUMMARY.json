@@ -1,0 +1,44 @@
+{
+  "status": "needs_repair",
+  "plan_sha256": "2ba45853c9c31455d90804def6634c27d4dc05d3b47e3221ec88cc2e981debbf",
+  "scope": "finite planned Short points and explicitly selected continuous Long points, not a continuum proof",
+  "stages": {
+    "pick": {
+      "expected": 23,
+      "passed": 22,
+      "report_sha256": "4a0cf4da483dd4fae993fd79b3c48dd747282482658a5db98cbbee9fee64bd22"
+    },
+    "dump": {
+      "expected": 23,
+      "passed": 23,
+      "report_sha256": "87793c96c6d88456a88de7f05fd35fad96d159f55180e308f399af249d48d7b9"
+    },
+    "long": {
+      "expected": 23,
+      "passed": 22,
+      "report_sha256": "41f25f9472e4fd2a6af76e70ee9c06ad11d33c6589ee820f6f6fcca57b98e955"
+    }
+  },
+  "failures": [
+    {
+      "stage": "pick",
+      "id": "joint_polygon_018",
+      "issues": [
+        "native task and physical final predicates did not pass"
+      ]
+    },
+    {
+      "stage": "long",
+      "id": "joint_polygon_018",
+      "issues": [
+        "native task and physical final predicates did not pass",
+        "pan actual initialization differs from request",
+        "bin actual initialization differs from request",
+        "loose debris initial XY mismatch",
+        "loose debris initial XY mismatch",
+        "loose debris initial XY mismatch",
+        "native robot initial state differs"
+      ]
+    }
+  ]
+}
