@@ -2,7 +2,7 @@
 
 AspirateLiquid、DispenseLiquid。五物三站，保留 20 mm 净距和真实交接。
 
-168 组保边。已验证 SDK 的 Linux CPU 西北角链在 415／573／1253 步复现。Windows 在同点的冻结吸液动作未完成。171 个历史排液原生正例中 139 个满足额外物理条件。
+Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原 Linux 全链 415／573／1253 步已复验。78 份历史 Windows 回执缺逐案 SDK 版本。 Windows 吸液使用默认关节噪声，排液使用默认设置。第 597 步交接，排液累计第 1324 步。
 
 [打开离线展示](index.html) · [媒体来源与校验](sources.json)
 
@@ -26,6 +26,8 @@ Windows PhysX CPU · seed 717 · 历史代表布局同步补录。两段在第 3
 
 ## 验证与证据
 
+Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原 Linux 全链 415／573／1253 步已复验。78 份历史 Windows 回执缺逐案 SDK 版本。 Windows 吸液使用默认关节噪声，排液使用默认设置。第 597 步交接，排液累计第 1324 步。 [补测与原件](followup/README.md)
+
 [完整逐点票表](boundary-votes.csv) · [原生成功见证](boundary-successes.csv) · [各组票数与门槛](boundary-groups.json)
 
 | 用例与状态 | 实际受测版本和条件 | 判据与实测值 | 原始回执／原帧入口 |
@@ -35,7 +37,7 @@ Windows PhysX CPU · seed 717 · 历史代表布局同步补录。两段在第 3
 | 闭合阶段接触窗口与动作对照 | 原冻结动作、Windows PhysX CPU。保留第 48–85 步关节命令、驱动目标、速度、接触和压头。 | 第 64 步无名指根关节误差 0.467 mrad。放缓第 62–68 步手指命令后 Windows 仍无吸液成功。Linux 归档可对照枪架接触合量，逐指接触因果待确认。 | [原件](contact-window.json) |
 | 历史 Windows SDK 追溯 | 逐一打开 78 份原回执、证据包及现存的两个工作日志 | 78 份源回执与封存副本逐字节一致。所查原件均缺可绑定到该案的 SDK 版本信息。 | [原件](windows-sdk-provenance.json) |
 | 双向局部 reset | Pair 162724／162738 同卡双环境 | 两个任务的四个方向通过，未选行状态及主相机 RGB 差为 0。 | [原件](review-evidence/pair-162738/runtime.json) |
-| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | 168 组保边。已验证 SDK 的 Linux CPU 西北角链在 415／573／1253 步复现。Windows 在同点的冻结吸液动作未完成。171 个历史排液原生正例中 139 个满足额外物理条件。 | [原件](final-review/README.md) |
+| 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原 Linux 全链 415／573／1253 步已复验。78 份历史 Windows 回执缺逐案 SDK 版本。 Windows 吸液使用默认关节噪声，排液使用默认设置。第 597 步交接，排液累计第 1324 步。 | [原件](final-review/README.md) |
 
 ## 人工复核与复现
 
