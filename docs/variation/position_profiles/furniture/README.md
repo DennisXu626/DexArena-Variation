@@ -1,5 +1,7 @@
 # Furniture assembly position profiles
 
+A flat centred panel at 10° reaches native success at step 5 and correctly misses the rectangular receiver. In the robot action native success occurs at 138 and rectangular transfer at 219. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+
 The left hand takes the panel from the rack and lays it flat. The right hand inserts the loose cross-slot rail, then turns the wing screw in the fastening stage. The overview places the rack and upright panel, a loose wing rail, a separate cross-slot rail and a seated panel with its wing rail on one table. The additional parts in the overview illustrate different stages.
 
 | Object or frame | Rectangular centre domain in world mm | Wide addition or condition |
@@ -9,7 +11,7 @@ The left hand takes the panel from the rack and lays it flat. The right hand ins
 | Flat receiving panel | Centre (−130, −60), half extents (24.84, 17.55), yaw −7 to 7 degrees | At zero yaw the half extents are (35, 40). At other headings subtract the rotated 380 × 190 mm panel footprint from the 450 × 270 mm painted zone. Empty intersections reject. |
 | Fastener | Inherits the rail frame | The insert model carries a cross-slot head. The fastening model carries a wing head with its native joint and resistance. |
 
-`component=table` selects the shared table boxes. `wide` can also draw `component=native_cell` with a stage-specific `cell` index. The receiving check requires both the native flat, released, static panel and its admissible signed heading and centre. Use `assembly_uv`, `assembly_yaw_deg`, `insert_rail_uv` and `insert_rail_yaw_deg` to fix the additional overview roles. Overlapping display rails are rejected.
+`component=table` selects the shared table boxes. `wide` can also draw `component=native_cell` with a stage-specific `cell` index. The laying task uses the native flat, released and static panel result. Physical handoff checks the signed heading and centre against the receiver separately. Use `assembly_uv`, `assembly_yaw_deg`, `insert_rail_uv` and `insert_rail_yaw_deg` to fix the additional overview roles. Overlapping display rails are rejected.
 
 The original wide cell catalogues contain 261 rack, 5,459 insert and 79 fasten cells. Their candidate projections in mm span X [−200, −56], Y [178, 274] for the rack and X [−84, 84], Y [−297, −129] for the loose rail in the panel frame. Each insert cell couples its rail to a specific panel position and heading. Check the resolved cell bounds and the resulting world poses in the reset receipt.
 

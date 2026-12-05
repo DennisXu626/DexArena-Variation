@@ -1,5 +1,11 @@
 # Furniture Assembly · 共桌位置边界
 
+## Wide and rectangular profiles
+
+A flat centred panel at 10° reaches native success at step 5 and correctly misses the rectangular receiver. In the robot action native success occurs at 138 and rectangular transfer at 219. The expanded point ledger records 406 expected acceptances, 8 expected refusals and 0 mismatches in 414 real reset cases. [Current verification](../../../position_profiles/furniture/verification/README.md) · [Point ledger](../../../position_profiles/furniture/verification/points.csv) · [Independent XY and yaw figures](../../../position_profiles/furniture/verification/figures.md) · [Source and evidence index](review-manifest.json)
+
+## Earlier native workspace review
+
 LayFlatPanel、InsertRail、FastenScrew。板架、板件及散轨的阶段条件与共桌范围。
 
 公开 reference 和 far 的十字槽插轨冷启动分别在第 484 和 511 步成功。通过正常 reset 初始化，随后仅回放冻结机器人动作。

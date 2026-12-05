@@ -1,0 +1,17 @@
+{
+  "sha": "6c8c6803f4dbc1fc18a499b60ffd3f991c98e27d",
+  "runs": [
+    {
+      "tag": "native-reference",
+      "command": "python -m tools.variation.position_profiles.measure_reference furniture docs/variation/position_profiles/furniture/verification/native-reference.json",
+      "exit_code": 0,
+      "elapsed_s": 11.732
+    },
+    {
+      "tag": "final-figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/furniture/verification",
+      "exit_code": 0,
+      "elapsed_s": 4.02
+    }
+  ]
+}
