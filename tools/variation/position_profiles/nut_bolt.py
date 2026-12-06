@@ -180,6 +180,9 @@ class ApplyLayout:
         rows = [self.profile_rows[i] for i in indices]
         return {k: [math.radians(r[k]) if k.endswith("_deg") else r[k] for r in rows] for k in rows[0]}
 
+    def _forget_native_profile_record(self, i):
+        self._nut_workspace.records[i] = None
+
     def _publish_profile_record(self, i, record, info):
         self._nut_workspace.records[i] = {k: record[k] for k in ("profile","seed","draw_index","mode","layout")}
         self._nut_workspace.records[i].update(version="position-profile-1", env_idx=i)

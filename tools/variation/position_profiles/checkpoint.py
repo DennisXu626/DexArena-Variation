@@ -8,6 +8,17 @@ import numpy as np
 import torch
 
 
+def portable_request(value):
+    """Store the accepted NumPy and sequence input forms as plain replay data."""
+    if isinstance(value, dict):
+        return {key: portable_request(child) for key, child in value.items()}
+    if isinstance(value, (np.ndarray, np.generic)):
+        return value.tolist()
+    if isinstance(value, (tuple, list)):
+        return [portable_request(child) for child in value]
+    return value
+
+
 def selected_rows(selection, count):
     if selection is None:
         return list(range(count))

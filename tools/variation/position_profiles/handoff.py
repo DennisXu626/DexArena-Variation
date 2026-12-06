@@ -45,14 +45,14 @@ def transfer(source, target):
             raise ValueError("Transfer moved the receiver's native robot start")
     except Exception:
         target.set_state_dict(before)
-        target.profile_records[0] = record
+        target._restore_profile_record(0, record, {})
         raise
     result = dict(source=source.stage, target=target.stage, donor_step=int(source.elapsed_steps.item()),
                   channels_max_abs_error=errors, representation=notes,
                   poses_xyz_wxyz={k:a.pose.raw_pose[i].detach().cpu().tolist()
                                   for k,(a,i) in target.profile_objects(0).items() if a is not None})
     record["handoff"] = deepcopy(result)
-    target.profile_records[0] = record
+    target._restore_profile_record(0, record, {})
     return result
 
 

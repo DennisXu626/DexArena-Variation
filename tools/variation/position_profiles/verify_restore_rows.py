@@ -89,8 +89,7 @@ def run(family, mode, stage, center, observation_mode, baseline):
                                      for k in ("actors", "articulations"))
                 after = snapshot(base, obs, 1)
                 held_changes = [k for k in held if held[k] != after[k]]
-                expected_obs = saved_obs if cached else base.get_obs(info)
-                obs_error = distance(gather(obs, order), gather(expected_obs, order))
+                obs_error = distance(gather(obs, order), gather(saved_obs, order))
                 held_obs_error = distance(gather(obs, [1]), previous_obs)
                 distinguish = float(abs(targets[0][:2] - targets[2][:2]).max())
                 preserved = held_record == base.profile_records[1] and all(streams[i] == base._profile_streams[i]

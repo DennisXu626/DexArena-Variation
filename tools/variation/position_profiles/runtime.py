@@ -61,7 +61,8 @@ class PositionProfile:
             self.profile_rows = {}
             obs, info = super().reset(seed=seed, options={**options, "reset_to_env_states": payload})
             self._successful_step = None
-            self.profile_records.update(records)
+            for i, record in records.items():
+                self._restore_profile_record(i, record, info)
             self._profile_streams.update(streams)
             if records:
                 info["profile_layout"] = {str(i): deepcopy(records[i]) for i in indices}
@@ -103,7 +104,7 @@ class PositionProfile:
             mode = "random" if not request else ("partial" if draw.sampled else "fixed")
             records[i] = dict(profile=self.profile, stage="overview" if self.overview else self.stage,
                               mode=mode, seed=int(base), draw_index=int(count),
-                              attempts=attempt, request=deepcopy(request), coordinates=draw.applied,
+                              attempts=attempt, request=checkpoint.portable_request(request), coordinates=draw.applied,
                               bounds_m=draw.bounds, layout=deepcopy(rows[i]))
             streams[i] = (base, count + int(mode != "fixed"))
         native_seed = seed
@@ -141,6 +142,12 @@ class PositionProfile:
             self._successful_step = int(self.elapsed_steps.item()) if result[4]["success"].item() else None
         return result
 
+    def _restore_profile_record(self, i, record, info):
+        # Some native publishers inspect the current physical pose. Preserve the
+        # original reset receipt separately from that native compatibility view.
+        self._publish_profile_record(i, deepcopy(record), info)
+        self.profile_records[i] = record
+
     def get_profile_checkpoint(self, env_idx=None):
         """Capture native state, initial position records and draw streams in the requested order."""
         return checkpoint.capture(self, env_idx)
@@ -160,7 +167,8 @@ class PositionProfile:
             state = checkpoint.take_rows(state, order, len(selected), "env_states")
             env_idx = sorted(selected)
         for i in selected:
-            self.profile_records.pop(i, None)
+            if self.profile_records.pop(i, None) is not None:
+                self._forget_native_profile_record(i)
         self._successful_step = None
         return super().set_state_dict(state, env_idx=env_idx)
 
