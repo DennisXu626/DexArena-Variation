@@ -1,10 +1,13 @@
 """Shared-table rack, supported panel receiving poses and the two native rail mechanisms."""
 from functools import lru_cache
+from itertools import product
 from numbers import Integral
 import math
 
 import numpy as np
+import sapien
 import torch
+from scipy.spatial import ConvexHull
 from mani_skill.utils.structs import Pose
 
 from tasks.furniture_assembly import furniture_assembly_fasten_screw, furniture_assembly_insert_rail
@@ -121,6 +124,35 @@ def overview_layout(profile, draw, row):
     return {"assembly": [*xy.tolist(), yaw], "insert_rail": [*insert_xy.tolist(), insert_yaw]}
 
 
+def loose_rail_outline(rail):
+    """Project the web, flanges and moving wing head using their live link frames."""
+    cloud = []
+    corners = np.asarray(list(product((-1., 1.), repeat=3)))
+    angle = 2 * np.pi / 256
+    normal = np.column_stack((np.cos(np.arange(256) * angle), np.sin(np.arange(256) * angle)))
+    tangent = np.column_stack((-normal[:, 1], normal[:, 0]))
+    for link in rail.links:
+        link_frame = link.pose.to_transformation_matrix()[0].detach().cpu().numpy()
+        for shape in link._objs[0].get_collision_shapes():
+            frame = link_frame @ shape.local_pose.to_transformation_matrix()
+            if isinstance(shape, sapien.physx.PhysxCollisionShapeBox):
+                xy = (corners * shape.half_size) @ frame[:2, :3].T + frame[:2, 3]
+            elif isinstance(shape, sapien.physx.PhysxCollisionShapeCylinder):
+                # A native cylinder runs along local X. Intersect neighbouring support
+                # lines to enclose its projection. The four table normals occur exactly.
+                axial = normal @ frame[:2, 0]
+                support = shape.half_length * np.abs(axial) + shape.radius * np.sqrt(np.maximum(0., 1 - axial**2))
+                along = (np.roll(support, -1) - np.cos(angle) * support) / np.sin(angle)
+                xy = frame[:2, 3] + support[:, None] * normal + along[:, None] * tangent
+            else:
+                raise UnavailableLayout("Loose rail has an unmeasured collision shape")
+            cloud.append(xy)
+    points = np.vstack(cloud)
+    if not np.isfinite(points).all():
+        raise UnavailableLayout("Loose rail collision pose must be finite")
+    return points[ConvexHull(points).vertices]
+
+
 def check_loose_rail(source):
     """The web's four bottom corners must rest on the tabletop at the receiving step."""
     native = furniture_assembly_insert_rail
@@ -128,8 +160,7 @@ def check_loose_rail(source):
     hx, hy, hz = native.RAIL_HALF
     bottom = np.asarray([[x, y, -hz] for x in (-hx, hx) for y in (-hy, hy)])
     corners = bottom @ mat[:3, :3].T + mat[:3, 3]
-    top = corners + (2 * hz) * mat[:3, 2]
-    xy = np.vstack((corners, top))[:, :2]
+    xy = loose_rail_outline(source.rail)
     lo, hi = np.asarray(TABLE)
     if not np.isfinite(mat).all() or not ((xy >= lo - 1e-7) & (xy <= hi + 1e-7)).all():
         raise UnavailableLayout("Loose rail footprint extends beyond the tabletop")
@@ -142,9 +173,8 @@ def check_loose_rail(source):
     if not (speeds[0] <= native.RAIL_SEAT_LIN_VEL_TOL and speeds[1] <= native.RAIL_SEAT_ANG_VEL_TOL):
         raise UnavailableLayout("Loose rail motion exceeds the receiving rest limits")
     # Test the measured neighbours, including a panel that moved during the action.
-    outlines = {}
-    for name, actor, size in (("rail", source.rail, (hx, hy)), ("panel", source.panel, PANEL),
-                              ("rack", source.rack, lay.RACK_BASE_HALF[:2])):
+    outlines = {"rail": xy}
+    for name, actor, size in (("panel", source.panel, PANEL), ("rack", source.rack, lay.RACK_BASE_HALF[:2])):
         frame = actor.pose.to_transformation_matrix()[0].detach().cpu().numpy()
         angle = math.degrees(math.atan2(frame[1, 0], frame[0, 0]))
         outlines[name] = footprint(frame[:2, 3], angle, [-size[0], -size[1], *size])
