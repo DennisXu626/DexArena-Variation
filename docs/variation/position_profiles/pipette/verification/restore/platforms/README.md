@@ -1,6 +1,6 @@
 # Clean checkout verification
 
-The delivery verifier ran in three independent checkouts of `38c7b46dda6cddaa3ee9dd8f43f6239e526a2426`. The Windows checkout ran on NTFS in a Microsoft Server 2022 WinPE virtual machine, build 20348.587, with Git for Windows and CPython. Physics and rendering ran on Linux. [Commands and output on each platform](clean-checkouts.json) · [Earlier Windows failure](../before/windows-autocrlf.json) · [Earlier Linux failure](../before/linux-autocrlf.json)
+The delivery verifier ran in three independent checkouts of `2df42388dc990c1de96225f1121291fa3d0114b6`. The Windows checkout ran on NTFS in a Microsoft Server 2022 WinPE virtual machine, build 20348.587, with Git for Windows and CPython. Physics and rendering ran on Linux. [Commands and output on each platform](clean-checkouts.json) · [Earlier Windows failure](../before/windows-autocrlf.json) · [Earlier Linux failure](../before/linux-autocrlf.json)
 
 | System | Git | core.autocrlf | Clean after verification | Verifier exit |
 | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ From a directory with writable storage, create a new checkout for each setting. 
 ```sh
 git clone --no-checkout https://github.com/DennisXu626/DexArena-Variation.git review
 git -C review config core.autocrlf true
-git -C review checkout --detach 38c7b46dda6cddaa3ee9dd8f43f6239e526a2426
+git -C review checkout --detach 2df42388dc990c1de96225f1121291fa3d0114b6
 cd review
 python -X utf8 docs/variation/position_profiles/verify_delivery.py pipette
 git status --porcelain
