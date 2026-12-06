@@ -46,6 +46,8 @@ class PositionProfile:
             legacy = getattr(self.family_spec, "restore_batch", None)
             if legacy is not None:
                 payload["env_states"] = legacy(self, payload["env_states"], requested_order)
+            if not isinstance(payload["env_states"], dict):
+                payload["env_states"] = checkpoint.unpack_flat(self, payload["env_states"], len(indices))
             state = payload["env_states"]
             if indices == requested_order:
                 order = None
@@ -151,6 +153,15 @@ class PositionProfile:
     def get_profile_checkpoint(self, env_idx=None):
         """Capture native state, initial position records and draw streams in the requested order."""
         return checkpoint.capture(self, env_idx)
+
+    def set_state(self, state, env_idx=None):
+        # The SDK's default flat decoder reads only rigid and articulated bodies.
+        # Match the ordered native export so stage flags and goals survive too.
+        if env_idx is None:
+            count = self.num_envs
+        else:
+            count = env_idx.numel() if hasattr(env_idx, "numel") else np.size(env_idx)
+        return self.set_state_dict(checkpoint.unpack_flat(self, state, count), env_idx=env_idx)
 
     def set_state_dict(self, state, env_idx=None):
         # A raw native state has no binding to the previous layout. A verified reset

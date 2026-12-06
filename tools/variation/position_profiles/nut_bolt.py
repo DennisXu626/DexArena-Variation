@@ -10,6 +10,7 @@ from tasks.nut_bolt.nut_bolt_long import NutBoltLongEnv
 from .geometry import UnavailableLayout, clear_table, footprint
 
 STAGES = {s: f"NutBolt{s}-Sharpa-v1" for s in ("PickBolt", "SeatNut", "TurnNut")}
+LEGACY_TASK_WIDTHS = (19, 20, 22)
 OVERVIEW = "PickBolt"
 REQUEST_FIELDS = {'component', 'preset', 'donor_index'} | {
     role + suffix for role in ('bolt', 'nut', 'axis') for suffix in ("_xy_m", "_uv", "_yaw_deg")
