@@ -4,11 +4,11 @@ The latest tested code is `3db74feaafb2`. [State and transfer review](../../../p
 
 ## Current position profiles
 
-407 accepted, 8 expected refusals and 0 mismatches in 415 requests. Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. [Interactive page](index.html) · [Receipt index](../../../position_profiles/furniture/verification/final/README.md) · [Full point ledger](../../../position_profiles/furniture/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+407 accepted, 8 expected refusals and 0 mismatches in 415 requests. Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. [Interactive page](index.html) · [Current verification](../../../position_profiles/furniture/verification/restore/README.md) · [Full point ledger](../../../position_profiles/furniture/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
 
-![Current desktop review](../../../position_profiles/furniture/verification/final/visual/desktop.png)
+![Current desktop review](../../../position_profiles/furniture/verification/restore/visual/desktop.png)
 
-[Phone view](../../../position_profiles/furniture/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/furniture/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
+[Phone view](../../../position_profiles/furniture/verification/restore/visual/phone.png) · [Rendered native action frames](../../../position_profiles/furniture/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
 
 ## Earlier native workspace review
 
