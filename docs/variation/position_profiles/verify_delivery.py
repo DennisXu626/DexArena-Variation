@@ -1,0 +1,138 @@
+"""Verify a published family review in a full checkout, without running the simulator."""
+import argparse
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+
+from PIL import Image
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_point(row):
+    label = row["sample_id"]
+    if row["accepted"] == "False":
+        require(row["expected_accept"] == "False" and row["result"] == "expected rejection", label)
+        require(row["expected_reason"] and row["actual_reason"] == row["expected_reason"], label + " cause")
+        require(row["rollback"] == "True", label + " rollback")
+        return
+    require(row["expected_accept"] == row["accepted"] == "True" and row["result"] == "expected acceptance", label)
+    target = json.loads(row["expected_xy_m_yaw_deg"])
+    measured = json.loads(row["actual_xy_m_yaw_deg"])
+    saved = json.loads(row["role_errors_xy_m_yaw_deg"])
+    require(target and target.keys() == measured.keys() == saved.keys(), label + " actor set")
+    for role, (x, y, yaw) in target.items():
+        ax, ay, heading = measured[role]
+        error = (ax - x, ay - y, (heading - yaw + 180) % 360 - 180)
+        require(all(math.isclose(a, b, abs_tol=1e-10) for a, b in zip(error, saved[role])), label + " " + role)
+        require(math.hypot(*error[:2]) < float(row["xy_tolerance_m"]), label + " XY " + role)
+        require(abs(error[2]) < float(row["yaw_tolerance_deg"]), label + " yaw " + role)
+    for field, limit in (("table_margins_m", "required_table_margin_m"), ("pair_clearances_m", "required_pair_clearance_m")):
+        for pair, gap in json.loads(row[field]).items():
+            require(math.isfinite(gap) and gap >= float(row[limit]) - 1e-7, label + " " + pair)
+
+
+def check(root, family):
+    profile = root / "docs/variation/position_profiles" / family
+    results = profile / "verification/final"
+    evidence = root / "docs/variation/evidence" / (family + "_workspace") / "boundary-review"
+    manifest = load(evidence / "review-manifest.json")
+    summary = load(results / "summary.json")
+    require(manifest["tested_source"] == summary["source"] and manifest["tested_tree"] == summary["tree"], "source identity")
+    for folder, entries in ((root, manifest["profile_code_sha256"]), (evidence, manifest["paths"])):
+        for name, wanted in entries.items():
+            path = (folder / name).resolve()
+            require(path.is_relative_to(root) and digest(path) == wanted, name)
+    with (results / "points.csv").open(encoding="utf-8", newline="") as handle:
+        points = list(csv.DictReader(handle))
+    require(len({r["sample_id"] for r in points}) == len(points), "duplicate sample ID")
+    for row in points:
+        check_point(row)
+    counts = Counter(r["result"] for r in points)
+    totals = dict(total=len(points), accept=counts["expected acceptance"], reject=counts["expected rejection"], mismatch=counts["mismatch"])
+    require(totals == summary["points"], "point totals")
+    paired = load(results / "paired.json")
+    require(len(paired) == summary["paired"] and all(r["passed"] and not r["held_changes"]
+            and not r["displaced_by_10mm"]["passed"] for r in paired), "paired reset controls")
+    faults = load(results / "faults.json")
+    require(len(faults) == 9 and len({r["fault"] for r in faults}) == 9 and all(r["passed"] for r in faults), "fault controls")
+    commands = 0
+    for name, key in (("cpu-commands.json", "source"), ("gpu-commands.json", "source"),
+                      ("combined/combined-commands.json", "combined_source")):
+        ledger = load(results / name)
+        require(ledger["source"] == summary[key] and ledger["runs"], name + " version")
+        for run in ledger["runs"]:
+            require(run["exit_code"] == 0, run["command"])
+        commands += len(ledger["runs"])
+    require(summary["command_exits"] == dict(passed=commands, total=commands), "command totals")
+    suites = summary["existing_family_tests"]
+    for filename, version, stat in (("family-unit-tests.json", "source", "family_passed"),
+                                    ("integrated-unit-tests.json", "combined_source", "combined_passed")):
+        units = load(results / filename)
+        require(units["source"] == summary[version] and units["failed_suites"] == units["skipped"] == 0, filename)
+        require(len(units["runs"]) == suites["files"] and sum(r["ran"] for r in units["runs"]) == suites[stat], filename)
+    reviewed_figures = load(results / "figure-reproduction.json")
+    require(reviewed_figures["pdf_pages"] == summary["figures"], "PDF chart count")
+    for filename, expected_hash in reviewed_figures["matched_files"].items():
+        require(digest(results / filename) == expected_hash, filename)
+    actions = load(profile / "actions.json")
+    require(digest(profile / "actions.npz") == actions["actions_sha256"], "action archive")
+    expected_cases = {(profile_name, case) for profile_name in ("wide", "rectangular") for case in actions["cases"]
+                      if profile_name == "wide" or not case.startswith("outer")}
+    require({(item["profile"], item["case"]) for item in summary["actions"]} == expected_cases, "action case coverage")
+    for item in summary["actions"]:
+        result = load(results / item["file"])
+        expected = actions["cases"][result["case"]]
+        require(result["passed"] and result["actions_sha256"] == actions["actions_sha256"], item["file"])
+        require(len(result["rows"]) == len(expected) == item["passed"], item["file"] + " stages")
+        for r, trial in zip(result["rows"], expected):
+            require(r["stage"] == trial["stage"] and r["native_success"] and r["passed"], item["file"])
+            require(("handoff" in r) == trial["transfer"], item["file"] + " handoff")
+            expected_guide = True if family == "pipette" else None
+            require(r["guide_passed"] is expected_guide, item["file"] + " guide")
+    comparison = load(results / "combined/compare.json")
+    require(comparison["tree"] == summary["combined_tree"] and comparison["members"][family] == summary["source"], "combined version")
+    require(len(comparison["matched_files"]) == 5, "combined file coverage")
+    registry = load(results / "combined/registry.json")
+    require(registry["passed"], "combined registry")
+    for item in comparison["matched_files"].values():
+        require(item["family_sha256"] == item["combined_sha256"] == digest(results / "combined" / item["file"]), item["file"])
+    gallery = results / "action-frames"
+    recording = load(gallery / "frames.json")
+    require(recording["passed"] and recording["full_receipt_equal"] and
+            digest(results / recording["headless_receipt"]) == recording["headless_sha256"], "rendered replay")
+    for frame in recording["frames"]:
+        picture = gallery / frame["file"]
+        with Image.open(picture) as image:
+            require(digest(picture) == frame["sha256"] and sha256(image.tobytes()).hexdigest() == frame["rgb_sha256"], frame["file"])
+    browser = load(results / "visual/browser.json")
+    require(browser["page_sha256"] == digest(evidence / "index.html") and not browser["script_errors"], "offline page")
+    for view in browser["viewports"]:
+        require(not view["missing"] and view["decoded_charts"] == summary["figures"] and
+                view["decoded_action_frames"] == len(recording["frames"]) and
+                digest(results / "visual" / view["screen"]) == view["screen_sha256"], "browser viewport")
+    return dict(family=family, source=summary["source"], points=totals, evidence_hashes=len(manifest["paths"]),
+                source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
+                faults=len(faults), integrated_matches=len(comparison["matched_files"]),
+                stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("family", choices=("furniture", "office", "pipette", "nut_bolt"))
+    args = parser.parse_args()
+    print(json.dumps(check(Path(__file__).resolve().parents[3], args.family), indent=2))

@@ -1,0 +1,103 @@
+{
+  "family": "pipette",
+  "profile": "rectangular",
+  "case": "representative",
+  "actions_sha256": "b94f9fb77694a3398eecc82e1bfc26c0e6f8648b414e9715bf78a87294db7643",
+  "headless_receipt": "rectangular-representative.json",
+  "headless_sha256": "fcd0d4525ff797b0225ff8722ce87fa99c3555b066ada87afee0876028425af0",
+  "full_receipt_equal": true,
+  "camera_backend": "gpu",
+  "physics_backend": "physx_cpu",
+  "sapien": "3.0.3",
+  "cameras": {
+    "AspirateLiquid": {
+      "uid": "PipetteTransferAspirateLiquidRectangular-Sharpa-v1",
+      "seed": 101,
+      "target": [
+        -0.16207393258810043,
+        -0.1037015151232481,
+        0.17
+      ],
+      "eye": [
+        0.39472606741189953,
+        -0.3647015151232481,
+        0.7703
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    },
+    "DispenseLiquid": {
+      "uid": "PipetteTransferDispenseLiquidRectangular-Sharpa-v1",
+      "seed": 42,
+      "target": [
+        -0.16943877935409546,
+        0.030799932777881622,
+        0.17
+      ],
+      "eye": [
+        0.4577612206459045,
+        -0.26320006722211836,
+        0.8462
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    }
+  },
+  "frames": [
+    {
+      "stage": "AspirateLiquid",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "AspirateLiquid-0000.png",
+      "sha256": "56d1c43e5be19bb0953226b4b044f29c5e488e525c9a589e2f33709af7aebc17",
+      "rgb_sha256": "e3c31c61dd59bec6980621699a8fe59b2e2dd4a13db529cf96864af5332cb19a"
+    },
+    {
+      "stage": "AspirateLiquid",
+      "step": 172,
+      "event": "first press",
+      "file": "AspirateLiquid-0172.png",
+      "sha256": "d26cdf5366d965435dbeca110be8c5b4e3edba54b5a38e8084e6d4bf99fc633c",
+      "rgb_sha256": "1472b977cd6169d504e5cbb800a6d78e2da7923bb1cf317fd770f5ee743cdd25"
+    },
+    {
+      "stage": "AspirateLiquid",
+      "step": 501,
+      "event": "Native success",
+      "file": "AspirateLiquid-0501.png",
+      "sha256": "23abde625e06e19fd472cd5ea25a95189d9869d5ee5260b53a2607880ca1236f",
+      "rgb_sha256": "56fb5c61d77bd15d5310b40166d9a3aa7e7adab32f6bf065bd041b2e3540004e"
+    },
+    {
+      "stage": "DispenseLiquid",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "DispenseLiquid-0000.png",
+      "sha256": "954d06d3e219952902b8076a88866a5a31eb869007706ba9b65648e0517c26e6",
+      "rgb_sha256": "468ccaecee4f75b00d397e05ed3463db5aec640bb63432ab6754887fc9e9d935"
+    },
+    {
+      "stage": "DispenseLiquid",
+      "step": 242,
+      "event": "second press",
+      "file": "DispenseLiquid-0242.png",
+      "sha256": "94b45bde903c11e752d3163dbf6eb456498623ab0ae2f20f9f052f7e79c276e3",
+      "rgb_sha256": "85ae1ad472ea7efd56d6e79bf974e004baac32ef06a498c792613aa9a47bcae1"
+    },
+    {
+      "stage": "DispenseLiquid",
+      "step": 506,
+      "event": "Native success",
+      "file": "DispenseLiquid-0506.png",
+      "sha256": "2d041b98a22ac326b46e99a6ec4a2e13e28f73c09b70fcf6f73e18c25e99e607",
+      "rgb_sha256": "870c398fa3db52b67d20769bbd46c8b0fa6c0edaea817ac17de637709477ae39"
+    }
+  ],
+  "passed": true
+}

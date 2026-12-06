@@ -1,8 +1,12 @@
 # Pipette Transfer · 共桌位置边界
 
-## Wide and rectangular profiles
+## Current position profiles
 
-Northwest seed 1917 completed both stages with 602/602 and 738/738 guided frames. A measured out-of-guide frame now gives CLI exit 1 while retaining the true native aspiration result. The expanded point ledger records 332 expected acceptances, 2 expected refusals and 0 mismatches in 334 real reset cases. [Current verification](../../../position_profiles/pipette/verification/README.md) · [Point ledger](../../../position_profiles/pipette/verification/points.csv) · [Independent XY and yaw figures](../../../position_profiles/pipette/verification/figures.md) · [Source and evidence index](review-manifest.json)
+336 accepted, 6 expected refusals and 0 mismatches in 342 requests. A direct transfer clips the tube collision wall to both guide slabs on the current frame. An upright offset of 2.35 mm fits. At 2.75 mm the wall extends 0.25 mm into the guide. The frozen replay checks every control frame. [Interactive page](index.html) · [Receipt index](../../../position_profiles/pipette/verification/final/README.md) · [Full point ledger](../../../position_profiles/pipette/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+
+![Current desktop review](../../../position_profiles/pipette/verification/final/visual/desktop.png)
+
+[Phone view](../../../position_profiles/pipette/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/pipette/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
 
 ## Earlier native workspace review
 
@@ -10,7 +14,7 @@ AspirateLiquid、DispenseLiquid。五物三站，保留 20 mm 净距和真实交
 
 Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原 Linux 全链 415／573／1253 步已复验。78 份历史 Windows 回执缺逐案 SDK 版本。 Windows 吸液使用默认关节噪声，排液使用默认设置。第 597 步交接，排液累计第 1324 步。
 
-[打开离线展示](index.html) · [媒体来源与校验](sources.json)
+[打开离线展示](native-review.html) · [媒体来源与校验](sources.json)
 
 ![共桌主相机起姿](range.jpg)
 
@@ -28,7 +32,7 @@ Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原
 
 Windows PhysX CPU · seed 717 · 历史代表布局同步补录。两段在第 352 步交接。
 
-[回放及关键帧](index.html#replay)
+[回放及关键帧](native-review.html#replay)
 
 ## 验证与证据
 

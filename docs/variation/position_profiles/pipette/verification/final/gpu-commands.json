@@ -1,0 +1,27 @@
+{
+  "source": "f0bf13796f9bc4b5dd35dbd9509380ce65e68f16",
+  "tree": "f7949dae6b41d99f33d903941bfddc86b8ff6b94",
+  "backend": "gpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3+dexarena.gpu1.linux1",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+    "indexed": 1,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify pipette --paired --output docs/variation/position_profiles/pipette/verification/final/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 11.01,
+      "output": [
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 2 / 2",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 2 / 2",
+        "Passed 8 / 8"
+      ]
+    }
+  ]
+}
