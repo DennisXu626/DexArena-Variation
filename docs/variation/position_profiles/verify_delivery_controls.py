@@ -5,6 +5,10 @@ import csv
 import json
 from pathlib import Path
 
+import sys
+
+# Embeddable Windows Python omits the script directory from its isolated search path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verify_delivery import check_browser, check_point, load
 
 
