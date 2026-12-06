@@ -8,6 +8,7 @@ from tasks.pipette_transfer import pipette_transfer_aspirate_liquid, pipette_tra
 from tasks.pipette_transfer.position_layout import STAND_BASE_HALF_XY_M, DISH_COLLISION_RADIUS_LIMIT_M, stand_dish_gap_m
 from tasks.pipette_transfer.position_workspace import shared_table, workspace
 from tasks.pipette_transfer.pipette_transfer_long import PIPETTE_MIN_STAND_CUP_GAP
+from . import pipette_guide
 from .geometry import UnavailableLayout, clear_table, footprint
 
 STAGES = {s: f"PipetteTransfer{s}-Sharpa-v1" for s in ("AspirateLiquid", "DispenseLiquid")}
@@ -94,17 +95,9 @@ def transfer_channels(source, target, candidate):
 
 
 def tube_guide_margins(env):
-    """Measure tube axis and outer-wall clearance at both rack grids in metres."""
-    frame = (env.tube_rack.pose.inv() * env.test_tube.pose).to_transformation_matrix()[0].cpu().numpy()
-    bottom, axis = frame[:3, 3], frame[:3, 2]
-    if axis[2] <= 1e-6:
-        return False, False
-    distances = (np.array([.038, .112]) - bottom[2]) / axis[2]
-    spans = bool(((distances >= 0) & (distances <= env.cfg.tube_h)).all())
-    centres = bottom[:2] + distances[:, None] * axis[:2]
-    hole_half = (.035 - .007) / 2
-    wall = env.cfg.tube_r * np.sqrt(1 + (axis[:2] / axis[2])**2)
-    return spans and bool((abs(centres) <= hole_half).all()), spans and bool((abs(centres) + wall <= hole_half).all())
+    """Check the full axis crossing and the measured collision wall at both grid slabs."""
+    measurement = pipette_guide.measure(env)
+    return measurement["axis_inside"], measurement["wall_inside"]
 
 
 class ApplyLayout:

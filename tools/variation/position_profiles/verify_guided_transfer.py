@@ -48,6 +48,17 @@ def probes(profile, trials, tape):
             row["passed"] &= (observed["native_terminal"] and all((axis, wall)) == (label != "exit-at-transfer")
                               and first_exit == {"guided": None, "exit-and-return": 100, "exit-at-transfer": len(tape)}[label])
             rows.append(dict(profile=profile, **row))
+            if label == "guided":
+                for offset, expect in ((.00235, True), (.00275, False)):
+                    at_point(target, trials[1]["point"], trials[1]["seed"])
+                    local = Pose.create_from_pq(p=[offset, 0., .003], q=[1., 0., 0., 0.])
+                    b.test_tube.set_pose(b.tube_rack.pose * local)
+                    axis, wall = tube_guide_margins(b)
+                    observed = dict(xyz_wxyz=b.test_tube.pose.raw_pose[0].tolist(), guide_at_transfer=[axis, wall],
+                                    offset_m=offset, measurement_scope="controlled pose after terminal native success")
+                    row = attempt(b, target, f"upright offset {offset*1000:.2f} mm", expect, "Test tube", observed)
+                    row["passed"] &= axis and wall == expect
+                    rows.append(dict(profile=profile, **row))
     return rows
 
 
