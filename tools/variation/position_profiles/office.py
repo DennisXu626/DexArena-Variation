@@ -13,6 +13,9 @@ from .geometry import UnavailableLayout, clear_table, rotation
 
 STAGES = {s: f"OfficeDesk{s}-Sharpa-v1" for s in ("OpenLaptop", "TypeKeys", "ClickMouse")}
 OVERVIEW = "OpenLaptop"
+REQUEST_FIELDS = {'component'} | {
+    role + suffix for role in ('laptop', 'keyboard', 'mouse') for suffix in ("_xy_m", "_uv", "_yaw_deg")
+}
 ACTIVE = dict(zip(STAGES, ("laptop", "keyboard", "mouse")))
 GEOM = json.loads(Path(__file__).with_name("office_geometry.json").read_bytes())
 DEVICES = shared_desk_bounds()["devices"]
@@ -32,8 +35,10 @@ def layout(stage, profile, draw):
         branch = ("outer" if profile == "wide" and stage == "OpenLaptop" and not draw.request
                   and draw.rng.random() < 35 / 265 else "desk")
     if branch not in ("desk", "outer") or (branch == "outer" and (stage != "OpenLaptop" or profile != "wide")):
-        raise UnavailableLayout("Unavailable desk component")
+        raise UnavailableLayout("Unavailable desk component", "desk_component")
     draw.applied[key] = branch
+    if branch == "outer" and any(k.startswith(("keyboard_", "mouse_")) for k in draw.request):
+        raise UnavailableLayout("Outer strip requires the recorded keyboard and mouse", "outer_neighbours")
     poses, outlines = {}, {}
     for name, spec in DEVICES.items():
         rect = np.asarray(spec["rect_mm"]).reshape(2, 2) / 1000
@@ -51,7 +56,7 @@ def layout(stage, profile, draw):
             else:
                 yaw = draw.parameter(angle, -30, 30)
             if branch == "outer" and yaw not in (-30, 30):
-                raise UnavailableLayout("Outer strip requires an evidenced -30 or +30 degree heading")
+                raise UnavailableLayout("Outer strip requires an evidenced -30 or +30 degree heading", "outer_heading")
             xy = draw.xy(name, rect)
         poses[name] = [*xy.tolist(), yaw]
         outlines[name] = np.asarray(GEOM[name]) @ rotation(yaw).T + xy
