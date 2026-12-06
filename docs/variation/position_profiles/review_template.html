@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@@NAME@@ position review · DexArena</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        color: #192c30;
+        background: #f5f4ef;
+        --ink: #142e31;
+        --accent: #126657;
+        --line: #c8d2cc;
+        --soft: #e6eee8;
+        --warn: #834019;
+        --paper: #fffef9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      header,
+      main,
+      footer {
+        width: min(1180px, calc(100% - 64px));
+        margin: auto;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #1769a1;
+        outline-offset: 3px;
+      }
+      .skip {
+        position: absolute;
+        left: -100vw;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        background: white;
+        padding: 10px;
+        z-index: 3;
+      }
+      .mast {
+        background: var(--ink);
+        color: white;
+      }
+      .mast header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        font-size: 20px;
+      }
+      .brand span {
+        font-weight: 400;
+        color: #d1dfd9;
+        margin-left: 10px;
+        padding-left: 12px;
+        border-left: 1px solid #63817c;
+        letter-spacing: 0;
+        font-size: 14px;
+      }
+      nav {
+        display: flex;
+        gap: 17px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: white;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 0.95fr 1.12fr;
+        gap: 40px;
+        align-items: center;
+        padding: 50px 0 30px;
+      }
+      .byline,
+      .label,
+      .mono,
+      code,
+      pre,
+      .metric small,
+      th,
+      .stage-num {
+        font-family:
+          "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      .byline,
+      .label,
+      .metric small {
+        font-size: 12px;
+        letter-spacing: 0.045em;
+      }
+      .byline {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        color: var(--accent);
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font:
+          500 clamp(43px, 5vw, 76px) / 0.99 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.047em;
+        margin: 16px 0;
+      }
+      h2 {
+        font:
+          500 clamp(30px, 3vw, 48px) / 1.08 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.03em;
+        margin-bottom: 10px;
+      }
+      h3 {
+        font-size: 19px;
+        line-height: 1.3;
+      }
+      .lead {
+        font-size: 19px;
+        line-height: 1.55;
+        max-width: 52ch;
+        color: #344f50;
+      }
+      .links {
+        display: flex;
+        gap: 12px 20px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 18px;
+      }
+      .action {
+        display: inline-block;
+        background: var(--ink);
+        padding: 11px 17px;
+        border-radius: 5px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 650;
+      }
+      .media {
+        background: var(--ink);
+        color: white;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .media img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+      }
+      .media figcaption {
+        font-size: 12px;
+        line-height: 1.45;
+        padding: 10px 13px;
+        background: #203c3b;
+        color: #e4eeea;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .metric {
+        padding: 17px 22px;
+        border-left: 1px solid var(--line);
+      }
+      .metric:first-child {
+        border: 0;
+      }
+      .metric strong {
+        display: block;
+        font-size: clamp(26px, 3vw, 41px);
+        font-weight: 600;
+        letter-spacing: -0.055em;
+        line-height: 1.1;
+      }
+      .metric small {
+        display: block;
+        color: #4b6661;
+        margin-top: 6px;
+        letter-spacing: 0;
+      }
+      .block {
+        padding: 40px 0;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 15px;
+      }
+      .blurb {
+        color: #405954;
+        line-height: 1.6;
+        max-width: 85ch;
+      }
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .stage {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 4px;
+        padding: 18px;
+      }
+      .stage p,
+      .modes p {
+        line-height: 1.55;
+        margin-top: 6px;
+        color: #38524f;
+      }
+      .stage-num {
+        font-size: 12px;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .modes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        background: var(--soft);
+        border-radius: 7px;
+        padding: 18px 22px;
+      }
+      .modes h3,
+      .sublabel {
+        font-size: 15px;
+      }
+      .subhead {
+        margin: 24px 0 7px;
+      }
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin-top: 17px;
+        overflow: hidden;
+      }
+      .tools,
+      .pager {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+      }
+      .tools {
+        border-bottom: 1px solid var(--line);
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .tools select,
+      .tools input {
+        max-width: 100%;
+        border: 1px solid #a7bbb1;
+        background: white;
+        border-radius: 4px;
+        padding: 8px 10px;
+        color: var(--ink);
+        min-height: 36px;
+      }
+      .tools input {
+        width: 100%;
+      }
+      .search {
+        flex: 1;
+        min-width: min(240px, 100%);
+      }
+      .atlas {
+        padding: 10px;
+      }
+      .atlas img {
+        display: block;
+        width: min(100%, 920px);
+        height: auto;
+        margin: auto;
+      }
+      .atlas figcaption {
+        font-size: 14px;
+        color: #466159;
+        margin: 8px;
+        text-align: center;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .scroll table {
+        min-width: 540px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        font-size: 12px;
+        font-weight: 600;
+        color: #48625b;
+        background: #ecf1eb;
+      }
+      td,
+      th {
+        padding: 9px 12px;
+        border-bottom: 1px solid #dfe6df;
+        vertical-align: top;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .flag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 650;
+        padding: 2px 7px;
+        border: 1px solid #a0c5ae;
+        color: #16553b;
+        background: #eff8f1;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      .refused {
+        background: #fcf2e8;
+        color: #743d19;
+        border-color: #dfc09f;
+      }
+      .bad {
+        background: #ffefee;
+        color: #83281c;
+      }
+      .textbtn {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--accent);
+        font-weight: 600;
+        text-align: left;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+      .pager {
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .pager div {
+        display: flex;
+        gap: 8px;
+      }
+      .pager button {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--paper);
+        padding: 6px 11px;
+      }
+      .pager button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      #detail {
+        background: #edf2ed;
+        padding: 16px;
+        border-top: 1px solid var(--line);
+      }
+      #detail:empty {
+        display: none;
+      }
+      #detail h3 {
+        overflow-wrap: anywhere;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .details > div {
+        min-width: 0;
+      }
+      .details h4 {
+        margin: 12px 0 5px;
+        font-size: 13px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        line-height: 1.5;
+        background: var(--paper);
+        padding: 10px;
+        border: 1px solid #d5dfd8;
+        border-radius: 4px;
+        margin: 0;
+      }
+      .caption,
+      .note,
+      footer {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #425e58;
+      }
+      .note {
+        padding: 12px 16px;
+        border-left: 3px solid #b97839;
+        background: #fbf3e7;
+        margin-top: 14px;
+      }
+      .footlinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin: 15px 0;
+      }
+      footer {
+        padding: 22px 0 38px;
+      }
+      .noscript {
+        padding: 12px;
+      }
+      .chartlink {
+        word-break: break-word;
+      }
+      @media (max-width: 760px) {
+        header,
+        main,
+        footer {
+          width: calc(100% - 30px);
+        }
+        .mast header {
+          gap: 10px;
+        }
+        .mast nav {
+          gap: 11px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          padding: 27px 0 18px;
+        }
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        .metric {
+          padding: 13px 14px;
+        }
+        .metric:nth-child(3) {
+          border-left: 0;
+        }
+        .metric:nth-child(n + 3) {
+          border-top: 1px solid var(--line);
+        }
+        .block {
+          padding: 28px 0;
+        }
+        .modes,
+        .details {
+          grid-template-columns: 1fr;
+        }
+        .tools label {
+          flex: 1;
+          min-width: 125px;
+        }
+        .tools .search {
+          flex-basis: 100%;
+        }
+        .stages {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          padding: 14px;
+        }
+        h1 {
+          font-size: 46px;
+        }
+        .lead {
+          font-size: 17px;
+        }
+        .atlas {
+          padding: 2px;
+        }
+        .atlas img {
+          width: 100%;
+        }
+      }
+      @media print {
+        nav,
+        .tools,
+        .pager,
+        .action,
+        .skip {
+          display: none;
+        }
+        .block {
+          break-inside: avoid;
+        }
+        .hero {
+          padding: 12px 0;
+        }
+      }
+      .mode-view {
+        margin: 14px 0 20px;
+      }
+      .mode-view img {
+        display: block;
+        max-width: 100%;
+        max-height: 320px;
+        margin: 0 auto;
+      }
+      .mode-view figcaption,
+      .film figcaption {
+        padding: 8px 12px;
+        font-size: 13px;
+        color: #435957;
+      }
+      .film {
+        margin: 8px 0;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: 6px;
+      }
+      .film summary {
+        cursor: pointer;
+        padding: 12px 14px;
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .film summary span {
+        margin-left: 12px;
+        color: #435957;
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .filmframes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        padding: 0 10px 7px;
+      }
+      .film figure {
+        margin: 0;
+      }
+      .film img {
+        display: block;
+        width: 100%;
+        border-radius: 4px;
+      }
+      .film figcaption {
+        padding-left: 0;
+      }
+      @media (max-width: 580px) {
+        .filmframes {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#profiles">Skip to stage scope</a>
+    <div class="mast">
+      <header>
+        <div class="brand">DexArena<span>Position variation</span></div>
+        <nav aria-label="Page sections">
+          <a href="#profiles">Stages</a><a href="#range">Boundaries</a
+          ><a href="#points">Point ledger</a><a href="#replay">Actions</a
+          ><a href="#review">Sources</a>
+        </nav>
+      </header>
+    </div>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="byline">
+            PR #@@PR@@ <span> / </span> PhysX engineering review
+          </div>
+          <h1>@@NAME@@</h1>
+          <p class="lead">@@LEAD@@</p>
+          <div class="links">
+            <a class="action" href="#points">Inspect a request ↓</a
+            ><a href="#replay">View action results</a>
+          </div>
+        </div>
+        <figure class="media">
+          <img src="@@HERO@@" alt="@@ALT@@" />
+          <figcaption>
+            Original workspace · simulated tabletop with measured region
+            overlays
+          </figcaption>
+        </figure>
+      </section>
+      <div class="metrics">@@METRICS@@</div>
+      <section id="profiles" class="block">
+        <h2>Objects &amp; stages</h2>
+        <div class="stages">@@STAGES@@</div>
+        <div class="modes">
+          <div>
+            <h3>Wide</h3>
+            <p>@@WIDE@@</p>
+          </div>
+          <div>
+            <h3>Rectangular</h3>
+            <p>@@RECT@@</p>
+          </div>
+        </div>
+        <figure class="mode-view panel">
+          <a href="@@D@@/../../overview.png"
+            ><img
+              src="@@OVERVIEW@@"
+              alt="Wide and rectangular overview resets side by side, including stage-specific actors"
+          /></a>
+          <figcaption>
+            Wide and rectangular overview resets · seed 17. Open the image for
+            object labels.
+          </figcaption>
+        </figure>
+        <h3 class="subhead">Placement ranges</h3>
+        <div class="panel scroll">@@DOMAINS@@</div>
+      </section>
+      <section id="range" class="block">
+        <h2>Boundary atlas</h2>
+        <p class="blurb">
+          Inspect one coordinate at a time. Each sheet pairs the full tabletop
+          with an equal-scale detail. Point labels also appear in the ledger.
+        </p>
+        <div class="panel">
+          <div class="tools">
+            <label>Stage<select id="chartStage"></select></label
+            ><label>Profile<select id="chartMode"></select></label
+            ><label>Object<select id="chartRole"></select></label
+            ><label>Coordinate<select id="chartAxis"></select></label>
+          </div>
+          <figure class="atlas">
+            <img id="chart" alt="Measured boundary sheet" />
+            <figcaption>
+              <span id="chartTitle"></span> ·
+              <a id="chartLink" class="chartlink">Full-resolution figure</a> ·
+              <a href="@@D@@/boundaries.pdf">Printable atlas</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="points" class="block">
+        <h2>Point ledger</h2>
+        <p class="blurb">
+          Select a request to compare its independently calculated world pose
+          with a live actor readback. Rejected rows include the expected cause
+          and the reset rollback result.
+        </p>
+        <details class="film">
+          <summary>Compare named joint requests across stages</summary>
+          <div class="scroll">@@JOINTS@@</div>
+        </details>
+        <div class="links" aria-label="Named requests">@@EXAMPLES@@</div>
+        <div class="panel">
+          <div class="tools">
+            <label class="search"
+              >Find a sample or input<input
+                id="query"
+                type="search"
+                placeholder="Case, object, seed or request" /></label
+            ><label>Stage<select id="stage"></select></label
+            ><label>Profile<select id="mode"></select></label
+            ><label
+              >Outcome<select id="outcome">
+                <option value="">All outcomes</option>
+                <option>Accepted</option>
+                <option>Refused</option>
+                <option>Mismatch</option>
+              </select></label
+            >
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sample</th>
+                  <th>Stage</th>
+                  <th>Profile</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="records"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <span id="count" aria-live="polite"></span>
+            <div>
+              <button id="prev">Previous</button><button id="next">Next</button>
+            </div>
+          </div>
+          <div id="detail" aria-live="polite"></div>
+        </div>
+        <div class="links">
+          <a href="@@D@@/points.csv">Full ledger (CSV)</a
+          ><a href="@@D@@/faults.json">Checker fault injections</a
+          ><a href="@@D@@/geometry.json">Construction &amp; geometry</a>
+        </div>
+      </section>
+      <section id="replay" class="block">
+        <h2>@@CONTROL_TITLE@@</h2>
+        <p class="blurb">@@CONTROL_INTRO@@</p>
+        @@CONTROLS@@
+        <p class="note">@@LIMIT@@</p>
+        <h3 class="subhead">Frozen action sequences</h3>
+        <div class="panel scroll">@@ACTIONS@@</div>
+        <h3 class="subhead">Representative action frames</h3>
+        <p class="blurb">
+          Rectangular profile, PhysX CPU. Each sequence shows the initial scene,
+          an action frame and the first native success. Select a frame for the
+          original camera image.
+        </p>
+        @@FILMS@@
+        <div class="links">
+          <a href="@@D@@/action-frames/frames.json"
+            >Frame timestamps, camera poses &amp; hashes</a
+          ><a href="native-review.html#replay"
+            >Original boundary replay player</a
+          >
+        </div>
+      </section>
+      <section id="review" class="block">
+        <h2>Reproduce the review</h2>
+        <p class="blurb">
+          Tested source <code>@@SHA@@</code> · one CPU scene for physical
+          transfer and replay · two CUDA scenes for indexed reset checks. The
+          point ledger reports measured requests. Human trials remain pending.
+        </p>
+        <div class="footlinks">
+          <a href="@@D@@/README.md">Results &amp; commands</a
+          ><a href="@@D@@/cpu-commands.json">CPU run</a
+          ><a href="@@D@@/gpu-commands.json">CUDA run</a
+          ><a href="@@D@@/combined/combined-commands.json">Integrated run</a
+          ><a href="@@D@@/source-review.json">File inventory</a
+          ><a href="review-manifest.json">Evidence hashes</a
+          ><a href="native-review.html">Original media &amp; boundary votes</a
+          ><a href="@@D@@/../../operator_points.csv">Operator worklist</a>
+        </div>
+        <pre>@@COMMAND@@</pre>
+      </section>
+    </main>
+    <footer>
+      DexArena · @@NAME@@ ·
+      <a href="https://github.com/DennisXu626/DexArena-Variation/pull/@@PR@@"
+        >Pull request #@@PR@@</a
+      >
+    </footer>
+    <noscript
+      ><p class="noscript">
+        The interactive atlas and ledger require JavaScript. Their PDF and CSV
+        downloads are available in the sections above.
+      </p></noscript
+    >
+    <script id="payload" type="application/json">
+      @@PAYLOAD@@
+    </script>
+    <script>
+      "use strict";
+      const { rows, charts } = JSON.parse(
+        document.getElementById("payload").textContent,
+      );
+      const el = (id) => document.getElementById(id);
+      function add(parent, tag, text, cls) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (cls) node.className = cls;
+        parent.append(node);
+        return node;
+      }
+      function options(id, values, all) {
+        const sel = el(id),
+          old = sel.value;
+        sel.replaceChildren();
+        if (all) sel.add(new Option(all, ""));
+        for (const v of [...new Set(values)]) sel.add(new Option(v, v));
+        if ([...sel.options].some((o) => o.value === old)) sel.value = old;
+      }
+      function drawChart() {
+        let list = charts;
+        for (const [i, key] of ["stage", "mode", "role", "axis"].entries()) {
+          const id = ["chartStage", "chartMode", "chartRole", "chartAxis"][i];
+          options(
+            id,
+            list.map((c) => c[key]),
+          );
+          list = list.filter((c) => c[key] === el(id).value);
+        }
+        const c = list[0];
+        el("chart").src = c.thumb;
+        el("chart").alt = [
+          c.stage,
+          c.mode,
+          c.role,
+          c.axis,
+          "boundary sheet",
+        ].join(" ");
+        el("chartTitle").textContent = el("chart").alt;
+        el("chartLink").href = c.path;
+      }
+      for (const id of ["chartStage", "chartMode", "chartRole", "chartAxis"])
+        el(id).addEventListener("change", drawChart);
+      drawChart();
+      options(
+        "stage",
+        rows.map((r) => r.stage),
+        "All stages",
+      );
+      options(
+        "mode",
+        rows.map((r) => r.profile),
+        "Both profiles",
+      );
+      function status(r) {
+        return r.result === "mismatch"
+          ? "Mismatch"
+          : r.accepted
+            ? "Accepted"
+            : "Refused";
+      }
+      const size = 7;
+      let page = 0;
+      function selected() {
+        const q = el("query").value.trim().toLowerCase();
+        return rows.filter(
+          (r) =>
+            (!el("stage").value || r.stage === el("stage").value) &&
+            (!el("mode").value || r.profile === el("mode").value) &&
+            (!el("outcome").value || status(r) === el("outcome").value) &&
+            (!q ||
+              [r.id, r.seed, JSON.stringify(r.request), r.reason]
+                .join(" ")
+                .toLowerCase()
+                .includes(q)),
+        );
+      }
+      function detail(r, update) {
+        const d = el("detail");
+        d.replaceChildren();
+        add(d, "h3", r.id);
+        add(d, "p", r.uid + " · seed " + r.seed + " · env 0", "caption");
+        const grid = add(d, "div", undefined, "details");
+        let entries = [["Caller request", r.request]];
+        if (r.cupRackMm !== undefined)
+          entries.push([
+            "Requested cup–rack envelope gap (mm)",
+            r.cupRackMm.toFixed(3),
+          ]);
+        if (r.accepted) {
+          entries.push(
+            ["Independent world XY (m), yaw (°)", r.expected],
+            ["Measured world XY (m), yaw (°)", r.actual],
+            ["Signed errors in X, Y (m) and yaw (°)", r.residuals],
+            ["Table margins (m)", r.edges],
+            ["Pair gaps (m) · minimum " + r.minimum, r.gaps],
+          );
+          if (Object.keys(r.sampled).length)
+            entries.push(["Resolved draws and defaults", r.sampled]);
+        } else {
+          entries.push(
+            ["Expected / observed cause", [r.wanted, r.code]],
+            [
+              "Reset rollback",
+              r.rollback ? "State, record and stream preserved" : "Failed",
+            ],
+            ["Runtime message", r.reason],
+          );
+        }
+        for (const [k, v] of entries) {
+          const box = add(grid, "div");
+          add(box, "h4", k);
+          add(
+            box,
+            "pre",
+            typeof v === "string" ? v : JSON.stringify(v, null, 2),
+          );
+        }
+        if (update)
+          history.replaceState(null, "", "#sample=" + encodeURIComponent(r.id));
+      }
+      function render(clearLink = true) {
+        if (clearLink && location.hash.startsWith("#sample="))
+          history.replaceState(null, "", "#points");
+        const list = selected();
+        page = Math.min(page, Math.max(0, Math.ceil(list.length / size) - 1));
+        const start = page * size,
+          tbody = el("records");
+        tbody.replaceChildren();
+        el("detail").replaceChildren();
+        for (const r of list.slice(start, start + size)) {
+          const tr = add(tbody, "tr"),
+            cell = add(tr, "td");
+          const b = add(cell, "button", r.name, "textbtn");
+          b.onclick = () => detail(r, true);
+          add(cell, "div", r.kind + (r.role ? " · " + r.role : ""), "caption");
+          add(tr, "td", r.stage);
+          add(tr, "td", r.profile);
+          const s = status(r);
+          add(
+            add(tr, "td"),
+            "span",
+            s,
+            "flag " +
+              (s === "Refused" ? "refused" : s === "Mismatch" ? "bad" : ""),
+          );
+        }
+        el("count").textContent = list.length
+          ? start +
+            1 +
+            "–" +
+            Math.min(start + size, list.length) +
+            " of " +
+            list.length +
+            " rows"
+          : "0 matching rows";
+        el("prev").disabled = !page;
+        el("next").disabled = start + size >= list.length;
+      }
+      for (const id of ["stage", "mode", "outcome", "query"])
+        el(id).addEventListener(id === "query" ? "input" : "change", () => {
+          page = 0;
+          render();
+        });
+      el("prev").onclick = () => {
+        page--;
+        render();
+      };
+      el("next").onclick = () => {
+        page++;
+        render();
+      };
+      document.querySelectorAll(".example").forEach(
+        (b) =>
+          (b.onclick = () => {
+            el("query").value = b.dataset.query;
+            el("stage").value = el("mode").value = el("outcome").value = "";
+            page = 0;
+            render();
+          }),
+      );
+      render(false);
+      function openHash() {
+        if (location.hash.startsWith("#sample=")) {
+          let id;
+          try {
+            id = decodeURIComponent(location.hash.slice(8));
+          } catch {
+            id = "";
+          }
+          const r = rows.find((row) => row.id === id);
+          if (!r) {
+            el("detail").replaceChildren();
+            add(
+              el("detail"),
+              "p",
+              "Sample unavailable. Search the ledger by stage, object or request.",
+            );
+            el("points").scrollIntoView();
+            return;
+          }
+          el("query").value = r.id;
+          el("stage").value = el("mode").value = el("outcome").value = "";
+          page = 0;
+          render(false);
+          detail(r, false);
+          el("points").scrollIntoView();
+        }
+      }
+      openHash();
+      window.addEventListener("hashchange", openHash);
+    </script>
+  </body>
+</html>

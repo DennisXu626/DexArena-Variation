@@ -1,0 +1,420 @@
+{
+  "passed": true,
+  "family": "office",
+  "profile": "wide",
+  "case": "representative",
+  "trials": 3,
+  "rows": [
+    {
+      "stage": "OpenLaptop",
+      "env_id": "OfficeDeskOpenLaptopWide-Sharpa-v1",
+      "reset": {
+        "profile": "wide",
+        "stage": "OpenLaptop",
+        "mode": "fixed",
+        "seed": 40,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "keyboard_uv": [
+            0.5,
+            0.5
+          ],
+          "mouse_uv": [
+            0.5,
+            0.5
+          ],
+          "laptop_yaw_deg": -4.129058000196579,
+          "keyboard_yaw_deg": 0,
+          "mouse_yaw_deg": 0,
+          "laptop_xy_m": [
+            -0.08100167661905289,
+            -0.135
+          ]
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": -4.129058000196579,
+          "laptop_uv": [
+            0.017384014699770085,
+            1.0
+          ],
+          "keyboard_yaw_deg": 0.0,
+          "keyboard_uv": [
+            0.5,
+            0.5
+          ],
+          "mouse_yaw_deg": 0.0,
+          "mouse_uv": [
+            0.5,
+            0.5
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.085,
+              -0.246
+            ],
+            [
+              0.145,
+              -0.135
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              0.355
+            ],
+            [
+              -0.06,
+              0.777
+            ]
+          ],
+          "mouse": [
+            [
+              -0.335,
+              -0.792
+            ],
+            [
+              -0.109,
+              -0.575
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            -0.08100167661905289,
+            -0.135,
+            -4.129058000196579
+          ],
+          "keyboard": [
+            -0.15,
+            0.5660000000000001,
+            0.0
+          ],
+          "mouse": [
+            -0.222,
+            -0.6835,
+            0.0
+          ]
+        },
+        "native_reset_seed": 40,
+        "poses_xyz_wxyz": {
+          "laptop": [
+            -0.08100167661905289,
+            -0.13500000536441803,
+            0.01322800014168024,
+            0.999350905418396,
+            0.0,
+            0.0,
+            -0.0360250324010849
+          ],
+          "keyboard": [
+            -0.15000000596046448,
+            0.5659999847412109,
+            0.014531663618981838,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mouse": [
+            -0.22200000286102295,
+            -0.6834999918937683,
+            0.015476783737540245,
+            6.123234262925839e-17,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "reset_success": false,
+      "first_step": {
+        "success": 102
+      },
+      "duration": 102,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": null,
+      "passed": true
+    },
+    {
+      "stage": "TypeKeys",
+      "env_id": "OfficeDeskTypeKeysWide-Sharpa-v1",
+      "reset": {
+        "profile": "wide",
+        "stage": "TypeKeys",
+        "mode": "fixed",
+        "seed": 72,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "laptop_uv": [
+            0.5,
+            0.5
+          ],
+          "mouse_uv": [
+            0.5,
+            0.5
+          ],
+          "laptop_yaw_deg": 0,
+          "keyboard_yaw_deg": -1.412763620189935,
+          "mouse_yaw_deg": 0,
+          "keyboard_xy_m": [
+            -0.24,
+            0.355
+          ]
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": 0.0,
+          "laptop_uv": [
+            0.5,
+            0.5
+          ],
+          "keyboard_yaw_deg": -1.412763620189935,
+          "keyboard_uv": [
+            0.0,
+            0.0
+          ],
+          "mouse_yaw_deg": 0.0,
+          "mouse_uv": [
+            0.5,
+            0.5
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.085,
+              -0.246
+            ],
+            [
+              0.145,
+              -0.135
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              0.355
+            ],
+            [
+              -0.06,
+              0.777
+            ]
+          ],
+          "mouse": [
+            [
+              -0.335,
+              -0.792
+            ],
+            [
+              -0.109,
+              -0.575
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            0.029999999999999985,
+            -0.1905,
+            0.0
+          ],
+          "keyboard": [
+            -0.24,
+            0.355,
+            -1.412763620189935
+          ],
+          "mouse": [
+            -0.222,
+            -0.6835,
+            0.0
+          ]
+        },
+        "native_reset_seed": 72,
+        "poses_xyz_wxyz": {
+          "keyboard": [
+            -0.23999999463558197,
+            0.35499998927116394,
+            0.014531664550304413,
+            0.9999240040779114,
+            0.0,
+            0.0,
+            -0.012328376062214375
+          ],
+          "laptop": [
+            0.029999999329447746,
+            -0.19050000607967377,
+            0.013228001073002815,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mouse": [
+            -0.22200000286102295,
+            -0.6834999918937683,
+            0.015476783737540245,
+            6.123234262925839e-17,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "passive_lid_deg": 89.999999989059
+      },
+      "reset_success": false,
+      "first_step": {
+        "success": 439
+      },
+      "duration": 439,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": null,
+      "passed": true
+    },
+    {
+      "stage": "ClickMouse",
+      "env_id": "OfficeDeskClickMouseWide-Sharpa-v1",
+      "reset": {
+        "profile": "wide",
+        "stage": "ClickMouse",
+        "mode": "fixed",
+        "seed": 62,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "laptop_uv": [
+            0.5,
+            0.5
+          ],
+          "keyboard_uv": [
+            0.5,
+            0.5
+          ],
+          "laptop_yaw_deg": 0,
+          "keyboard_yaw_deg": 0,
+          "mouse_yaw_deg": -3.9037487315110297,
+          "mouse_xy_m": [
+            -0.11721429228782654,
+            -0.575
+          ]
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": 0.0,
+          "laptop_uv": [
+            0.5,
+            0.5
+          ],
+          "keyboard_yaw_deg": 0.0,
+          "keyboard_uv": [
+            0.5,
+            0.5
+          ],
+          "mouse_yaw_deg": -3.9037487315110297,
+          "mouse_uv": [
+            0.9636535739476702,
+            1.0
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.085,
+              -0.246
+            ],
+            [
+              0.145,
+              -0.135
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              0.355
+            ],
+            [
+              -0.06,
+              0.777
+            ]
+          ],
+          "mouse": [
+            [
+              -0.335,
+              -0.792
+            ],
+            [
+              -0.109,
+              -0.575
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            0.029999999999999985,
+            -0.1905,
+            0.0
+          ],
+          "keyboard": [
+            -0.15,
+            0.5660000000000001,
+            0.0
+          ],
+          "mouse": [
+            -0.11721429228782654,
+            -0.575,
+            -3.9037487315110297
+          ]
+        },
+        "native_reset_seed": 62,
+        "poses_xyz_wxyz": {
+          "mouse": [
+            -0.11721429228782654,
+            -0.574999988079071,
+            0.015476776286959648,
+            0.0340600460767746,
+            0.0,
+            0.0,
+            0.9994198083877563
+          ],
+          "laptop": [
+            0.029999999329447746,
+            -0.19050000607967377,
+            0.013228001073002815,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "keyboard": [
+            -0.15000000596046448,
+            0.5659999847412109,
+            0.014531663618981838,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "passive_lid_deg": 89.999999989059
+      },
+      "reset_success": false,
+      "first_step": {
+        "success": 47
+      },
+      "duration": 47,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": null,
+      "passed": true
+    }
+  ],
+  "actions_sha256": "1cba4f86c89f35b4843f93f62595f1f6f41c858eb4b8a072449a72f5ba5e9024",
+  "sapien": "3.0.3",
+  "torch": "2.12.0.dev20260407+cu128",
+  "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c"
+}

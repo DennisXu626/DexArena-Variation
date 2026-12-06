@@ -1,6 +1,6 @@
 # Office desk position profiles
 
-R2 passed 6/6 native and profile directions with the active keyboard, link, marker, controller callbacks and original pixels. The frozen outer-edge actions completed 4/10 sampled placements. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. Four of ten outer-edge tapes reached terminal native success. Six sampled placements remain open action cases. These ten trials measure these commands at one seed. [Current evidence](verification/final/README.md) · [Interactive review](../../evidence/office_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
 
 The laptop, keyboard and mouse are present together. OpenLaptop uses the right hand, TypeKeys uses the left and ClickMouse uses the right. Each stage starts independently with its own native task and device state.
 
@@ -22,7 +22,7 @@ python -m tools.variation.position_profiles.replay office wide --case outer-plus
 python -m tools.variation.position_profiles.replay office wide --case outer-minus
 ```
 
-[Original per-edge votes and independent stages](../../evidence/office_workspace/boundary-review/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Machine results](machine.json) · [Human review points](operator_points.csv)
+[Original per-edge votes and independent stages](../../evidence/office_workspace/boundary-review/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Initial profile campaign](machine.json) · [Human review points](operator_points.csv)
 
 ![Device centres and projected wide samples](ranges.png)
 
