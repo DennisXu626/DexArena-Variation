@@ -1,0 +1,586 @@
+{
+  "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+  "tree": "493425f9295994b32efd812a55964d3baaedbe6d",
+  "combined_source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+  "combined_tree": "0e7e9e2f6a675548d7d2d5dc3f96ba4fe3d80451",
+  "runtime_by_campaign": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "integration": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "combined-gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "runs": [
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state nut_bolt ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 43.79,
+      "output": [
+        "Flat state controls 36/36"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs nut_bolt ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 68.17,
+      "output": [
+        "Checkpoint inputs and native receipts 6/6"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps nut_bolt ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 54.05,
+      "output": [
+        "nut_bolt 66 snapshots 4665 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries nut_bolt ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 29.87,
+      "output": [
+        "Matched acceptance and readback 294 / 294"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults nut_bolt ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 45.86,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "SeatNut/wide/joint/-/bounding-box corner Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 15.09,
+      "output": [
+        "NutBoltSeatNutWide-Sharpa-v1 first native success 129 final True",
+        "NutBoltTurnNutWide-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "wide-recorded-boundary",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt wide --case recorded-boundary --output ./measurements/wide-recorded-boundary.json",
+      "exit_code": 0,
+      "elapsed_s": 7.93,
+      "output": [
+        "NutBoltSeatNutWide-Sharpa-v1 first native success 555 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 13.3,
+      "output": [
+        "NutBoltSeatNutRectangular-Sharpa-v1 first native success 129 final True",
+        "NutBoltTurnNutRectangular-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "rectangular-recorded-boundary",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt rectangular --case recorded-boundary --output ./measurements/rectangular-recorded-boundary.json",
+      "exit_code": 0,
+      "elapsed_s": 7.79,
+      "output": [
+        "NutBoltSeatNutRectangular-Sharpa-v1 first native success 555 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "checkpoints",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_transfer nut_bolt ./measurements/checkpoints.json",
+      "exit_code": 0,
+      "elapsed_s": 19.38,
+      "output": [
+        "Transfer controls 12/12"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling nut_bolt ./measurements/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 20.27,
+      "output": [
+        "Partial request / fixed replay / rejection controls 10 / 10"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify nut_bolt --output ./measurements/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 21.99,
+      "output": [
+        "NutBoltSeatNutRectangular-Sharpa-v1 5 / 5",
+        "NutBoltTurnNutWide-Sharpa-v1 5 / 5",
+        "NutBoltTurnNutRectangular-Sharpa-v1 5 / 5",
+        "Passed 30 / 30"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles nut_bolt wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 6.18,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "assembly_bolt",
+        "assembly_nut",
+        "bolt",
+        "nut",
+        "platform",
+        "threaded_nut"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles nut_bolt rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 6.24,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "assembly_bolt",
+        "assembly_nut",
+        "bolt",
+        "nut",
+        "platform",
+        "threaded_nut"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "support",
+      "command": "python -m tools.variation.position_profiles.verify_support nut_bolt ./measurements/support.json",
+      "exit_code": 0,
+      "elapsed_s": 16.24,
+      "output": [
+        "Transfer controls 10/10"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "placement",
+      "command": "python -m tools.variation.position_profiles.verify_placement nut_bolt ./measurements/placement.json",
+      "exit_code": 0,
+      "elapsed_s": 46.32,
+      "output": [
+        "outside-native original False None None",
+        "outside-native wide False None None",
+        "outside-native rectangular False None None",
+        "Placement fixtures 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "second-transfer",
+      "command": "python -m tools.variation.position_profiles.verify_seated_transfer nut_bolt ./measurements/second-transfer.json",
+      "exit_code": 0,
+      "elapsed_s": 22.86,
+      "output": [
+        "Transfer controls 4/4"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "restore",
+      "command": "python -m tools.variation.position_profiles.verify_nut_restore ./measurements/restore.json",
+      "exit_code": 0,
+      "elapsed_s": 91.22,
+      "output": [
+        "physical and counters, with rebased clocks 9 / 9",
+        "same-frame and next step 9 / 9",
+        "Strict full state 0 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "elapsed_s": 0.18,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 89, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "test_nut_bolt_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.0,
+      "output": [
+        "test_valid_index_sequences_normalize_to_long_without_mutating_options (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 28 tests in 0.170s",
+        "OK"
+      ],
+      "tests": 28,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "test_nut_bolt_gpu_hold.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_gpu_hold.py",
+      "exit_code": 0,
+      "elapsed_s": 0.79,
+      "output": [
+        "test_swap_publishes_only_actual_selected_nut_and_articulation (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.002s",
+        "OK"
+      ],
+      "tests": 7,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "test_nut_bolt_runtime_evidence.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_runtime_evidence.py",
+      "exit_code": 0,
+      "elapsed_s": 0.87,
+      "output": [
+        "test_roles_use_actual_slot_positions_including_protected_parts (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 10 tests in 0.623s",
+        "OK"
+      ],
+      "tests": 10,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "test_nut_linux_recipe.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_linux_recipe.py",
+      "exit_code": 0,
+      "elapsed_s": 0.14,
+      "output": [
+        "test_wrong_archive_does_not_create_work_directory (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 12 tests in 0.077s",
+        "OK"
+      ],
+      "tests": 12,
+      "skipped": 0
+    },
+    {
+      "campaign": "gpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows nut_bolt ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 75.63,
+      "output": [
+        "Three-scene CUDA restores: 60 / 60"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify nut_bolt --paired --output ./measurements/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 31.74,
+      "output": [
+        "NutBoltSeatNutRectangular-Sharpa-v1 2 / 2",
+        "NutBoltTurnNutWide-Sharpa-v1 2 / 2",
+        "NutBoltTurnNutRectangular-Sharpa-v1 2 / 2",
+        "Passed 12 / 12"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "indexed-restore",
+      "command": "python -m tools.variation.position_profiles.verify_nut_restore ./measurements/indexed-restore.json --paired",
+      "exit_code": 0,
+      "elapsed_s": 9.45,
+      "output": [
+        "Indexed restore and next step 2 / 2"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state nut_bolt ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 43.4,
+      "output": [
+        "Flat state controls 36/36"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs nut_bolt ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 69.75,
+      "output": [
+        "Checkpoint inputs and native receipts 6/6"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps nut_bolt ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 52.23,
+      "output": [
+        "nut_bolt 66 snapshots 4665 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries nut_bolt ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 29.61,
+      "output": [
+        "Matched acceptance and readback 294 / 294"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults nut_bolt ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 46.74,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "SeatNut/wide/joint/-/bounding-box corner Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 14.35,
+      "output": [
+        "NutBoltSeatNutWide-Sharpa-v1 first native success 129 final True",
+        "NutBoltTurnNutWide-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 11.78,
+      "output": [
+        "NutBoltSeatNutRectangular-Sharpa-v1 first native success 129 final True",
+        "NutBoltTurnNutRectangular-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "checkpoints",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_transfer nut_bolt ./measurements/checkpoints.json",
+      "exit_code": 0,
+      "elapsed_s": 17.55,
+      "output": [
+        "Transfer controls 12/12"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_nut_bolt_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.22,
+      "output": [
+        "test_valid_index_sequences_normalize_to_long_without_mutating_options (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 28 tests in 0.240s",
+        "OK"
+      ],
+      "tests": 28,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_nut_bolt_gpu_hold.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_gpu_hold.py",
+      "exit_code": 0,
+      "elapsed_s": 0.98,
+      "output": [
+        "test_swap_publishes_only_actual_selected_nut_and_articulation (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.002s",
+        "OK"
+      ],
+      "tests": 7,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_nut_bolt_runtime_evidence.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_runtime_evidence.py",
+      "exit_code": 0,
+      "elapsed_s": 0.97,
+      "output": [
+        "test_roles_use_actual_slot_positions_including_protected_parts (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 10 tests in 0.641s",
+        "OK"
+      ],
+      "tests": 10,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_nut_linux_recipe.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_linux_recipe.py",
+      "exit_code": 0,
+      "elapsed_s": 0.16,
+      "output": [
+        "test_wrong_archive_does_not_create_work_directory (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 12 tests in 0.082s",
+        "OK"
+      ],
+      "tests": 12,
+      "skipped": 0
+    },
+    {
+      "campaign": "combined-gpu",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows nut_bolt ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 59.34,
+      "output": [
+        "Three-scene CUDA restores: 60 / 60"
+      ]
+    },
+    {
+      "campaign": "visual",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "charts",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries ./render-review",
+      "elapsed_s": 2.36,
+      "exit_code": 0
+    },
+    {
+      "campaign": "visual",
+      "source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "tag": "render",
+      "command": "python docs/variation/position_profiles/nut_bolt/verification/final/reproduce/capture_actions.py nut_bolt rectangular docs/variation/position_profiles/nut_bolt/verification/final/rectangular-representative.json ./render-review/action-frames",
+      "elapsed_s": 15.35,
+      "exit_code": 0
+    }
+  ]
+}

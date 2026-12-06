@@ -1,5 +1,7 @@
 # 螺栓螺母边界接触复核
 
+The historical working paths are indexed with their availability. [Source locations](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md) · [Original notebook at the previous PR head](https://github.com/DennisXu626/DexArena-Variation/blob/a87ca8614ec5b47f48dfbdc526f39ae17786a866/docs/variation/evidence/nut/inward/contact-review.md)
+
 2026-12-04 晚。坐标均为世界 XY（mm），偏航为登记的相对角度。一点一票，F 为核准无解点，P 为已见原生成功点，U 为待判点。每个条件组的门槛为 `floor(N/2)+1`，再内探须确认失败由边界位置所致。
 
 | 边 | 累计内探 | 当前线 | 当前票 |
@@ -7,7 +9,7 @@
 | 自由螺母东边 | 10 | X = 161 | 近邻 −15° 为 F/P/U = 1/0/2，门槛 2/3。近邻 +15° 为 0/0/3，三个常规角度各为 0/0/12。待判。 |
 | 躺栓南边 | 7 | Y = −566 | 近邻 ±15° 各为 F/P/U = 0/0/3，门槛 2/3。常规 −30° 为 0/1/7，0° 和 +30° 各为 0/0/8，门槛 5/8。待判。 |
 
-东边历史线为 211 → 206 → 201 → 196 → 191 → 186 → 181 → 176 → 171 → 166 → 161 mm。211 mm 的常规 0° 为 7/12。206 至 166 的后续触发各为 2/3，196 mm 触发组采用近邻 +15°，其余采用近邻 −15°。南边历史线为 −601 → −596 → −591 → −586 → −581 → −576 → −571 → −566 mm。−601 mm 的常规 +30° 为 5/8，−596 至 −576 的近邻 +15° 各为 2/3，−571 mm 的近邻 −15° 为 2/3。其他躺栓线中，西边共内探两次，保留 X = −362 mm。北边共内探三次，Y = 1014 mm 待判。躺栓东边仍在 X = −179 mm 待判。[东边首次签票](nut-right-p206/trigger.json) · [东边最近触发及签票](nut-right-p161/trigger.json) · [南边首次签票](bolt-bottom-m596/trigger.json) · [南边最近触发及签票](bolt-bottom-m566/trigger.json) · [西边决策](bolt-left-m362/decisions.json) · [北边决策](bolt-top-p1014/decisions.json)
+东边历史线为 211 → 206 → 201 → 196 → 191 → 186 → 181 → 176 → 171 → 166 → 161 mm。211 mm 的常规 0° 为 7/12。206 至 166 的后续触发各为 2/3，196 mm 触发组采用近邻 +15°，其余采用近邻 −15°。南边历史线为 −601 → −596 → −591 → −586 → −581 → −576 → −571 → −566 mm。−601 mm 的常规 +30° 为 5/8，−596 至 −576 的近邻 +15° 各为 2/3，−571 mm 的近邻 −15° 为 2/3。其他躺栓线中，西边共内探两次，保留 X = −362 mm。北边共内探三次，Y = 1014 mm 待判。躺栓东边仍在 X = −179 mm 待判。[东边首次签票](nut-right-p206/trigger.json) · [东边最近触发及签票](nut-right-p161/trigger.json) · [南边首次签票](bolt-bottom-m596/trigger.json) · [南边最近触发及签票](bolt-bottom-m566/trigger.json) · [西边决策 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-b8ddc7ca59b6) · [北边决策 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-f1d65d894d33)
 
 ## 自由螺母东边
 
@@ -15,7 +17,7 @@
 
 - 060 的原动作和换面各用种子 717、1917 冷启动。锁栓发生在第 144、141 步，四份随后均无手与螺母的有效冲量接触，平移不足 0.55 mm，待同址双 CUDA。
 - 065 的原动作和换面都从真实锁栓接续。冷 CPU 原动作出现右中指胶垫接触，换面仍只有这一个实际接触部位。双 CUDA 换面分别平移 32.99、33.22 mm，螺母仍在桌面。按两槽实测滑后姿态分别制备重抓，保留原 SeatNut 的前 201 步控制。两条修轨均完成两种子冷 CPU，种子 1917 在其中一条接续动作新增拇指远节与中指远节接触，四份均未入座，待同址双 CUDA。
-- 071 已签一张历史 F。两种冷 CPU 原动作无手接触，换面与双 CUDA 的逐段读数仍显示未入座。新增复核使已知失败可定位至自由螺母取持段。该组其余两点继续待判。[071 签票](nut-right-p161/finite/inward-p161-nut-071--15-near.json)
+- 071 已签一张历史 F。两种冷 CPU 原动作无手接触，换面与双 CUDA 的逐段读数仍显示未入座。新增复核使已知失败可定位至自由螺母取持段。该组其余两点继续待判。[071 签票 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-2bf1ab1e8a49)
 
 历史线 X = 181、176 mm 的 065/071 原动作及换面共八份双槽已收全。卡 5 作业 `156956` 的 16 槽都用各自真实 PickBolt 锁栓进入 SeatNut，均无入座。对应的 16 次独立 CPU 复跑均没有手与目标螺母的有效冲量接触，065 的最大平移小于 0.19 mm、071 小于 0.04 mm。此处各回执的坐标属于各自原线。[历史双槽原件索引](audit-p181-p176/cuda-readback.json) · [176 mm 的补录逐子步接触](nut-right-p176/contact-recheck.json) · [181 mm 的补录逐子步接触](nut-right-p181/contact-recheck.json)
 
@@ -43,14 +45,14 @@ Server 3 `lyg0295` 使用 A800，物理卡绑定由作业内的 UUID 与 Slurm �
 | `157156` | 5 | 2 | 东南（−179，−566）mm 近邻 ±15°，均无锁栓 |
 | `157157`、`157158` | 6、7 | 各 1 | 东北（−179，1014）mm 近邻 +15° 的两个成功来源修轨，均无锁栓 |
 
-上表 8 个作业均 `COMPLETED / 0:0`，13 个双槽个案原件已回收。西南 +15° 前缀修轨避开邻螺母的超差，1917 槽仍失持，离固定轴最近 443.54 mm。东南 +15° 与 −15° 实测抬高均不足 0.30 mm。东北两条轴向修轨各槽均不足 1 mm。当前边界组票按已签原件读回，失败动作保留物理读数。[第一批逐槽证据](server3-contact-pairs-20261205/readback.json) · [第一批 Slurm](server3-contact-pairs-20261205/slurm-accounting.txt) · [第二批逐槽证据](server3-position-frontier-20261205/readback.json) · [第二批 Slurm](server3-position-frontier-20261205/slurm-accounting.txt)
+上表 8 个作业均 `COMPLETED / 0:0`，13 个双槽个案原件已回收。西南 +15° 前缀修轨避开邻螺母的超差，1917 槽仍失持，离固定轴最近 443.54 mm。东南 +15° 与 −15° 实测抬高均不足 0.30 mm。东北两条轴向修轨各槽均不足 1 mm。当前边界组票按已签原件读回，失败动作保留物理读数。[第一批逐槽证据 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-424171b0cdde) · [第一批 Slurm · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-a9592613850b) · [第二批逐槽证据 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-b15e66438ec5) · [第二批 Slurm · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-20ab642cee29)
 
-对 060 使用归档中确已入座的冻结动作，保持 Y = −425 mm、偏航 −15°、固定躺栓和所有控制不变。独立冷 CPU 在 X = −85 mm 两种子均在第 318 步入座，入座前抬高 129.40–129.44 mm，最近轴 0.36–0.61 mm。仅移至 X = 161 mm，两种子仍在 PickBolt 第 258、259 步锁栓，但均无有效手指冲量，距轴最近超过 491 mm。卡 5 的 `157172` 用两个独立进程在同一卡并行，每案均有两个环境。两个坐标都在第 258、257 步实际锁栓，内侧随后在第 282、281 步入座，外侧未入座且距轴最近 492.11、494.28 mm。此结果明确了该冻结轨迹随 X 改变的接触与入座差异。卡 6 的 `157173` 扫掠使 060 两槽平移 33.92、35.46 mm，抬升不到 0.01 mm。卡 7 的 `157174` 为 065 改用另一条已实测成功的换面抓取来源，两槽均无入座。三单均为 `COMPLETED / 0:0`。060 和 065 仍缺可比较的稳定取持，维持待判。[同输入 CPU 对照及前驱](nut-right-p161/matched-interior-cpu.json) · [同卡 CUDA 对照和另两条修轨](server3-seat-causality-20261205/readback.json) · [第三批 Slurm](server3-seat-causality-20261205/slurm-accounting.txt) · [060 指尖深度调整的 CPU 原件](nut-right-p161/east-060-finger-depth-readback.json)
+对 060 使用归档中确已入座的冻结动作，保持 Y = −425 mm、偏航 −15°、固定躺栓和所有控制不变。独立冷 CPU 在 X = −85 mm 两种子均在第 318 步入座，入座前抬高 129.40–129.44 mm，最近轴 0.36–0.61 mm。仅移至 X = 161 mm，两种子仍在 PickBolt 第 258、259 步锁栓，但均无有效手指冲量，距轴最近超过 491 mm。卡 5 的 `157172` 用两个独立进程在同一卡并行，每案均有两个环境。两个坐标都在第 258、257 步实际锁栓，内侧随后在第 282、281 步入座，外侧未入座且距轴最近 492.11、494.28 mm。此结果明确了该冻结轨迹随 X 改变的接触与入座差异。卡 6 的 `157173` 扫掠使 060 两槽平移 33.92、35.46 mm，抬升不到 0.01 mm。卡 7 的 `157174` 为 065 改用另一条已实测成功的换面抓取来源，两槽均无入座。三单均为 `COMPLETED / 0:0`。060 和 065 仍缺可比较的稳定取持，维持待判。[同输入 CPU 对照及前驱 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-db9973d7df1b) · [同卡 CUDA 对照和另两条修轨 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-ef924417b5f8) · [第三批 Slurm · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-82802997965d) · [060 指尖深度调整的 CPU 原件 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-4088220d9af1)
 
-随后按两个实际停滞姿态生成的 060/065 重抓继续复核。060 的第一种 donor 两种子抬高 162.40、166.53 mm，最近轴 8.78、18.37 mm，仍未入座。第二种 donor 仅抬高 0.01 mm。065 的两个 donor 均无有效抬高，最近轴约 372 mm。四槽均在真实前驱后失败，不能将其记为位置无解票。[同址重抓四槽](server3-seat-regrasp-20261205/readback.json) · [重抓 Slurm](server3-seat-regrasp-20261205/slurm-accounting.txt)
+随后按两个实际停滞姿态生成的 060/065 重抓继续复核。060 的第一种 donor 两种子抬高 162.40、166.53 mm，最近轴 8.78、18.37 mm，仍未入座。第二种 donor 仅抬高 0.01 mm。065 的两个 donor 均无有效抬高，最近轴约 372 mm。四槽均在真实前驱后失败，不能将其记为位置无解票。[同址重抓四槽 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-e7651cae3f4c) · [重抓 Slurm · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-6275e02a5882)
 
 ## 复现及调度
 
-逐子步实测采用 PR #45 任务源码 `d11efb5f7b06da4cf74cc4046ffa8f5030f2851a`，本地 PhysX CPU 逐种子冷进程记录每控制步的姿态和关节读数，每步 20 个物理子步记录碰撞体和冲量。校验同表物体起姿、原始控制逐值一致、实际交接、原生事件与 SHA-256。每条 CPU 回执同时包含实际碰撞几何清单。CUDA 证据核对 A100 实体卡、独立双槽、SDK、冻结动作及真实轨迹，原 CUDA 轨迹未采集逐子步碰撞冲量。[CPU 复现入口](../recheck_boundary_contacts.py) · [原件校验入口](../readback_boundary_contacts.py)
+逐子步实测采用 PR #45 任务源码 `d11efb5f7b06da4cf74cc4046ffa8f5030f2851a`，本地 PhysX CPU 逐种子冷进程记录每控制步的姿态和关节读数，每步 20 个物理子步记录碰撞体和冲量。校验同表物体起姿、原始控制逐值一致、实际交接、原生事件与 SHA-256。每条 CPU 回执同时包含实际碰撞几何清单。CUDA 证据核对 A100 实体卡、独立双槽、SDK、冻结动作及真实轨迹，原 CUDA 轨迹未采集逐子步碰撞冲量。[CPU 复现入口 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-1c2c97b68c06) · [原件校验入口 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-cacf481029ed)
 
-原 Pair 节点 `lyg0318` 在 Slurm 显示 `MIXED+DRAIN`，原因是 22:33:19 报告的 `Duplicate jobid`。Monica 报告卡 1、5 的显存为 `0/0 MiB`。两卡 `sbatch --test-only` 返回 `Requested node configuration is not available`。旧 ID `156794`、`156956`、`156957` 当前为恢复时重挂起，原执行分别有 4、8、9 条完成回执。续跑采用单独的 Server 3 原件目录。[Server 4 Slurm 和 Monica 回读](current-paired-slurm-readback.json) · [分卡试提交回读](current-paired-slurm-preflight.txt) · [Server 3 复现入口](../server3_contact_dispatch.py) · [Server 3 回收及原件校验](../server3_contact_readback.py)
+原 Pair 节点 `lyg0318` 在 Slurm 显示 `MIXED+DRAIN`，原因是 22:33:19 报告的 `Duplicate jobid`。Monica 报告卡 1、5 的显存为 `0/0 MiB`。两卡 `sbatch --test-only` 返回 `Requested node configuration is not available`。旧 ID `156794`、`156956`、`156957` 当前为恢复时重挂起，原执行分别有 4、8、9 条完成回执。续跑采用单独的 Server 3 原件目录。[Server 4 Slurm 和 Monica 回读](current-paired-slurm-readback.json) · [分卡试提交回读](current-paired-slurm-preflight.txt) · [Server 3 复现入口 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-664e082cd137) · [Server 3 回收及原件校验 · locator](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md#file-b119a04a2968)

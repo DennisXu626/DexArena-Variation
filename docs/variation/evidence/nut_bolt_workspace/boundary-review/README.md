@@ -1,5 +1,7 @@
 # Nut & Bolt · 共桌位置边界
 
+The latest tested code is `cc89ca43a0bc`. [State and transfer review](../../../position_profiles/nut_bolt/verification/restore/README.md) · [Interactive evidence](index.html#review)
+
 ## Current position profiles
 
 272 accepted, 22 expected refusals and 0 mismatches in 294 requests. The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. [Interactive page](index.html) · [Receipt index](../../../position_profiles/nut_bolt/verification/final/README.md) · [Full point ledger](../../../position_profiles/nut_bolt/verification/final/points.csv) · [Evidence hashes](review-manifest.json)

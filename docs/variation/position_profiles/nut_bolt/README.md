@@ -1,6 +1,8 @@
 # Nut and bolt position profiles
 
-The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. Physical restore matched in 9/9 cases. Strict whole-state equality was 0/9 after rebasing the fresh episode clock. Same-frame rereads and the next physical step have their own counter measurements. [Current evidence](verification/final/README.md) · [Interactive review](../../evidence/nut_bolt_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
+Current state and handoff verification ran at `cc89ca43a0bc`. 60/60 three-scene restores passed and 66/66 reset/hold snapshots matched the previous reviewed behaviour. [Current engineering review](verification/restore/README.md)
+
+The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. Physical restore matched in 9/9 cases. Strict whole-state equality was 0/9 after rebasing the fresh episode clock. Same-frame rereads and the next physical step have their own counter measurements. [Boundary and action evidence](verification/final/README.md) · [Interactive review](../../evidence/nut_bolt_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
 
 The left hand picks up and releases the bolt upright. The right hand seats the loose nut on the locked axis and then turns the engaged nut. The overview shows a loose bolt, a loose nut and a separate upright assembly at the receiving position.
 

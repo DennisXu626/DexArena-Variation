@@ -1,6 +1,8 @@
 # Nut & bolt verification
 
-The current campaign measured **272 accepted, 22 expected refusals and 0 mismatches in 294 requests**. Test code `69ec262c358ad23b2b7f6da6bdf46bc05661b608`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
+The current tested revision is `cc89ca43a0bc`. [Restore and transfer review](restore/README.md) · [Commands](restore/commands.json)
+
+The published boundary campaign measured **272 accepted, 22 expected refusals and 0 mismatches in 294 requests**. Test code `69ec262c358ad23b2b7f6da6bdf46bc05661b608`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
 
 ## Joint requests by stage
 
