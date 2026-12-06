@@ -13,6 +13,7 @@ from . import pipette_guide
 from .geometry import UnavailableLayout, clear_table, footprint
 
 STAGES = {s: f"PipetteTransfer{s}-Sharpa-v1" for s in ("AspirateLiquid", "DispenseLiquid")}
+LEGACY_TASK_WIDTHS = (4,)
 OVERVIEW = "AspirateLiquid"
 REQUEST_FIELDS = {'component', 'cell'} | {
     role + suffix for role in ('stand', 'cup', 'rack') for suffix in ("_xy_m", "_uv", "_yaw_deg")

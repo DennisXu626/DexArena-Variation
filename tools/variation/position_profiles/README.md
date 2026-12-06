@@ -48,6 +48,8 @@ transfer = resume.unwrapped.transfer_to(receiver)
 
 The last call requires native success on the fresh step, a compatible current physical pose and a freshly reset single-scene CPU receiver. A raw `get_state_dict()` remains a valid physical restore. It carries no original position record for a later transfer. The checkpoint checksum detects mismatched layouts, sampling streams and physical channels before a write. Use the same family, profile and stage. The checksum binds data supplied by the application and provides no signer identity.
 
+The flat form returned by `get_state()` includes stage fields such as the Office spawn coordinates, Pipette latches and Nut alignment counters. The profiled decoder restores these alongside the bodies. Historical physical-only vectors carry only the physical channels they contain.
+
 For a batched restore, both `env_states` and optional `obs` are in the exact order of the requested indices. For example, `get_profile_checkpoint([2, 0])` returns row 2 followed by row 0. Pass the same order in `options["env_idx"]` to resume those scenes and their sampling streams. Use the profile record in `info["profile_layout"]` to identify the selected rows. A raw write invalidates their profile records. For Pipette the public transfer remeasures parking, stillness, release and the two tube guides at the current frame. Whole-action guide coverage is recorded by the replay command.
 
 ## Operator and mirror
