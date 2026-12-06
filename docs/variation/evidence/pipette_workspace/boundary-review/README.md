@@ -4,11 +4,11 @@ The latest tested code is `7f42b000e122`. [State and transfer review](../../../p
 
 ## Current position profiles
 
-336 accepted, 6 expected refusals and 0 mismatches in 342 requests. A direct transfer clips the tube collision wall to both guide slabs on the current frame. An upright offset of 2.35 mm fits. At 2.75 mm the wall extends 0.25 mm into the guide. The frozen replay checks every control frame. [Interactive page](index.html) · [Receipt index](../../../position_profiles/pipette/verification/final/README.md) · [Full point ledger](../../../position_profiles/pipette/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+336 accepted, 6 expected refusals and 0 mismatches in 342 requests. A direct transfer clips the tube collision wall to both guide slabs on the current frame. An upright offset of 2.35 mm fits. At 2.75 mm the wall extends 0.25 mm into the guide. The frozen replay checks every control frame. [Interactive page](index.html) · [Current verification](../../../position_profiles/pipette/verification/restore/README.md) · [Full point ledger](../../../position_profiles/pipette/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
 
-![Current desktop review](../../../position_profiles/pipette/verification/final/visual/desktop.png)
+![Current desktop review](../../../position_profiles/pipette/verification/restore/visual/desktop.png)
 
-[Phone view](../../../position_profiles/pipette/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/pipette/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
+[Phone view](../../../position_profiles/pipette/verification/restore/visual/phone.png) · [Rendered native action frames](../../../position_profiles/pipette/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
 
 ## Earlier native workspace review
 
