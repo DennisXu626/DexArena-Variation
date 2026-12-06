@@ -46,6 +46,8 @@ python docs/variation/position_profiles/verify_delivery.py pipette
 
 For the pre-fix order control run the current `verify_restore_rows.py` against the previous PR source with `--baseline --first-stage`. For the serialization controls run the current `verify_checkpoint_inputs.py` against its first checkpoint implementation. For flat-state controls run the current `verify_flat_state.py` against the intermediate decoder. Set `PYTHONPATH` to the checkout under test when invoking an external probe. The main-only probe uses the tested checkout's measurement helper as a secondary import path and checks the originating task modules. [Probe and source](reproduce/native_steps.py) · [Control revisions](before/README.md)
 
+The offline checker matches raw actor XYZ and orientation to the point table, checks the complete set of support margins and pair clearances, and follows the current desktop and phone links. Run `python docs/variation/position_profiles/verify_delivery_controls.py pipette` for the original samples and altered copies. [Control results](delivery-controls.json) · [Checker](../../../verify_delivery.py)
+
 The packaged review was verified on Windows NTFS and on Linux with both Git line-ending settings. [Checkout versions, commands and receipts](platforms/README.md)
 
 The operator sheet reserves 6 named rows and 10 applicable profile cases. Human trials on this revision total 0. Dennis or the designated reviewer owns the acceptance decision. [Operator worklist](../../operator_points.csv)
