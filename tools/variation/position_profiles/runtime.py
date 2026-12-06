@@ -70,6 +70,10 @@ class PositionProfile:
                 base, count = seeds[0 if len(seeds) == 1 else i], 0
             rng = np.random.default_rng(np.random.SeedSequence([base, i, count, 0x504F53]))
             request = {} if requests is None else requests[str(i)]
+            if isinstance(request, dict):
+                unknown = request.keys() - self.family_spec.REQUEST_FIELDS
+                if unknown:
+                    raise ValueError(f"Unknown profile fields: {sorted(unknown)}")
             for attempt in range(1, 129):
                 draw = Draw(request, rng)
                 try:
@@ -79,7 +83,7 @@ class PositionProfile:
                 except UnavailableLayout as exc:
                     if (request and not draw.sampled) or attempt == 128:
                         raise UnavailableLayout(f"{self.stage} env {i}, seed {base}, draw {count}, "
-                                                f"request {request}: {exc}") from exc
+                                                f"request {request}: {exc}", exc.code) from exc
                     continue
                 draw.finish()
                 break

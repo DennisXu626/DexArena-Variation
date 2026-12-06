@@ -118,7 +118,8 @@ def main():
             for role in geo["groups"]:
                 controls = [r for r in rows if r["uid"] == uid and r["role"] == role]
                 nominal = next(r for r in controls if r["case"] == "X9")
-                positions = json.loads(nominal["actual_xy_m_yaw_deg"])
+                poses = json.loads(nominal["actual_xy_m_yaw_deg"])
+                positions = {role: poses[role] for role in geo["groups"]}
                 for kind in ("xy_only", "yaw_only"):
                     visible = [r for r in controls if r["kind"] == kind]
                     if visible:
