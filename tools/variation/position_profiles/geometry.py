@@ -7,6 +7,10 @@ import numpy as np
 class UnavailableLayout(ValueError):
     """The requested layout has no supported placement under these conditions."""
 
+    def __init__(self, message, code="unavailable"):
+        super().__init__(message)
+        self.code = code
+
 
 def number(value):
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real) or not np.isfinite(value):
@@ -44,7 +48,7 @@ class Draw:
     def xy(self, role, bounds):
         low, high = np.asarray(bounds, dtype=float).reshape(2, 2)
         if np.any(high <= low):
-            raise UnavailableLayout(f"No positive-area {role} region")
+            raise UnavailableLayout(f"No positive-area {role} region", f"empty_domain:{role}")
         uv_key, xy_key = role + "_uv", role + "_xy_m"
         self.used.update((uv_key, xy_key))
         if xy_key in self.request:
@@ -88,7 +92,7 @@ def clear_table(outlines, table, gap=0.0):
     low, high = np.array(table).reshape(2, 2)
     for name, points in outlines.items():
         if (points < low - 1e-7).any() or (points > high + 1e-7).any():
-            raise UnavailableLayout(f"{name} extends beyond the tabletop")
+            raise UnavailableLayout(f"{name} extends beyond the tabletop", f"table:{name}")
     items = list(outlines.items())
     for k, (name, a) in enumerate(items):
         for other, b in items[k+1:]:
@@ -99,4 +103,5 @@ def clear_table(outlines, table, gap=0.0):
             pa, pb = a @ axes.T, b @ axes.T
             separation = np.maximum(pa.min(0) - pb.max(0), pb.min(0) - pa.max(0))
             if separation.max() <= gap - 1e-9:
-                raise UnavailableLayout(f"{name} and {other} lack {gap:g} m of projected clearance")
+                raise UnavailableLayout(f"{name} and {other} lack {gap:g} m of projected clearance",
+                                        f"clearance:{name}/{other}")

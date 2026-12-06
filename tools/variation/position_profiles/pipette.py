@@ -12,6 +12,9 @@ from .geometry import UnavailableLayout, clear_table, footprint
 
 STAGES = {s: f"PipetteTransfer{s}-Sharpa-v1" for s in ("AspirateLiquid", "DispenseLiquid")}
 OVERVIEW = "AspirateLiquid"
+REQUEST_FIELDS = {'component', 'cell'} | {
+    role + suffix for role in ('stand', 'cup', 'rack') for suffix in ("_xy_m", "_uv", "_yaw_deg")
+}
 TABLE = [[-.4245, -1.209], [.7845, 1.209]]
 # The four rack feet extend 11 mm past the 57.5 mm half-span of the grids.
 RACK_FOOT_HALF_SPAN = .0575 + .011
@@ -83,6 +86,9 @@ def transfer_channels(source, target, candidate):
     end = target.profile_records[0]["layout"]
     if any(not np.allclose(start[key], end[key], atol=2e-6, rtol=0) for key in start):
         raise UnavailableLayout("Reset both workstations to the same fixed coordinates")
+    axis, wall = tube_guide_margins(source)
+    if not (axis and wall):
+        raise UnavailableLayout(f"Test tube must clear both guide grids at transfer (axis={axis}, wall={wall})")
     candidate["pipette_task_state"] = state["pipette_task_state"].clone()
     return channels + [("pipette_task_state", None)], "Five objects and six evaluator channels; receiver arm start retained."
 

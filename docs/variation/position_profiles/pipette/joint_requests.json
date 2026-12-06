@@ -44,7 +44,8 @@
         0.007675898271638171
       ]
     },
-    "expected": false
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
   },
   {
     "stage": "DispenseLiquid",
@@ -91,7 +92,8 @@
         0.007675898271638171
       ]
     },
-    "expected": false
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
   },
   {
     "stage": "AspirateLiquid",
@@ -186,6 +188,104 @@
         0.503
       ],
       "stand_yaw_deg": 105
+    },
+    "expected": true
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 19.9 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19268547577020237
+      ]
+    },
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 19.9 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19268547577020237
+      ]
+    },
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 20.1 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19288547577020237
+      ]
+    },
+    "expected": true
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 20.1 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19288547577020237
+      ]
     },
     "expected": true
   }
