@@ -181,6 +181,9 @@ def build(family, root):
         revision_links.append((base + "/../restore/parking.json", "Current pipette and tube at transfer"))
     if family in ("furniture", "nut_bolt"):
         revision_links.append((base + "/../restore/checkpoints.json", "Checkpoint and next-step controls"))
+    revision_links.append((base + "/../restore/delivery-controls.json", "Point and page verification controls"))
+    if family == "nut_bolt":
+        revision_links.append((base + "/../restore/historical-sources.md", "Experiment notebook originals"))
     revision_links.extend([(base + "/../restore/parity.json", "Reset and hold by seed"),
                            (base + "/../restore/commands.json", "Current commands and versions")])
     review_table = table(["Check", "Observed result", "Measured on"], [
