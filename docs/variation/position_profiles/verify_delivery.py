@@ -107,7 +107,42 @@ def check_restore(profile, manifest, baseline):
         require(entry["current_sha256"] == entry["previous_sha256"] == digest(baseline / name), name + " comparison")
     require({"points.csv", "geometry.json", "wide-representative.json", "rectangular-representative.json"}
             <= result["baseline_comparisons"].keys(), "current comparison coverage")
-    return dict(source=result["source"], three_scene_restores=len(rows), commands=len(commands["runs"]))
+    metadata = load(directory / "inputs.json")
+    require(len(metadata) == 2 * len(stages) and {(r["profile"], r["stage"]) for r in metadata} ==
+            {(m, s) for m in ("wide", "rectangular") for s in stages}, "public checkpoint inputs")
+    for r in metadata:
+        require(all(r[k] for k in ("passed", "verified_mirror", "raw_clears_mirror",
+                                   "direct_write_clears_record", "numpy_checkpoint")), str(r))
+    expected_cases = {(s, m, seed, moment) for m in ("native", "wide", "rectangular")
+                      for s in (stages if m == "native" else stages | {"overview"})
+                      for seed in (0, 5, 17) for moment in ("reset", "hold")}
+    snapshots = load(directory / "fingerprints.json")
+    parity = load(directory / "parity.json")
+    require(snapshots["source"] == result["source"] and parity["family_source"] == result["source"]
+            and parity["integrated_source"] == result["combined_source"], "snapshot revisions")
+    def case(r):
+        return r["stage"], r["profile"], r["seed"], r["moment"]
+    seen = set()
+    require(len(snapshots["rows"]) == len(parity["cases"]) == len(expected_cases), "reset and hold denominator")
+    for row, compare in zip(snapshots["rows"], parity["cases"]):
+        key = case(row)
+        seen.add(key)
+        channels = row["channels"]
+        require(key == case(compare) and compare["channel_count"] == len(channels) and
+                "info/success" in channels and any(k.startswith("state/") for k in channels), str(key))
+        fingerprint = sha256(json.dumps(channels, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        require(compare["previous"] == compare["member"] == compare["integrated"] == fingerprint, str(key))
+    require(seen == expected_cases, "native and profile stage, moment and seed coverage")
+    for scope in ("cpu", "gpu", "integration", "combined-gpu"):
+        runs = [r for r in commands["runs"] if r["campaign"] == scope]
+        require(runs and all(r["source"] == (result["combined_source"] if scope in
+                ("integration", "combined-gpu") else result["source"]) for r in runs), scope)
+        for run in runs:
+            if run["tag"].startswith("test_"):
+                require(run["tests"] > 0 and run["skipped"] == 0, run["command"])
+    require(result["three_scene_rows"] == len(rows), "published three-scene denominator")
+    return dict(source=result["source"], three_scene_restores=len(rows), snapshots=len(seen),
+                checkpoint_inputs=len(metadata), commands=len(commands["runs"]))
 
 
 def check(root, family):
@@ -116,9 +151,9 @@ def check(root, family):
     evidence = root / "docs/variation/evidence" / (family + "_workspace") / "boundary-review"
     manifest = load(evidence / "review-manifest.json")
     summary = load(results / "summary.json")
-    baseline = manifest.get("baseline_campaign", manifest)
+    baseline = manifest["baseline_campaign"]
     require(baseline["tested_source"] == summary["source"] and baseline["tested_tree"] == summary["tree"], "source identity")
-    restore = check_restore(profile, manifest, results) if "baseline_campaign" in manifest else {}
+    restore = check_restore(profile, manifest, results)
     for folder, entries in ((root, manifest["profile_code_sha256"]), (evidence, manifest["paths"])):
         for name, wanted in entries.items():
             path = (folder / name).resolve()
@@ -185,12 +220,13 @@ def check(root, family):
         picture = gallery / frame["file"]
         with Image.open(picture) as image:
             require(digest(picture) == frame["sha256"] and sha256(image.tobytes()).hexdigest() == frame["rgb_sha256"], frame["file"])
-    browser = load(results / "visual/browser.json")
+    visual = profile / "verification/restore/visual"
+    browser = load(visual / "browser.json")
     require(browser["page_sha256"] == digest(evidence / "index.html") and not browser["script_errors"], "offline page")
     for view in browser["viewports"]:
         require(not view["missing"] and view["decoded_charts"] == summary["figures"] and
                 view["decoded_action_frames"] == len(recording["frames"]) and
-                digest(results / "visual" / view["screen"]) == view["screen_sha256"], "browser viewport")
+                digest(visual / view["screen"]) == view["screen_sha256"], "browser viewport")
     return dict(family=family, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
                 source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
                 faults=len(faults), integrated_matches=len(comparison["matched_files"]),

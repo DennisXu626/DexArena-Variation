@@ -257,6 +257,9 @@ class ApplyLayout:
             pos[:,2] = 0
             self.profile_rack.set_pose(Pose.create_from_pq(p=pos, q=lay.yaw_to_quat_wxyz(torch.deg2rad(values[:,2]))))
 
+    def _forget_native_profile_record(self, i):
+        self.workspace_records.pop(i, None)
+
     def _publish_profile_record(self, i, record, info):
         native = {key: record[key] for key in ("profile","seed","draw_index","mode")}
         native["layout"] = {}

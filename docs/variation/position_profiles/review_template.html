@@ -613,7 +613,7 @@
         <nav aria-label="Page sections">
           <a href="#profiles">Stages</a><a href="#range">Boundaries</a
           ><a href="#points">Point ledger</a><a href="#replay">Actions</a
-          ><a href="#review">Sources</a>
+          ><a href="#review">State checks</a>
         </nav>
       </header>
     </div>
@@ -627,7 +627,7 @@
           <p class="lead">@@LEAD@@</p>
           <div class="links">
             <a class="action" href="#points">Inspect a request ↓</a
-            ><a href="#replay">View action results</a>
+            ><a href="#replay">View action results</a><a href="#review">Inspect state checks</a>
           </div>
         </div>
         <figure class="media">
@@ -773,6 +773,7 @@
         <p class="blurb">On revision <code>@@REVISION@@</code>, @@RESTORE_COUNT@@ three-scene
           CUDA cases checked the selected world poses, returned observations and held scene.
           Both request orders are in the receipt.</p>
+        <div class="panel scroll" aria-label="Measured state and transfer checks">@@REVISION_TABLE@@</div>
         <div class="footlinks">@@REVISION_LINKS@@</div>
         <h3 class="subhead">Reproduce the review</h3>
         <p class="blurb">
@@ -781,7 +782,7 @@
           point ledger reports measured requests. Human trials remain pending.
         </p>
         <div class="footlinks">
-          <a href="@@D@@/README.md">Results &amp; commands</a
+          <a href="@@D@@/README.md">Boundary and action archive</a
           ><a href="@@D@@/cpu-commands.json">CPU run</a
           ><a href="@@D@@/gpu-commands.json">CUDA run</a
           ><a href="@@D@@/combined/combined-commands.json">Integrated run</a

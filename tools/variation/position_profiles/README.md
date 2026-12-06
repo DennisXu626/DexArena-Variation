@@ -35,6 +35,21 @@ The receipt includes the layout stream seed, draw index, input request, resolved
 
 Explicit registration creates a separate Gym ID. Native IDs, public presets, default robots and episode horizons are selected by the original task registration. `--paired` requires the indexed SAPIEN build from the family PR. Nut & Bolt also requires its native lock and visibility patches. Desktop review, action replay and physical stage transfer use one CPU scene. The bundled action command opens fresh public Gym environments and sends absolute joint targets. It prints first native success and terminal success for each measured stage.
 
+## Resume a physical stage
+
+Capture the profile checkpoint at the donor that produced the physical state. The payload contains the native state dictionary, the original reset record and the next draw counter for each selected row. It can be serialized with `torch.save` and read with `torch.load(..., weights_only=True)`.
+
+```python
+saved = donor.unwrapped.get_profile_checkpoint()
+resume.reset(options={"reset_to_env_states": saved})
+obs, reward, terminated, truncated, info = resume.step(next_action)
+transfer = resume.unwrapped.transfer_to(receiver)
+```
+
+The last call requires native success on the fresh step, a compatible current physical pose and a freshly reset single-scene CPU receiver. A raw `get_state_dict()` remains a valid physical restore. It carries no original position record for a later transfer. The checkpoint checksum detects mismatched layouts, sampling streams and physical channels before a write. Use the same family, profile and stage. The checksum binds data supplied by the application and provides no signer identity.
+
+For a batched restore, both `env_states` and optional `obs` are in the exact order of the requested indices. For example, `get_profile_checkpoint([2, 0])` returns row 2 followed by row 0. Pass the same order in `options["env_idx"]` to resume those scenes and their sampling streams. Use the profile record in `info["profile_layout"]` to identify the selected rows. A raw write invalidates their profile records. For Pipette the public transfer remeasures parking, stillness, release and the two tube guides at the current frame. Whole-action guide coverage is recorded by the replay command.
+
 ## Operator and mirror
 
 Set `teleop_root` to a SoftHandGrasping checkout containing the MANUS operator and VR mirror. Choose one case from the family operator sheet. In the hardware session, the two processes use identical family, profile, stage, seed and case. The operator trials use the registered arm side. A fixed case repeats when returning to place. Omitting `--case` and `--point` enables successive random layouts. A machine-only wiring check can append `--dry-run` to either command.
