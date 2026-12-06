@@ -48,6 +48,8 @@ For the pre-fix order control run the current `verify_restore_rows.py` against t
 
 Both notebooks cite 95 distinct paths. The supplied packet contains 94 byte-verified originals. The resume notebook has 67/67 distinct files, the contact notebook 32/33. The seat-regrasp accounting file is absent. The supplied stage readback records four cases for jobs 157178 and 157179. [Per-file records and version differences](historical-sources.md) · [Original ZIP](notebook-sources.zip)
 
+The closing simulation pass at `6fcd91c7966b` repeated the point ledger and geometry, the three-environment CUDA matrix and the family-specific regression. The four resulting files matched the archived bytes. [Repeat commands, source, SDK hashes and output comparisons](release-recheck.json)
+
 The offline checker matches raw actor XYZ and orientation to the point table, checks the complete set of support margins and pair clearances, and follows the current desktop and phone links. Run `python docs/variation/position_profiles/verify_delivery_controls.py nut_bolt` for the original samples and altered copies. [Control results](delivery-controls.json) · [Checker](../../../verify_delivery.py)
 
 The packaged review was verified on Windows NTFS and on Linux with both Git line-ending settings. [Checkout versions, commands and receipts](platforms/README.md)

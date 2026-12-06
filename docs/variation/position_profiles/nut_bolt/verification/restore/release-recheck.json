@@ -1,0 +1,86 @@
+{
+  "physical_checkout": "6fcd91c7966ba389090d56696fde76278e83366c",
+  "full_campaign": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+  "runs": [
+    {
+      "tag": "checkpoints",
+      "checkout": "6fcd91c7966ba389090d56696fde76278e83366c",
+      "campaign_source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_transfer nut_bolt ./measurements/checkpoints.json",
+      "backend": "cpu",
+      "exit_code": 0,
+      "elapsed_s": 14.26,
+      "outputs": {
+        "docs/variation/position_profiles/nut_bolt/verification/restore/checkpoints.json": {
+          "archived_sha256": "89f5f41dcd23f0a64d4043596a23ab81e786bc6f672a2d106b48d6213bfb7436",
+          "rerun_sha256": "89f5f41dcd23f0a64d4043596a23ab81e786bc6f672a2d106b48d6213bfb7436"
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "tag": "points",
+      "checkout": "6fcd91c7966ba389090d56696fde76278e83366c",
+      "campaign_source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries nut_bolt ./measurements",
+      "backend": "cpu",
+      "exit_code": 0,
+      "elapsed_s": 17.53,
+      "outputs": {
+        "docs/variation/position_profiles/nut_bolt/verification/final/points.csv": {
+          "archived_sha256": "b3aed05c49f23d03d16aa439ae8465247e3b029250754a9901eb9ccb4c37624c",
+          "rerun_sha256": "b3aed05c49f23d03d16aa439ae8465247e3b029250754a9901eb9ccb4c37624c"
+        },
+        "docs/variation/position_profiles/nut_bolt/verification/final/geometry.json": {
+          "archived_sha256": "1413a249ab1a944a83d5820da10069ef85dab3746377bb94242744cfc6da465d",
+          "rerun_sha256": "1413a249ab1a944a83d5820da10069ef85dab3746377bb94242744cfc6da465d"
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "tag": "rows",
+      "checkout": "6fcd91c7966ba389090d56696fde76278e83366c",
+      "campaign_source": "cc89ca43a0bcb68cd6fb9e3c94a77c35bfc56909",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows nut_bolt ./measurements/rows.json",
+      "backend": "gpu",
+      "exit_code": 0,
+      "elapsed_s": 35.12,
+      "outputs": {
+        "docs/variation/position_profiles/nut_bolt/verification/restore/rows.json": {
+          "archived_sha256": "d56034b907c027d100fbb439bfd8f16aa371d15f9f082e54e7c4bfabffa46d46",
+          "rerun_sha256": "d56034b907c027d100fbb439bfd8f16aa371d15f9f082e54e7c4bfabffa46d46"
+        }
+      },
+      "byte_identical": true
+    }
+  ],
+  "runtime": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "isolated_python": {
+    "before": "6fcd91c7966ba389090d56696fde76278e83366c",
+    "after": "88befd9762275172a20bfb0fb386d6a5ca75d866",
+    "control_exit_before": 1,
+    "message": "ModuleNotFoundError: No module named 'verify_delivery'",
+    "control_exit": 0,
+    "delivery_exit": 0
+  }
+}
