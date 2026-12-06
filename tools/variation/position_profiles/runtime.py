@@ -5,6 +5,7 @@ import secrets
 
 import numpy as np
 
+from . import checkpoint
 from .geometry import Draw, UnavailableLayout
 
 
@@ -23,20 +24,11 @@ class PositionProfile:
     def reset(self, seed=None, options=None):
         options = dict(options or {})
         requests = options.pop("profile_layout", None)
-        selection = options.get("env_idx")
-        if selection is None:
+        requested_order = checkpoint.selected_rows(options.get("env_idx"), self.num_envs)
+        indices = sorted(requested_order)
+        if options.get("env_idx") is None:
             options.pop("env_idx", None)
-            selection = range(self.num_envs)
-        if hasattr(selection, "tolist"):
-            selection = selection.tolist()
-        if not isinstance(selection, (list, tuple, range)):
-            raise ValueError("env_idx must be a sequence of row indices")
-        indices = list(selection)
-        if (not indices or any(isinstance(i, bool) or not isinstance(i, Integral) or
-                               not 0 <= i < self.num_envs for i in indices) or len(set(indices)) != len(indices)):
-            raise ValueError("Invalid profile environment selection")
-        indices.sort()
-        if "env_idx" in options:
+        else:
             options["env_idx"] = indices
         if {"workspace_placement", "position_layout"} & options.keys():
             raise ValueError("Use profile_layout for a profiled environment")
@@ -47,12 +39,33 @@ class PositionProfile:
             state_option = options["reset_to_env_states"]
             if not isinstance(state_option, dict) or state_option.get("env_states") is None:
                 raise ValueError("State restoration requires env_states")
+            # The SDK's physical write mask visits rows in scene order. The caller's
+            # state and optional observations are batched in the caller's index order.
+            order = sorted(range(len(indices)), key=requested_order.__getitem__)
+            payload = dict(state_option)
+            legacy = getattr(self.family_spec, "restore_batch", None)
+            if legacy is not None:
+                payload["env_states"] = legacy(self, payload["env_states"], requested_order)
+            state = payload["env_states"]
+            if indices == requested_order:
+                order = None
+            for key in ("env_states", "obs"):
+                # A native single-row actor state can also be an unbatched 13-vector.
+                if payload.get(key) is not None and (len(indices) > 1 or "profile_checkpoint" in payload):
+                    payload[key] = checkpoint.take_rows(payload[key], order, len(indices), key)
+            metadata = payload.pop("profile_checkpoint", None)
+            records, streams = {}, {}
+            if metadata is not None:
+                # Verify in the original order, before the native reset can change the scene.
+                records, streams = checkpoint.verify(self, metadata, state, requested_order)
             self.profile_rows = {}
-            result = super().reset(seed=seed, options=options)
+            obs, info = super().reset(seed=seed, options={**options, "reset_to_env_states": payload})
             self._successful_step = None
-            for i in indices:
-                self.profile_records.pop(i, None)
-            return result
+            self.profile_records.update(records)
+            self._profile_streams.update(streams)
+            if records:
+                info["profile_layout"] = {str(i): deepcopy(records[i]) for i in indices}
+            return obs, info
         if requests is not None and (not isinstance(requests, dict) or set(requests) != {str(i) for i in indices}):
             raise ValueError("profile_layout needs one string key per selected environment")
         seeds = None
@@ -128,10 +141,28 @@ class PositionProfile:
             self._successful_step = int(self.elapsed_steps.item()) if result[4]["success"].item() else None
         return result
 
+    def get_profile_checkpoint(self, env_idx=None):
+        """Capture native state, initial position records and draw streams in the requested order."""
+        return checkpoint.capture(self, env_idx)
+
     def set_state_dict(self, state, env_idx=None):
-        result = super().set_state_dict(state, env_idx=env_idx)
+        # A raw native state has no binding to the previous layout. A verified reset
+        # or a successful physical handoff installs its own record after the write.
+        selection = env_idx.tolist() if hasattr(env_idx, "tolist") else env_idx
+        if isinstance(selection, Integral) and not isinstance(selection, bool):
+            selection = [selection]
+        selected = checkpoint.selected_rows(selection, self.num_envs)
+        legacy = getattr(self.family_spec, "restore_batch", None)
+        if legacy is not None:
+            state = legacy(self, state, selected)
+        if selected != sorted(selected):
+            order = sorted(range(len(selected)), key=selected.__getitem__)
+            state = checkpoint.take_rows(state, order, len(selected), "env_states")
+            env_idx = sorted(selected)
+        for i in selected:
+            self.profile_records.pop(i, None)
         self._successful_step = None
-        return result
+        return super().set_state_dict(state, env_idx=env_idx)
 
     def transfer_to(self, receiver):
         """Transfer compatible physical channels from a completed stage into a fresh receiver."""
