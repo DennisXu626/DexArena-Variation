@@ -116,6 +116,16 @@ def check_restore(profile, manifest, baseline):
     expected_cases = {(s, m, seed, moment) for m in ("native", "wide", "rectangular")
                       for s in (stages if m == "native" else stages | {"overview"})
                       for seed in (0, 5, 17) for moment in ("reset", "hold")}
+    flat = load(directory / "flat.json")
+    forms = {"complete", "physical-only", "extra-field"}
+    forms |= {"pipette": {"legacy-4"}, "nut_bolt": {"legacy-19", "legacy-20", "legacy-22"}}.get(profile.name, set())
+    expected_flat = {(s, m, form) for s in stages for m in ("wide", "rectangular") for form in forms}
+    require({(r["stage"], r["profile"], r["case"]) for r in flat} == expected_flat and len(flat) == len(expected_flat),
+            "flat format coverage")
+    for row in flat:
+        passed = (row["refused"] and row["scene_preserved"] if row["case"] == "extra-field"
+                  else row["max_state_error"] <= 2e-5)
+        require(row["passed"] and passed, str((row["stage"], row["profile"], row["case"])))
     snapshots = load(directory / "fingerprints.json")
     parity = load(directory / "parity.json")
     require(snapshots["source"] == result["source"] and parity["family_source"] == result["source"]

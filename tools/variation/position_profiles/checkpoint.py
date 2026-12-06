@@ -44,6 +44,47 @@ def take_rows(value, order, count, field):
     return value if order is None else value[order]
 
 
+def unpack_flat(env, value, count):
+    """Reverse ManiSkill's ordered flattening, including the short task's saved fields."""
+    data = torch.as_tensor(value, device=env.device)
+    if data.ndim == 1 and count == 1:
+        data = data.unsqueeze(0)
+    if data.ndim != 2 or data.shape[0] != count:
+        raise ValueError(f"Flat state requires {count} rows, got {tuple(data.shape)}")
+
+    offset = 0
+    def consume(template):
+        nonlocal offset
+        if isinstance(template, dict):
+            return {name: consume(child) for name, child in template.items()}
+        width = int(np.prod(template.shape[1:], dtype=int))
+        if offset + width > data.shape[1]:
+            raise ValueError("Flat state ends inside a physical or controller channel")
+        values = data[:, offset:offset + width]
+        offset += width
+        return values.reshape(count, *template.shape[1:])
+
+    result = {}
+    for name, template in env._init_raw_state.items():
+        # Earlier physical-only vectors ended after the actors and articulations.
+        if name not in ("actors", "articulations") and offset == data.shape[1]:
+            break
+        if name.endswith("_task_state"):
+            # These native task fields are the terminal vector. Some task
+            # deserializers also support documented, shorter historical forms.
+            remaining = data.shape[1] - offset
+            widths = (template.shape[-1], *getattr(env.family_spec, "LEGACY_TASK_WIDTHS", ()))
+            if remaining not in widths:
+                raise ValueError(f"Flat {name} requires one of {widths} fields, got {remaining}")
+            result[name] = data[:, offset:]
+            offset += remaining
+        else:
+            result[name] = consume(template)
+    if offset != data.shape[1]:
+        raise ValueError(f"Unexpected extra flat state fields: {data.shape[1] - offset}")
+    return result
+
+
 def identity(env):
     return dict(version=1, family=env.family_spec.__name__.rsplit(".", 1)[-1],
                 profile=env.profile, stage="overview" if env.overview else env.stage)
