@@ -1,6 +1,6 @@
 # Furniture assembly position profiles
 
-A flat centred panel at 10° reaches native success at step 5 and correctly misses the rectangular receiver. In the robot action native success occurs at 138 and rectangular transfer at 219. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. The rail can transfer near the edge when its entire footprint fits. On the same supported web, turning the wing 90° produced 12.035 mm of overhang at the table and 11.999 mm of overlap beside the panel. The three-stage tape covers its named request. [Current evidence](verification/final/README.md) · [Interactive review](../../evidence/furniture_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
 
 The left hand takes the panel from the rack and lays it flat. The right hand inserts the loose cross-slot rail, then turns the wing screw in the fastening stage. The overview places the rack and upright panel, a loose wing rail, a separate cross-slot rail and a seated panel with its wing rail on one table. The additional parts in the overview illustrate different stages.
 
@@ -25,7 +25,7 @@ python -m tools.variation.position_profiles furniture rectangular InsertRail --c
 python -m tools.variation.position_profiles.replay furniture rectangular --case far
 ```
 
-[Previous PR boundary and action receipts](../../evidence/furniture_workspace/boundary-review/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Machine results](machine.json) · [Human review points](operator_points.csv)
+[Previous PR boundary and action receipts](../../evidence/furniture_workspace/boundary-review/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Initial profile campaign](machine.json) · [Human review points](operator_points.csv)
 
 ![Centre domains and original PR catalogue](ranges.png)
 

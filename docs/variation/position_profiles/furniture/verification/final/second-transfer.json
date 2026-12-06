@@ -1,0 +1,102 @@
+[
+  {
+    "profile": "wide",
+    "case": "seated",
+    "native_success": true,
+    "donor_step": 571,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1141800582408905,
+        -0.05640188232064247,
+        0.016000011935830116,
+        0.9997521638870239,
+        9.18214837497544e-09,
+        4.846183454532138e-09,
+        0.02226538397371769
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "lifted-after-success",
+    "native_success": true,
+    "donor_step": 571,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1141800582408905,
+        -0.05640188232064247,
+        0.06600001454353333,
+        0.9997521638870239,
+        9.18214837497544e-09,
+        4.846183454532138e-09,
+        0.02226538397371769
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Measured rail must still be seated in the panel",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "seated",
+    "native_success": true,
+    "donor_step": 571,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1141800582408905,
+        -0.05640188232064247,
+        0.016000011935830116,
+        0.9997521638870239,
+        9.18214837497544e-09,
+        4.846183454532138e-09,
+        0.02226538397371769
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "lifted-after-success",
+    "native_success": true,
+    "donor_step": 571,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1141800582408905,
+        -0.05640188232064247,
+        0.06600001454353333,
+        0.9997521638870239,
+        9.18214837497544e-09,
+        4.846183454532138e-09,
+        0.02226538397371769
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Measured rail must still be seated in the panel",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  }
+]

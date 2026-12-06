@@ -1,0 +1,27 @@
+{
+  "source": "5b0e2dd2c71c6215819f2229bb3938d91dcd7c23",
+  "tree": "6ca1f10a648aa92bfcc0d53880cc527929364dc4",
+  "backend": "gpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3+dexarena.gpu1.linux1",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+    "indexed": 1,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify furniture --paired --output docs/variation/position_profiles/furniture/verification/final/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 15.728,
+      "output": [
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 2 / 2",
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 2 / 2",
+        "Passed 12 / 12"
+      ]
+    }
+  ]
+}

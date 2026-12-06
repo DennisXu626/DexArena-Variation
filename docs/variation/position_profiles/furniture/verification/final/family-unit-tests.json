@@ -1,0 +1,123 @@
+{
+  "source": "5b0e2dd2c71c6215819f2229bb3938d91dcd7c23",
+  "family": "furniture",
+  "tree_role": "family",
+  "files": 5,
+  "executed": 57,
+  "skipped": 0,
+  "failed_suites": 0,
+  "runs": [
+    {
+      "file": "test_furniture_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_appearance.py",
+      "sha256": "ca8983f0b89062bbc60dd5179049ac9bd6f6acc5585df19d4a4470158cd49f3b",
+      "ran": 10,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.288,
+      "output": [
+        "test_configuration_override_precedence (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_fixed_reset_leaves_unselected_materials_and_records_unchanged (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_invalid_selection_rejected_without_material_or_record_update (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_later_invalid_request_preserves_all_materials_records_and_rng (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_later_unbound_environment_preserves_earlier_random_stream (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_local_reset_reuses_panel_texture_and_restores_native_pixels (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_original_restores_captured_fields_and_preserves_protected_roles (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_random_local_reset_preserves_unselected_rng (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_same_seed_and_reset_sequence_reproduce_32_rounds (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "test_wood_profiles_differ_at_equal_color_and_plain_finish_is_uniform (test_furniture_appearance.FurnitureAppearanceTests) ... ok"
+      ]
+    },
+    {
+      "file": "test_furniture_linux_capture.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_linux_capture.py",
+      "sha256": "56814e3667f55c1ebf9bad2fa44a80377c9b90878032677224c84531ee182d26",
+      "ran": 3,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.081,
+      "output": [
+        "test_catalog_material_readback_rejects_different_scheme_or_protected_color (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+        "test_diagnostic_or_windows_receipt_cannot_claim_linux_acceptance (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+        "test_run_receipt_is_bound_to_outputs_and_required_loaded_components (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok"
+      ]
+    },
+    {
+      "file": "test_furniture_linux_sdk_runner.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_linux_sdk_runner.py",
+      "sha256": "af55e7584b20ad08c26263c43dd37751c414aaa438fd494da76eb8d2f2f4ef16",
+      "ran": 21,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.11,
+      "output": [
+        "test_build_receipt_cannot_omit_core_identity (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_changed_shaders_and_vulkan_loader_descriptors_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_exact_artifact_only_with_applied_common_patch_identities (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_incompatible_or_pure_wheel_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_nut_requires_recipe_link_provenance_and_ordered_two_additive_patches (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_only_mapped_native_binding_official_physx_and_system_driver (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_unidentified_staged_code_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_unsafe_zip_member_rejected_before_private_root_creation (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_wheel_and_physx_bytes_are_checked (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_wheel_stage_checks_exact_python_and_elf_inventory (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+        "test_child_arguments_survive_repository_cwd_change (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_nut_standard_requires_both_native_capabilities_and_fixed_camera (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_office_mouse_requires_pinned_linux_collision_package_and_caches (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_only_standard_native_linux_cuda_is_accepted (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_pipette_opt_in_and_office_native_appearances_are_checked (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_pipette_optical_cli_rejects_other_tasks_and_preflight (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_pipette_optical_mode_runs_the_standalone_tool_only (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_pipette_optical_requires_full_clean_cuda_matrix (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_python_marker_and_non_native_alias_are_rejected (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_render_observer_is_scoped_to_the_checker_even_when_it_exits (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "test_vulkan_mapping_requires_one_live_loader_and_allows_teardown (test_furniture_linux_sdk_runner.ProbeContracts) ... ok"
+      ]
+    },
+    {
+      "file": "test_furniture_reset_scope.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_reset_scope.py",
+      "sha256": "8e4d246e64bbef2931f0f55fdec666200136d040f20684569fabb1319b4d51c9",
+      "ran": 16,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 1.288,
+      "output": [
+        "test_actual_reset_scopes_existing_target_and_initializes_all_rows (test_furniture_reset_scope.FrankaResetTests) ... ok",
+        "test_actual_nested_rand_preserves_full_torch_and_partial_numpy_streams (test_furniture_reset_scope.NativeRandomStreamTests) ... ok",
+        "test_actual_reset_agent_preserves_original_full_and_selected_streams (test_furniture_reset_scope.NativeRandomStreamTests) ... ok",
+        "test_controller_failure_restores_mask_and_instance_reset_attributes (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_cuda_sync_precedes_apply_and_runs_after_success_or_failure (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_duplicate_cpu_scope_and_helpers_return_to_normal_after_reset (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_empty_index_groups_are_not_applied (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_failures_restore_instance_override_and_previous_scope (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_full_gpu_and_cpu_keep_native_apply (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_gpu_capability_rejected_before_creating_or_applying_indices (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_partial_controller_reset_preserves_other_targets_and_ordinary_behavior (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_partial_gpu_wraps_both_apply_fetch_cycles_and_get_info (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_partial_reconfiguration_rejected_before_native_reset (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_reset_mixin_forwards_other_families_layout (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_selected_indices_use_gpu_index_and_require_fetch (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "test_unsupported_partial_gpu_reset_rejects_before_any_scope_mutation (test_furniture_reset_scope.ResetScopeTests) ... ok"
+      ]
+    },
+    {
+      "file": "test_furniture_validation.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_validation.py",
+      "sha256": "1281bee3d9b920064df12013cff158127d47659402fc9b03be9cf88213cd7790",
+      "ran": 7,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 5.992,
+      "output": [
+        "test_selected_pixel_changes_are_measured_independently (test_furniture_validation.ImageEvidenceTests) ... ok",
+        "test_solid_color_and_blank_images_rejected (test_furniture_validation.ImageEvidenceTests) ... ok",
+        "test_valid_batched_task_images (test_furniture_validation.ImageEvidenceTests) ... ok",
+        "test_wrong_shape_dtype_and_missing_task_cameras_rejected (test_furniture_validation.ImageEvidenceTests) ... ok",
+        "test_committed_scoped_baseline_is_supported (test_furniture_validation.StaticBaselineTests) ... ok",
+        "test_native_baseline_is_supported (test_furniture_validation.StaticBaselineTests) ... ok",
+        "test_scope_normalization_does_not_hide_judgment_changes (test_furniture_validation.StaticBaselineTests) ... ok"
+      ]
+    }
+  ]
+}

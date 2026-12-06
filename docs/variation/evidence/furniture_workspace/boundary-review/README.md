@@ -1,8 +1,12 @@
 # Furniture Assembly · 共桌位置边界
 
-## Wide and rectangular profiles
+## Current position profiles
 
-A flat centred panel at 10° reaches native success at step 5 and correctly misses the rectangular receiver. In the robot action native success occurs at 138 and rectangular transfer at 219. The expanded point ledger records 406 expected acceptances, 8 expected refusals and 0 mismatches in 414 real reset cases. [Current verification](../../../position_profiles/furniture/verification/README.md) · [Point ledger](../../../position_profiles/furniture/verification/points.csv) · [Independent XY and yaw figures](../../../position_profiles/furniture/verification/figures.md) · [Source and evidence index](review-manifest.json)
+407 accepted, 8 expected refusals and 0 mismatches in 415 requests. Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. [Interactive page](index.html) · [Receipt index](../../../position_profiles/furniture/verification/final/README.md) · [Full point ledger](../../../position_profiles/furniture/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+
+![Current desktop review](../../../position_profiles/furniture/verification/final/visual/desktop.png)
+
+[Phone view](../../../position_profiles/furniture/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/furniture/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
 
 ## Earlier native workspace review
 
@@ -10,7 +14,7 @@ LayFlatPanel、InsertRail、FastenScrew。板架、板件及散轨的阶段条�
 
 公开 reference 和 far 的十字槽插轨冷启动分别在第 484 和 511 步成功。通过正常 reset 初始化，随后仅回放冻结机器人动作。
 
-[打开离线展示](index.html) · [媒体来源与校验](sources.json)
+[打开离线展示](native-review.html) · [媒体来源与校验](sources.json)
 
 ![共桌主相机起姿](range.jpg)
 
@@ -27,7 +31,7 @@ LayFlatPanel、InsertRail、FastenScrew。板架、板件及散轨的阶段条�
 
 Windows PhysX CPU · seed 717 · l24-30 冻结布局同步录像。插轨与紧钉录像使用归档翼钉场景。
 
-[回放及关键帧](index.html#replay)
+[回放及关键帧](native-review.html#replay)
 
 ## 验证与证据
 

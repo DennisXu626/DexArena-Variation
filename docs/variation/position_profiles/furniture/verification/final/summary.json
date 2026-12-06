@@ -1,0 +1,157 @@
+{
+  "family": "furniture",
+  "base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "prior": "3b667346befc4d9ad51a1510543584a5d61160a0",
+  "source": "5b0e2dd2c71c6215819f2229bb3938d91dcd7c23",
+  "tree": "6ca1f10a648aa92bfcc0d53880cc527929364dc4",
+  "combined_source": "70449be93252ac6e331f7e8f35f0a38f079addf9",
+  "combined_tree": "0c489f4304bef45545d8f90a2f6590fe45b44c39",
+  "points": {
+    "total": 415,
+    "accept": 407,
+    "reject": 8,
+    "mismatch": 0
+  },
+  "groups": {
+    "seed_replay": [
+      18,
+      0,
+      0
+    ],
+    "boundary": [
+      124,
+      2,
+      0
+    ],
+    "interpolation": [
+      42,
+      0,
+      0
+    ],
+    "extrapolation": [
+      42,
+      0,
+      0
+    ],
+    "xy_only": [
+      126,
+      0,
+      0
+    ],
+    "yaw_only": [
+      38,
+      4,
+      0
+    ],
+    "operator": [
+      12,
+      0,
+      0
+    ],
+    "joint": [
+      5,
+      2,
+      0
+    ]
+  },
+  "reasons": {
+    "clearance:rack/receiving zone": 4,
+    "empty_domain:panel": 4
+  },
+  "margins": {
+    "table": {
+      "m": 0.009499979999999963,
+      "pair": "rail/table",
+      "sample": "InsertRail/rectangular/boundary/rail/B1"
+    },
+    "pair": {
+      "m": 0.020048078149557114,
+      "pair": "rack/panel",
+      "sample": "InsertRail/rectangular/boundary/rack/B5"
+    }
+  },
+  "paired": 12,
+  "faults": 9,
+  "actions": [
+    {
+      "file": "wide-representative.json",
+      "case": "representative",
+      "profile": "wide",
+      "stages": [
+        "LayFlatPanel",
+        "InsertRail",
+        "FastenScrew"
+      ],
+      "first_steps": [
+        138,
+        464,
+        196
+      ],
+      "passed": 3,
+      "handoffs": 2
+    },
+    {
+      "file": "wide-far.json",
+      "case": "far",
+      "profile": "wide",
+      "stages": [
+        "InsertRail"
+      ],
+      "first_steps": [
+        465
+      ],
+      "passed": 1,
+      "handoffs": 0
+    },
+    {
+      "file": "rectangular-representative.json",
+      "case": "representative",
+      "profile": "rectangular",
+      "stages": [
+        "LayFlatPanel",
+        "InsertRail",
+        "FastenScrew"
+      ],
+      "first_steps": [
+        138,
+        464,
+        196
+      ],
+      "passed": 3,
+      "handoffs": 2
+    },
+    {
+      "file": "rectangular-far.json",
+      "case": "far",
+      "profile": "rectangular",
+      "stages": [
+        "InsertRail"
+      ],
+      "first_steps": [
+        465
+      ],
+      "passed": 1,
+      "handoffs": 0
+    }
+  ],
+  "unit_tests": 16,
+  "command_exits": {
+    "passed": 23,
+    "total": 23
+  },
+  "files_reviewed": 307,
+  "python_sources": 42,
+  "source_text_lines": 697660,
+  "human": {
+    "completed": 0,
+    "named_rows": 6,
+    "applicable_profile_cases": 12
+  },
+  "figures": 28,
+  "existing_family_tests": {
+    "files": 5,
+    "family_passed": 57,
+    "combined_passed": 57,
+    "skipped": 0
+  }
+}
