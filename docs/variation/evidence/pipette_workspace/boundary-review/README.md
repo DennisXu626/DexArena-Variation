@@ -1,5 +1,7 @@
 # Pipette Transfer · 共桌位置边界
 
+The latest tested code is `7f42b000e122`. [State and transfer review](../../../position_profiles/pipette/verification/restore/README.md) · [Interactive evidence](index.html#review)
+
 ## Current position profiles
 
 336 accepted, 6 expected refusals and 0 mismatches in 342 requests. A direct transfer clips the tube collision wall to both guide slabs on the current frame. An upright offset of 2.35 mm fits. At 2.75 mm the wall extends 0.25 mm into the guide. The frozen replay checks every control frame. [Interactive page](index.html) · [Receipt index](../../../position_profiles/pipette/verification/final/README.md) · [Full point ledger](../../../position_profiles/pipette/verification/final/points.csv) · [Evidence hashes](review-manifest.json)

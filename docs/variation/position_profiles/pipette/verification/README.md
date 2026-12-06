@@ -1,6 +1,8 @@
 # Pipette transfer verification
 
-The current campaign measured **336 accepted, 6 expected refusals and 0 mismatches in 342 requests**. Test code `f0bf13796f9bc4b5dd35dbd9509380ce65e68f16`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
+The current tested revision is `7f42b000e122`. [Restore and transfer review](restore/README.md) · [Commands](restore/commands.json)
+
+The published boundary campaign measured **336 accepted, 6 expected refusals and 0 mismatches in 342 requests**. Test code `f0bf13796f9bc4b5dd35dbd9509380ce65e68f16`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
 
 ## Joint requests by stage
 

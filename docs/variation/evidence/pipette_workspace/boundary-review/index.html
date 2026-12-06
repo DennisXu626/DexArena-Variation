@@ -613,7 +613,7 @@
         <nav aria-label="Page sections">
           <a href="#profiles">Stages</a><a href="#range">Boundaries</a
           ><a href="#points">Point ledger</a><a href="#replay">Actions</a
-          ><a href="#review">Sources</a>
+          ><a href="#review">State checks</a>
         </nav>
       </header>
     </div>
@@ -627,7 +627,7 @@
           <p class="lead">Five physical objects form three workstations. The two hands share the stand, sample cup and tube rack across aspiration and dispensing.</p>
           <div class="links">
             <a class="action" href="#points">Inspect a request ↓</a
-            ><a href="#replay">View action results</a>
+            ><a href="#replay">View action results</a><a href="#review">Inspect state checks</a>
           </div>
         </div>
         <figure class="media">
@@ -769,14 +769,20 @@
         </div>
       </section>
       <section id="review" class="block">
-        <h2>Reproduce the review</h2>
+        <h2>Restore and transfer</h2>
+        <p class="blurb">On revision <code>7f42b000e122</code>, 48 three-scene
+          CUDA cases checked the selected world poses, returned observations and held scene.
+          Both request orders are in the receipt.</p>
+        <div class="panel scroll" aria-label="Measured state and transfer checks"><table><thead><tr><th>Check</th><th>Observed result</th><th>Measured on</th></tr></thead><tbody><tr><td>Selected and held scenes</td><td>48/48 restores match the two independent source rows and preserve scene 1.</td><td>Three CUDA scenes, state and state_dict</td></tr><tr><td>Flat state</td><td>16/16 checks of physical bodies, stage fields and malformed widths.</td><td>Public set_state and reset</td></tr><tr><td>Native and profile behaviour</td><td>48/48 snapshots match the previous review and integrated tree.</td><td>Seeds 0, 5, 17 at reset and after one hold</td></tr><tr><td>Return to stand</td><td>4 accepted and 14 refused. A refusal preserves the receiving scene.</td><td>Seed 1917, both profiles</td></tr></tbody></table></div>
+        <div class="footlinks"><a href="../../../position_profiles/pipette/verification/final/../restore/README.md">Restore and transfer results</a><a href="../../../position_profiles/pipette/verification/final/../restore/rows.json">Three-environment readbacks</a><a href="../../../position_profiles/pipette/verification/final/../restore/parking.json">Current pipette and tube at transfer</a><a href="../../../position_profiles/pipette/verification/final/../restore/parity.json">Reset and hold by seed</a><a href="../../../position_profiles/pipette/verification/final/../restore/commands.json">Current commands and versions</a></div>
+        <h3 class="subhead">Reproduce the review</h3>
         <p class="blurb">
-          Tested source <code>f0bf13796f9b</code> · one CPU scene for physical
+          Boundary and action archive <code>f0bf13796f9b</code> · one CPU scene for physical
           transfer and replay · two CUDA scenes for indexed reset checks. The
           point ledger reports measured requests. Human trials remain pending.
         </p>
         <div class="footlinks">
-          <a href="../../../position_profiles/pipette/verification/final/README.md">Results &amp; commands</a
+          <a href="../../../position_profiles/pipette/verification/final/README.md">Boundary and action archive</a
           ><a href="../../../position_profiles/pipette/verification/final/cpu-commands.json">CPU run</a
           ><a href="../../../position_profiles/pipette/verification/final/gpu-commands.json">CUDA run</a
           ><a href="../../../position_profiles/pipette/verification/final/combined/combined-commands.json">Integrated run</a
