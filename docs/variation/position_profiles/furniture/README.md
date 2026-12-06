@@ -1,6 +1,8 @@
 # Furniture assembly position profiles
 
-Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. The rail can transfer near the edge when its entire footprint fits. On the same supported web, turning the wing 90° produced 12.035 mm of overhang at the table and 11.999 mm of overlap beside the panel. The three-stage tape covers its named request. [Current evidence](verification/final/README.md) · [Interactive review](../../evidence/furniture_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
+Current state and handoff verification ran at `3db74feaafb2`. 60/60 three-scene restores passed and 66/66 reset/hold snapshots matched the previous reviewed behaviour. [Current engineering review](verification/restore/README.md)
+
+Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. The rail can transfer near the edge when its entire footprint fits. On the same supported web, turning the wing 90° produced 12.035 mm of overhang at the table and 11.999 mm of overlap beside the panel. The three-stage tape covers its named request. [Boundary and action evidence](verification/final/README.md) · [Interactive review](../../evidence/furniture_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
 
 The left hand takes the panel from the rack and lays it flat. The right hand inserts the loose cross-slot rail, then turns the wing screw in the fastening stage. The overview places the rack and upright panel, a loose wing rail, a separate cross-slot rail and a seated panel with its wing rail on one table. The additional parts in the overview illustrate different stages.
 

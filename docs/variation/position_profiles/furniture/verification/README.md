@@ -1,6 +1,8 @@
 # Furniture assembly verification
 
-The current campaign measured **407 accepted, 8 expected refusals and 0 mismatches in 415 requests**. Test code `5b0e2dd2c71c6215819f2229bb3938d91dcd7c23`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
+The current tested revision is `3db74feaafb2`. [Restore and transfer review](restore/README.md) · [Commands](restore/commands.json)
+
+The published boundary campaign measured **407 accepted, 8 expected refusals and 0 mismatches in 415 requests**. Test code `5b0e2dd2c71c6215819f2229bb3938d91dcd7c23`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
 
 ## Joint requests by stage
 

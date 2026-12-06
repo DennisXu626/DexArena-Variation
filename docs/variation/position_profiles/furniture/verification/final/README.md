@@ -1,5 +1,7 @@
 # Furniture assembly engineering review
 
+The measurements below belong to the boundary and action archive. The latest rerun and restore regressions identify their own source. [Current engineering review](../restore/README.md)
+
 The final grid measured 407 accepted, 8 expected refusals and 0 mismatches in 415 requests. Human trials are pending. [Interactive offline review and sample lookup](../../../../evidence/furniture_workspace/boundary-review/index.html) · [Machine summary](summary.json)
 
 ## Stage evidence
