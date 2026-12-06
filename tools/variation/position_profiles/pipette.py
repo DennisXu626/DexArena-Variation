@@ -149,11 +149,14 @@ class ApplyLayout:
             self._workspace_fixed = self.profile_rows
         super()._initialize_episode(env_idx, options)
 
+    def _forget_native_profile_record(self, i):
+        self._workspace_records.pop(i, None)
+
     def _publish_profile_record(self, i, record, info):
         native = dict(version="position-profile-1", env_idx=i, **{k: record[k] for k in
                       ("profile","seed","draw_index","mode","layout")})
         self._workspace_records[i] = native
-        info["workspace_episode"][str(i)] = dict(native)
+        info.setdefault("workspace_episode", {})[str(i)] = dict(native)
 
     def profile_objects(self, i):
         return {k: (getattr(self, k), i) for k in ("pipette_stand","pipette","sample_cup","tube_rack","test_tube")}
