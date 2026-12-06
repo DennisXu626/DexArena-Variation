@@ -469,24 +469,40 @@ class PipetteEvaluator:
     def reset(self,idx):
         self.stage[idx]=0; self.first_press[idx]=False; self.second_press[idx]=False
         self.was_pressed[idx]=False; self.primed[idx]=False; self.dipped[idx]=False
+    def parking_state(self, hands=None):
+        """Measure the native return and release predicates without advancing the evaluator."""
+        e, c = self.env, self.cfg
+        rt, lt = _hand_tcps(e) if hands is None else hands
+        pose = e.pipette.pose
+        right_distance = _point_to_segment_dist(rt, pose, PIPETTE_BODY_SEGMENT_LOCAL)
+        if hasattr(e.agent, "right_tcp_pos"):
+            left_distance = _point_to_segment_dist(lt, pose, PIPETTE_BODY_SEGMENT_LOCAL)
+            tcp_distance = torch.where(self.stage >= 1, left_distance, right_distance)
+            hands_away = (right_distance > HAND_ON_OBJECT_DIST) & (left_distance > HAND_ON_OBJECT_DIST)
+        else:
+            tcp_distance = right_distance
+            hands_away = right_distance > HAND_ON_OBJECT_DIST
+        stand_xy = (e.pipette_stand.pose.p[:, :2] if e.pipette_stand is not None
+                    else torch.tensor(c.pipette_stand_xy, device=e.device))
+        axis = _quat_rotate(pose.q, torch.tensor([0, 0, 1], device=e.device))
+        returned = torch.linalg.norm(pose.p[:, :2] - stand_xy, dim=1) < c.pipette_return_radius
+        returned &= (pose.p[:, 2] > c.table_z + PIPETTE_RETURN_Z_MIN) & (pose.p[:, 2] < c.table_z + PIPETTE_RETURN_Z_MAX)
+        returned &= torch.linalg.norm(e.pipette.root_linear_velocity, dim=1) < .05
+        returned &= torch.linalg.norm(e.pipette.root_angular_velocity, dim=1) < .25
+        returned &= (axis[:, 2] > PIPETTE_RETURN_TILT_COS) & hands_away
+        plunger = e.pipette.get_qpos()[:, 0]
+        return dict(returned=returned, released=plunger <= c.plunger_upper * PLUNGER_RELEASED_FRAC,
+                    plunger=plunger, tcp_distance=tcp_distance)
+
     def evaluate(self):
-        e,c=self.env,self.cfg; rt,lt=_hand_tcps(e); dual=hasattr(e.agent,"right_tcp_pos"); zero=torch.zeros(e.num_envs,dtype=torch.bool,device=e.device); tip_cup=zero; tip_tube=zero; q=torch.zeros(e.num_envs,device=e.device); tcp_pip=torch.full_like(q,999.); tcp_tube=torch.full_like(q,999.)
+        e,c=self.env,self.cfg; rt,lt=_hand_tcps(e); zero=torch.zeros(e.num_envs,dtype=torch.bool,device=e.device); tip_cup=zero; tip_tube=zero; q=torch.zeros(e.num_envs,device=e.device); tcp_pip=torch.full_like(q,999.); tcp_tube=torch.full_like(q,999.)
         if e.pipette is not None:
-            pip=e.pipette.pose.p; q=e.pipette.get_qpos()[:,0]
+            parking = self.parking_state((rt, lt))
+            q, tcp_pip = parking["plunger"], parking["tcp_distance"]
+            returned, released = parking["returned"], parking["released"]
+            pip=e.pipette.pose.p
             tip=pip+_quat_rotate(e.pipette.pose.q,torch.tensor([0,0,-.225],device=e.device))
-            pip_axis=_quat_rotate(e.pipette.pose.q,torch.tensor([0,0,1],device=e.device))
-            pressed=q>=c.plunger_upper*PLUNGER_PRESSED_FRAC; released=q<=c.plunger_upper*PLUNGER_RELEASED_FRAC
-            # The pipette hand is the subtask rig's: S0 (stage 0) is the RIGHT-arm subtask,
-            # S1 (stage >= 1) the LEFT-arm one. A single rig has only one hand and
-            # `_hand_tcps` puts it in `rt`; on the dual rig the stage picks the hand, and
-            # "hand away" means BOTH hands away from the parked pipette.
-            tcp_pip_r=_point_to_segment_dist(rt,e.pipette.pose,PIPETTE_BODY_SEGMENT_LOCAL)
-            if dual:
-                tcp_pip_l=_point_to_segment_dist(lt,e.pipette.pose,PIPETTE_BODY_SEGMENT_LOCAL)
-                tcp_pip=torch.where(self.stage>=1,tcp_pip_l,tcp_pip_r)
-                hands_away=(tcp_pip_r>HAND_ON_OBJECT_DIST)&(tcp_pip_l>HAND_ON_OBJECT_DIST)
-            else:
-                tcp_pip=tcp_pip_r; hands_away=tcp_pip>HAND_ON_OBJECT_DIST
+            pressed=q>=c.plunger_upper*PLUNGER_PRESSED_FRAC
             pipette_lifted=(pip[:,2]>c.table_z+.04)&(tcp_pip<HAND_ON_OBJECT_DIST)
             if e.sample_cup is not None:
                 cup=e.sample_cup.pose.p; mouth_z=cup[:,2]+c.cup_h
@@ -500,15 +516,6 @@ class PipetteEvaluator:
             self.dipped |= e._reset_scoped_predicate(pipette_lifted&tip_cup)
             self.first_press |= e._reset_scoped_predicate((self.stage==0)&self.primed&self.dipped)
             self.second_press |= e._reset_scoped_predicate((self.stage>=1)&tip_tube&pressed)
-            stand_xy=e.pipette_stand.pose.p[:,:2] if e.pipette_stand is not None else torch.tensor(c.pipette_stand_xy,device=e.device)
-            returned=torch.linalg.norm(pip[:,:2]-stand_xy,dim=1)<c.pipette_return_radius
-            # The long stand stores the pipette vertically, so its URDF root
-            # remains above the tabletop while the local -Z tip points down.
-            returned &= (pip[:,2]>c.table_z+PIPETTE_RETURN_Z_MIN)&(pip[:,2]<c.table_z+PIPETTE_RETURN_Z_MAX)
-            returned &= torch.linalg.norm(e.pipette.root_linear_velocity,dim=1)<.05
-            returned &= torch.linalg.norm(e.pipette.root_angular_velocity,dim=1)<.25   # a leaning pipette wobbles ~0.1 rad/s against the well wall
-            returned &= pip_axis[:,2] > PIPETTE_RETURN_TILT_COS
-            returned &= hands_away
             self.stage=e._reset_scoped_value(self.stage,torch.where((self.stage==0)&self.first_press&released&returned,torch.ones_like(self.stage),self.stage))
             # S1 (subtask, the long task's own rule now): the tube
             # STAYS in the rack; the second press plus the parked pipette finish the task.

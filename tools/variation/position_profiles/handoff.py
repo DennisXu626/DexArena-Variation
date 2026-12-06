@@ -19,8 +19,11 @@ def transfer(source, target):
         raise ValueError("Physical transfer supports single-scene CPU tasks")
     if int(target.elapsed_steps.item()) != 0 or 0 not in target.profile_records:
         raise ValueError("Reset the receiver before transferring a scene")
-    if 0 not in source.profile_records or source._successful_step != int(source.elapsed_steps.item()):
+    if 0 not in source.profile_records:
+        raise UnavailableLayout("Donor has no verified position record; use get_profile_checkpoint() for a resumable snapshot")
+    if source._successful_step != int(source.elapsed_steps.item()):
         raise UnavailableLayout("The donor must reach native success through its task entry point")
+    record = deepcopy(target.profile_records[0])
     before = deepcopy(target.get_state_dict())
     candidate = deepcopy(before)
     channels, notes = spec.transfer_channels(source, target, candidate)
@@ -42,12 +45,14 @@ def transfer(source, target):
             raise ValueError("Transfer moved the receiver's native robot start")
     except Exception:
         target.set_state_dict(before)
+        target.profile_records[0] = record
         raise
     result = dict(source=source.stage, target=target.stage, donor_step=int(source.elapsed_steps.item()),
                   channels_max_abs_error=errors, representation=notes,
                   poses_xyz_wxyz={k:a.pose.raw_pose[i].detach().cpu().tolist()
                                   for k,(a,i) in target.profile_objects(0).items() if a is not None})
-    target.profile_records[0]["handoff"] = deepcopy(result)
+    record["handoff"] = deepcopy(result)
+    target.profile_records[0] = record
     return result
 
 

@@ -3,6 +3,7 @@ from functools import lru_cache
 from numbers import Integral
 
 import numpy as np
+import torch
 
 from tasks.pipette_transfer import pipette_transfer_aspirate_liquid, pipette_transfer_dispense_liquid
 from tasks.pipette_transfer.position_layout import STAND_BASE_HALF_XY_M, DISH_COLLISION_RADIUS_LIMIT_M, stand_dish_gap_m
@@ -87,6 +88,11 @@ def transfer_channels(source, target, candidate):
     end = target.profile_records[0]["layout"]
     if any(not np.allclose(start[key], end[key], atol=2e-6, rtol=0) for key in start):
         raise UnavailableLayout("Reset both workstations to the same fixed coordinates")
+    parking = source.eval.parking_state()
+    if not parking["returned"].item():
+        raise UnavailableLayout("Pipette must be returned, stationary and clear of the hand at transfer")
+    if not parking["released"].item():
+        raise UnavailableLayout("Pipette plunger must be released at transfer")
     axis, wall = tube_guide_margins(source)
     if not (axis and wall):
         raise UnavailableLayout(f"Test tube must clear both guide grids at transfer (axis={axis}, wall={wall})")
@@ -100,7 +106,44 @@ def tube_guide_margins(env):
     return measurement["axis_inside"], measurement["wall_inside"]
 
 
+def restore_batch(env, state, selected):
+    """Combine the singleton aliases written by older multi-scene Pipette snapshots."""
+    if env.num_envs == 1 or not isinstance(state, dict):
+        return state
+    result = dict(state)
+    for section, roles in (("actors", ("sample_cup", "test_tube", "tube_rack", "pipette_stand")),
+                           ("articulations", ("pipette",))):
+        entries = dict(state.get(section, {}))
+        for role in roles:
+            aliases = {i: entries.pop(f"{role}_{i}") for i in range(env.num_envs) if f"{role}_{i}" in entries}
+            if not aliases:
+                continue
+            if any(i not in aliases for i in selected):
+                raise ValueError(f"Incomplete legacy {role} rows for the selected environments")
+            parts = [torch.as_tensor(aliases[i], device=env.device) for i in selected]
+            if any(part.ndim != 2 or part.shape[0] != 1 for part in parts):
+                raise ValueError(f"Legacy {role} aliases must be single rows")
+            batch = torch.cat(parts)
+            if role in entries and not torch.equal(torch.as_tensor(entries[role], device=env.device), batch):
+                raise ValueError(f"Legacy {role} aliases disagree with the batched state")
+            entries[role] = batch
+        if section in state:
+            result[section] = entries
+    return result
+
+
 class ApplyLayout:
+    def _load_scene(self, options):
+        super()._load_scene(options)
+        if self.num_envs > 1:
+            # Both the merged view and its one-row constituents are registered by
+            # the native builder. Only the merged view has one row per scene.
+            registry = self.scene.state_dict_registry
+            for role in ("sample_cup", "test_tube", "tube_rack", "pipette_stand", "pipette"):
+                objects = registry.articulations if role == "pipette" else registry.actors
+                for i in range(self.num_envs):
+                    self.remove_from_state_dict_registry(objects[f"{role}_{i}"])
+
     def _initialize_episode(self, env_idx, options):
         if self.profile_rows:
             self._workspace_fixed = self.profile_rows
