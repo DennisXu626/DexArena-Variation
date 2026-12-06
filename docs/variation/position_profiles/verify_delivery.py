@@ -155,6 +155,26 @@ def check_restore(profile, manifest, baseline):
                 checkpoint_inputs=len(metadata), commands=len(commands["runs"]))
 
 
+def check_platforms(directory, manifest):
+    identity = manifest.get("clean_checkouts")
+    if identity is None:
+        return []
+    receipts = load(directory / "platforms/clean-checkouts.json")
+    before = load(directory / "before/windows-autocrlf.json")
+    require(before["head"] == manifest["prior_online_head"] and before["exit_code"] != 0 and
+            before["stderr"].rstrip().endswith("docs/variation/position_profiles/build_review.py"), "Windows control")
+    expected = {("Linux", "true"), ("Linux", "false"), ("Windows", "true")}
+    seen = set()
+    for row in receipts["runs"]:
+        require(row["head"] == receipts["delivery_head"] == identity["head"] and
+                row["clean"] and row["exit_code"] == 0, "clean checkout version and exit")
+        require(json.loads(row["stdout"])["source"] == manifest["tested_source"], "clean checkout tested source")
+        platform = row["platform"].split("-", 1)[0]
+        seen.add((platform, row["autocrlf"]))
+    require(len(receipts["runs"]) == len(expected) and seen == expected, "platform checkout coverage")
+    return sorted([list(pair) for pair in seen])
+
+
 def check(root, family):
     profile = root / "docs/variation/position_profiles" / family
     results = profile / "verification/final"
@@ -237,7 +257,8 @@ def check(root, family):
         require(not view["missing"] and view["decoded_charts"] == summary["figures"] and
                 view["decoded_action_frames"] == len(recording["frames"]) and
                 digest(visual / view["screen"]) == view["screen_sha256"], "browser viewport")
-    return dict(family=family, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
+    platforms = check_platforms(profile / "verification/restore", manifest)
+    return dict(family=family, platforms=platforms, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
                 source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
                 faults=len(faults), integrated_matches=len(comparison["matched_files"]),
                 stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]))

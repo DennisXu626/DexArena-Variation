@@ -1,6 +1,8 @@
 # Office desk verification
 
-The current campaign measured **529 accepted, 7 expected refusals and 0 mismatches in 536 requests**. Test code `a7a29ba2eb888c50dde324727f5f2238ec34ef01`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
+The current tested revision is `f74607eff449`. [Restore and transfer review](restore/README.md) · [Commands](restore/commands.json)
+
+The published boundary campaign measured **529 accepted, 7 expected refusals and 0 mismatches in 536 requests**. Test code `a7a29ba2eb888c50dde324727f5f2238ec34ef01`. [Results, per-stage evidence and commands](final/README.md) · [Point ledger](final/points.csv) · [Boundary atlas](final/boundaries.pdf) · [Earlier campaign](previous-review.md)
 
 ## Joint requests by stage
 

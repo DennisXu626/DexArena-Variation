@@ -1,6 +1,8 @@
 # Office desk position profiles
 
-Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. Four of ten outer-edge tapes reached terminal native success. Six sampled placements remain open action cases. These ten trials measure these commands at one seed. [Current evidence](verification/final/README.md) · [Interactive review](../../evidence/office_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
+Current state and handoff verification ran at `f74607eff449`. 60/60 three-scene restores passed and 66/66 reset/hold snapshots matched the previous reviewed behaviour. [Current engineering review](verification/restore/README.md)
+
+Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. Four of ten outer-edge tapes reached terminal native success. Six sampled placements remain open action cases. These ten trials measure these commands at one seed. [Boundary and action evidence](verification/final/README.md) · [Interactive review](../../evidence/office_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
 
 The laptop, keyboard and mouse are present together. OpenLaptop uses the right hand, TypeKeys uses the left and ClickMouse uses the right. Each stage starts independently with its own native task and device state.
 

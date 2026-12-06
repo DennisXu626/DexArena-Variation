@@ -1,5 +1,7 @@
 # Office Desk · 共桌位置边界
 
+The latest tested code is `f74607eff449`. [State and transfer review](../../../position_profiles/office/verification/restore/README.md) · [Interactive evidence](index.html#review)
+
 ## Current position profiles
 
 529 accepted, 7 expected refusals and 0 mismatches in 536 requests. Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. [Interactive page](index.html) · [Receipt index](../../../position_profiles/office/verification/final/README.md) · [Full point ledger](../../../position_profiles/office/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
@@ -46,6 +48,12 @@ Pair 163134 按原 R2 条件完成 Linux CUDA 工程复跑。三个任务六个 
 | TypeKeys 绿色标记原触发条件 | Windows CUDA 修后作者原件。旧 Linux 反例作业 144137 | 两方向各四路未选行 RGB 无变化，标记到目标键帽预期点最大分量误差 5.96×10⁻⁸ m。 | [原件](review-evidence/typekeys-review/README.md) |
 | TypeKeys 归档原件重新读回 | 对作者实测树 441d5bef 的八对原图重新校验哈希并逐像素比较 | 两个方向中未选键盘位姿及目标标记读数相同，选中行均移动，八对图像差均为 0。独立运行待指定审验人完成。 | [原件](typekeys-archive-recheck.json) |
 | 最终提交前回归 | 正式注册入口和版本绑定的测试回执，按用例附 CPU／CUDA 后端 | Pair 163134 按原 R2 条件完成 Linux CUDA 工程复跑。三个任务六个 reset 方向中，未选物理状态、控制目标和相机原帧均保持一致。正式审阅待维护者回执。 | [原件](final-review/README.md) |
+
+<a id="人工复核入口"></a>
+
+### Original Office experiment archive
+
+The historical integration receipt identifies the read-only archive at `lyg0295:/data/home/lyt/office-coarse-grid-20261203/human-review-20261204/office-desk-integration.zip`. Its recorded SHA-256 is `1114a7d7b63d895ccbb986f63b0655f561d51b73cb39136d42c1adcb0eea9767` (8,504,593 bytes). [Archive manifest and access record](integration/verification.json) · [Current public action archive](../../../position_profiles/office/actions.json)
 
 ## 人工复核与复现
 
