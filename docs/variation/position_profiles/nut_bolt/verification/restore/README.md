@@ -48,4 +48,6 @@ For the pre-fix order control run the current `verify_restore_rows.py` against t
 
 The two earlier boundary notebooks include working paths from the lab archive. The index distinguishes files available in this PR, recorded digests and external sources. [Historical source availability](historical-sources.md)
 
+The packaged review was verified on Windows NTFS and on Linux with both Git line-ending settings. [Checkout versions, commands and receipts](platforms/README.md)
+
 The operator sheet reserves 7 named rows and 12 applicable profile cases. Human trials on this revision total 0. Dennis or the designated reviewer owns the acceptance decision. [Operator worklist](../../operator_points.csv)
