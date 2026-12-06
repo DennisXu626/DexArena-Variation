@@ -181,7 +181,12 @@ def build(family, root):
         revision_links.append((base + "/../restore/parking.json", "Current pipette and tube at transfer"))
     if family in ("furniture", "nut_bolt"):
         revision_links.append((base + "/../restore/checkpoints.json", "Checkpoint and next-step controls"))
-    substitutions = dict(REVISION=esc(restore["source"][:12]), RESTORE_COUNT=str(restore["three_scene_rows"]),
+    revision_links.extend([(base + "/../restore/parity.json", "Reset and hold by seed"),
+                           (base + "/../restore/commands.json", "Current commands and versions")])
+    review_table = table(["Check", "Observed result", "Measured on"], [
+        [esc(text) for text in row] for row in restore["review_table"]
+    ])
+    substitutions = dict(REVISION_TABLE=review_table, REVISION=esc(restore["source"][:12]), RESTORE_COUNT=str(restore["three_scene_rows"]),
         REVISION_LINKS="".join(link(href, label) for href, label in revision_links), JOINTS=joint_comparison(rows, stages),DOMAINS=table(domain_head, domain_rows), NAME=esc(config["name"]),PR=str(config["pr"]),LEAD=esc(config["lead"]),ALT=esc(config["alt"]),
         OVERVIEW=image_url(output.parent.parent/"overview.png", True),
         FILMS=action_gallery(output/"action-frames",base),HERO=image_url(evidence/"range.jpg"),METRICS="".join(f'<div class="metric"><strong>{v}</strong><small>{t}</small></div>' for v,t in metrics),

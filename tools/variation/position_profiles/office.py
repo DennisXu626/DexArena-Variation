@@ -102,6 +102,9 @@ class ApplyLayout:
                 z = shared_desk_bounds()["passive_root_z_m"][name]
                 actors[i].set_pose(sapien.Pose([x,y,z], [math.cos(a),0,0,math.sin(a)]))
 
+    def _forget_native_profile_record(self, i):
+        self.position_workspace.episodes[i] = None
+
     def _publish_profile_record(self, i, record, info):
         name = ACTIVE[self.stage]
         x, y, yaw = record["layout"][name]
