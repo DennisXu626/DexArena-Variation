@@ -46,13 +46,79 @@ def check_point(row):
             require(math.isfinite(gap) and gap >= float(row[limit]) - 1e-7, label + " " + pair)
 
 
+def check_restore(profile, manifest, baseline):
+    directory = profile / "verification/restore"
+    result = load(directory / "summary.json")
+    require((result["source"], result["tree"]) == (manifest["tested_source"], manifest["tested_tree"]), "restore version")
+    require(result["previous_head"] == manifest["prior_online_head"], "restore baseline")
+    rows = load(directory / "rows.json")
+    with (profile / "operator_points.csv").open(encoding="utf-8", newline="") as f:
+        stages = {r["stage"] for r in csv.DictReader(f)}
+    expected = {(stage, mode, obs, tuple(order), form) for stage in stages
+                for mode in ("wide", "rectangular") for obs in ("state", "state_dict")
+                for order in ([0, 2], [2, 0])
+                for form in (["dict", "flat"] if order == [0, 2] else
+                             ["dict", "flat", "checkpoint"] + (["legacy-aliases"] if profile.name == "pipette" else []))}
+    seen = set()
+    for row in rows:
+        key = row["stage"], row["profile"], row["observation_mode"], tuple(row["order"]), row["state_format"]
+        seen.add(key)
+        require(row["passed"] and not row["held_changes"] and row["held_record_and_streams"], str(key))
+        require(max(row["physical_error"], row["selected_observation_error"], row["held_observation_error"],
+                    *row["selected_pose_errors"]) < 2e-5, str(key) + " physical/observation error")
+        require(len(row["targets_xy_m"]) == len(row["readback_xy_m"]) == 3, str(key) + " scene count")
+        for i in (0, 2):
+            require(max(abs(a-b) for a,b in zip(row["targets_xy_m"][i], row["readback_xy_m"][i])) < 2e-5,
+                    str(key) + " actor readback")
+    require(len(rows) == len(expected) and seen == expected, "three-scene order coverage")
+    if profile.name in ("furniture", "nut_bolt"):
+        transfers = load(directory / "checkpoints.json")
+        cases = {"verified", "raw", "wrong-state", "wrong-record", "wrong-stream", "wrong-profile"}
+        require({(r["profile"],r["case"]) for r in transfers} ==
+                {(m,c) for m in ("wide","rectangular") for c in cases} and len(transfers) == 12, "checkpoint coverage")
+        for row in transfers:
+            require(row["passed"], row["case"])
+            if row["case"] in ("verified", "raw"):
+                require(row["initial_transfer"]["accepted"] and row["success_next_step"] and
+                        row["immediately"]["receiver_preserved"] and not row["immediately"]["accepted"], row["case"])
+                require(row["next_step"]["accepted"] == (row["case"] == "verified"), row["case"] + " resumed transfer")
+            else:
+                require(row["scene_preserved"] and "checkpoint" in row["reason"], row["case"] + " rejection")
+    if profile.name == "pipette":
+        parked = load(directory / "parking.json")
+        cases = {"parked", "off-stand", "parked-at-597", "off-stand-at-597", "tube-out", "linear-motion",
+                 "angular-motion", "plunger-down", "hand-at-body"}
+        require(len(parked) == 2 * len(cases) and {(r["profile"], r["case"]) for r in parked} ==
+                {(m,c) for m in ("wide","rectangular") for c in cases}, "parking coverage")
+        for row in parked:
+            obs, case = row["observed"], row["case"]
+            require(row["native_success"] and row["donor_preserved"] and row["passed"] and
+                    row["accepted"] == case.startswith("parked"), case)
+            require(all(obs["tube_guides"]) == (case != "tube-out") and
+                    (row["accepted"] or row["receiver_unchanged"]), case + " guides/receiver")
+            if case.endswith("at-597"):
+                require(obs["terminal_step"] == 597, case)
+            if case.startswith("off-stand"):
+                require(not obs["stepped_native_returned"], case + " return")
+    commands = load(directory / "commands.json")
+    require(commands["source"] == result["source"] and commands["runs"] and
+            all(r["exit_code"] == 0 for r in commands["runs"]), "current command exits")
+    for name, entry in result["baseline_comparisons"].items():
+        require(entry["current_sha256"] == entry["previous_sha256"] == digest(baseline / name), name + " comparison")
+    require({"points.csv", "geometry.json", "wide-representative.json", "rectangular-representative.json"}
+            <= result["baseline_comparisons"].keys(), "current comparison coverage")
+    return dict(source=result["source"], three_scene_restores=len(rows), commands=len(commands["runs"]))
+
+
 def check(root, family):
     profile = root / "docs/variation/position_profiles" / family
     results = profile / "verification/final"
     evidence = root / "docs/variation/evidence" / (family + "_workspace") / "boundary-review"
     manifest = load(evidence / "review-manifest.json")
     summary = load(results / "summary.json")
-    require(manifest["tested_source"] == summary["source"] and manifest["tested_tree"] == summary["tree"], "source identity")
+    baseline = manifest.get("baseline_campaign", manifest)
+    require(baseline["tested_source"] == summary["source"] and baseline["tested_tree"] == summary["tree"], "source identity")
+    restore = check_restore(profile, manifest, results) if "baseline_campaign" in manifest else {}
     for folder, entries in ((root, manifest["profile_code_sha256"]), (evidence, manifest["paths"])):
         for name, wanted in entries.items():
             path = (folder / name).resolve()
@@ -125,7 +191,7 @@ def check(root, family):
         require(not view["missing"] and view["decoded_charts"] == summary["figures"] and
                 view["decoded_action_frames"] == len(recording["frames"]) and
                 digest(results / "visual" / view["screen"]) == view["screen_sha256"], "browser viewport")
-    return dict(family=family, source=summary["source"], points=totals, evidence_hashes=len(manifest["paths"]),
+    return dict(family=family, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
                 source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
                 faults=len(faults), integrated_matches=len(comparison["matched_files"]),
                 stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]))
