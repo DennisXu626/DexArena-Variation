@@ -3,9 +3,14 @@ import argparse
 from collections import Counter
 import csv
 from hashlib import sha256
+from itertools import combinations
 import json
 import math
 from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote
 
 from PIL import Image
 
@@ -23,27 +28,81 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_point(row):
+def check_point(row, geometry, family):
     label = row["sample_id"]
+    require(label == "/".join((row["stage"], row["profile"], row["kind"], row["role"] or "-", row["case"])),
+            label + " sample identity")
+    require((geometry["stage"], geometry["profile"]) == (row["stage"], row["profile"]) and
+            json.loads(row["constructor"]) == geometry["constructor"], label + " geometry registration")
+    request = json.loads(row["request"])
+    reset = {"seed": int(row["seed"])}
+    if request:
+        reset["options"] = {"profile_layout": {row["env_idx"]: request}}
+    require(json.loads(row["reset"]) == reset, label + " original reset request")
+    require(float(row["xy_tolerance_m"]) == 3e-5 and float(row["yaw_tolerance_deg"]) == .002,
+            label + " pose tolerances")
     if row["accepted"] == "False":
         require(row["expected_accept"] == "False" and row["result"] == "expected rejection", label)
         require(row["expected_reason"] and row["actual_reason"] == row["expected_reason"], label + " cause")
         require(row["rollback"] == "True", label + " rollback")
+        require(not any(row[field] for field in ("actual_xyz_wxyz", "actual_xy_m_yaw_deg", "table_margins_m",
+                                                  "pair_clearances_m", "nearest_pair")), label + " refused pose")
         return
     require(row["expected_accept"] == row["accepted"] == "True" and row["result"] == "expected acceptance", label)
     target = json.loads(row["expected_xy_m_yaw_deg"])
     measured = json.loads(row["actual_xy_m_yaw_deg"])
     saved = json.loads(row["role_errors_xy_m_yaw_deg"])
-    require(target and target.keys() == measured.keys() == saved.keys(), label + " actor set")
+    groups = geometry["groups"]
+    actors = {role: names[0] for role, names in groups.items()}
+    for names in groups.values():
+        actors.update((name, name) for name in names[1:])
+    if family == "nut_bolt" and row["stage"] in ("SeatNut", "TurnNut"):
+        actors["platform"] = "platform"
+    require(target.keys() == measured.keys() == saved.keys() == actors.keys(), label + " actor set")
+    raw = json.loads(row["actual_xyz_wxyz"])
+    require(raw.keys() == geometry["nominal"]["poses_xyz_wxyz"].keys(), label + " raw actor set")
+    for name, pose in raw.items():
+        require(len(pose) == 7 and all(math.isfinite(x) for x in pose) and
+                abs(sum(q*q for q in pose[3:]) - 1) < 1e-5, label + " raw pose " + name)
+    require(all(len(values) == 3 for group in (target, measured, saved) for values in group.values()),
+            label + " three pose components")
     for role, (x, y, yaw) in target.items():
         ax, ay, heading = measured[role]
+        px, py, _, w, qx, qy, qz = raw[actors[role]]
+        # The loose bolt reports its longitudinal Z axis. Other roles use local X.
+        if role == "bolt":
+            dx, dy = 2*(qx*qz + w*qy), 2*(qy*qz - w*qx)
+        else:
+            dx, dy = w*w + qx*qx - qy*qy - qz*qz, 2*(qx*qy + w*qz)
+        raw_yaw = math.degrees(math.atan2(dy, dx))
+        require(math.hypot(px-ax, py-ay) <= 1e-10 and abs((raw_yaw-heading+180) % 360-180) <= 1e-7,
+                label + " raw pose and readback " + role)
         error = (ax - x, ay - y, (heading - yaw + 180) % 360 - 180)
         require(all(math.isclose(a, b, abs_tol=1e-10) for a, b in zip(error, saved[role])), label + " " + role)
         require(math.hypot(*error[:2]) < float(row["xy_tolerance_m"]), label + " XY " + role)
         require(abs(error[2]) < float(row["yaw_tolerance_deg"]), label + " yaw " + role)
-    for field, limit in (("table_margins_m", "required_table_margin_m"), ("pair_clearances_m", "required_pair_clearance_m")):
-        for pair, gap in json.loads(row[field]).items():
-            require(math.isfinite(gap) and gap >= float(row[limit]) - 1e-7, label + " " + pair)
+    require(math.isclose(max(math.hypot(*delta[:2]) for delta in saved.values()), float(row["max_xy_error_m"]),
+                         abs_tol=1e-10) and
+            math.isclose(max(abs(delta[2]) for delta in saved.values()), float(row["max_yaw_error_deg"]),
+                         abs_tol=1e-10), label + " maximum pose error")
+    footprints = list(geometry["groups"])
+    if row["stage"] == "LayFlatPanel":
+        footprints.append("receiving zone")
+    expected_edges = {role + "/table" for role in footprints}
+    expected_pairs = {a + "/" + b for a, b in combinations(footprints, 2)}
+    margins = {}
+    for field, minimum, expected in (("table_margins_m", 0.0, expected_edges),
+                                     ("pair_clearances_m", 0.020 if family == "pipette" else 0.0, expected_pairs)):
+        values = json.loads(row[field])
+        require(values.keys() == expected, label + " " + field + " coverage")
+        require(all(math.isfinite(gap) and gap >= minimum - 1e-7 for gap in values.values()), label + " " + field)
+        margins.update(values)
+    nearest = row["nearest_pair"]
+    require(nearest in margins and math.isclose(margins[nearest], min(margins.values()), abs_tol=1e-10) and
+            math.isclose(margins[nearest], float(row["projected_gap_m"]), abs_tol=1e-10), label + " nearest clearance")
+    require(float(row["required_table_margin_m"]) == 0.0 and
+            float(row["required_pair_clearance_m"]) == (0.020 if family == "pipette" else 0.0),
+            label + " required clearances")
 
 
 def check_restore(profile, manifest, baseline):
@@ -67,6 +126,8 @@ def check_restore(profile, manifest, baseline):
         require(max(row["physical_error"], row["selected_observation_error"], row["held_observation_error"],
                     *row["selected_pose_errors"]) < 2e-5, str(key) + " physical/observation error")
         require(len(row["targets_xy_m"]) == len(row["readback_xy_m"]) == 3, str(key) + " scene count")
+        require(all(len(xy) == 2 and all(math.isfinite(x) for x in xy)
+                    for xy in row["targets_xy_m"] + row["readback_xy_m"]), str(key) + " XY coordinates")
         for i in (0, 2):
             require(max(abs(a-b) for a,b in zip(row["targets_xy_m"][i], row["readback_xy_m"][i])) < 2e-5,
                     str(key) + " actor readback")
@@ -150,15 +211,15 @@ def check_restore(profile, manifest, baseline):
         for run in runs:
             if run["tag"].startswith("test_"):
                 require(run["tests"] > 0 and run["skipped"] == 0, run["command"])
-    require(result["three_scene_rows"] == len(rows), "published three-scene denominator")
+    require(result["three_scene_rows"] == len(rows) and result["commands"] == len(commands["runs"]),
+            "published restore and command totals")
     return dict(source=result["source"], three_scene_restores=len(rows), snapshots=len(seen),
                 checkpoint_inputs=len(metadata), commands=len(commands["runs"]))
 
 
 def check_platforms(directory, manifest):
     identity = manifest.get("clean_checkouts")
-    if identity is None:
-        return []
+    require(identity and identity.get("head"), "clean checkout receipt identity")
     receipts = load(directory / "platforms/clean-checkouts.json")
     before = load(directory / "before/windows-autocrlf.json")
     require(before["head"] == manifest["prior_online_head"] and before["exit_code"] != 0 and
@@ -173,6 +234,42 @@ def check_platforms(directory, manifest):
         seen.add((platform, row["autocrlf"]))
     require(len(receipts["runs"]) == len(expected) and seen == expected, "platform checkout coverage")
     return sorted([list(pair) for pair in seen])
+
+
+def check_browser(evidence, visual, browser, landing_page, points, figures, frames):
+    require(browser["page_sha256"] == digest(evidence / "index.html") and not browser["script_errors"], "offline page")
+    expected_views = {"desktop.png": (1440, 960), "phone.png": (390, 844)}
+    require(len(browser["viewports"]) == len(expected_views) and
+            {v["screen"]: tuple(v["viewport"]) for v in browser["viewports"]} == expected_views,
+            "desktop and phone viewport coverage")
+    labels = {"desktop.png": r"!\[Current desktop review\]", "phone.png": r"(?<!!)\[Phone view\]"}
+    refused = {r["sample_id"] for r in points if r["accepted"] == "False"}
+    for view in browser["viewports"]:
+        name = view["screen"]
+        picture = visual / name
+        links = re.findall(labels[name] + r"\(([^)]+)\)", landing_page)
+        require(len(links) == 1 and (evidence / links[0]).resolve() == picture.resolve(),
+                "current README screenshot " + name)
+        with Image.open(picture) as screen:
+            require(screen.size == expected_views[name], "screenshot dimensions " + name)
+        require(not view["missing"] and view["decoded_charts"] == figures and
+                view["decoded_action_frames"] == frames and
+                digest(picture) == view["screen_sha256"], "browser viewport")
+        link = unquote(view["deep_link"])
+        require(0 < view["page_width"] <= expected_views[name][0] and
+                view["empty"] == "0 matching rows" and view["unknown_and_malformed_links"] == 2 and
+                view["named_queries"] > 0 and view["joint_request_links"] > 0 and
+                view["pagination"].endswith(f" of {len(points)} rows") and
+                view["refusal_filter"].endswith(f" of {len(refused)} rows") and
+                link.startswith("#sample=") and link[len("#sample="):] in refused,
+                "point lookup in " + name)
+
+
+def run_check(script, *arguments):
+    process = subprocess.run([sys.executable, "-B", str(script), *arguments], capture_output=True,
+                             text=True, encoding="utf-8", errors="replace")
+    require(process.returncode == 0, script.name + " " + process.stderr.strip())
+    return json.loads(process.stdout)
 
 
 def check(root, family):
@@ -191,8 +288,9 @@ def check(root, family):
     with (results / "points.csv").open(encoding="utf-8", newline="") as handle:
         points = list(csv.DictReader(handle))
     require(len({r["sample_id"] for r in points}) == len(points), "duplicate sample ID")
+    geometry = load(results / "geometry.json")
     for row in points:
-        check_point(row)
+        check_point(row, geometry[row["uid"]], family)
     counts = Counter(r["result"] for r in points)
     totals = dict(total=len(points), accept=counts["expected acceptance"], reject=counts["expected rejection"], mismatch=counts["mismatch"])
     require(totals == summary["points"], "point totals")
@@ -252,16 +350,18 @@ def check(root, family):
             require(digest(picture) == frame["sha256"] and sha256(image.tobytes()).hexdigest() == frame["rgb_sha256"], frame["file"])
     visual = profile / "verification/restore/visual"
     browser = load(visual / "browser.json")
-    require(browser["page_sha256"] == digest(evidence / "index.html") and not browser["script_errors"], "offline page")
-    for view in browser["viewports"]:
-        require(not view["missing"] and view["decoded_charts"] == summary["figures"] and
-                view["decoded_action_frames"] == len(recording["frames"]) and
-                digest(visual / view["screen"]) == view["screen_sha256"], "browser viewport")
+    check_browser(evidence, visual, browser, (evidence / "README.md").read_text(encoding="utf-8"),
+                  points, summary["figures"], len(recording["frames"]))
+    controls = run_check(profile.parent / "verify_delivery_controls.py", family)
+    require(controls == load(profile / "verification/restore/delivery-controls.json"), "point and page control receipt")
+    extra = {"delivery_controls": {k: controls[k] for k in ("positive", "rejected")}}
+    if family == "nut_bolt":
+        extra["notebook_sources"] = run_check(profile / "verify_notebooks.py")
     platforms = check_platforms(profile / "verification/restore", manifest)
     return dict(family=family, platforms=platforms, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
                 source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
                 faults=len(faults), integrated_matches=len(comparison["matched_files"]),
-                stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]))
+                stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]), **extra)
 
 
 if __name__ == "__main__":

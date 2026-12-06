@@ -4,11 +4,13 @@ The latest tested code is `cc89ca43a0bc`. [State and transfer review](../../../p
 
 ## Current position profiles
 
-272 accepted, 22 expected refusals and 0 mismatches in 294 requests. The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. [Interactive page](index.html) · [Receipt index](../../../position_profiles/nut_bolt/verification/final/README.md) · [Full point ledger](../../../position_profiles/nut_bolt/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+272 accepted, 22 expected refusals and 0 mismatches in 294 requests. The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. [Interactive page](index.html) · [Current verification](../../../position_profiles/nut_bolt/verification/restore/README.md) · [Full point ledger](../../../position_profiles/nut_bolt/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
 
-![Current desktop review](../../../position_profiles/nut_bolt/verification/final/visual/desktop.png)
+![Current desktop review](../../../position_profiles/nut_bolt/verification/restore/visual/desktop.png)
 
-[Phone view](../../../position_profiles/nut_bolt/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/nut_bolt/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
+[Phone view](../../../position_profiles/nut_bolt/verification/restore/visual/phone.png) · [Rendered native action frames](../../../position_profiles/nut_bolt/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
+
+[Historical notebook files and version comparisons](../../../position_profiles/nut_bolt/verification/restore/historical-sources.md)
 
 ## Earlier native workspace review
 

@@ -1,0 +1,81 @@
+{
+  "family": "nut_bolt",
+  "point": "PickBolt/wide/seed_replay/-/0",
+  "refusal": "SeatNut/wide/boundary/axis/B1",
+  "positive": 3,
+  "rejected": 12,
+  "cases": [
+    {
+      "case": "measured point",
+      "accepted": true
+    },
+    {
+      "case": "measured refusal",
+      "accepted": true
+    },
+    {
+      "case": "raw actor shifted by 10 mm",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 raw pose and readback bolt"
+    },
+    {
+      "case": "missing active actor",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 actor set"
+    },
+    {
+      "case": "wrong nearest clearance",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 nearest clearance"
+    },
+    {
+      "case": "relaxed XY tolerance",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 pose tolerances"
+    },
+    {
+      "case": "wrong reset seed",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 original reset request"
+    },
+    {
+      "case": "missing table_margins_m",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 table_margins_m coverage"
+    },
+    {
+      "case": "missing pair_clearances_m",
+      "accepted": false,
+      "reason": "PickBolt/wide/seed_replay/-/0 pair_clearances_m coverage"
+    },
+    {
+      "case": "unrelated refusal",
+      "accepted": false,
+      "reason": "SeatNut/wide/boundary/axis/B1 cause"
+    },
+    {
+      "case": "published page",
+      "accepted": true
+    },
+    {
+      "case": "previous desktop.png",
+      "accepted": false,
+      "reason": "current README screenshot desktop.png"
+    },
+    {
+      "case": "previous phone.png",
+      "accepted": false,
+      "reason": "current README screenshot phone.png"
+    },
+    {
+      "case": "absent viewport measurements",
+      "accepted": false,
+      "reason": "desktop and phone viewport coverage"
+    },
+    {
+      "case": "wrong refusal link",
+      "accepted": false,
+      "reason": "point lookup in desktop.png"
+    }
+  ]
+}

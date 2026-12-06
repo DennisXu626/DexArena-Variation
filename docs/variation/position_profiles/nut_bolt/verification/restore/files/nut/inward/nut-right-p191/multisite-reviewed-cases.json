@@ -1,0 +1,24 @@
+{
+  "inward-p191-nut-060--15-near": {
+    "cases": [
+      "inward-p191-nut-060--15-near--prior8b4a9f15420",
+      "inward-p191-nut-060--15-near--facetdcd4cd80a",
+      "inward-p191-nut-060--15-near--sweepdcd4cd80a"
+    ],
+    "failure_phase": "Both cold replays reached SeatNut from their own native bolt locks. The free nut did not lift and its planar drift never exceeded 0.435 mm.",
+    "physical_reason": "The measured entry pose was 19.08 mm outside the thumb envelope. A fitted direct grasp left the nut on the table. Two calibrated sweeps recorded zero force at the designated fingertip and moved the nut by 0.498 and 0.535 mm. The different grasp that followed the sweep left the nut 510.34 mm or more from the actual bolt axis and did not lift it.",
+    "platform_assessment": "Both CPU seeds and both physical remedies were reopened at the same enrolled XY, yaw and fixed neighbour. The footprint check permits other links to approach the pose, so the vote rests on the original and actual targeted SeatNut replays. No eligible A100 result is recorded at this input.",
+    "geometry": "inward/nut-right-p191/actual-free-reach.json"
+  },
+  "inward-p191-nut-071--15-near": {
+    "cases": [
+      "inward-p191-nut-071--15-near--prior132a939a2b0",
+      "inward-p191-nut-071--15-near--facet8e18ff8d1",
+      "inward-p191-nut-071--15-near--sweep8e18ff8d1"
+    ],
+    "failure_phase": "The two original runs reached SeatNut from real PickBolt locks. The free nut did not lift and moved at most 0.043 mm in XY during those runs.",
+    "physical_reason": "The thumb envelope was 2.92 mm away at the measured entry. Both fitted facet and calibrated sweep followed by a different grip left the nut on the table more than 326 mm away from the live bolt axis. The two measured sweeps registered zero fingertip force and each moved the nut about 0.054 mm.",
+    "platform_assessment": "Original seeds 717 and 1917 and two distinct targeted SeatNut controls were reopened at the enrolled geometry. No eligible A100 result is recorded at this input.",
+    "geometry": "inward/nut-right-p191/actual-free-reach.json"
+  }
+}

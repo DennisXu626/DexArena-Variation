@@ -1,538 +1,1525 @@
 {
-  "links": 74,
-  "distinct_locators": 64,
-  "status_counts": {
-    "digest only": 11,
-    "working-file locator": 48,
-    "published file": 4,
-    "archived member": 1
+  "schema": 2,
+  "packet": {
+    "file": "notebook-sources.zip",
+    "sha256": "a11671e152c2c8529b73fe03159520a320a8abf81a0b2df8474f8e0327e767e7",
+    "bytes": 1581644,
+    "member_prefix": "\u98de\u4e6620261206-101549"
   },
-  "rows": [
-    {
-      "locator": "nut/boundary-only.json",
-      "status": "digest only",
-      "anchor": "file-b8a52e8e26a4",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e`",
-      "references": 3
+  "notebooks": {
+    "resume-20261204.md": {
+      "document": "docs/variation/evidence/nut/resume-20261204.md",
+      "original_git_revision": "a87ca8614ec5b47f48dfbdc526f39ae17786a866",
+      "original_sha256": "da5e145b85359ce963a02179f50b10eec04770fe28d9517a15016a1f014827c0",
+      "references": 84,
+      "unique": 67,
+      "available": 67
     },
-    {
-      "locator": "nut/inward/bolt-bottom-m566/trigger-source.json",
-      "status": "working-file locator",
-      "anchor": "file-95cd726d8ebd",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-bottom-m571/roster.json",
-      "status": "digest only",
-      "anchor": "file-4db32cf7a2c1",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `e9916c75bbcc0143fc95929d6333dc43c17e3078fd74da2293642bf8ce5d1178`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-bottom-m571/southwest-resume.md",
-      "status": "working-file locator",
-      "anchor": "file-9d35af51eaa6",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-bottom-m576/gpu-jobs.json",
-      "status": "working-file locator",
-      "anchor": "file-f13e0ca1ad56",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-bottom-m576/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-221b18afd757",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-bottom-m576/paired-rested-regrasp-review.json",
-      "status": "working-file locator",
-      "anchor": "file-01e403dbd106",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m362/decisions.json",
-      "status": "digest only",
-      "anchor": "file-b8ddc7ca59b6",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `43bbba002487cdf8e02ea3540a9bc9e6b3a3fea8cb65513274481bfa962b9e78`",
-      "references": 4
-    },
-    {
-      "locator": "nut/inward/bolt-left-m362/northwest-717-held-replay.json",
-      "status": "working-file locator",
-      "anchor": "file-589741684c81",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m362/northwest-plus15-cold-verification.json",
-      "status": "working-file locator",
-      "anchor": "file-4363817a25a5",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m362/northwest-plus15-held-landing-offset.json",
-      "status": "working-file locator",
-      "anchor": "file-5078d57e29e4",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m362/runs/inward-left-m362-bolt-055-+15-near--upright2ba08c8bf582y-20t25/shared/cpu-717/summary.json",
-      "status": "working-file locator",
-      "anchor": "file-632a7e7a606e",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m362/runs/inward-left-m362-bolt-055--15-near--upright6006d374f354y0/shared/cpu-717/summary.json",
-      "status": "working-file locator",
-      "anchor": "file-f98cd688f195",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m367/decisions.json",
-      "status": "digest only",
-      "anchor": "file-de07655bd9e3",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `5d7b4853ce452142716a8aefe5c440a837556693e4c62b0ea79f278fd6731e4c`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m367/held-corner-recovery.json",
-      "status": "working-file locator",
-      "anchor": "file-1d8f212e16bb",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m367/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-458134e93dfc",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m367/paired-corner-readback.json",
-      "status": "working-file locator",
-      "anchor": "file-82d2c50374f3",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-left-m367/trigger-source.json",
-      "status": "working-file locator",
-      "anchor": "file-db88cd5784fe",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/bolt-top-p1014/decisions.json",
-      "status": "digest only",
-      "anchor": "file-f1d65d894d33",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `4e2b5240f7fe2e286d27d73d7801c02f9b1d3ba7808a8938494b067bd73701fd`",
-      "references": 3
-    },
-    {
-      "locator": "nut/inward/bolt-top-p1019/decisions.json",
-      "status": "digest only",
-      "anchor": "file-7eaac5497890",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p161/east-060-finger-depth-readback.json",
-      "status": "working-file locator",
-      "anchor": "file-4088220d9af1",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p161/finite/inward-p161-nut-071--15-near.json",
-      "status": "working-file locator",
-      "anchor": "file-2bf1ab1e8a49",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p161/matched-interior-cpu.json",
-      "status": "working-file locator",
-      "anchor": "file-db9973d7df1b",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p166/multisite-raw-inventory.json",
-      "status": "working-file locator",
-      "anchor": "file-594e071d5a82",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p166/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-de127d465916",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p171/decisions.json",
-      "status": "digest only",
-      "anchor": "file-577817a13812",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `3f78a443b06b22043a0efcbc747dd95393d465bc1bfde7d73ee6b370afec1087`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p171/multisite-raw-inventory.json",
-      "status": "working-file locator",
-      "anchor": "file-8e37c7eb0a1d",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p171/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-06f9f49258ee",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p176/decisions.json",
-      "status": "digest only",
-      "anchor": "file-319797e6547f",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `de91a7ac9b567b69bc9e450e48387f87ff4725c5a553bd052f48889ec2b61e34`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p176/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-bf6f43a4fab7",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p181/decisions.json",
-      "status": "digest only",
-      "anchor": "file-9744769331ab",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `cbd0d0162e281333f8a6e9b64aed55c7bd3c6d030b56bad93611b2e4a5866021`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p181/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-ca302a5361d3",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p186/decisions.json",
-      "status": "digest only",
-      "anchor": "file-7a45481130f7",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `6b8b65b8edd49c75ca46df3e110c69a2bd4c7c73da702e69dbb8de79da89e3fa`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p186/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-8dd7b5f3a0c4",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p191/decisions.json",
-      "status": "digest only",
-      "anchor": "file-8a9753a2b3cc",
-      "target": null,
-      "link": "Digest recorded in [source](../../../../evidence/nut/review/current-boundaries.json) \u00b7 `b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782`",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p191/multisite-reviewed-cases.json",
-      "status": "working-file locator",
-      "anchor": "file-13f135870037",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/nut-right-p196/contacts/inward-p196-nut-071--15-near-8db9bbaf1/skin/receipt.json",
-      "status": "working-file locator",
-      "anchor": "file-233cb0eda5fb",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-contact-pairs-20261205/readback.json",
-      "status": "working-file locator",
-      "anchor": "file-424171b0cdde",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-contact-pairs-20261205/slurm-accounting.txt",
-      "status": "working-file locator",
-      "anchor": "file-a9592613850b",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-position-frontier-20261205/readback.json",
-      "status": "working-file locator",
-      "anchor": "file-b15e66438ec5",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-position-frontier-20261205/slurm-accounting.txt",
-      "status": "working-file locator",
-      "anchor": "file-20ab642cee29",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-seat-causality-20261205/readback.json",
-      "status": "working-file locator",
-      "anchor": "file-ef924417b5f8",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-seat-causality-20261205/slurm-accounting.txt",
-      "status": "working-file locator",
-      "anchor": "file-82802997965d",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-seat-regrasp-20261205/readback.json",
-      "status": "working-file locator",
-      "anchor": "file-e7651cae3f4c",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/inward/server3-seat-regrasp-20261205/slurm-accounting.txt",
-      "status": "working-file locator",
-      "anchor": "file-6275e02a5882",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/readback_boundary_contacts.py",
-      "status": "working-file locator",
-      "anchor": "file-cacf481029ed",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/recheck_boundary_contacts.py",
-      "status": "working-file locator",
-      "anchor": "file-1c2c97b68c06",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/server3_contact_dispatch.py",
-      "status": "working-file locator",
-      "anchor": "file-664e082cd137",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/server3_contact_readback.py",
-      "status": "working-file locator",
-      "anchor": "file-b119a04a2968",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/short-axis-native-frames/TurnNut-open-tail.json",
-      "status": "working-file locator",
-      "anchor": "file-a2cdc0ce6c9e",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/short-axis-native-frames/TurnNut-open-tail.png",
-      "status": "working-file locator",
-      "anchor": "file-5c05aae425ac",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/short-axis-native-frames/same-native-history.json",
-      "status": "working-file locator",
-      "anchor": "file-2a9d1849d512",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/short-co-table/short-axis-001-+30-edgeordered6bfbce8ccf/shared/cpu-1917/summary.json",
-      "status": "working-file locator",
-      "anchor": "file-c10f0b036807",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "nut/short-repairs/edge-004-release-bias.json",
-      "status": "working-file locator",
-      "anchor": "file-8e1148dabcdd",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "review/current-boundaries.json",
-      "status": "published file",
-      "anchor": "file-996b457dcc4e",
-      "target": "docs/variation/evidence/nut/review/current-boundaries.json",
-      "link": "[Open published file](../../../../evidence/nut/review/current-boundaries.json)",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-axis-017-released-6slots.json",
-      "status": "published file",
-      "anchor": "file-69f2a41ae338",
-      "target": "docs/variation/evidence/nut/review/nut-axis-017-released-6slots.json",
-      "link": "[Open published file](../../../../evidence/nut/review/nut-axis-017-released-6slots.json)",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-axis001-cold/comparison.json",
-      "status": "working-file locator",
-      "anchor": "file-6c0095fd1315",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-axis004-cold/comparison.json",
-      "status": "archived member",
-      "anchor": "file-02c5bcf1e76a",
-      "target": "review/nut-axis004-cold/comparison.json",
-      "link": "[Open archived member](../../../../evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip) \u00b7 `review/nut-axis004-cold/comparison.json`",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-axis004-cold/northwest-axis-originals.zip",
-      "status": "published file",
-      "anchor": "file-055ec2ab0615",
-      "target": "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip",
-      "link": "[Open published file](../../../../evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip)",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-axis004-cold/originals.json",
-      "status": "published file",
-      "anchor": "file-3007bacf8ee8",
-      "target": "docs/variation/evidence/nut/review/nut-axis004-cold/originals.json",
-      "link": "[Open published file](../../../../evidence/nut/review/nut-axis004-cold/originals.json)",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-job-155866/artifact-index.json",
-      "status": "working-file locator",
-      "anchor": "file-d6b6e00006e0",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "review/nut-resume-audit.json",
-      "status": "working-file locator",
-      "anchor": "file-8ad5c413c80f",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 2
-    },
-    {
-      "locator": "review/nut_stress/diagnostics/seat-chord/short-axis-handoff-short-nut-068-+00-side685-0.5-turn-T-Y-20-origin717/receipt.json",
-      "status": "working-file locator",
-      "anchor": "file-2316679e5f33",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 1
-    },
-    {
-      "locator": "review/working-boundaries.md",
-      "status": "working-file locator",
-      "anchor": "file-44817771c80c",
-      "target": null,
-      "link": "Working-file path from the original notebook. The PR has no corresponding file.",
-      "references": 3
+    "inward/contact-review.md": {
+      "document": "docs/variation/evidence/nut/inward/contact-review.md",
+      "original_git_revision": "a87ca8614ec5b47f48dfbdc526f39ae17786a866",
+      "original_sha256": "946aff56910cc4b43e630c2a0e26a3a8ef92097b0deb0c441a67c985ea071053",
+      "references": 33,
+      "unique": 33,
+      "available": 32
     }
+  },
+  "targets": 95,
+  "available": 94,
+  "missing": [
+    "nut/inward/server3-seat-regrasp-20261205/slurm-accounting.txt"
   ],
-  "archive_owner_report": {
-    "experiment": "three-family-position-20261203",
-    "resume_unique_links": 67,
-    "resume_readable": 67,
-    "contact_unique_links": 33,
-    "contact_readable": 32,
-    "reported_missing": "nut/inward/server3-seat-regrasp-20261205/slurm-accounting.txt",
-    "reported_alternative_files": [
-      "slurm-157178.log",
-      "slurm-157179.log",
-      "readback.json"
-    ],
-    "independent_remote_read": false
+  "previous_delivery": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+  "prior_file_comparisons": {
+    "new path": 58,
+    "different content": 5,
+    "line endings": 30,
+    "exact": 1
+  },
+  "manifests": {
+    "published-boundaries": {
+      "label": "Published boundaries",
+      "location": "docs/variation/evidence/nut/review/current-boundaries.json",
+      "checked_utc": "2026-12-04T17:45:42.092501+00:00",
+      "claims": 53,
+      "absent_from_packet": 40,
+      "overlapping": {
+        "nut/boundary-only.json": {
+          "recorded": "f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e",
+          "supplied": "f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e",
+          "equal": true
+        },
+        "nut/inward/bolt-bottom-m566/decisions.json": {
+          "recorded": "34ccf6e40fa87a12785dba338aa6cd109d209a527ba5b117811c3f56442d0820",
+          "supplied": "c21250792a219d53e82ad370098d9706ce5979a279a0945108eb26bf110648ee",
+          "equal": false
+        },
+        "nut/inward/bolt-bottom-m571/roster.json": {
+          "recorded": "e9916c75bbcc0143fc95929d6333dc43c17e3078fd74da2293642bf8ce5d1178",
+          "supplied": "e9916c75bbcc0143fc95929d6333dc43c17e3078fd74da2293642bf8ce5d1178",
+          "equal": true
+        },
+        "nut/inward/bolt-left-m362/decisions.json": {
+          "recorded": "43bbba002487cdf8e02ea3540a9bc9e6b3a3fea8cb65513274481bfa962b9e78",
+          "supplied": "fba1958dd2e23bdaa35daf680ec87228214904526fbef4f32c565aa2957696d4",
+          "equal": false
+        },
+        "nut/inward/bolt-left-m367/decisions.json": {
+          "recorded": "5d7b4853ce452142716a8aefe5c440a837556693e4c62b0ea79f278fd6731e4c",
+          "supplied": "5d7b4853ce452142716a8aefe5c440a837556693e4c62b0ea79f278fd6731e4c",
+          "equal": true
+        },
+        "nut/inward/bolt-top-p1014/decisions.json": {
+          "recorded": "4e2b5240f7fe2e286d27d73d7801c02f9b1d3ba7808a8938494b067bd73701fd",
+          "supplied": "8e9e0f3f5c930ea53855dac0aec212921e03a2fb1043d3c682208784a4474b0b",
+          "equal": false
+        },
+        "nut/inward/bolt-top-p1019/decisions.json": {
+          "recorded": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+          "supplied": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+          "equal": true
+        },
+        "nut/inward/nut-right-p161/decisions.json": {
+          "recorded": "585d9a7086b5b5f1b1f87481a00c3b1b837e4ea12e1402cc02c1a467f886f53e",
+          "supplied": "d23278c29bc6121f2e08a8728d99c63d8713e63730f6d46509efa0c4535378a3",
+          "equal": false
+        },
+        "nut/inward/nut-right-p171/decisions.json": {
+          "recorded": "3f78a443b06b22043a0efcbc747dd95393d465bc1bfde7d73ee6b370afec1087",
+          "supplied": "3f78a443b06b22043a0efcbc747dd95393d465bc1bfde7d73ee6b370afec1087",
+          "equal": true
+        },
+        "nut/inward/nut-right-p176/decisions.json": {
+          "recorded": "de91a7ac9b567b69bc9e450e48387f87ff4725c5a553bd052f48889ec2b61e34",
+          "supplied": "de91a7ac9b567b69bc9e450e48387f87ff4725c5a553bd052f48889ec2b61e34",
+          "equal": true
+        },
+        "nut/inward/nut-right-p181/decisions.json": {
+          "recorded": "cbd0d0162e281333f8a6e9b64aed55c7bd3c6d030b56bad93611b2e4a5866021",
+          "supplied": "cbd0d0162e281333f8a6e9b64aed55c7bd3c6d030b56bad93611b2e4a5866021",
+          "equal": true
+        },
+        "nut/inward/nut-right-p186/decisions.json": {
+          "recorded": "6b8b65b8edd49c75ca46df3e110c69a2bd4c7c73da702e69dbb8de79da89e3fa",
+          "supplied": "6b8b65b8edd49c75ca46df3e110c69a2bd4c7c73da702e69dbb8de79da89e3fa",
+          "equal": true
+        },
+        "nut/inward/nut-right-p191/decisions.json": {
+          "recorded": "b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782",
+          "supplied": "b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782",
+          "equal": true
+        }
+      }
+    },
+    "packet-boundaries": {
+      "label": "Packet boundaries",
+      "location": "review/current-boundaries.json",
+      "checked_utc": "2026-12-05T16:54:34.078455+00:00",
+      "claims": 60,
+      "absent_from_packet": 47,
+      "overlapping": {
+        "nut/boundary-only.json": {
+          "recorded": "f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e",
+          "supplied": "f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e",
+          "equal": true
+        },
+        "nut/inward/bolt-bottom-m566/decisions.json": {
+          "recorded": "c21250792a219d53e82ad370098d9706ce5979a279a0945108eb26bf110648ee",
+          "supplied": "c21250792a219d53e82ad370098d9706ce5979a279a0945108eb26bf110648ee",
+          "equal": true
+        },
+        "nut/inward/bolt-bottom-m571/roster.json": {
+          "recorded": "e9916c75bbcc0143fc95929d6333dc43c17e3078fd74da2293642bf8ce5d1178",
+          "supplied": "e9916c75bbcc0143fc95929d6333dc43c17e3078fd74da2293642bf8ce5d1178",
+          "equal": true
+        },
+        "nut/inward/bolt-left-m362/decisions.json": {
+          "recorded": "fba1958dd2e23bdaa35daf680ec87228214904526fbef4f32c565aa2957696d4",
+          "supplied": "fba1958dd2e23bdaa35daf680ec87228214904526fbef4f32c565aa2957696d4",
+          "equal": true
+        },
+        "nut/inward/bolt-left-m367/decisions.json": {
+          "recorded": "5d7b4853ce452142716a8aefe5c440a837556693e4c62b0ea79f278fd6731e4c",
+          "supplied": "5d7b4853ce452142716a8aefe5c440a837556693e4c62b0ea79f278fd6731e4c",
+          "equal": true
+        },
+        "nut/inward/bolt-top-p1014/decisions.json": {
+          "recorded": "8e9e0f3f5c930ea53855dac0aec212921e03a2fb1043d3c682208784a4474b0b",
+          "supplied": "8e9e0f3f5c930ea53855dac0aec212921e03a2fb1043d3c682208784a4474b0b",
+          "equal": true
+        },
+        "nut/inward/bolt-top-p1019/decisions.json": {
+          "recorded": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+          "supplied": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+          "equal": true
+        },
+        "nut/inward/nut-right-p161/decisions.json": {
+          "recorded": "d23278c29bc6121f2e08a8728d99c63d8713e63730f6d46509efa0c4535378a3",
+          "supplied": "d23278c29bc6121f2e08a8728d99c63d8713e63730f6d46509efa0c4535378a3",
+          "equal": true
+        },
+        "nut/inward/nut-right-p171/decisions.json": {
+          "recorded": "3f78a443b06b22043a0efcbc747dd95393d465bc1bfde7d73ee6b370afec1087",
+          "supplied": "3f78a443b06b22043a0efcbc747dd95393d465bc1bfde7d73ee6b370afec1087",
+          "equal": true
+        },
+        "nut/inward/nut-right-p176/decisions.json": {
+          "recorded": "de91a7ac9b567b69bc9e450e48387f87ff4725c5a553bd052f48889ec2b61e34",
+          "supplied": "de91a7ac9b567b69bc9e450e48387f87ff4725c5a553bd052f48889ec2b61e34",
+          "equal": true
+        },
+        "nut/inward/nut-right-p181/decisions.json": {
+          "recorded": "cbd0d0162e281333f8a6e9b64aed55c7bd3c6d030b56bad93611b2e4a5866021",
+          "supplied": "cbd0d0162e281333f8a6e9b64aed55c7bd3c6d030b56bad93611b2e4a5866021",
+          "equal": true
+        },
+        "nut/inward/nut-right-p186/decisions.json": {
+          "recorded": "6b8b65b8edd49c75ca46df3e110c69a2bd4c7c73da702e69dbb8de79da89e3fa",
+          "supplied": "6b8b65b8edd49c75ca46df3e110c69a2bd4c7c73da702e69dbb8de79da89e3fa",
+          "equal": true
+        },
+        "nut/inward/nut-right-p191/decisions.json": {
+          "recorded": "b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782",
+          "supplied": "b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782",
+          "equal": true
+        }
+      }
+    },
+    "packet-resume-audit": {
+      "label": "Packet resume audit",
+      "location": "review/nut-resume-audit.json",
+      "checked_utc": null,
+      "claims": 23,
+      "absent_from_packet": 15,
+      "overlapping": {
+        "nut/boundary-only.json": {
+          "recorded": "95ceaff153ccc5b1dbac707f08657cb49137d453f5aa263a9f3eb5b2a2eacbfa",
+          "supplied": "f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e",
+          "equal": false
+        },
+        "nut/inward/bolt-top-p1014/decisions.json": {
+          "recorded": "99fe3676755ce27a04514839247cd935740572f93b258a30dbcabf41d760aecc",
+          "supplied": "8e9e0f3f5c930ea53855dac0aec212921e03a2fb1043d3c682208784a4474b0b",
+          "equal": false
+        },
+        "nut/inward/bolt-top-p1019/decisions.json": {
+          "recorded": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+          "supplied": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+          "equal": true
+        },
+        "nut/inward/nut-right-p191/decisions.json": {
+          "recorded": "15dd10f1d5dcbd0d50e699ed9b05104bef127fa04c134a9ae85e94a8b9607aba",
+          "supplied": "b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782",
+          "equal": false
+        },
+        "nut/short-axis-native-frames/TurnNut-open-tail.json": {
+          "recorded": "de7f3b24c059b85fb36c64ee9691e3fb47fa1fccd9bca496ff54a220222a8857",
+          "supplied": "de7f3b24c059b85fb36c64ee9691e3fb47fa1fccd9bca496ff54a220222a8857",
+          "equal": true
+        },
+        "nut/short-axis-native-frames/TurnNut-open-tail.png": {
+          "recorded": "bbb12ea8bb6591613cdd36269064acf2e7e92d23b2d8856b8d7b17a84367d489",
+          "supplied": "bbb12ea8bb6591613cdd36269064acf2e7e92d23b2d8856b8d7b17a84367d489",
+          "equal": true
+        },
+        "nut/short-axis-native-frames/same-native-history.json": {
+          "recorded": "12de8f74449c06ea8ebd8400338336465e701f43531531f5703c45539f70c062",
+          "supplied": "12de8f74449c06ea8ebd8400338336465e701f43531531f5703c45539f70c062",
+          "equal": true
+        },
+        "review/current-boundaries.json": {
+          "recorded": "1cba100f67202dd8f9f4ae6ce3bef4595270e76d3e96de0b5018fa59713c0377",
+          "supplied": "7943632b2cba2b0ea48b3fc74fc90f8a0f289ed58be8bc5d0525ca9b61820bbb",
+          "equal": false
+        }
+      }
+    }
+  },
+  "nested_archive": {
+    "path": "review/nut-axis004-cold/northwest-axis-originals.zip",
+    "hash_manifest": "sha256.json",
+    "verified_payloads": 49
+  },
+  "seat_regrasp": {
+    "path": "nut/inward/server3-seat-regrasp-20261205/readback.json",
+    "case_counts_by_job": {
+      "157178": 2,
+      "157179": 2
+    },
+    "pending": 0,
+    "slots_by_stage": {
+      "PickBolt": {
+        "native_success": 8,
+        "total": 8
+      },
+      "SeatNut": {
+        "native_success": 0,
+        "total": 8
+      }
+    }
+  },
+  "rows": {
+    "nut/boundary-only.json": {
+      "anchor": "file-b8a52e8e26a4",
+      "mentions": {
+        "resume-20261204.md": 3
+      },
+      "available": true,
+      "sha256": "f29378e4ab309cc6f67adf5a711aa1ca4ef249cb72264e39e38983008756138e",
+      "bytes": 438047,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/boundary-only.json"
+    },
+    "nut/delivery.html": {
+      "anchor": "file-a1e9505dd91c",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/delivery.html",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "b01febdb043e07b86a779149726e8e0aa80e4330be04a11f1ece1554f6dade25",
+        "relation": "different content"
+      },
+      "sha256": "4ed75fa12b1d0048e9b8d119dbe7a8aa507f599c7eece6e08f321d6fbdce738f",
+      "bytes": 54117,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/delivery.html.txt"
+    },
+    "nut/inward/audit-p181-p176/cuda-readback.json": {
+      "anchor": "file-5a8403e5e680",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/audit-p181-p176/cuda-readback.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "6d6bde7df4a034fdb069ee203ce6b612798ebfdc2f311988f5d82fb7254f17f1",
+        "relation": "line endings"
+      },
+      "sha256": "a452f2231b0daeb642e3a764829fe170a02395f5d82a05196b1227e389d91a3e",
+      "bytes": 7924,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/audit-p181-p176/cuda-readback.json"
+    },
+    "nut/inward/bolt-bottom-m566/contact-recheck.json": {
+      "anchor": "file-b9e3005a6620",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m566/contact-recheck.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "c15cac3548444051052209be066cd891e8454259aede56e0215dcf44bb7b9aec",
+        "relation": "line endings"
+      },
+      "sha256": "0b47a6e0cd4a2dc73c8dea9a1dfad5f42639f043b3c5b9a3e1ce9ac3c45d13ae",
+      "bytes": 160294,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m566/contact-recheck.json"
+    },
+    "nut/inward/bolt-bottom-m566/contact-y-control.json": {
+      "anchor": "file-f440d1457a8b",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m566/contact-y-control.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "d52b40fbe80c69807a8d8cd5df13052c8b42639a801c40e3835d491ccf614ecc",
+        "relation": "line endings"
+      },
+      "sha256": "20dee73ef9a2c65f665e495f8143f794ec870dbade8c965d952995754acbdccd",
+      "bytes": 15964,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m566/contact-y-control.json"
+    },
+    "nut/inward/bolt-bottom-m566/decisions.json": {
+      "anchor": "file-1a6e3dcb5330",
+      "mentions": {
+        "resume-20261204.md": 1,
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m566/decisions.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "dcd9309752937b0e8b3f151f69d07b0f183f91925e19f157ec25d9989d15a676",
+        "relation": "different content"
+      },
+      "sha256": "c21250792a219d53e82ad370098d9706ce5979a279a0945108eb26bf110648ee",
+      "bytes": 615852,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m566/decisions.json"
+    },
+    "nut/inward/bolt-bottom-m566/trigger-source.json": {
+      "anchor": "file-95cd726d8ebd",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "113f0780677f2e2ac4b0390364f20a213d1b3290634cc195a963c0a4812cca4b",
+      "bytes": 77904,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m566/trigger-source.json"
+    },
+    "nut/inward/bolt-bottom-m566/trigger.json": {
+      "anchor": "file-592b50f7db98",
+      "mentions": {
+        "resume-20261204.md": 3,
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m566/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "916fc7be9eacba37f833e1d575404f99255a20693eeface3ef567eeac10a0112",
+        "relation": "line endings"
+      },
+      "sha256": "5b0e45849add8ed9d8159b52047a389bbb650a7ded74224de7308650ffc4dbb2",
+      "bytes": 1010,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m566/trigger.json"
+    },
+    "nut/inward/bolt-bottom-m571/roster.json": {
+      "anchor": "file-4db32cf7a2c1",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "e9916c75bbcc0143fc95929d6333dc43c17e3078fd74da2293642bf8ce5d1178",
+      "bytes": 26821,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m571/roster.json"
+    },
+    "nut/inward/bolt-bottom-m571/southwest-resume.md": {
+      "anchor": "file-9d35af51eaa6",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "9b60291c29b39375d69c98fe5af32e9fda70a2c07454346585a08026feaa8c83",
+      "bytes": 1630,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m571/southwest-resume.md.txt"
+    },
+    "nut/inward/bolt-bottom-m571/trigger.json": {
+      "anchor": "file-a42112ecadbc",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m571/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "26e880133106be5c62e0d839842e5658b4712c3138ea42aa4b60667c0191b095",
+        "relation": "line endings"
+      },
+      "sha256": "94c0948f674f53c8f3ce4bf8bb74e45cf01bdf46f359b485f8c58cbd536e371e",
+      "bytes": 1011,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m571/trigger.json"
+    },
+    "nut/inward/bolt-bottom-m576/gpu-jobs.json": {
+      "anchor": "file-f13e0ca1ad56",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "fe6b59fb820987b4c3e0551fb004ebaa565b7e7f0084eb6e795ed15ed5ce5b54",
+      "bytes": 1495,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m576/gpu-jobs.json"
+    },
+    "nut/inward/bolt-bottom-m576/multisite-reviewed-cases.json": {
+      "anchor": "file-221b18afd757",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "26c61f2cc21da1f76b3cfd2b87a15751c1b7be157ceead05102af5d2243f0a45",
+      "bytes": 3267,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m576/multisite-reviewed-cases.json"
+    },
+    "nut/inward/bolt-bottom-m576/paired-rested-regrasp-review.json": {
+      "anchor": "file-01e403dbd106",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "6446b776246b79a15e24605fca2e20705e66dacf28b5e91f2360a3eaf8334470",
+      "bytes": 3074,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-bottom-m576/paired-rested-regrasp-review.json"
+    },
+    "nut/inward/bolt-bottom-m576/trigger.json": {
+      "anchor": "file-ed9a84d89f4b",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m576/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "c8f1830f7f4472808de047b0e475ed83fa34849b1f095e5e6df09addc19fa471",
+        "relation": "line endings"
+      },
+      "sha256": "e24bf6fe4a924bcbcdf49d77d030a93888faab30039bcc59cb1c60f102fe488b",
+      "bytes": 1011,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m576/trigger.json"
+    },
+    "nut/inward/bolt-bottom-m581/trigger.json": {
+      "anchor": "file-18ab94876604",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m581/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "b49379042846e45c4083dc6a721a6f6c577a263d20c2fe54046690b5a8e4e002",
+        "relation": "line endings"
+      },
+      "sha256": "afcdefa39ff9d5dd73ec51cab92bf40aaef97f5bf0198a63f1f7086762e5a330",
+      "bytes": 1011,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m581/trigger.json"
+    },
+    "nut/inward/bolt-bottom-m596/trigger.json": {
+      "anchor": "file-f2870b752efc",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-bottom-m596/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "710f71c223b65abe541ed96cad153bebbec2364cfc6da2bcd6ccad72b0751777",
+        "relation": "line endings"
+      },
+      "sha256": "66d3147d69b5326ffa7accdf6e9f89ab1b369a8031e57ba0da495fe179e8764e",
+      "bytes": 25408,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-bottom-m596/trigger.json"
+    },
+    "nut/inward/bolt-left-m362/decisions.json": {
+      "anchor": "file-b8ddc7ca59b6",
+      "mentions": {
+        "resume-20261204.md": 3,
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "fba1958dd2e23bdaa35daf680ec87228214904526fbef4f32c565aa2957696d4",
+      "bytes": 191103,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m362/decisions.json"
+    },
+    "nut/inward/bolt-left-m362/northwest-717-held-replay.json": {
+      "anchor": "file-589741684c81",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "dad6e83a30ecb3218bcb87ed69f4e38d4003def1f94023ea716a02b0bda102e6",
+      "bytes": 1360,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m362/northwest-717-held-replay.json"
+    },
+    "nut/inward/bolt-left-m362/northwest-plus15-cold-verification.json": {
+      "anchor": "file-4363817a25a5",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "9326e74471a2087ff0b676d87af23ef0d0f59a2324b0128f1eee7cc4311d3ff1",
+      "bytes": 1380,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m362/northwest-plus15-cold-verification.json"
+    },
+    "nut/inward/bolt-left-m362/northwest-plus15-held-landing-offset.json": {
+      "anchor": "file-5078d57e29e4",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "a7a6a11b7308db52d32281206476c0ac27aeefa01decef3b54a8f19b246b8a41",
+      "bytes": 1155,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m362/northwest-plus15-held-landing-offset.json"
+    },
+    "nut/inward/bolt-left-m362/runs/inward-left-m362-bolt-055-+15-near--upright2ba08c8bf582y-20t25/shared/cpu-717/summary.json": {
+      "anchor": "file-632a7e7a606e",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "9cde942101c7fa286910af9bee4b8b6f72825451d253dfb06c5a64a5a1de0bbc",
+      "bytes": 1391,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m362/runs/inward-left-m362-bolt-055-+15-near--upright2ba08c8bf582y-20t25/shared/cpu-717/summary.json"
+    },
+    "nut/inward/bolt-left-m362/runs/inward-left-m362-bolt-055--15-near--upright6006d374f354y0/shared/cpu-717/summary.json": {
+      "anchor": "file-f98cd688f195",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "f10c692c6503bd98d09480eca0c124a310b8070dbdb965fa38174df308f7fd1d",
+      "bytes": 1387,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m362/runs/inward-left-m362-bolt-055--15-near--upright6006d374f354y0/shared/cpu-717/summary.json"
+    },
+    "nut/inward/bolt-left-m362/trigger.json": {
+      "anchor": "file-3ae3de9b55bb",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-left-m362/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "5306290a1634bdd2d32cc0ff204aa72e0ac833e5b743563d2a178b697eba435a",
+        "relation": "line endings"
+      },
+      "sha256": "1d3115b60824ace56b8f10ca754d9d648bfc74eafd9b741111944878eabf37fc",
+      "bytes": 908,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-left-m362/trigger.json"
+    },
+    "nut/inward/bolt-left-m367/decisions.json": {
+      "anchor": "file-de07655bd9e3",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "5d7b4853ce452142716a8aefe5c440a837556693e4c62b0ea79f278fd6731e4c",
+      "bytes": 154346,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m367/decisions.json"
+    },
+    "nut/inward/bolt-left-m367/held-corner-recovery.json": {
+      "anchor": "file-1d8f212e16bb",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "3c20bc695636f2594f0576b3691556f070b8af5dfedb22462ca40a5b6ba4d27f",
+      "bytes": 3881,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m367/held-corner-recovery.json"
+    },
+    "nut/inward/bolt-left-m367/multisite-reviewed-cases.json": {
+      "anchor": "file-458134e93dfc",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "ed3b4b4e16145a47f7c73b28822d0105358a6e0939f0c8bd62d60f83c19e0068",
+      "bytes": 2424,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m367/multisite-reviewed-cases.json"
+    },
+    "nut/inward/bolt-left-m367/paired-corner-readback.json": {
+      "anchor": "file-82d2c50374f3",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "d0b1bd8f0ea1b020cdd94c7d597d1f80129748d0ff12e89e945bffe1511f2e33",
+      "bytes": 7719,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m367/paired-corner-readback.json"
+    },
+    "nut/inward/bolt-left-m367/trigger-source.json": {
+      "anchor": "file-db88cd5784fe",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "58c92d5d8d078de9f154a57f85bed28133a9a6d324f4f8b2cfaee8ee49ed1242",
+      "bytes": 438383,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-left-m367/trigger-source.json"
+    },
+    "nut/inward/bolt-left-m367/trigger.json": {
+      "anchor": "file-f6a8afe782ff",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-left-m367/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "4e0007d4a848dc92ee9e371bc02dee2aa38c58ad091a5f6e7d14910600e873da",
+        "relation": "line endings"
+      },
+      "sha256": "ab1ef7413e36bc308b021faf72f29028b41ac893b59d1974d9a35fb22a4b5534",
+      "bytes": 1319,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-left-m367/trigger.json"
+    },
+    "nut/inward/bolt-top-p1014/decisions.json": {
+      "anchor": "file-f1d65d894d33",
+      "mentions": {
+        "resume-20261204.md": 2,
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "8e9e0f3f5c930ea53855dac0aec212921e03a2fb1043d3c682208784a4474b0b",
+      "bytes": 288150,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-top-p1014/decisions.json"
+    },
+    "nut/inward/bolt-top-p1014/trigger.json": {
+      "anchor": "file-f10fb7a58d12",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-top-p1014/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "6a4b272cd96d51a9e2211ff42985df72bad488ce5354c177ddd2851103498ae6",
+        "relation": "line endings"
+      },
+      "sha256": "93f4fb24a615b16e0bbadbc1a951f433e7789ada229b283ed45b297aa2a5ee1e",
+      "bytes": 1010,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-top-p1014/trigger.json"
+    },
+    "nut/inward/bolt-top-p1019/decisions.json": {
+      "anchor": "file-7eaac5497890",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+      "bytes": 103238,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/bolt-top-p1019/decisions.json"
+    },
+    "nut/inward/bolt-top-p1019/trigger.json": {
+      "anchor": "file-efd155208b55",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/bolt-top-p1019/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "f912d81fd1931280073ac439a3467fe0925b17356d0ffeaa540113c2c92cff27",
+        "relation": "line endings"
+      },
+      "sha256": "8c5a2dce7df1f5f1ecd451d33c76a1e24cf2d7312ee45c060b4b783800838ff6",
+      "bytes": 1010,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/bolt-top-p1019/trigger.json"
+    },
+    "nut/inward/contact-pair-plan.json": {
+      "anchor": "file-8773ea2aa822",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/contact-pair-plan.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "3f2c0ad2a69ff5a15793c174e784fa75d478b75f74714a3d3b07d867029b9ea8",
+        "relation": "line endings"
+      },
+      "sha256": "c1976d83c459c1e5cbdf8f49937d4e56ce25eb71d1fa29bd7d68f3285ed4ba6a",
+      "bytes": 6218,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/contact-pair-plan.json"
+    },
+    "nut/inward/current-paired-slurm-preflight.txt": {
+      "anchor": "file-59d72a4a016a",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/current-paired-slurm-preflight.txt",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "879be78da94402a8099b191b73fbbf0ff4f72551946151629774380ba5ddce67",
+        "relation": "line endings"
+      },
+      "sha256": "c333f94845738815af6e0824bf445ba7b8d0f4269e3737ede02d23b9466a29ff",
+      "bytes": 415,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/current-paired-slurm-preflight.txt"
+    },
+    "nut/inward/current-paired-slurm-readback.json": {
+      "anchor": "file-7a6c574f5d39",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/current-paired-slurm-readback.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "bbd2e2df5acca1a935f75f136fdd4c4defb8e9ea5e0b6b6f2a9aea4386b8406a",
+        "relation": "line endings"
+      },
+      "sha256": "93580fb911fd774c69dc0b3e066065fed7e9569154e0c6ce93cff6fe80b994cc",
+      "bytes": 18142,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/current-paired-slurm-readback.json"
+    },
+    "nut/inward/nut-right-p161/contact-recheck.json": {
+      "anchor": "file-2239ed7398fa",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p161/contact-recheck.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "472a6cca5c2e31e1d00aabdff898684b42e2378eae25ebf12a74dc50ec5a272f",
+        "relation": "different content"
+      },
+      "sha256": "9503cd5e7ad3e819db76550f30da6bb5b807c66b77ba310e627ef70143aeb2ca",
+      "bytes": 668303,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p161/contact-recheck.json"
+    },
+    "nut/inward/nut-right-p161/contact-x-control.json": {
+      "anchor": "file-49e12642bb5b",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p161/contact-x-control.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "a121632b3fadbdcf8863ab20af2cc29acbdc5191c1f397b168419dcd68e7a85d",
+        "relation": "line endings"
+      },
+      "sha256": "88ea5daa7ea8db9ac6a4af08922675ba8b05c81bc7759252915cc5e046f1b860",
+      "bytes": 6477,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p161/contact-x-control.json"
+    },
+    "nut/inward/nut-right-p161/decisions.json": {
+      "anchor": "file-c54b6aa831a4",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p161/decisions.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "f0719167c6b624fccbb10106217da35543834d0a3b2e6955288ca1e2847651a1",
+        "relation": "different content"
+      },
+      "sha256": "d23278c29bc6121f2e08a8728d99c63d8713e63730f6d46509efa0c4535378a3",
+      "bytes": 1376101,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p161/decisions.json"
+    },
+    "nut/inward/nut-right-p161/east-060-finger-depth-readback.json": {
+      "anchor": "file-4088220d9af1",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "6776f7f177395b2c0e7202bbcebe7ca97e73de06edb45a686c42e5d73e7974f2",
+      "bytes": 3012,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p161/east-060-finger-depth-readback.json"
+    },
+    "nut/inward/nut-right-p161/finite/inward-p161-nut-071--15-near.json": {
+      "anchor": "file-2bf1ab1e8a49",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "fff31964b44f5046da81d0d6c0c1053b3ffa9879750b10283471927bec13c6c4",
+      "bytes": 18610,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p161/finite/inward-p161-nut-071--15-near.json"
+    },
+    "nut/inward/nut-right-p161/matched-interior-cpu.json": {
+      "anchor": "file-db9973d7df1b",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "83fefda043d6275d670d6156609be7918f26e9ec98e05a7bb35b3c143d228f29",
+      "bytes": 6001,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p161/matched-interior-cpu.json"
+    },
+    "nut/inward/nut-right-p161/trigger.json": {
+      "anchor": "file-1ebf87752575",
+      "mentions": {
+        "resume-20261204.md": 2,
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p161/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "427486882449fb67bf7becb0777c9ff88350becb1a2eebba72671646ad65e7af",
+        "relation": "line endings"
+      },
+      "sha256": "b7a1abbc7905ef4a51f74f7781b808209ee13d410ad8fbca756df7c50edc8d0f",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p161/trigger.json"
+    },
+    "nut/inward/nut-right-p166/multisite-raw-inventory.json": {
+      "anchor": "file-594e071d5a82",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "4619626d6d1b50feb5a1bde22c8665ed9a4cffd204bfa948d0b9d782ce798a0f",
+      "bytes": 252363,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p166/multisite-raw-inventory.json"
+    },
+    "nut/inward/nut-right-p166/multisite-reviewed-cases.json": {
+      "anchor": "file-de127d465916",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "a19928e5ca07f359e4a46e6deff587fa03626ab2dad5101454f03d59afbb3c5b",
+      "bytes": 1795,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p166/multisite-reviewed-cases.json"
+    },
+    "nut/inward/nut-right-p166/trigger.json": {
+      "anchor": "file-aa17feab0a84",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p166/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "eb855b1a169dac21463fd8398c3fd83bee76c44b07a055277f3e7b9285bea2f7",
+        "relation": "line endings"
+      },
+      "sha256": "6a3e443753cf34c8e3f7a82cb2ef4225bb4ac6ee11fc8af431a4d9f5d061e179",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p166/trigger.json"
+    },
+    "nut/inward/nut-right-p171/decisions.json": {
+      "anchor": "file-577817a13812",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "3f78a443b06b22043a0efcbc747dd95393d465bc1bfde7d73ee6b370afec1087",
+      "bytes": 63194,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p171/decisions.json"
+    },
+    "nut/inward/nut-right-p171/multisite-raw-inventory.json": {
+      "anchor": "file-8e37c7eb0a1d",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "38024b0a2e3842692545d9b3164836ad7d768dad9556122cd25a13f8dfbc6a6f",
+      "bytes": 102396,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p171/multisite-raw-inventory.json"
+    },
+    "nut/inward/nut-right-p171/multisite-reviewed-cases.json": {
+      "anchor": "file-06f9f49258ee",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "c490d84daac3c68720bc77769997dc23f00331179c0ed446670689709bb43972",
+      "bytes": 1617,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p171/multisite-reviewed-cases.json"
+    },
+    "nut/inward/nut-right-p171/trigger.json": {
+      "anchor": "file-81d8d6888ca3",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p171/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "25d23bc3ab2fdb2228ff9228591d84b98ef34f4426223d9c537ff5dfed6e3839",
+        "relation": "line endings"
+      },
+      "sha256": "a2256c2e31e52b90163127880f8a3f99afec811de7ca1b7d8caf4e20522a89e4",
+      "bytes": 985,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p171/trigger.json"
+    },
+    "nut/inward/nut-right-p176/contact-recheck.json": {
+      "anchor": "file-1d85861e3a39",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p176/contact-recheck.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "08cb87e0e7d663892e8d9e1134d2ebcdd2577be8a618afecb76cb840adb45d10",
+        "relation": "line endings"
+      },
+      "sha256": "a08e2adfe7aeb5dbfea56a162e6fe708645ef2a83463a3d62070403865461690",
+      "bytes": 109953,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p176/contact-recheck.json"
+    },
+    "nut/inward/nut-right-p176/decisions.json": {
+      "anchor": "file-319797e6547f",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "de91a7ac9b567b69bc9e450e48387f87ff4725c5a553bd052f48889ec2b61e34",
+      "bytes": 56856,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p176/decisions.json"
+    },
+    "nut/inward/nut-right-p176/multisite-reviewed-cases.json": {
+      "anchor": "file-bf6f43a4fab7",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "1e21507767beab805a706b5431907733662b334bc5cc950a273cea0e329d3be4",
+      "bytes": 2274,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p176/multisite-reviewed-cases.json"
+    },
+    "nut/inward/nut-right-p176/trigger.json": {
+      "anchor": "file-07e1ce34e3a2",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p176/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "84d4b0a5189e08779536fce0a9861c7041ff0a8c8a3eccffebe229968a1ed3c4",
+        "relation": "line endings"
+      },
+      "sha256": "7f23894ab7f0b20f5deed38a876abaf2b9201326a4f41b12811d2da06fe422cd",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p176/trigger.json"
+    },
+    "nut/inward/nut-right-p181/contact-recheck.json": {
+      "anchor": "file-8e3cfd0efe52",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p181/contact-recheck.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "15e6855ca35cdf6665d374d951b3bbfaca337727d63307c077a256ba4517934b",
+        "relation": "line endings"
+      },
+      "sha256": "5b663d2a39a1f78611a7ff0b203d00744f29fe90f6950f105b545e5e64465930",
+      "bytes": 109922,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p181/contact-recheck.json"
+    },
+    "nut/inward/nut-right-p181/decisions.json": {
+      "anchor": "file-9744769331ab",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "cbd0d0162e281333f8a6e9b64aed55c7bd3c6d030b56bad93611b2e4a5866021",
+      "bytes": 50203,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p181/decisions.json"
+    },
+    "nut/inward/nut-right-p181/multisite-reviewed-cases.json": {
+      "anchor": "file-ca302a5361d3",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "ff6c55717c910479afc3c60e21fbe2f4f755f18f2350f75d21e92e6fce1789da",
+      "bytes": 1997,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p181/multisite-reviewed-cases.json"
+    },
+    "nut/inward/nut-right-p181/trigger.json": {
+      "anchor": "file-2f8745d23d04",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p181/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "7b49da45e5ff8dcf2c7c3dd5ffb4d910db0dfbe3ff6c112cd30f5e2e77d04383",
+        "relation": "line endings"
+      },
+      "sha256": "657af89de80a24d16071f7823ad8acf36ffa068a9f9770ced67876f77fade86e",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p181/trigger.json"
+    },
+    "nut/inward/nut-right-p186/decisions.json": {
+      "anchor": "file-7a45481130f7",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "6b8b65b8edd49c75ca46df3e110c69a2bd4c7c73da702e69dbb8de79da89e3fa",
+      "bytes": 50167,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p186/decisions.json"
+    },
+    "nut/inward/nut-right-p186/multisite-reviewed-cases.json": {
+      "anchor": "file-8dd7b5f3a0c4",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "facaf7f5baa7b4e2d13a130bf4a1f9a05c3dacafd6b9669d0b221663f9df3924",
+      "bytes": 2065,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p186/multisite-reviewed-cases.json"
+    },
+    "nut/inward/nut-right-p186/trigger.json": {
+      "anchor": "file-7318e10addec",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p186/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "06e1607ef3b25a4cf16b70c65f7d8a0ea8ba5ce38cf8d0884a5d1e1c7f86927e",
+        "relation": "line endings"
+      },
+      "sha256": "f375b78b22a6f61b12db2fcd644bd78241aa9ea01c179bc2981d528f716b274e",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p186/trigger.json"
+    },
+    "nut/inward/nut-right-p191/decisions.json": {
+      "anchor": "file-8a9753a2b3cc",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "b949d3761da149b80b130cfca125fb216076c802bc2a9de32fb6e4dd3ae11782",
+      "bytes": 168721,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p191/decisions.json"
+    },
+    "nut/inward/nut-right-p191/multisite-reviewed-cases.json": {
+      "anchor": "file-13f135870037",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "c66baed89146f65cc632692c7897c6bc5740f9785cae33b024c604620e8e0643",
+      "bytes": 2117,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p191/multisite-reviewed-cases.json"
+    },
+    "nut/inward/nut-right-p191/trigger.json": {
+      "anchor": "file-d7ed74fdf20a",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p191/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "994b2c40b448b7a528694687854bda7bc0fb324b3bd42ec0365d24b6bf5a70a0",
+        "relation": "line endings"
+      },
+      "sha256": "eae58522a75767c63b7150f09946560d2a5129ab5b0171eebf01b8b701ed941c",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p191/trigger.json"
+    },
+    "nut/inward/nut-right-p196/contacts/inward-p196-nut-071--15-near-8db9bbaf1/skin/receipt.json": {
+      "anchor": "file-233cb0eda5fb",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "ad7a5fdb0d285adf77893f2c2d5d35208023e7adccab9e3e8e147b325f1a27a5",
+      "bytes": 731,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/nut-right-p196/contacts/inward-p196-nut-071--15-near-8db9bbaf1/skin/receipt.json"
+    },
+    "nut/inward/nut-right-p196/trigger.json": {
+      "anchor": "file-2842698cf851",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p196/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "c63717e31b9152eabbb73c535b434c782e1c5fe5a855c53bb7087642a58a161d",
+        "relation": "line endings"
+      },
+      "sha256": "b7b09d18ed540f6f9d5b3b3462176e820b371102504e9d4036fa2d089ce6e907",
+      "bytes": 986,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p196/trigger.json"
+    },
+    "nut/inward/nut-right-p206/trigger.json": {
+      "anchor": "file-7f6577646ba5",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/inward/nut-right-p206/trigger.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "0f334f80fbc38670fa3200fe395ace1e7c1ffa759e170e7525ecc702b7862cff",
+        "relation": "line endings"
+      },
+      "sha256": "1a933d42f2a3d1640bca1b2c7d105167fa00737e82a90d9a0c3e24d8f93f9e41",
+      "bytes": 37738,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/inward/nut-right-p206/trigger.json"
+    },
+    "nut/inward/server3-contact-pairs-20261205/readback.json": {
+      "anchor": "file-424171b0cdde",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "e6c113c96f7669df152d0763e1a051f84f5ec181d4020bfec79f0b66a2938154",
+      "bytes": 58980,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-contact-pairs-20261205/readback.json"
+    },
+    "nut/inward/server3-contact-pairs-20261205/slurm-accounting.txt": {
+      "anchor": "file-a9592613850b",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "aa132ed055df6b989863eb7c4e88e633e469fb0113bcaa1f4c8839f3b5037b78",
+      "bytes": 1156,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-contact-pairs-20261205/slurm-accounting.txt"
+    },
+    "nut/inward/server3-position-frontier-20261205/readback.json": {
+      "anchor": "file-b15e66438ec5",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "a308d3d6c45e044bbe4a318c5964e44935efba5bfec2844c105c9d3877993720",
+      "bytes": 27832,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-position-frontier-20261205/readback.json"
+    },
+    "nut/inward/server3-position-frontier-20261205/slurm-accounting.txt": {
+      "anchor": "file-20ab642cee29",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "ef66244c8f43e9c25e82c34130ba1954329afa7597aebbdff399f9fa79e6a877",
+      "bytes": 1160,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-position-frontier-20261205/slurm-accounting.txt"
+    },
+    "nut/inward/server3-seat-causality-20261205/readback.json": {
+      "anchor": "file-ef924417b5f8",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "f1fa29fe91b0aaeda6a924b623e3ec038f05c7d5ab76926d578f1166f77a986b",
+      "bytes": 45726,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-seat-causality-20261205/readback.json"
+    },
+    "nut/inward/server3-seat-causality-20261205/slurm-accounting.txt": {
+      "anchor": "file-82802997965d",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "e1230f2cef01154268dcd6bc73c6a41933aa587593ad1224f8453ffeaf21b368",
+      "bytes": 894,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-seat-causality-20261205/slurm-accounting.txt"
+    },
+    "nut/inward/server3-seat-regrasp-20261205/readback.json": {
+      "anchor": "file-e7651cae3f4c",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "6e4eea54738a2c970242a54ea7bf9af9a392c5d4a9e870a0cf3c79c51b3c0b1a",
+      "bytes": 45862,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/inward/server3-seat-regrasp-20261205/readback.json"
+    },
+    "nut/inward/server3-seat-regrasp-20261205/slurm-accounting.txt": {
+      "anchor": "file-6275e02a5882",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": false
+    },
+    "nut/readback_boundary_contacts.py": {
+      "anchor": "file-cacf481029ed",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "e38f1afea83ef196bffd19e01b6e0466d4f10a875fa8201e4954df78c8ffb34e",
+      "bytes": 8685,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/readback_boundary_contacts.py"
+    },
+    "nut/recheck_boundary_contacts.py": {
+      "anchor": "file-1c2c97b68c06",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "4b2f1edcbc96f0a3bfedda1da1616329ade756079333a8ef350fc25b99d03ee2",
+      "bytes": 8781,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/recheck_boundary_contacts.py"
+    },
+    "nut/server3_contact_dispatch.py": {
+      "anchor": "file-664e082cd137",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "a06fd16b6a1794e6033bc70b12a11e70d4a5859d6c20d91f55e42e0373d15ab7",
+      "bytes": 11103,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/server3_contact_dispatch.py"
+    },
+    "nut/server3_contact_readback.py": {
+      "anchor": "file-b119a04a2968",
+      "mentions": {
+        "inward/contact-review.md": 1
+      },
+      "available": true,
+      "sha256": "9c44760ba1ef5272b8655e88a70bbd7e28c8f7c2cb9f8a76decb2ed8304a84fc",
+      "bytes": 5281,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/server3_contact_readback.py"
+    },
+    "nut/short-axis-native-frames/TurnNut-open-tail.json": {
+      "anchor": "file-a2cdc0ce6c9e",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "de7f3b24c059b85fb36c64ee9691e3fb47fa1fccd9bca496ff54a220222a8857",
+      "bytes": 1610,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/short-axis-native-frames/TurnNut-open-tail.json"
+    },
+    "nut/short-axis-native-frames/TurnNut-open-tail.png": {
+      "anchor": "file-5c05aae425ac",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "bbb12ea8bb6591613cdd36269064acf2e7e92d23b2d8856b8d7b17a84367d489",
+      "bytes": 65460,
+      "text": false,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/short-axis-native-frames/TurnNut-open-tail.png"
+    },
+    "nut/short-axis-native-frames/same-native-history.json": {
+      "anchor": "file-2a9d1849d512",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "12de8f74449c06ea8ebd8400338336465e701f43531531f5703c45539f70c062",
+      "bytes": 4336,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/short-axis-native-frames/same-native-history.json"
+    },
+    "nut/short-co-table/short-axis-001-+30-edgeordered6bfbce8ccf/shared/cpu-1917/summary.json": {
+      "anchor": "file-c10f0b036807",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "1717f86a0393026a56c6ed9da8dc4008fe84af0af946a97b500c4da386eaa6db",
+      "bytes": 5539,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/short-co-table/short-axis-001-+30-edgeordered6bfbce8ccf/shared/cpu-1917/summary.json"
+    },
+    "nut/short-repairs/edge-004-release-bias.json": {
+      "anchor": "file-8e1148dabcdd",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "66a62be37f58c36220299d64065ae60712347cc96eb93a474373234e6b011d1d",
+      "bytes": 5855,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/nut/short-repairs/edge-004-release-bias.json"
+    },
+    "review/current-boundaries.json": {
+      "anchor": "file-996b457dcc4e",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/review/current-boundaries.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "a792d4c6ad0720619c863fb7ef58bd53dd3965e2d1e60a1e99b341ae451ba260",
+        "relation": "different content"
+      },
+      "sha256": "7943632b2cba2b0ea48b3fc74fc90f8a0f289ed58be8bc5d0525ca9b61820bbb",
+      "bytes": 1842255,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/review/current-boundaries.json"
+    },
+    "review/nut-axis-017-released-6slots.json": {
+      "anchor": "file-69f2a41ae338",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/review/nut-axis-017-released-6slots.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "6a0c644156bea26ee0865cc430e5ccb2a2b584067951d7452861af4516d420dd",
+        "relation": "line endings"
+      },
+      "sha256": "5964e661b804f8b186f35241774a2d393b6ce654d0d1a33bf1c6d96424be97e0",
+      "bytes": 31543,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/review/nut-axis-017-released-6slots.json"
+    },
+    "review/nut-axis001-cold/comparison.json": {
+      "anchor": "file-6c0095fd1315",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "8c4e7388b626f04f1ec6aa386c7b9360b4007ced902d52a0136c07a04b2c5ae2",
+      "bytes": 918,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/review/nut-axis001-cold/comparison.json"
+    },
+    "review/nut-axis004-cold/comparison.json": {
+      "anchor": "file-02c5bcf1e76a",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/review/nut-axis004-cold/comparison.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "17a62fcaee29aa66e4d97c9ec9240daff0debe05e1523726be432b97595747b4",
+        "relation": "line endings"
+      },
+      "sha256": "d28b243cded20054f49180368c8b2c2b7da5338fba5b2b892714b59d308c533d",
+      "bytes": 4176,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/review/nut-axis004-cold/comparison.json"
+    },
+    "review/nut-axis004-cold/northwest-axis-originals.zip": {
+      "anchor": "file-055ec2ab0615",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "0ddd7bd0b6a49d11ced1c9550c1743efabb2b9b52c59b835b11fb81887ed3cc3",
+        "relation": "exact"
+      },
+      "sha256": "0ddd7bd0b6a49d11ced1c9550c1743efabb2b9b52c59b835b11fb81887ed3cc3",
+      "bytes": 668563,
+      "text": false,
+      "open_file": "docs/variation/evidence/nut/review/nut-axis004-cold/northwest-axis-originals.zip"
+    },
+    "review/nut-axis004-cold/originals.json": {
+      "anchor": "file-3007bacf8ee8",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "published_comparison": {
+        "path": "docs/variation/evidence/nut/review/nut-axis004-cold/originals.json",
+        "revision": "7e121f06b62dfb731509512d2ebaf7078e9c657d",
+        "sha256": "f7cb04f3c95cdb9067c84f95b789d09ab738a983912fb5fd0a2151f02d4f997d",
+        "relation": "line endings"
+      },
+      "sha256": "dae72c507687a5dcde13456a81900165f1f21328bb4ffa113abadec51ccb648b",
+      "bytes": 214,
+      "text": true,
+      "open_file": "docs/variation/evidence/nut/review/nut-axis004-cold/originals.json"
+    },
+    "review/nut-job-155866/artifact-index.json": {
+      "anchor": "file-d6b6e00006e0",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "7d78fe39f5631c9ea2f4d50ac6e8525ce94d7df4b2e289b139ab886664e479cc",
+      "bytes": 1793,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/review/nut-job-155866/artifact-index.json"
+    },
+    "review/nut-resume-audit.json": {
+      "anchor": "file-8ad5c413c80f",
+      "mentions": {
+        "resume-20261204.md": 2
+      },
+      "available": true,
+      "sha256": "d101e015176ac75c93ba71713ca362fddfc5216b03be4541b24a98af49c00a37",
+      "bytes": 33422,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/review/nut-resume-audit.json"
+    },
+    "review/nut_stress/diagnostics/seat-chord/short-axis-handoff-short-nut-068-+00-side685-0.5-turn-T-Y-20-origin717/receipt.json": {
+      "anchor": "file-2316679e5f33",
+      "mentions": {
+        "resume-20261204.md": 1
+      },
+      "available": true,
+      "sha256": "f8f44b15ff51606e43fd29bd2ce00afc3cd2939aac6c433e6cda8ed6c086cf5d",
+      "bytes": 1263,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/review/nut_stress/diagnostics/seat-chord/short-axis-handoff-short-nut-068-+00-side685-0.5-turn-T-Y-20-origin717/receipt.json"
+    },
+    "review/working-boundaries.md": {
+      "anchor": "file-44817771c80c",
+      "mentions": {
+        "resume-20261204.md": 3
+      },
+      "available": true,
+      "sha256": "3e8c81ef2a4fd3d7b870317e4aacc6b00c4402ac41635ff151ae9dec6cb837a4",
+      "bytes": 1790,
+      "text": true,
+      "open_file": "docs/variation/position_profiles/nut_bolt/verification/restore/files/review/working-boundaries.md.txt"
+    }
   }
 }

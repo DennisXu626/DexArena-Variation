@@ -46,7 +46,9 @@ python docs/variation/position_profiles/verify_delivery.py nut_bolt
 
 For the pre-fix order control run the current `verify_restore_rows.py` against the previous PR source with `--baseline --first-stage`. For the serialization controls run the current `verify_checkpoint_inputs.py` against its first checkpoint implementation. For flat-state controls run the current `verify_flat_state.py` against the intermediate decoder. Set `PYTHONPATH` to the checkout under test when invoking an external probe. The main-only probe uses the tested checkout's measurement helper as a secondary import path and checks the originating task modules. [Probe and source](reproduce/native_steps.py) · [Control revisions](before/README.md)
 
-The two earlier boundary notebooks include working paths from the lab archive. The index distinguishes files available in this PR, recorded digests and external sources. [Historical source availability](historical-sources.md)
+Both notebooks cite 95 distinct paths. The supplied packet contains 94 byte-verified originals. The resume notebook has 67/67 distinct files, the contact notebook 32/33. The seat-regrasp accounting file is absent. The supplied stage readback records four cases for jobs 157178 and 157179. [Per-file records and version differences](historical-sources.md) · [Original ZIP](notebook-sources.zip)
+
+The offline checker matches raw actor XYZ and orientation to the point table, checks the complete set of support margins and pair clearances, and follows the current desktop and phone links. Run `python docs/variation/position_profiles/verify_delivery_controls.py nut_bolt` for the original samples and altered copies. [Control results](delivery-controls.json) · [Checker](../../../verify_delivery.py)
 
 The packaged review was verified on Windows NTFS and on Linux with both Git line-ending settings. [Checkout versions, commands and receipts](platforms/README.md)
 

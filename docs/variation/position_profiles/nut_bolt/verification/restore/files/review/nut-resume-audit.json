@@ -1,0 +1,1090 @@
+{
+  "nut_geometry": [
+    {
+      "family": "nut",
+      "role": "axis",
+      "final": false,
+      "sides": {
+        "bottom": {
+          "original_mm": -54,
+          "working_mm": -54,
+          "decision": "retain",
+          "counts": {
+            "retain": 5
+          },
+          "open_groups": []
+        },
+        "left": {
+          "original_mm": -171,
+          "working_mm": -171,
+          "decision": "retain",
+          "counts": {
+            "retain": 5
+          },
+          "open_groups": []
+        },
+        "right": {
+          "original_mm": -69,
+          "working_mm": -69,
+          "decision": "retain",
+          "counts": {
+            "retain": 5
+          },
+          "open_groups": []
+        },
+        "top": {
+          "original_mm": 56,
+          "working_mm": 56,
+          "decision": "review",
+          "counts": {
+            "retain": 4,
+            "review": 1
+          },
+          "open_groups": [
+            {
+              "stage": "TurnNut",
+              "angle": 30,
+              "layout": {
+                "bolt": [
+                  -0.25,
+                  -0.22
+                ],
+                "bolt_yaw": 0,
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 5,
+              "T": 3,
+              "P": 2,
+              "F": 0,
+              "U": 3,
+              "positions": [
+                "axis-010-+30",
+                "axis-006-+30",
+                "axis-004-+30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "nut",
+      "role": "bolt",
+      "final": false,
+      "sides": {
+        "bottom": {
+          "original_mm": -601,
+          "working_mm": -576,
+          "decision": "review",
+          "counts": {
+            "review": 5
+          },
+          "open_groups": [
+            {
+              "stage": "PickBolt",
+              "angle": -30,
+              "layout": {
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 8,
+              "T": 5,
+              "P": 0,
+              "F": 0,
+              "U": 8,
+              "positions": [
+                "inward-m576-bolt-000--30",
+                "inward-m576-bolt-056--30",
+                "inward-m576-bolt-090--30",
+                "inward-m576-bolt-092--30",
+                "inward-m576-bolt-126--30",
+                "inward-m576-bolt-128--30",
+                "inward-m576-bolt-162--30",
+                "inward-m576-bolt-164--30"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 0,
+              "layout": {
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 8,
+              "T": 5,
+              "P": 0,
+              "F": 0,
+              "U": 8,
+              "positions": [
+                "inward-m576-bolt-000-+00",
+                "inward-m576-bolt-056-+00",
+                "inward-m576-bolt-090-+00",
+                "inward-m576-bolt-092-+00",
+                "inward-m576-bolt-126-+00",
+                "inward-m576-bolt-128-+00",
+                "inward-m576-bolt-162-+00",
+                "inward-m576-bolt-164-+00"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 30,
+              "layout": {
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 8,
+              "T": 5,
+              "P": 1,
+              "F": 0,
+              "U": 7,
+              "positions": [
+                "inward-m576-bolt-000-+30",
+                "inward-m576-bolt-056-+30",
+                "inward-m576-bolt-092-+30",
+                "inward-m576-bolt-126-+30",
+                "inward-m576-bolt-128-+30",
+                "inward-m576-bolt-162-+30",
+                "inward-m576-bolt-164-+30"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": -15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 0,
+              "F": 0,
+              "U": 3,
+              "positions": [
+                "inward-m576-bolt-000--15-near",
+                "inward-m576-bolt-092--15-near",
+                "inward-m576-bolt-164--15-near"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 0,
+              "F": 0,
+              "U": 3,
+              "positions": [
+                "inward-m576-bolt-000-+15-near",
+                "inward-m576-bolt-092-+15-near",
+                "inward-m576-bolt-164-+15-near"
+              ]
+            }
+          ]
+        },
+        "left": {
+          "original_mm": -372,
+          "working_mm": -372,
+          "decision": "review",
+          "counts": {
+            "retain": 3,
+            "review": 2
+          },
+          "open_groups": [
+            {
+              "stage": "PickBolt",
+              "angle": -15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 1,
+              "F": 0,
+              "U": 2,
+              "positions": [
+                "inward-m576-bolt-000--15-near",
+                "inward-p1014-bolt-055--15-near"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 1,
+              "F": 0,
+              "U": 2,
+              "positions": [
+                "inward-m576-bolt-000-+15-near",
+                "inward-p1014-bolt-055-+15-near"
+              ]
+            }
+          ]
+        },
+        "right": {
+          "original_mm": -179,
+          "working_mm": -179,
+          "decision": "review",
+          "counts": {
+            "retain": 3,
+            "review": 2
+          },
+          "open_groups": [
+            {
+              "stage": "PickBolt",
+              "angle": -15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 1,
+              "F": 0,
+              "U": 2,
+              "positions": [
+                "inward-m576-bolt-164--15-near",
+                "inward-p1014-bolt-219--15-near"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 1,
+              "F": 0,
+              "U": 2,
+              "positions": [
+                "inward-m576-bolt-164-+15-near",
+                "inward-p1014-bolt-219-+15-near"
+              ]
+            }
+          ]
+        },
+        "top": {
+          "original_mm": 1029,
+          "working_mm": 1014,
+          "decision": "review",
+          "counts": {
+            "review": 5
+          },
+          "open_groups": [
+            {
+              "stage": "PickBolt",
+              "angle": -30,
+              "layout": {
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 8,
+              "T": 5,
+              "P": 1,
+              "F": 0,
+              "U": 7,
+              "positions": [
+                "inward-p1014-bolt-055--30",
+                "inward-p1014-bolt-057--30",
+                "inward-p1014-bolt-091--30",
+                "inward-p1014-bolt-127--30",
+                "inward-p1014-bolt-129--30",
+                "inward-p1014-bolt-163--30",
+                "inward-p1014-bolt-219--30"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 0,
+              "layout": {
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 8,
+              "T": 5,
+              "P": 1,
+              "F": 0,
+              "U": 7,
+              "positions": [
+                "inward-p1014-bolt-057-+00",
+                "inward-p1014-bolt-091-+00",
+                "inward-p1014-bolt-093-+00",
+                "inward-p1014-bolt-127-+00",
+                "inward-p1014-bolt-129-+00",
+                "inward-p1014-bolt-163-+00",
+                "inward-p1014-bolt-219-+00"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 30,
+              "layout": {
+                "free_nut_yaw": 0,
+                "nut": [
+                  -0.08,
+                  -0.22
+                ]
+              },
+              "N": 8,
+              "T": 5,
+              "P": 1,
+              "F": 0,
+              "U": 7,
+              "positions": [
+                "inward-p1014-bolt-055-+30",
+                "inward-p1014-bolt-057-+30",
+                "inward-p1014-bolt-093-+30",
+                "inward-p1014-bolt-127-+30",
+                "inward-p1014-bolt-129-+30",
+                "inward-p1014-bolt-163-+30",
+                "inward-p1014-bolt-219-+30"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": -15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 0,
+              "F": 0,
+              "U": 3,
+              "positions": [
+                "inward-p1014-bolt-055--15-near",
+                "inward-p1014-bolt-093--15-near",
+                "inward-p1014-bolt-219--15-near"
+              ]
+            },
+            {
+              "stage": "PickBolt",
+              "angle": 15,
+              "layout": {
+                "nut": [
+                  -0.085,
+                  -0.119
+                ],
+                "free_nut_yaw": 26
+              },
+              "N": 3,
+              "T": 2,
+              "P": 1,
+              "F": 0,
+              "U": 2,
+              "positions": [
+                "inward-p1014-bolt-055-+15-near",
+                "inward-p1014-bolt-219-+15-near"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "nut",
+      "role": "nut",
+      "final": false,
+      "sides": {
+        "bottom": {
+          "original_mm": -425,
+          "working_mm": -425,
+          "decision": "retain",
+          "counts": {
+            "retain": 5
+          },
+          "open_groups": []
+        },
+        "left": {
+          "original_mm": -85,
+          "working_mm": -85,
+          "decision": "retain",
+          "counts": {
+            "retain": 5
+          },
+          "open_groups": []
+        },
+        "right": {
+          "original_mm": 211,
+          "working_mm": 191,
+          "decision": "review",
+          "counts": {
+            "review": 5
+          },
+          "open_groups": [
+            {
+              "stage": "SeatNut",
+              "angle": -30,
+              "layout": {
+                "bolt": [
+                  -0.25,
+                  -0.22
+                ],
+                "bolt_yaw": 0
+              },
+              "N": 12,
+              "T": 7,
+              "P": 0,
+              "F": 0,
+              "U": 12,
+              "positions": [
+                "inward-p191-nut-060--30",
+                "inward-p191-nut-061--30",
+                "inward-p191-nut-062--30",
+                "inward-p191-nut-063--30",
+                "inward-p191-nut-064--30",
+                "inward-p191-nut-065--30",
+                "inward-p191-nut-066--30",
+                "inward-p191-nut-067--30",
+                "inward-p191-nut-068--30",
+                "inward-p191-nut-069--30",
+                "inward-p191-nut-070--30",
+                "inward-p191-nut-071--30"
+              ]
+            },
+            {
+              "stage": "SeatNut",
+              "angle": 0,
+              "layout": {
+                "bolt": [
+                  -0.25,
+                  -0.22
+                ],
+                "bolt_yaw": 0
+              },
+              "N": 12,
+              "T": 7,
+              "P": 1,
+              "F": 0,
+              "U": 11,
+              "positions": [
+                "inward-p191-nut-060-+00",
+                "inward-p191-nut-061-+00",
+                "inward-p191-nut-062-+00",
+                "inward-p191-nut-063-+00",
+                "inward-p191-nut-064-+00",
+                "inward-p191-nut-065-+00",
+                "inward-p191-nut-066-+00",
+                "inward-p191-nut-067-+00",
+                "inward-p191-nut-069-+00",
+                "inward-p191-nut-070-+00",
+                "inward-p191-nut-071-+00"
+              ]
+            },
+            {
+              "stage": "SeatNut",
+              "angle": 30,
+              "layout": {
+                "bolt": [
+                  -0.25,
+                  -0.22
+                ],
+                "bolt_yaw": 0
+              },
+              "N": 12,
+              "T": 7,
+              "P": 0,
+              "F": 0,
+              "U": 12,
+              "positions": [
+                "inward-p191-nut-060-+30",
+                "inward-p191-nut-061-+30",
+                "inward-p191-nut-062-+30",
+                "inward-p191-nut-063-+30",
+                "inward-p191-nut-064-+30",
+                "inward-p191-nut-065-+30",
+                "inward-p191-nut-066-+30",
+                "inward-p191-nut-067-+30",
+                "inward-p191-nut-068-+30",
+                "inward-p191-nut-069-+30",
+                "inward-p191-nut-070-+30",
+                "inward-p191-nut-071-+30"
+              ]
+            },
+            {
+              "stage": "SeatNut",
+              "angle": -15,
+              "layout": {
+                "bolt": [
+                  -0.179,
+                  -0.272
+                ],
+                "bolt_yaw": -28
+              },
+              "N": 3,
+              "T": 2,
+              "P": 0,
+              "F": 0,
+              "U": 3,
+              "positions": [
+                "inward-p191-nut-060--15-near",
+                "inward-p191-nut-065--15-near",
+                "inward-p191-nut-071--15-near"
+              ]
+            },
+            {
+              "stage": "SeatNut",
+              "angle": 15,
+              "layout": {
+                "bolt": [
+                  -0.179,
+                  -0.272
+                ],
+                "bolt_yaw": -28
+              },
+              "N": 3,
+              "T": 2,
+              "P": 0,
+              "F": 0,
+              "U": 3,
+              "positions": [
+                "inward-p191-nut-060-+15-near",
+                "inward-p191-nut-065-+15-near",
+                "inward-p191-nut-071-+15-near"
+              ]
+            }
+          ]
+        },
+        "top": {
+          "original_mm": -119,
+          "working_mm": -119,
+          "decision": "retain",
+          "counts": {
+            "retain": 5
+          },
+          "open_groups": []
+        }
+      }
+    }
+  ],
+  "sources": {
+    "review/current-boundaries.json": "1cba100f67202dd8f9f4ae6ce3bef4595270e76d3e96de0b5018fa59713c0377",
+    "review/grid-audit.json": "fd021f5a2af90badf2d1898d93ea3ca9b4e64a207daab39ef19708709ac760c3",
+    "furniture/boundary-sides.json": "79b51ea34f09124c35c79813342f6730d58c54bd0b293146cc878ebb0378a2eb",
+    "nut/inward/bolt-bottom-m576/decisions.json": "20d748fe63c7f25c4d09e6721daf25ac975c2e366cce82bd6b1c7c0377818404",
+    "nut/inward/bolt-bottom-m581/decisions.json": "5762891f19abbaf7aa2f793a1c6bd18261f9226fda54bf7c0f369eef07c91e38",
+    "nut/inward/bolt-bottom-m586/decisions.json": "2005a04fbda22414e5a078980a9dbb425dde484b90a2e0f02837c092fc9ebe22",
+    "nut/inward/bolt-bottom-m591/decisions.json": "870f2d38670377c2fc92c7968d6ad1adc2ad00ca0db0bdcf1cc8c55818fab6a0",
+    "nut/inward/bolt-bottom-m596/decisions.json": "22db6426160f06697a70186282d9ae5b579348b3671c79046e8ae47309d26a3d",
+    "nut/inward/bolt-top-p1014/decisions.json": "99fe3676755ce27a04514839247cd935740572f93b258a30dbcabf41d760aecc",
+    "nut/inward/bolt-top-p1019/decisions.json": "6b224d72a2bf89100c9b5afb012a495eacc4fc4786401e86fa71177f055f59b1",
+    "nut/inward/bolt-top-p1024/decisions.json": "e789f7ae1ec347a6b6f7b01407717b60bd163bad45f0d569099f2d35f1864941",
+    "nut/inward/nut-right-p191/decisions.json": "15dd10f1d5dcbd0d50e699ed9b05104bef127fa04c134a9ae85e94a8b9607aba",
+    "nut/inward/nut-right-p196/decisions.json": "94b80f4f6803715bde3b771ccf601d056bb40321356b7f3f6983a943992ee67e",
+    "nut/inward/nut-right-p201/decisions.json": "16ac2b7fd3f7249e35d9fe72e6214bf0da582a1ed18c74dbaaba46c9413402eb",
+    "nut/inward/nut-right-p206/decisions.json": "717b8ac5d4e2280363d1b5663df1a36170a08be1b066349fb28539866a8b0423",
+    "nut/inward/bolt-bottom-m576/roster.json": "5e208de885e42eba40ee47ca5f179d6091776d88b85053610c1c12d30f6f0433",
+    "nut/inward/bolt-top-p1014/roster.json": "1d349e6b26224c2aabda5135bb9fbb9f00eda5752bfba96f185853ef67c47d74",
+    "nut/inward/nut-right-p191/roster.json": "ac4c0021c7c4e7c21c9afbe364888f49f9868cf8164a24a99afd0c88a723b3b4",
+    "nut/boundary-only.json": "95ceaff153ccc5b1dbac707f08657cb49137d453f5aa263a9f3eb5b2a2eacbfa",
+    "nut/coarse.json": "3501a064d396350cc4e2e8e1c6ea1b684a5f34357c71f83fe059e1b0ee4bda7b",
+    "nut/short-axis-native-frames/TurnNut-open-tail.json": "de7f3b24c059b85fb36c64ee9691e3fb47fa1fccd9bca496ff54a220222a8857",
+    "nut/short-axis-native-frames/TurnNut-open-tail.png": "bbb12ea8bb6591613cdd36269064acf2e7e92d23b2d8856b8d7b17a84367d489",
+    "nut/short-axis-native-frames/same-native-history.json": "12de8f74449c06ea8ebd8400338336465e701f43531531f5703c45539f70c062"
+  },
+  "coarse": {
+    "bolt": {
+      "rect_xyxy_mm": [
+        -372,
+        -601,
+        -179,
+        1029
+      ],
+      "area_cm2": 3145.9,
+      "unique_xy": 220,
+      "edge_xy": 124,
+      "interior_xy": 96,
+      "edge_max_gaps_mm": {
+        "x=-372": 29.636370000000056,
+        "x=-179": 29.636370000000056,
+        "y=-601": 27.57143000000002,
+        "y=1029": 27.57143000000002
+      },
+      "interior_max_gaps_xy_mm": [
+        48.25,
+        49.39394000000004
+      ]
+    },
+    "nut": {
+      "rect_xyxy_mm": [
+        -85,
+        -425,
+        211,
+        -119
+      ],
+      "area_cm2": 905.76,
+      "unique_xy": 72,
+      "edge_xy": 42,
+      "interior_xy": 30,
+      "edge_max_gaps_mm": {
+        "x=-85": 27.818190000000016,
+        "x=211": 27.818190000000016,
+        "y=-425": 29.60000000000001,
+        "y=-119": 29.60000000000001
+      },
+      "interior_max_gaps_xy_mm": [
+        49.33334000000001,
+        43.714290000000005
+      ]
+    },
+    "axis": {
+      "rect_xyxy_mm": [
+        -171,
+        -54,
+        -69,
+        56
+      ],
+      "area_cm2": 112.2,
+      "unique_xy": 20,
+      "edge_xy": 16,
+      "interior_xy": 4,
+      "edge_max_gaps_mm": {
+        "x=-171": 27.5,
+        "x=-69": 27.5,
+        "y=-54": 25.5,
+        "y=56": 25.5
+      },
+      "interior_max_gaps_xy_mm": [
+        34.0,
+        36.666669999999996
+      ]
+    }
+  },
+  "native_movement": [
+    {
+      "case": "nominal",
+      "seed": 717,
+      "stages": {
+        "PickBolt": {
+          "onset": 140,
+          "source": "nut/short-co-table/nominal/shared/cpu-717/PickBolt.npz",
+          "sha256": "0c55f3e23eff6925a6c7eeee0d1d47bc45e1702370c21111d5b33b0553dd7b8a"
+        },
+        "SeatNut": {
+          "onset": 171,
+          "source": "nut/short-co-table/nominal/shared/cpu-717/SeatNut.npz",
+          "sha256": "81bbe9c1d13c281ef369a923e54138fdcf5aed99547b91cba60beaeb37166952",
+          "predecessor_clock_rebased": 140
+        },
+        "TurnNut": {
+          "onset": 137,
+          "source": "nut/short-co-table/nominal/shared/cpu-717/TurnNut.npz",
+          "sha256": "60fb058fa349dc90cc253072f879c5d2b95ed34a0888d3c287a6e07083310fa9",
+          "predecessor_clock_rebased": 171,
+          "actual_axis_mm": [
+            -135.0944061279297,
+            -12.3905668258667
+          ],
+          "entry_angle_deg": -5.250734806060791,
+          "min_last_five": 5.5716447830200195
+        }
+      }
+    },
+    {
+      "case": "nominal",
+      "seed": 1917,
+      "stages": {
+        "PickBolt": {
+          "onset": 140,
+          "source": "nut/short-co-table/nominal/shared/cpu-1917/PickBolt.npz",
+          "sha256": "9bfee73d8feb919f9bc7ad77642768f4a52a2828082867464d5cf78f1b136528"
+        },
+        "SeatNut": {
+          "onset": 180,
+          "source": "nut/short-co-table/nominal/shared/cpu-1917/SeatNut.npz",
+          "sha256": "51420bd489ce7b8e352af6af7cd03ac4377be81d1ad13e6f915ce722b0016579",
+          "predecessor_clock_rebased": 140
+        },
+        "TurnNut": {
+          "onset": 134,
+          "source": "nut/short-co-table/nominal/shared/cpu-1917/TurnNut.npz",
+          "sha256": "22df7d4283bc12fd6d86e9a4fe69a9de6eab02a87b00a9d955827e12f9e413ea",
+          "predecessor_clock_rebased": 180,
+          "actual_axis_mm": [
+            -133.1102294921875,
+            -13.175155639648438
+          ],
+          "entry_angle_deg": -3.2154479026794434,
+          "min_last_five": 2.377063274383545
+        }
+      }
+    },
+    {
+      "case": "moved-pick",
+      "seed": 717,
+      "stages": {
+        "PickBolt": {
+          "onset": 140,
+          "source": "nut/short-co-table/moved-pick/shared/cpu-717/PickBolt.npz",
+          "sha256": "bc0e22058d879d67a62f37b11d40f21cd25c116cb1a10ed35d40de34dd137a69"
+        }
+      }
+    },
+    {
+      "case": "moved-pick",
+      "seed": 1917,
+      "stages": {
+        "PickBolt": {
+          "onset": 140,
+          "source": "nut/short-co-table/moved-pick/shared/cpu-1917/PickBolt.npz",
+          "sha256": "651ea8ac27fcb0fbae195115ed3846e530802245bf0828ac75ac8055503dd839"
+        }
+      }
+    },
+    {
+      "case": "nominal-seat",
+      "seed": 717,
+      "stages": {
+        "PickBolt": {
+          "onset": 155,
+          "source": "nut/short-co-table/nominal-seat/shared/cpu-717/PickBolt.npz",
+          "sha256": "2ea350eda379c9f6e79ca82fcf1c8a93adc323ba6d2dd8ef5dffe75607144e3d"
+        },
+        "SeatNut": {
+          "onset": 167,
+          "source": "nut/short-co-table/nominal-seat/shared/cpu-717/SeatNut.npz",
+          "sha256": "a65d3df822b9c65de23c2675e2aee767613ee062b8565785086c200fbf47425e",
+          "predecessor_clock_rebased": 155
+        }
+      }
+    },
+    {
+      "case": "nominal-seat",
+      "seed": 1917,
+      "stages": {
+        "PickBolt": {
+          "onset": 155,
+          "source": "nut/short-co-table/nominal-seat/shared/cpu-1917/PickBolt.npz",
+          "sha256": "ed0d0a9b60ae30c6737722d35ed1556b091f86a7d0b1df3ac2611a9469c7b78a"
+        },
+        "SeatNut": {
+          "onset": 165,
+          "source": "nut/short-co-table/nominal-seat/shared/cpu-1917/SeatNut.npz",
+          "sha256": "2fb6e9934cf815e21efda6e968585dbc4d16f3ff5034e6e438f9318a0d5e2fc9",
+          "predecessor_clock_rebased": 155
+        }
+      }
+    },
+    {
+      "case": "moved-nut",
+      "seed": 717,
+      "stages": {
+        "PickBolt": {
+          "onset": 155,
+          "source": "nut/short-co-table/moved-nut/shared/cpu-717/PickBolt.npz",
+          "sha256": "ed686945bcadaaa060e123c73b05e10392c7bd3d9d1f67862d4b4d515c3bc8d1"
+        },
+        "SeatNut": {
+          "onset": 221,
+          "source": "nut/short-co-table/moved-nut/shared/cpu-717/SeatNut.npz",
+          "sha256": "790a89e96f9078560fa773d06e49ce8e4b8ef8707985b6e433a4c245a1a6a0e6",
+          "predecessor_clock_rebased": 155
+        }
+      }
+    },
+    {
+      "case": "moved-nut",
+      "seed": 1917,
+      "stages": {
+        "PickBolt": {
+          "onset": 155,
+          "source": "nut/short-co-table/moved-nut/shared/cpu-1917/PickBolt.npz",
+          "sha256": "57fae81cc2397975370c1c9e5867caa057dcc3758de2e3815a517b174d9e79f2"
+        },
+        "SeatNut": {
+          "onset": 225,
+          "source": "nut/short-co-table/moved-nut/shared/cpu-1917/SeatNut.npz",
+          "sha256": "58f09de14683553229db260a88a9285dfbe4605711ae902bbc010561ca43d3cf",
+          "predecessor_clock_rebased": 155
+        }
+      }
+    },
+    {
+      "case": "moved-axis",
+      "seed": 717,
+      "stages": {
+        "PickBolt": {
+          "onset": 134,
+          "source": "nut/short-co-table/moved-axis/shared/cpu-717/PickBolt.npz",
+          "sha256": "240a5087cdbbd3e019aceb16b48f7984575c1069bb1cc5577c8ad5011c9536be"
+        },
+        "SeatNut": {
+          "onset": 221,
+          "source": "nut/short-co-table/moved-axis/shared/cpu-717/SeatNut.npz",
+          "sha256": "ad2670883e2c75b4b187659ea5a3020b8a487205665db80d071bcf5895dc96dc",
+          "predecessor_clock_rebased": 134
+        },
+        "TurnNut": {
+          "onset": 98,
+          "source": "nut/short-co-table/moved-axis/shared/cpu-717/TurnNut.npz",
+          "sha256": "30905a4a1fcd41be48ef12626f99d2b38c4154f8cfca21bc64db7984ab2bc931",
+          "predecessor_clock_rebased": 221,
+          "actual_axis_mm": [
+            -160.09451293945312,
+            41.941043853759766
+          ],
+          "entry_angle_deg": 11.641756057739258,
+          "min_last_five": 7.900088310241699
+        }
+      }
+    },
+    {
+      "case": "moved-axis",
+      "seed": 1917,
+      "stages": {
+        "PickBolt": {
+          "onset": 134,
+          "source": "nut/short-co-table/moved-axis/shared/cpu-1917/PickBolt.npz",
+          "sha256": "524484851a927d4ed875909863436c336ec29181301edd370bc3d74268370934"
+        },
+        "SeatNut": {
+          "onset": null,
+          "source": "nut/short-co-table/moved-axis/shared/cpu-1917/SeatNut.npz",
+          "sha256": "87436db1fc2c2db08683605df9d2eb9520b7a3309de8899ca4670ef0c6705d52",
+          "predecessor_clock_rebased": 134
+        }
+      }
+    }
+  ],
+  "paired_axis_corner": [
+    {
+      "case": "short-axis-004-+30-gpulanding485e00843t120m1.0",
+      "enrolled_axis_xy_mm": [
+        -171.0,
+        56.0
+      ],
+      "layout": {
+        "bolt": [
+          -0.25,
+          -0.22
+        ],
+        "nut": [
+          -0.08,
+          -0.22
+        ],
+        "bolt_yaw": 0,
+        "free_nut_yaw": 0
+      },
+      "head": "d11efb5f7b06da4cf74cc4046ffa8f5030f2851a",
+      "job": "155866",
+      "physical_index": "1",
+      "sdk_sha256": "e2d2e62fb08d193629944df4b3aac8893f369d47baace6aed22d3b9d19f8c521",
+      "frozen_control": "nut/short-repairs/short-axis-004-+30-gpulanding485e00843t120m1.0/commands.npz",
+      "frozen_control_sha256": "9bafc0a49382af11c124033ac9274c7b69381f3572cb958390f91c01d388aca4",
+      "raw": "nut/pair/short-co-table/short-axis-004-+30-gpulanding485e00843t120m1.0/shared/cuda-forward/summary.json",
+      "raw_sha256": "f10ce5327874815e31ccf672440930179ad6b27e78a4e6037ee0397873f4f5c3",
+      "archives": {
+        "nut/pair/short-co-table/short-axis-004-+30-gpulanding485e00843t120m1.0/shared/cuda-forward/PickBolt.npz": "bbc68abe7448703ea745f2796c2d70a79c8810f6881285e0a20d7049a148c813"
+      },
+      "slots": [
+        {
+          "slot": 0,
+          "seed": 717,
+          "events": {
+            "PickBolt": null
+          }
+        },
+        {
+          "slot": 1,
+          "seed": 1917,
+          "events": {
+            "PickBolt": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "short-axis-004-+30-gpulanding485e00843t130m0.55",
+      "enrolled_axis_xy_mm": [
+        -171.0,
+        56.0
+      ],
+      "layout": {
+        "bolt": [
+          -0.25,
+          -0.22
+        ],
+        "nut": [
+          -0.08,
+          -0.22
+        ],
+        "bolt_yaw": 0,
+        "free_nut_yaw": 0
+      },
+      "head": "d11efb5f7b06da4cf74cc4046ffa8f5030f2851a",
+      "job": "155866",
+      "physical_index": "1",
+      "sdk_sha256": "e2d2e62fb08d193629944df4b3aac8893f369d47baace6aed22d3b9d19f8c521",
+      "frozen_control": "nut/short-repairs/short-axis-004-+30-gpulanding485e00843t130m0.55/commands.npz",
+      "frozen_control_sha256": "65c1659b2e1e90e2fa1f3d97f2baec83b4475afd3aca16d0af2e4dc70b1e1cec",
+      "raw": "nut/pair/short-co-table/short-axis-004-+30-gpulanding485e00843t130m0.55/shared/cuda-forward/summary.json",
+      "raw_sha256": "47a32ba8ebecb0deb99b7ee7cc3bb9f4ed60b543870e452e09cadf8b3017b0db",
+      "archives": {
+        "nut/pair/short-co-table/short-axis-004-+30-gpulanding485e00843t130m0.55/shared/cuda-forward/PickBolt.npz": "4c953469123559f43fa2f247bad00acc007a24f7030f968b728c02ac8f2caae8",
+        "nut/pair/short-co-table/short-axis-004-+30-gpulanding485e00843t130m0.55/shared/cuda-forward/SeatNut.npz": "beff0808dbf56ca3648aaf936ddfaf96d6d2fe71f5f967ece76e9498d6574e9d"
+      },
+      "slots": [
+        {
+          "slot": 0,
+          "seed": 717,
+          "events": {
+            "PickBolt": 150,
+            "SeatNut": null
+          },
+          "lock_xy_mm": [
+            -146.27813720703125,
+            39.960384368896484
+          ],
+          "distance_from_enrolled_axis_mm": 29.469302155767327,
+          "actual_pick_to_seat_handoff": true,
+          "minimum_free_nut_to_axis_xy_mm": 1.0336803197860718
+        },
+        {
+          "slot": 1,
+          "seed": 1917,
+          "events": {
+            "PickBolt": 151,
+            "SeatNut": null
+          },
+          "lock_xy_mm": [
+            -152.05039978027344,
+            37.31250762939453
+          ],
+          "distance_from_enrolled_axis_mm": 26.61408874241045,
+          "actual_pick_to_seat_handoff": true,
+          "minimum_free_nut_to_axis_xy_mm": 7.124825954437256
+        }
+      ]
+    }
+  ],
+  "historical_frame": {
+    "registration": "NutBoltTurnNut-Sharpa-v1",
+    "case": "short-axis-005-+30-cut109-yaw28.7-blend0.6604506-turn-T-Y-20-origin717",
+    "seed": 717,
+    "step": 601,
+    "native": true,
+    "source_sha256": "d5cd22d89d8b380c457e17f833cbcb5d7b535e2b87c7af4b3e0bf98e83f710f5",
+    "actual_pose": {
+      "bolt": [
+        -0.14494508504867554,
+        -0.05432606488466263,
+        0.03999999910593033,
+        0.9757249355316162,
+        0.0,
+        0.0,
+        0.2189996987581253
+      ],
+      "nut": [
+        -0.14494508504867554,
+        -0.05432606488466263,
+        0.06800000369548798,
+        0.9975432753562927,
+        -1.7459923284945944e-08,
+        -3.918847912842693e-09,
+        0.07005389034748077
+      ],
+      "free_nut": [
+        1.6653345369377348e-16,
+        0.0,
+        5.0,
+        1.0000001192092896,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nut_joint": [
+        -0.3013556897640228
+      ],
+      "nut_root": [
+        -0.14494508504867554,
+        -0.05432606488466263,
+        0.06800000369548798,
+        0.9757249355316162,
+        0.0,
+        0.0,
+        0.2189996987581253
+      ],
+      "bolt_lock": [
+        -0.14494508504867554,
+        -0.05432606488466263,
+        0.03999999910593033,
+        0.9757249355316162,
+        0.0,
+        0.0,
+        0.2189996987581253
+      ],
+      "platform": [
+        -0.14494508504867554,
+        -0.05432606488466263,
+        0.05700000002980232,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "eye_world_m": [
+      -0.39048194885253906,
+      0.09999999403953552,
+      1.0799999237060547
+    ],
+    "body_pixels": {
+      "bolt": 10,
+      "nut": 5
+    }
+  }
+}
