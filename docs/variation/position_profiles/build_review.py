@@ -173,7 +173,16 @@ def build(family, root):
         detail_links.extend([("before-wing.json","Web-only comparison"),("wing.json","Moving wing, full collision footprint")])
     if family == "pipette":
         detail_links.append(("collision-guides.json","Collision envelope and strict clearances"))
-    substitutions = dict(JOINTS=joint_comparison(rows, stages),DOMAINS=table(domain_head, domain_rows), NAME=esc(config["name"]),PR=str(config["pr"]),LEAD=esc(config["lead"]),ALT=esc(config["alt"]),
+    revisions = output.parent / "restore" / "summary.json"
+    restore = load(revisions)
+    revision_links = [(base + "/../restore/README.md", "Restore and transfer results"),
+                      (base + "/../restore/rows.json", "Three-environment readbacks")]
+    if family == "pipette":
+        revision_links.append((base + "/../restore/parking.json", "Current pipette and tube at transfer"))
+    if family in ("furniture", "nut_bolt"):
+        revision_links.append((base + "/../restore/checkpoints.json", "Checkpoint and next-step controls"))
+    substitutions = dict(REVISION=esc(restore["source"][:12]), RESTORE_COUNT=str(restore["three_scene_rows"]),
+        REVISION_LINKS="".join(link(href, label) for href, label in revision_links), JOINTS=joint_comparison(rows, stages),DOMAINS=table(domain_head, domain_rows), NAME=esc(config["name"]),PR=str(config["pr"]),LEAD=esc(config["lead"]),ALT=esc(config["alt"]),
         OVERVIEW=image_url(output.parent.parent/"overview.png", True),
         FILMS=action_gallery(output/"action-frames",base),HERO=image_url(evidence/"range.jpg"),METRICS="".join(f'<div class="metric"><strong>{v}</strong><small>{t}</small></div>' for v,t in metrics),
         STAGES="".join(f'<article class="stage"><div class="stage-num">{esc(hand)}</div><h3>{esc(stage)}</h3><p>{esc(t)}</p></article>' for stage,hand,t in stages),
@@ -192,7 +201,7 @@ def build(family, root):
         template = template.replace("@@"+key+"@@", value)
     if "@@" in template:
         raise ValueError("Unresolved page field")
-    (evidence/"index.html").write_text(template,encoding="utf-8")
+    (evidence/"index.html").write_text(template,encoding="utf-8",newline="\n")
 
 
 if __name__ == "__main__":
