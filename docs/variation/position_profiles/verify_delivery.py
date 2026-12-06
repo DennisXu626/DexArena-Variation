@@ -3,9 +3,13 @@ import argparse
 from collections import Counter
 import csv
 from hashlib import sha256
+from itertools import combinations
 import json
 import math
 from pathlib import Path
+import re
+import subprocess
+import sys
 
 from PIL import Image
 
@@ -23,7 +27,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_point(row):
+def check_point(row, geometry, family):
     label = row["sample_id"]
     if row["accepted"] == "False":
         require(row["expected_accept"] == "False" and row["result"] == "expected rejection", label)
@@ -35,15 +39,29 @@ def check_point(row):
     measured = json.loads(row["actual_xy_m_yaw_deg"])
     saved = json.loads(row["role_errors_xy_m_yaw_deg"])
     require(target and target.keys() == measured.keys() == saved.keys(), label + " actor set")
+    require(all(len(values) == 3 for group in (target, measured, saved) for values in group.values()),
+            label + " three pose components")
     for role, (x, y, yaw) in target.items():
         ax, ay, heading = measured[role]
         error = (ax - x, ay - y, (heading - yaw + 180) % 360 - 180)
         require(all(math.isclose(a, b, abs_tol=1e-10) for a, b in zip(error, saved[role])), label + " " + role)
         require(math.hypot(*error[:2]) < float(row["xy_tolerance_m"]), label + " XY " + role)
         require(abs(error[2]) < float(row["yaw_tolerance_deg"]), label + " yaw " + role)
-    for field, limit in (("table_margins_m", "required_table_margin_m"), ("pair_clearances_m", "required_pair_clearance_m")):
-        for pair, gap in json.loads(row[field]).items():
-            require(math.isfinite(gap) and gap >= float(row[limit]) - 1e-7, label + " " + pair)
+    require((geometry["stage"], geometry["profile"]) == (row["stage"], row["profile"]),
+            label + " geometry registration")
+    footprints = list(geometry["groups"])
+    if row["stage"] == "LayFlatPanel":
+        footprints.append("receiving zone")
+    expected_edges = {role + "/table" for role in footprints}
+    expected_pairs = {a + "/" + b for a, b in combinations(footprints, 2)}
+    for field, minimum, expected in (("table_margins_m", 0.0, expected_edges),
+                                     ("pair_clearances_m", 0.020 if family == "pipette" else 0.0, expected_pairs)):
+        values = json.loads(row[field])
+        require(values.keys() == expected, label + " " + field + " coverage")
+        require(all(math.isfinite(gap) and gap >= minimum - 1e-7 for gap in values.values()), label + " " + field)
+    require(float(row["required_table_margin_m"]) == 0.0 and
+            float(row["required_pair_clearance_m"]) == (0.020 if family == "pipette" else 0.0),
+            label + " required clearances")
 
 
 def check_restore(profile, manifest, baseline):
@@ -67,6 +85,8 @@ def check_restore(profile, manifest, baseline):
         require(max(row["physical_error"], row["selected_observation_error"], row["held_observation_error"],
                     *row["selected_pose_errors"]) < 2e-5, str(key) + " physical/observation error")
         require(len(row["targets_xy_m"]) == len(row["readback_xy_m"]) == 3, str(key) + " scene count")
+        require(all(len(xy) == 2 and all(math.isfinite(x) for x in xy)
+                    for xy in row["targets_xy_m"] + row["readback_xy_m"]), str(key) + " XY coordinates")
         for i in (0, 2):
             require(max(abs(a-b) for a,b in zip(row["targets_xy_m"][i], row["readback_xy_m"][i])) < 2e-5,
                     str(key) + " actor readback")
@@ -150,7 +170,8 @@ def check_restore(profile, manifest, baseline):
         for run in runs:
             if run["tag"].startswith("test_"):
                 require(run["tests"] > 0 and run["skipped"] == 0, run["command"])
-    require(result["three_scene_rows"] == len(rows), "published three-scene denominator")
+    require(result["three_scene_rows"] == len(rows) and result["commands"] == len(commands["runs"]),
+            "published restore and command totals")
     return dict(source=result["source"], three_scene_restores=len(rows), snapshots=len(seen),
                 checkpoint_inputs=len(metadata), commands=len(commands["runs"]))
 
@@ -191,8 +212,9 @@ def check(root, family):
     with (results / "points.csv").open(encoding="utf-8", newline="") as handle:
         points = list(csv.DictReader(handle))
     require(len({r["sample_id"] for r in points}) == len(points), "duplicate sample ID")
+    geometry = load(results / "geometry.json")
     for row in points:
-        check_point(row)
+        check_point(row, geometry[row["uid"]], family)
     counts = Counter(r["result"] for r in points)
     totals = dict(total=len(points), accept=counts["expected acceptance"], reject=counts["expected rejection"], mismatch=counts["mismatch"])
     require(totals == summary["points"], "point totals")
@@ -253,15 +275,35 @@ def check(root, family):
     visual = profile / "verification/restore/visual"
     browser = load(visual / "browser.json")
     require(browser["page_sha256"] == digest(evidence / "index.html") and not browser["script_errors"], "offline page")
+    expected_views = {"desktop.png": (1440, 960), "phone.png": (390, 844)}
+    require(len(browser["viewports"]) == len(expected_views) and
+            {v["screen"]: tuple(v["viewport"]) for v in browser["viewports"]} == expected_views,
+            "desktop and phone viewport coverage")
+    landing_page = (evidence / "README.md").read_text(encoding="utf-8")
+    labels = {"desktop.png": r"!\[Current desktop review\]", "phone.png": r"(?<!!)\[Phone view\]"}
     for view in browser["viewports"]:
+        name = view["screen"]
+        picture = visual / name
+        links = re.findall(labels[name] + r"\(([^)]+)\)", landing_page)
+        require(len(links) == 1 and (evidence / links[0]).resolve() == picture.resolve(),
+                "current README screenshot " + name)
+        with Image.open(picture) as screen:
+            require(screen.size == expected_views[name], "screenshot dimensions " + name)
         require(not view["missing"] and view["decoded_charts"] == summary["figures"] and
                 view["decoded_action_frames"] == len(recording["frames"]) and
-                digest(visual / view["screen"]) == view["screen_sha256"], "browser viewport")
+                digest(picture) == view["screen_sha256"], "browser viewport")
+    extra = {}
+    if family == "nut_bolt":
+        # Check notebook sources independently from the simulation and its action archive.
+        cmd = [sys.executable, "-B", str(profile / "verify_notebooks.py")]
+        check = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        require(check.returncode == 0, "notebook sources: " + check.stderr.strip())
+        extra["notebook_sources"] = json.loads(check.stdout)
     platforms = check_platforms(profile / "verification/restore", manifest)
     return dict(family=family, platforms=platforms, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
                 source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
                 faults=len(faults), integrated_matches=len(comparison["matched_files"]),
-                stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]))
+                stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]), **extra)
 
 
 if __name__ == "__main__":

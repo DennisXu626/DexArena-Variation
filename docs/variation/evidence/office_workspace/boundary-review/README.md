@@ -4,11 +4,11 @@ The latest tested code is `f74607eff449`. [State and transfer review](../../../p
 
 ## Current position profiles
 
-529 accepted, 7 expected refusals and 0 mismatches in 536 requests. Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. [Interactive page](index.html) · [Receipt index](../../../position_profiles/office/verification/final/README.md) · [Full point ledger](../../../position_profiles/office/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+529 accepted, 7 expected refusals and 0 mismatches in 536 requests. Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. [Interactive page](index.html) · [Current verification](../../../position_profiles/office/verification/restore/README.md) · [Full point ledger](../../../position_profiles/office/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
 
-![Current desktop review](../../../position_profiles/office/verification/final/visual/desktop.png)
+![Current desktop review](../../../position_profiles/office/verification/restore/visual/desktop.png)
 
-[Phone view](../../../position_profiles/office/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/office/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
+[Phone view](../../../position_profiles/office/verification/restore/visual/phone.png) · [Rendered native action frames](../../../position_profiles/office/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
 
 ## Earlier native workspace review
 
