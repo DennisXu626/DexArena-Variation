@@ -13,10 +13,12 @@ import numpy as np
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 import sapien
+import torch
 
 from . import families, register
-from .geometry import rotation
+from .geometry import UnavailableLayout, rotation
 from .review import evidence_directory
+from .reference import rectangle, separation
 
 KW = dict(num_envs=1, sim_backend="physx_cpu", render_backend="none", obs_mode="state",
           control_mode="pd_joint_pos", reconfiguration_freq=0)
@@ -41,18 +43,6 @@ def xy_heading(pose, tilted=False):
     rot = Rotation.from_quat([*pose[4:], pose[3]]).as_matrix()
     axis = rot[:, 2 if tilted else 0]
     return np.asarray(pose[:2]), float(np.degrees(np.arctan2(axis[1], axis[0])))
-
-
-def rectangle(lo, hi):
-    return np.asarray([lo, [hi[0], lo[1]], hi, [lo[0], hi[1]]])
-
-
-def separation(a, b):
-    edges = np.concatenate([np.roll(p, -1, axis=0) - p for p in (a, b)])
-    edges = edges[np.linalg.norm(edges, axis=1) > 1e-9]
-    axes = edges[:, [1, 0]] * [-1, 1] / np.linalg.norm(edges, axis=1)[:, None]
-    x, y = a @ axes.T, b @ axes.T
-    return float(np.maximum(x.min(0) - y.max(0), y.min(0) - x.max(0)).max())
 
 
 def hull(points):
@@ -107,54 +97,70 @@ def nominal_geometry(base, spec, family):
     return shapes
 
 
-def required_poses(family, stage, layout):
-    if family in ("furniture", "office"):
-        return {k: (v[:2], v[2] + (180 if k == "mouse" else 0)) for k, v in layout.items()}
-    if family == "pipette":
-        return {k: (layout[k + "_xy_m"], layout.get(k + "_yaw_deg")) for k in GROUPS[stage]}
-    if stage == "PickBolt":
-        return {"bolt": (layout["bolt_spawn_xy_m"], layout["bolt_spawn_yaw_deg"]),
-                "nut": (layout["table_nut_xy_m"], layout["free_nut_yaw_deg"])}
-    targets = {"axis": (layout["upright_bolt_xy_m"], layout["upright_bolt_yaw_deg"])}
-    if stage == "SeatNut":
-        targets["nut"] = (layout["table_nut_xy_m"], None)
-    return targets
-
-
-def readback(base, family, spec, record, shapes, table):
-    roots, footprints = {}, {}
-    xy_errors, yaw_errors = [], []
-    expected = required_poses(family, base.stage, record["layout"])
-    for role, names in GROUPS[base.stage].items():
-        pose = record["poses_xyz_wxyz"][names[0]]
+def readback(base, family, reference, request, record, shapes, table):
+    # Only missing draw choices come from the sampler. A supplied field always wins.
+    sampled = {k: v for k, v in record["coordinates"].items() if k not in request}
+    expected = reference.expected(base.stage, base.profile, {**sampled, **request})
+    actors = base.profile_objects(0)
+    observed = {name: actor.pose.raw_pose[i].detach().cpu().tolist()
+                for name, (actor, i) in actors.items() if actor is not None}
+    groups = GROUPS[base.stage]
+    roots, errors, failures = {}, {}, []
+    for role, target in expected.items():
+        pose = observed[groups[role][0] if role in groups else role]
         xy, yaw = xy_heading(pose, role == "bolt")
-        xy_errors.append(float(np.linalg.norm(xy - expected[role][0])))
-        if expected[role][1] is not None:
-            yaw_errors.append(abs((yaw - expected[role][1] + 180) % 360 - 180))
         roots[role] = [*xy.tolist(), yaw]
-        footprints[role] = np.asarray(shapes[role]) @ rotation(yaw).T + xy
+        delta = [float(xy[0] - target[0]), float(xy[1] - target[1]), float((yaw - target[2] + 180) % 360 - 180)]
+        errors[role] = delta
+        for axis, err, tol in zip(("X", "Y", "yaw"), delta, (XY_TOL_M, XY_TOL_M, YAW_TOL_DEG)):
+            if not abs(err) < tol:
+                failures.append(f"{role}.{axis} error {err:.8g}")
+    if observed != record["poses_xyz_wxyz"]:
+        failures.append("published actor pose differs from the live actor")
+    footprints = {}
+    for role, names in groups.items():
+        live = np.vstack([outline(*actors[name]) for name in names])
+        if family == "office":
+            # The published laptop sweep also covers the lid's path after reset.
+            x, y, heading = roots[role]
+            sweep = np.asarray(shapes[role]) @ rotation(heading).T + [x, y]
+            live = np.vstack((live, sweep))
+        footprints[role] = hull(live)
     if base.stage == "LayFlatPanel":
-        footprints["receiving zone"] = rectangle(spec.CENTER - spec.ZONE, spec.CENTER + spec.ZONE)
-    gaps = {k + "/table": float(min((p - table[0]).min(), (table[1] - p).min())) for k, p in footprints.items()}
-    gaps.update({a + "/" + b: separation(footprints[a], footprints[b]) for a, b in combinations(footprints, 2)})
-    pair = min(gaps, key=gaps.get)
-    return roots, max(xy_errors), max(yaw_errors, default=0.), pair, gaps[pair]
+        footprints["receiving zone"] = rectangle([-.355, -.195], [.095, .075])
+    minimum = .020 if family == "pipette" else 0.
+    edges = {k + "/table": float(min((p - table[0]).min(), (table[1] - p).min())) for k, p in footprints.items()}
+    gaps = {a + "/" + b: separation(footprints[a], footprints[b]) for a, b in combinations(footprints, 2)}
+    for readings, threshold in ((edges, 0.), (gaps, minimum)):
+        for pair, actual in readings.items():
+            if not actual >= threshold - 1e-7:
+                failures.append(f"{pair} measured {actual:.8g} m below {threshold:g} m")
+    nearest = {**edges, **gaps}
+    pair = min(nearest, key=nearest.get)
+    return dict(expected_xy_m_yaw_deg=json.dumps(expected), actual_xy_m_yaw_deg=json.dumps(roots),
+                actual_xyz_wxyz=json.dumps(observed), role_errors_xy_m_yaw_deg=json.dumps(errors),
+                resolved=json.dumps(record["coordinates"]), sampled_defaults=json.dumps(sampled),
+                table_margins_m=json.dumps(edges), pair_clearances_m=json.dumps(gaps),
+                required_table_margin_m=0., required_pair_clearance_m=minimum,
+                nearest_pair=pair, projected_gap_m=nearest[pair],
+                max_xy_error_m=max(np.hypot(*v[:2]) for v in errors.values()),
+                max_yaw_error_deg=max(abs(v[2]) for v in errors.values())), failures
 
 
-def expected_accepts(spec, stage, mode, request):
+def rejection_code(stage, mode, request):
     if stage == "LayFlatPanel":
         uv = np.asarray(request["rack_uv"])
-        low, high = np.asarray(spec.RACK)
+        low, high = np.asarray([[-.195, .225], [.035, .670]])
         xy = low + uv * (high - low)
-        half = np.asarray(spec.lay.RACK_BASE_HALF[:2])
+        half = np.array([.210, .075])
         rack = rectangle(-half, half) @ rotation(request["rack_yaw_deg"]).T + xy
-        return separation(rack, rectangle(spec.CENTER - spec.ZONE, spec.CENTER + spec.ZONE)) >= -1e-9
+        return ("clearance:rack/receiving zone" if separation(rack, rectangle([-.355, -.195], [.095, .075])) < -1e-9 else "")
     if stage in ("InsertRail", "FastenScrew") and mode == "wide":
-        projected = np.abs(rotation(request["panel_yaw_deg"])) @ spec.PANEL
-        return bool(np.all(projected < spec.ZONE))
+        projected = np.abs(rotation(request["panel_yaw_deg"])) @ [.190, .095]
+        return "" if np.all(projected < [.225, .135]) else "empty_domain:panel"
     if stage in ("SeatNut", "TurnNut") and mode == "wide":
-        return np.linalg.norm(np.array(request["axis_uv"]) * 2 - 1) <= 1 + 1e-7
-    return True
+        return "axis_disc" if np.linalg.norm(np.array(request["axis_uv"]) * 2 - 1) > 1 + 1e-7 else ""
+    return ""
 
 
 def cases(family, stage, profile, center):
@@ -179,11 +185,13 @@ def cases(family, stage, profile, center):
                 yield "yaw_only", role, f"Y{j+1}", 17, dict(center, **{angle: center[angle] + offset})
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("family", choices=families())
     parser.add_argument("directory", type=Path)
-    args = parser.parse_args()
+    parser.add_argument("--sample", help="Run one ledger ID: stage/profile/kind/role/case (use - for an empty role)")
+    args = parser.parse_args(argv)
+    reference = import_module(".reference_" + args.family, __package__)
     spec = import_module("tools.variation.position_profiles." + args.family)
     table = np.asarray(spec.GEOM["table"] if args.family == "office" else TABLE)
     args.directory.mkdir(exist_ok=True, parents=True)
@@ -193,6 +201,8 @@ def main():
     for stage in spec.STAGES:
         center = json.loads(next(r for r in named if r["stage"] == stage and r["case"] == "center")["point_json"])
         for mode in ("wide", "rectangular"):
+            if args.sample and not args.sample.startswith(f"{stage}/{mode}/"):
+                continue
             uid = register(args.family, mode, stage)
             with closing(gym.make(uid, **KW)) as env:
                 base = env.unwrapped
@@ -201,40 +211,64 @@ def main():
                 shapes = nominal_geometry(base, spec, args.family)
                 geometry[uid] = dict(stage=stage, profile=mode, groups=GROUPS[stage], shapes=shapes, table=table.tolist(),
                                      nominal=nominal, constructor=KW)
-                trials = [(kind, role, label, seed, point, not point or expected_accepts(spec, stage, mode, point))
+                trials = [(kind, role, label, seed, point, rejection_code(stage, mode, point) if point else "")
                           for kind, role, label, seed, point in cases(args.family, stage, mode, center)]
                 for named_point in named:
                     if named_point["stage"] == stage and mode in named_point["profiles"].split():
                         trials.append(("operator", "", named_point["case"], int(named_point["seed"]),
-                                       json.loads(named_point["point_json"]), True))
+                                       json.loads(named_point["point_json"]), ""))
                 for trial in json.loads((evidence_directory(args.family) / "joint_requests.json").read_text()):
                     if trial["stage"] == stage and mode in trial["profiles"]:
-                        trials.append(("joint", "", trial["case"], 17, trial["request"], trial["expected"]))
-                for kind, role, label, seed, point, expected in trials:
+                        trials.append(("joint", "", trial["case"], 17, trial["request"], "" if trial["expected"] else trial["expected_reason"]))
+                for kind, role, label, seed, point, wanted_reason in trials:
+                    sample_id = "/".join((stage, mode, kind, role or "-", label))
+                    if args.sample and sample_id != args.sample:
+                        continue
+                    expected = not wanted_reason
                     kw = {"seed": seed}
                     if point:
                         kw["options"] = {"profile_layout": {"0": point}}
-                    row = dict(uid=uid, stage=stage, profile=mode, env_idx=0, kind=kind, role=role, case=label,
+                    row = dict(sample_id=sample_id, request=json.dumps(point), expected_reason=wanted_reason, uid=uid, stage=stage, profile=mode, env_idx=0, kind=kind, role=role, case=label,
                                seed=seed, constructor=json.dumps(KW), reset=json.dumps(kw),
                                xy_tolerance_m=XY_TOL_M, yaw_tolerance_deg=YAW_TOL_DEG,
                                expected_accept=bool(expected))
+                    if args.family == "pipette" and all(k + "_xy_m" in point for k in ("cup", "rack")):
+                        row["request_cup_rack_envelope_gap_m"] = reference.cup_rack_gap(point)
+                    if not expected:
+                        before = base.get_state().clone(), deepcopy(base.profile_records), base._profile_streams.copy()
                     try:
                         _, info = env.reset(**kw)
                     except ValueError as exc:
-                        row.update(accepted=False, result="expected rejection" if not expected else "mismatch", reason=str(exc))
+                        reason = exc.code if isinstance(exc, UnavailableLayout) else "invalid_request"
+                        restored = not expected and (torch.equal(base.get_state(), before[0]) and
+                                   base.profile_records == before[1] and base._profile_streams == before[2])
+                        ok = not expected and reason == wanted_reason and restored
+                        row.update(accepted=False, result="expected rejection" if ok else "mismatch", reason=str(exc),
+                                   actual_reason=reason, rollback=restored)
                     else:
                         record = info["profile_layout"]["0"]
-                        poses, dx, da, pair, gap = readback(base, args.family, spec, record, shapes, table)
+                        measured, issues = readback(base, args.family, reference, point, record, shapes, table)
                         same = True
                         if kind == "seed_replay":
                             _, second = env.reset(**kw)
                             same = record == second["profile_layout"]["0"]
-                        ok = expected and dx < XY_TOL_M and da < YAW_TOL_DEG and same
+                        if not same:
+                            issues.append("same-seed replay differs")
+                        if not expected:
+                            issues.append("expected rejection: " + wanted_reason)
+                        ok = not issues and measured["max_xy_error_m"] < XY_TOL_M
                         row.update(accepted=True, result="expected acceptance" if ok else "mismatch",
-                                   actual_xy_m_yaw_deg=json.dumps(poses), actual_xyz_wxyz=json.dumps(record["poses_xyz_wxyz"]),
-                                   resolved=json.dumps(record["coordinates"]), nearest_pair=pair, projected_gap_m=gap,
-                                   max_xy_error_m=dx, max_yaw_error_deg=da, reason="" if ok else "acceptance, pose or seed mismatch")
+                                   reason=", ".join(issues) if issues else ("" if ok else "XY norm exceeds tolerance"),
+                                   **measured)
+                    if "cup-rack " in label and " envelope" in label:
+                        intended = float(label.split()[1]) / 1000
+                        if abs(row["request_cup_rack_envelope_gap_m"] - intended) > 1e-7:
+                            row.update(result="mismatch", reason="fixture clearance differs from its stated value")
+                    if row["result"] == "mismatch":
+                        print(sample_id, row["reason"], flush=True)
                     out.append(row)
+    if not out:
+        parser.error("No requests match the selected sample")
     fields = dict.fromkeys(k for row in out for k in row)
     with (args.directory / "points.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")

@@ -14,6 +14,9 @@ from .geometry import UnavailableLayout, clear_table, footprint, rotation
 
 STAGES = {s: f"FurnitureAssembly{s}-Sharpa-v1" for s in ("LayFlatPanel", "InsertRail", "FastenScrew")}
 OVERVIEW = "LayFlatPanel"
+REQUEST_FIELDS = {'component', 'cell'} | {
+    role + suffix for role in ('rack', 'panel', 'rail', 'rail_local', 'assembly', 'insert_rail') for suffix in ("_xy_m", "_uv", "_yaw_deg")
+}
 RACK = [[-.195,.225],[.035,.670]]
 RAIL = [[-.270,-.695],[-.025,-.300]]
 CENTER = np.asarray(lay.PLACE_CENTER)
@@ -118,6 +121,39 @@ def overview_layout(profile, draw, row):
     return {"assembly": [*xy.tolist(), yaw], "insert_rail": [*insert_xy.tolist(), insert_yaw]}
 
 
+def check_loose_rail(source):
+    """The web's four bottom corners must rest on the tabletop at the receiving step."""
+    native = furniture_assembly_insert_rail
+    mat = source.rail.pose.to_transformation_matrix()[0].detach().cpu().numpy()
+    hx, hy, hz = native.RAIL_HALF
+    bottom = np.asarray([[x, y, -hz] for x in (-hx, hx) for y in (-hy, hy)])
+    corners = bottom @ mat[:3, :3].T + mat[:3, 3]
+    top = corners + (2 * hz) * mat[:3, 2]
+    xy = np.vstack((corners, top))[:, :2]
+    lo, hi = np.asarray(TABLE)
+    if not np.isfinite(mat).all() or not ((xy >= lo - 1e-7) & (xy <= hi + 1e-7)).all():
+        raise UnavailableLayout("Loose rail footprint extends beyond the tabletop")
+    if mat[2, 2] < native.RAIL_SEAT_UP_COS or abs(corners[:, 2]).max() > native.SEAT_DEPTH_TOL:
+        raise UnavailableLayout("Loose rail support requires its base flat on the tabletop")
+    heading = math.degrees(math.atan2(mat[1, 0], mat[0, 0]))
+    if abs(heading) > 30 + 1e-3:
+        raise UnavailableLayout("Loose rail heading is outside the receiving range")
+    speeds = [float(v.norm().item()) for v in (source.rail.root_linear_velocity, source.rail.root_angular_velocity)]
+    if not (speeds[0] <= native.RAIL_SEAT_LIN_VEL_TOL and speeds[1] <= native.RAIL_SEAT_ANG_VEL_TOL):
+        raise UnavailableLayout("Loose rail motion exceeds the receiving rest limits")
+    # Test the measured neighbours, including a panel that moved during the action.
+    outlines = {}
+    for name, actor, size in (("rail", source.rail, (hx, hy)), ("panel", source.panel, PANEL),
+                              ("rack", source.rack, lay.RACK_BASE_HALF[:2])):
+        frame = actor.pose.to_transformation_matrix()[0].detach().cpu().numpy()
+        angle = math.degrees(math.atan2(frame[1, 0], frame[0, 0]))
+        outlines[name] = footprint(frame[:2, 3], angle, [-size[0], -size[1], *size])
+    try:
+        clear_table(outlines, TABLE)
+    except UnavailableLayout as exc:
+        raise UnavailableLayout(f"Loose rail clearance: {exc}") from exc
+
+
 def transfer_channels(source, target, candidate):
     # The three assets deliberately use a wing, cross-slot and wing rail. Only
     # common rigid frames can be carried across this mechanical interface.
@@ -128,6 +164,12 @@ def transfer_channels(source, target, candidate):
     limit = RECTANGLE_ANGLE if source.profile == "rectangular" else math.degrees(lay.PANEL_YAW_TOL)
     if abs(yaw) > limit + 1e-5 or np.any(np.abs(mat[:2,3]-CENTER) > half + 2e-6):
         raise UnavailableLayout("Measured panel is outside the receiving centre region")
+    if source.stage == "LayFlatPanel":
+        check_loose_rail(source)
+        if not bool(source._task_quantities()["placed_now"].item()):
+            raise UnavailableLayout("Measured panel must still be placed at transfer")
+    elif not bool(source._task_quantities()["seated_now"].item()):
+        raise UnavailableLayout("Measured rail must still be seated in the panel")
     rack = source.rack if source.stage == "LayFlatPanel" else source.profile_rack
     channels = []
     for actor, receiver in ((rack,target.profile_rack),(source.panel,target.panel)):
