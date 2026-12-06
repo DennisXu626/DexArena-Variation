@@ -1,0 +1,58 @@
+{
+  "source": "70449be93252ac6e331f7e8f35f0a38f079addf9",
+  "tree": "0c489f4304bef45545d8f90a2f6590fe45b44c39",
+  "backend": "combined",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/combined",
+      "exit_code": 0,
+      "elapsed_s": 23.045,
+      "output": [
+        "Matched acceptance and readback 294 / 294"
+      ]
+    },
+    {
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/combined/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 24.285,
+      "output": [
+        "SeatNut/wide/joint/-/bounding-box corner Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt wide --case representative --output docs/variation/position_profiles/nut_bolt/verification/final/combined/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 12.04,
+      "output": [
+        "NutBoltTurnNutWide-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt rectangular --case representative --output docs/variation/position_profiles/nut_bolt/verification/final/combined/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 10.465,
+      "output": [
+        "NutBoltTurnNutRectangular-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    }
+  ]
+}

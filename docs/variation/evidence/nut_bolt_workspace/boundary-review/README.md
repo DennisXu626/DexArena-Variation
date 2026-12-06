@@ -1,8 +1,12 @@
 # Nut & Bolt · 共桌位置边界
 
-## Wide and rectangular profiles
+## Current position profiles
 
-A bolt at (−55, 0) mm locks on step 3 and correctly misses the rectangular receiver. Nine restores match physical state. Strict full-state equality is 0/9 with fresh-episode evaluation clocks. The expanded point ledger records 272 expected acceptances, 22 expected refusals and 0 mismatches in 294 real reset cases. [Current verification](../../../position_profiles/nut_bolt/verification/README.md) · [Point ledger](../../../position_profiles/nut_bolt/verification/points.csv) · [Independent XY and yaw figures](../../../position_profiles/nut_bolt/verification/figures.md) · [Source and evidence index](review-manifest.json)
+272 accepted, 22 expected refusals and 0 mismatches in 294 requests. The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. [Interactive page](index.html) · [Receipt index](../../../position_profiles/nut_bolt/verification/final/README.md) · [Full point ledger](../../../position_profiles/nut_bolt/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+
+![Current desktop review](../../../position_profiles/nut_bolt/verification/final/visual/desktop.png)
+
+[Phone view](../../../position_profiles/nut_bolt/verification/final/visual/phone.png) · [Rendered native action frames](../../../position_profiles/nut_bolt/verification/final/action-frames/frames.json) · [Original boundary replay player](native-review.html#replay)
 
 ## Earlier native workspace review
 
@@ -10,7 +14,7 @@ PickBolt、SeatNut、TurnNut。躺栓、自由螺母及装配轴的位置和接�
 
 SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary 第 685 步完成，另外三个公开起姿分别于 222、160 和 93 步成功。
 
-[打开离线展示](index.html) · [媒体来源与校验](sources.json)
+[打开离线展示](native-review.html) · [媒体来源与校验](sources.json)
 
 ![共桌主相机起姿](range.jpg)
 
@@ -28,7 +32,7 @@ SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary
 
 Windows PhysX CPU · seed 717 · 装配轴西北 axis004。依次记录锁栓、啮合及真实交接。
 
-[回放及关键帧](index.html#replay)
+[回放及关键帧](native-review.html#replay)
 
 ## 验证与证据
 

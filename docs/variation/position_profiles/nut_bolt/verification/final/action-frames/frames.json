@@ -1,0 +1,146 @@
+{
+  "family": "nut_bolt",
+  "profile": "rectangular",
+  "case": "representative",
+  "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+  "headless_receipt": "rectangular-representative.json",
+  "headless_sha256": "46d51735208dbd425e6353cabfbad7555a3e185f39c03a85c17d67b942531afd",
+  "full_receipt_equal": true,
+  "camera_backend": "gpu",
+  "physics_backend": "physx_cpu",
+  "sapien": "3.0.3",
+  "cameras": {
+    "PickBolt": {
+      "uid": "NutBoltPickBoltRectangular-Sharpa-v1",
+      "seed": 14,
+      "target": [
+        -0.20503751933574677,
+        -0.19403110444545746,
+        0.06
+      ],
+      "eye": [
+        0.35816248066425327,
+        -0.45803110444545747,
+        0.6672
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    },
+    "SeatNut": {
+      "uid": "NutBoltSeatNutRectangular-Sharpa-v1",
+      "seed": 56,
+      "target": [
+        -0.12006144598126411,
+        -0.10744560975581408,
+        0.08
+      ],
+      "eye": [
+        0.4047385540187358,
+        -0.35344560975581407,
+        0.6457999999999999
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    },
+    "TurnNut": {
+      "uid": "NutBoltTurnNutRectangular-Sharpa-v1",
+      "seed": 5,
+      "target": [
+        -0.11811770498752594,
+        -0.04438120499253273,
+        0.07
+      ],
+      "eye": [
+        0.27868229501247405,
+        -0.23038120499253273,
+        0.49779999999999996
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    }
+  },
+  "frames": [
+    {
+      "stage": "PickBolt",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "PickBolt-0000.png",
+      "sha256": "20944403227a652f5853b0ea63047afd57c37f49e3ca4082cca532f64a1764d1",
+      "rgb_sha256": "d63f62815f3a21d0d02458d94fe08a0424b7c6b36f3cfa25f444d7a986826116"
+    },
+    {
+      "stage": "PickBolt",
+      "step": 66,
+      "event": "Mid-action",
+      "file": "PickBolt-0066.png",
+      "sha256": "2723d3d4b830bc64779cbf78ed0ba5e452b48dde7a90e4c55695e00faa56b0de",
+      "rgb_sha256": "4a1a577563957570e4e0cbc65b973afcd83270b74318dd51f9b30a16c3cc5a34"
+    },
+    {
+      "stage": "PickBolt",
+      "step": 133,
+      "event": "Native success",
+      "file": "PickBolt-0133.png",
+      "sha256": "7a3eab1817a45ef9eb74b30f0f1cd19c9d25653a15492299a592b34433ec7368",
+      "rgb_sha256": "ad37ad390d8fbf1757864dc7b4b12bc0d63cf658e98acd33cea9e2bf0dc88b14"
+    },
+    {
+      "stage": "SeatNut",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "SeatNut-0000.png",
+      "sha256": "d8d5c069a39dcc7ba0dea002a372fc7a748455b00ae00e465a1dd2516d7ad264",
+      "rgb_sha256": "3e668c2fed870cfe60733d7009609454dac9f44471bc645642c2144eec02fd4e"
+    },
+    {
+      "stage": "SeatNut",
+      "step": 127,
+      "event": "nut geometric",
+      "file": "SeatNut-0127.png",
+      "sha256": "54b917337dd3ffe844d2a2133cd6d5ecceb35c8329e8ad8c2e8fa0f1eb86ad63",
+      "rgb_sha256": "1a76465f4a98a0a5cbb15a8634ea4d34d481aaf1a5d2d848d63a306154c7bc7c"
+    },
+    {
+      "stage": "SeatNut",
+      "step": 129,
+      "event": "Native success",
+      "file": "SeatNut-0129.png",
+      "sha256": "c93c4624b0da7d1f4f1f2cf172ece93d10d02ff89a196a6a86803ea2796f286a",
+      "rgb_sha256": "6f75944984dfeb72c3803b139d3a34f2580f70900a6abaa2bb5e97b63e9cea45"
+    },
+    {
+      "stage": "TurnNut",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "TurnNut-0000.png",
+      "sha256": "ce6db1bc944bcf54375cc9901133b3c9c2ef720ff40311fa7450f493b6771aa7",
+      "rgb_sha256": "5786bb8977cbdaf4c9c510d3d813323b204f42a73ed0cbfe2067c77b233f4903"
+    },
+    {
+      "stage": "TurnNut",
+      "step": 87,
+      "event": "Mid-action",
+      "file": "TurnNut-0087.png",
+      "sha256": "db6770f746695dfb66f6404cc8bb616de9690b9ec67a60506a5730b60a279529",
+      "rgb_sha256": "eeee748c3e91034d9a8f4a4115b75159baf203a38f370aa0977b6a8421890b19"
+    },
+    {
+      "stage": "TurnNut",
+      "step": 161,
+      "event": "Native success",
+      "file": "TurnNut-0161.png",
+      "sha256": "b7458ee467f033f60a4acd57858214e7724119241f5b130d04ecc54b4cff80c4",
+      "rgb_sha256": "58de4b7fc31d1b61009c364b709672339e158aa15a17eefd3a59d28e018c7287"
+    }
+  ],
+  "passed": true
+}

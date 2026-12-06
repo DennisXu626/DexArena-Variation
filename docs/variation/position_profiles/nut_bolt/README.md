@@ -1,6 +1,6 @@
 # Nut and bolt position profiles
 
-A bolt at (−55, 0) mm locks on step 3 and correctly misses the rectangular receiver. Nine restores match physical state. Strict full-state equality is 0/9 with fresh-episode evaluation clocks. [Current results, cases and limits](verification/README.md) · [Independent boundaries](verification/figures.md)
+The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift. Physical restore matched in 9/9 cases. Strict whole-state equality was 0/9 after rebasing the fresh episode clock. Same-frame rereads and the next physical step have their own counter measurements. [Current evidence](verification/final/README.md) · [Interactive review](../../evidence/nut_bolt_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
 
 The left hand picks up and releases the bolt upright. The right hand seats the loose nut on the locked axis and then turns the engaged nut. The overview shows a loose bolt, a loose nut and a separate upright assembly at the receiving position.
 
@@ -25,7 +25,7 @@ python -m tools.variation.position_profiles.replay nut_bolt rectangular
 python -m tools.variation.position_profiles.replay nut_bolt rectangular --case recorded-boundary
 ```
 
-[Original public receiving states and Windows controls](../../evidence/nut_bolt_workspace/boundary-review/followup/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Machine results](machine.json) · [Human review points](operator_points.csv)
+[Original public receiving states and Windows controls](../../evidence/nut_bolt_workspace/boundary-review/followup/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Initial profile campaign](machine.json) · [Human review points](operator_points.csv)
 
 ![Free objects and receiving-axis domains](ranges.png)
 

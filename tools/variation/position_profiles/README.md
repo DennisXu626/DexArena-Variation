@@ -68,3 +68,5 @@ Use the published operator sheet to choose the stage, hand, seed and profile. Fi
 Record task ID, profile, point and actual reset coordinates, approach side, grip, first difficult step, native result and any physical condition such as tube guidance. A software dry run verifies the launch and starting scene. A human trial requires an operator's action and feedback. The current family worklists reserve those fields for the later session.
 
 [Position workflow (#39)](https://github.com/DennisXu626/DexArena-Variation/pull/39) · [Delivery template (#51)](https://github.com/DennisXu626/DexArena-Variation/pull/51) · [Cabinet and Pouring reference (#57)](https://github.com/DennisXu626/DexArena-Variation/pull/57)
+
+[Review method, object scope and later human checks](../../../docs/variation/position_profiles/REVIEW_METHOD.md)

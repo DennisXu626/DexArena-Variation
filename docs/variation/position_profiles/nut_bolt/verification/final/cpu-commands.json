@@ -1,0 +1,230 @@
+{
+  "source": "69ec262c358ad23b2b7f6da6bdf46bc05661b608",
+  "tree": "7ebb54d78d9acac9bacfd42fbd302f41886fa706",
+  "backend": "cpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries nut_bolt docs/variation/position_profiles/nut_bolt/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 16.293,
+      "output": [
+        "Matched acceptance and readback 294 / 294"
+      ]
+    },
+    {
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 31.538,
+      "output": [
+        "SeatNut/wide/joint/-/bounding-box corner Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "tag": "figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/nut_bolt/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 2.332,
+      "output": [
+        "Boundary sheets 14"
+      ]
+    },
+    {
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 18.684,
+      "output": [
+        "Partial request / fixed replay / rejection controls 10 / 10"
+      ]
+    },
+    {
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify nut_bolt --output docs/variation/position_profiles/nut_bolt/verification/final/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 19.084,
+      "output": [
+        "NutBoltTurnNutWide-Sharpa-v1 5 / 5",
+        "NutBoltTurnNutRectangular-Sharpa-v1 5 / 5",
+        "Passed 30 / 30"
+      ]
+    },
+    {
+      "tag": "support",
+      "command": "python -m tools.variation.position_profiles.verify_support nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/support.json",
+      "exit_code": 0,
+      "elapsed_s": 15.033,
+      "output": [
+        "Transfer controls 10/10"
+      ]
+    },
+    {
+      "tag": "second-transfer",
+      "command": "python -m tools.variation.position_profiles.verify_seated_transfer nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/second-transfer.json",
+      "exit_code": 0,
+      "elapsed_s": 25.193,
+      "output": [
+        "Transfer controls 4/4"
+      ]
+    },
+    {
+      "tag": "placement",
+      "command": "python -m tools.variation.position_profiles.verify_placement nut_bolt docs/variation/position_profiles/nut_bolt/verification/final/placement.json",
+      "exit_code": 0,
+      "elapsed_s": 33.777,
+      "output": [
+        "outside-native wide False None None",
+        "outside-native rectangular False None None",
+        "Placement fixtures 9 / 9"
+      ]
+    },
+    {
+      "tag": "restore",
+      "command": "python -m tools.variation.position_profiles.verify_nut_restore docs/variation/position_profiles/nut_bolt/verification/final/restore.json",
+      "exit_code": 0,
+      "elapsed_s": 92.878,
+      "output": [
+        "physical and counters, with rebased clocks 9 / 9",
+        "same-frame and next step 9 / 9",
+        "Strict full state 0 / 9"
+      ]
+    },
+    {
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles nut_bolt wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 4.161,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "assembly_bolt",
+        "assembly_nut",
+        "bolt",
+        "nut",
+        "platform",
+        "threaded_nut"
+      ]
+    },
+    {
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles nut_bolt rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 4.155,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "assembly_bolt",
+        "assembly_nut",
+        "bolt",
+        "nut",
+        "platform",
+        "threaded_nut"
+      ]
+    },
+    {
+      "tag": "test_nut_bolt_appearance",
+      "command": "python -m unittest discover -s tests -p test_nut_bolt_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.064,
+      "output": [
+        "----------------------------------------------------------------------",
+        "Ran 28 tests in 0.183s",
+        "OK"
+      ]
+    },
+    {
+      "tag": "test_nut_bolt_gpu_hold",
+      "command": "python -m unittest discover -s tests -p test_nut_bolt_gpu_hold.py",
+      "exit_code": 0,
+      "elapsed_s": 0.847,
+      "output": [
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.002s",
+        "OK"
+      ]
+    },
+    {
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 89, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ],
+      "initial_attempt": {
+        "exit_code": 1,
+        "output": [
+          "  File \"tools/variation/check_static.py\", line 37, in <module>",
+          "    assert (path.parent / target).exists(), f'{path}: broken link {target}'",
+          "AssertionError: README.md: broken link docs/variation/evidence/meal_preparation/README.md"
+        ],
+        "elapsed_s": 0.192,
+        "reason": "Tracked README target was outside the initial sparse checkout."
+      },
+      "rerun": "Same source, with the tracked documentation inputs checked out."
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt wide --case representative --output docs/variation/position_profiles/nut_bolt/verification/final/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 10.692,
+      "output": [
+        "NutBoltTurnNutWide-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "wide-recorded-boundary",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt wide --case recorded-boundary --output docs/variation/position_profiles/nut_bolt/verification/final/wide-recorded-boundary.json",
+      "exit_code": 0,
+      "elapsed_s": 7.239,
+      "output": [
+        "NutBoltSeatNutWide-Sharpa-v1 first native success 555 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt rectangular --case representative --output docs/variation/position_profiles/nut_bolt/verification/final/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 10.109,
+      "output": [
+        "NutBoltTurnNutRectangular-Sharpa-v1 first native success 161 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "rectangular-recorded-boundary",
+      "command": "python -m tools.variation.position_profiles.replay nut_bolt rectangular --case recorded-boundary --output docs/variation/position_profiles/nut_bolt/verification/final/rectangular-recorded-boundary.json",
+      "exit_code": 0,
+      "elapsed_s": 7.101,
+      "output": [
+        "NutBoltSeatNutRectangular-Sharpa-v1 first native success 555 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    }
+  ]
+}
