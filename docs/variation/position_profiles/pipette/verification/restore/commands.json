@@ -1,0 +1,554 @@
+{
+  "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+  "tree": "89a4f035955ef49cfd45cca2f79fc996ed1dfe1f",
+  "combined_source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+  "combined_tree": "0e7e9e2f6a675548d7d2d5dc3f96ba4fe3d80451",
+  "runtime_by_campaign": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "integration": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "combined-gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "runs": [
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state pipette ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 41.88,
+      "output": [
+        "Flat state controls 16/16"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs pipette ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 64.17,
+      "output": [
+        "Checkpoint inputs and native receipts 4/4"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps pipette ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 50.3,
+      "output": [
+        "pipette 48 snapshots 3882 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries pipette ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 28.7,
+      "output": [
+        "Matched acceptance and readback 342 / 342"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults pipette ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 56.82,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "AspirateLiquid/rectangular/joint/-/cup-rack 19.9 mm envelope Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 21.6,
+      "output": [
+        "PipetteTransferAspirateLiquidWide-Sharpa-v1 first native success 501 final True",
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 506 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "wide-northwest-23-101",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case northwest-23-101 --output ./measurements/wide-northwest-23-101.json",
+      "exit_code": 0,
+      "elapsed_s": 23.64,
+      "output": [
+        "PipetteTransferAspirateLiquidWide-Sharpa-v1 first native success 439 final True",
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 725 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "wide-northwest",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case northwest --output ./measurements/wide-northwest.json",
+      "exit_code": 0,
+      "elapsed_s": 25.2,
+      "output": [
+        "PipetteTransferAspirateLiquidWide-Sharpa-v1 first native success 444 final True",
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 729 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 23.36,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 501 final True",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 506 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "rectangular-northwest-23-101",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case northwest-23-101 --output ./measurements/rectangular-northwest-23-101.json",
+      "exit_code": 0,
+      "elapsed_s": 25.69,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 439 final True",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 725 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "rectangular-northwest",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case northwest --output ./measurements/rectangular-northwest.json",
+      "exit_code": 0,
+      "elapsed_s": 24.52,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 444 final True",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 729 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "parking",
+      "command": "python -m tools.variation.position_profiles.verify_parked_transfer ./measurements/parking.json",
+      "exit_code": 0,
+      "elapsed_s": 187.0,
+      "output": [
+        "Transfer controls 18/18"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling pipette ./measurements/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 9.44,
+      "output": [
+        "Partial request / fixed replay / rejection controls 8 / 8"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify pipette --output ./measurements/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 9.16,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 5 / 5",
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 6 / 6",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 5 / 5",
+        "Passed 22 / 22"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles pipette wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.85,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "pipette",
+        "pipette_stand",
+        "sample_cup",
+        "test_tube",
+        "tube_rack"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles pipette rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.85,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "pipette",
+        "pipette_stand",
+        "sample_cup",
+        "test_tube",
+        "tube_rack"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "guides",
+      "command": "python -m tools.variation.position_profiles.verify_guided_transfer ./measurements/guides.json",
+      "exit_code": 0,
+      "elapsed_s": 53.35,
+      "output": [
+        "Transfer controls 10/10"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "collision-guides",
+      "command": "python -m tools.variation.position_profiles.verify_guide_collision ./measurements/collision-guides.json",
+      "exit_code": 0,
+      "elapsed_s": 100.26,
+      "output": [
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 725 final True",
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 444 final True",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 729 final True",
+        "Collision contrast and traced stages 16 / 16"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "tube-exit",
+      "command": "python -m tools.variation.position_profiles.verify_tube_exit ./measurements/tube-exit.json",
+      "exit_code": 0,
+      "elapsed_s": 10.86,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 444 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 0/2",
+        "Out-of-guide negative control 1 / 1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "repeated-action",
+      "command": "python -m tools.variation.position_profiles.verify_repeated_action ./measurements/repeated-action.json",
+      "exit_code": 0,
+      "elapsed_s": 50.65,
+      "output": [
+        "Native/reset and terminal agreement 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "routes",
+      "command": "python -m tools.variation.position_profiles.verify_routes ./measurements/routes.json",
+      "exit_code": 0,
+      "elapsed_s": 9.39,
+      "output": [
+        "DispenseLiquid northwest True 0.0065996683511363825",
+        "DispenseLiquid opposite-corners True 0.0015715500172953814",
+        "DispenseLiquid inward True 0.0021345779194016316",
+        "Fixed profiles accepted 8 / 8 path probe passed 8 / 8 original workspace accepted 4 / 8"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "elapsed_s": 0.18,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 94, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "test_pipette_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_pipette_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.05,
+      "output": [
+        "test_public_reset_rejects_active_overrides_that_require_construction_or_rendering (test_pipette_appearance.PublicResetTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 23 tests in 0.791s",
+        "OK"
+      ],
+      "tests": 23,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "test_pipette_shader_sources.py",
+      "command": "python -m unittest discover -v -s tests -p test_pipette_shader_sources.py",
+      "exit_code": 0,
+      "elapsed_s": 0.06,
+      "output": [
+        "test_runtime_and_preview_reject_mixed_and_unreviewed_bytes (test_pipette_shader_sources.PipetteShaderSourcesTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 0.013s",
+        "OK"
+      ],
+      "tests": 2,
+      "skipped": 0
+    },
+    {
+      "campaign": "gpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows pipette ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 94.67,
+      "output": [
+        "Three-scene CUDA restores: 48 / 48"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify pipette --paired --output ./measurements/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 9.69,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 2 / 2",
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 2 / 2",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 2 / 2",
+        "Passed 8 / 8"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state pipette ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 41.2,
+      "output": [
+        "Flat state controls 16/16"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs pipette ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 63.28,
+      "output": [
+        "Checkpoint inputs and native receipts 4/4"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps pipette ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 48.51,
+      "output": [
+        "pipette 48 snapshots 3882 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries pipette ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 29.61,
+      "output": [
+        "Matched acceptance and readback 342 / 342"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults pipette ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 57.82,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "AspirateLiquid/rectangular/joint/-/cup-rack 19.9 mm envelope Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 22.08,
+      "output": [
+        "PipetteTransferAspirateLiquidWide-Sharpa-v1 first native success 501 final True",
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 506 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 21.25,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 501 final True",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 506 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "parking",
+      "command": "python -m tools.variation.position_profiles.verify_parked_transfer ./measurements/parking.json",
+      "exit_code": 0,
+      "elapsed_s": 220.93,
+      "output": [
+        "Transfer controls 18/18"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_pipette_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_pipette_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.1,
+      "output": [
+        "test_public_reset_rejects_active_overrides_that_require_construction_or_rendering (test_pipette_appearance.PublicResetTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 23 tests in 0.841s",
+        "OK"
+      ],
+      "tests": 23,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_pipette_shader_sources.py",
+      "command": "python -m unittest discover -v -s tests -p test_pipette_shader_sources.py",
+      "exit_code": 0,
+      "elapsed_s": 0.07,
+      "output": [
+        "test_runtime_and_preview_reject_mixed_and_unreviewed_bytes (test_pipette_shader_sources.PipetteShaderSourcesTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 0.013s",
+        "OK"
+      ],
+      "tests": 2,
+      "skipped": 0
+    },
+    {
+      "campaign": "combined-gpu",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows pipette ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 140.88,
+      "output": [
+        "Three-scene CUDA restores: 48 / 48"
+      ]
+    },
+    {
+      "campaign": "visual",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "charts",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries ./render-review",
+      "elapsed_s": 2.76,
+      "exit_code": 0
+    },
+    {
+      "campaign": "visual",
+      "source": "7f42b000e12222970c63a84fa8911c863826c3b6",
+      "tag": "render",
+      "command": "python docs/variation/position_profiles/pipette/verification/final/reproduce/capture_actions.py pipette rectangular docs/variation/position_profiles/pipette/verification/final/rectangular-representative.json ./render-review/action-frames",
+      "elapsed_s": 18.16,
+      "exit_code": 0
+    }
+  ]
+}

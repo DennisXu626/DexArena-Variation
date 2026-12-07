@@ -1,0 +1,17 @@
+{
+  "sha": "8219e9611f1540a21242e0fb52c172ef169ae515",
+  "runs": [
+    {
+      "tag": "native-reference",
+      "command": "python -m tools.variation.position_profiles.measure_reference pipette docs/variation/position_profiles/pipette/verification/native-reference.json",
+      "exit_code": 0,
+      "elapsed_s": 11.081
+    },
+    {
+      "tag": "final-figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/pipette/verification",
+      "exit_code": 0,
+      "elapsed_s": 2.719
+    }
+  ]
+}

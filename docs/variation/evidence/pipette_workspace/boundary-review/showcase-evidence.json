@@ -1,0 +1,115 @@
+{
+  "reader": "lyt",
+  "node": "lyg0318",
+  "archived_utc": "2026-12-04T12:00:10.698261+00:00",
+  "platform_readbacks": {
+    "Windows": {
+      "files": 52,
+      "seed": 1917,
+      "video_frames": 1309,
+      "fps": 20,
+      "checked_prior_frames": 6,
+      "measured_events": [
+        150,
+        168,
+        312,
+        658,
+        667,
+        1239
+      ]
+    },
+    "Pair Linux": {
+      "files": 52,
+      "seed": 1917,
+      "video_frames": 1309,
+      "fps": 20,
+      "checked_prior_frames": 6,
+      "measured_events": [
+        150,
+        168,
+        312,
+        658,
+        667,
+        1239
+      ]
+    }
+  },
+  "files": {
+    "pipette-transfer.html": {
+      "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/showcase-v2/pipette-transfer.html",
+      "sha256": "340cd4d8a68ae84cba1e38e0c3efce83a0cf13381f7b215a3457c832206a97ec",
+      "bytes": 1752739
+    },
+    "pipette-showcase-evidence.zip": {
+      "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/showcase-v2/pipette-showcase-evidence.zip",
+      "sha256": "86459c1e09c81bbd3fa39b9769dea816bb55670f6657875d59084d03897abc96",
+      "bytes": 6776506
+    }
+  },
+  "movie_sha256": "62d22047de4c4a1fd5cbc442294e12d19c4a7d67f69401d8e5c26771db53bfa5",
+  "browser": {
+    "browser": "158.0.4370.45",
+    "tests": [
+      {
+        "file": "local",
+        "offline": true,
+        "desktop_width": 1230,
+        "mobile_width": 390,
+        "anchors": [
+          "range",
+          "replay",
+          "review",
+          "reproduce"
+        ],
+        "original_and_reconstructed_keyframes": 10,
+        "evidence_targets": 10,
+        "video_frames": 1309,
+        "javascript_errors": []
+      },
+      {
+        "file": "pr",
+        "offline": true,
+        "desktop_width": 1230,
+        "mobile_width": 390,
+        "anchors": [
+          "range",
+          "replay",
+          "review",
+          "reproduce"
+        ],
+        "original_and_reconstructed_keyframes": 10,
+        "evidence_targets": 10,
+        "video_frames": 0,
+        "javascript_errors": []
+      },
+      {
+        "file": "team",
+        "offline": true,
+        "desktop_width": 1230,
+        "mobile_width": 390,
+        "anchors": [
+          "range",
+          "replay",
+          "review",
+          "reproduce"
+        ],
+        "original_and_reconstructed_keyframes": 10,
+        "evidence_targets": 10,
+        "video_frames": 1309,
+        "javascript_errors": []
+      }
+    ]
+  },
+  "production_scope": "Publishing evidence and offline reconstruction. Task code and prior reset evidence correspond to their own versions.",
+  "native_position_head": "8f0490538e22313c01d233704b847df1620a9fa3",
+  "refreshed_slurm": {
+    "query_source": "cluster/sacct_318.py against lyg0387:6819",
+    "columns": "JobIDRaw|JobName|State|ExitCode|Elapsed|ElapsedRaw|Start|End|NodeList|AllocTRES",
+    "rows": [
+      "155712|pip-edge-cpu-0|COMPLETED|0:0|00:01:45|105|2026-12-04T16:09:38|2026-12-04T16:11:23|lyg0318|billing=4,cpu=4,gres/shard=1,node=1",
+      "155712.batch|batch|COMPLETED|0:0|00:01:45|105|2026-12-04T16:09:38|2026-12-04T16:11:23|lyg0318|cpu=4,gres/shard=1,mem=0,node=1"
+    ],
+    "allocation": "1 shard on physical GPU 0, 105 shard-seconds for a single-environment PhysX CPU run",
+    "raw_sha256": "5e8d8ab641bf8e081926d0c8e4d0748713650e6ec8701d473e35fb81e34e6c35"
+  }
+}

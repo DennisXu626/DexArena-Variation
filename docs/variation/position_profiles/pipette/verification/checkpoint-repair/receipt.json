@@ -1,0 +1,114 @@
+{
+  "family": "pipette",
+  "previous_pr_head": "285a46b797f22c5d2208c5c811e61b8781d12827",
+  "tested_commit": "6f88b83c8df2ae63daf74cfc58cd078334e55a3b",
+  "tested_tree": "a2a9292ae8306e57281faf0cd3c631fc44850127",
+  "base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "changed_file_sha256": {
+    "docs/variation/position_profiles/verify_delivery.py": "c1f19e97c6c3873f5000ec73cf87053678b056006560f1755af80c36956cfc71",
+    "tools/variation/position_profiles/checkpoint.py": "9269ba556e5115d6526f80da3f67eca5ee67cd1f42804f64b84995dd26a78d23",
+    "tools/variation/position_profiles/pipette.py": "aa4084084c5047a31b020df860e5ed0e9578ea950b08266e36b6dcd4a2bf93d1",
+    "tools/variation/position_profiles/runtime.py": "eed0dccdfa8b216077730898788707f3cbefd9324cf39ad59a9bbce9635d057e",
+    "tools/variation/position_profiles/verify_checkpoint_inputs.py": "4c9d5ec4dd9f8b7ddce3f7dd26fb00d4f77446d8dea7fa971db3d118353dd0a2",
+    "tools/variation/position_profiles/verify_transfer_phase.py": "674b8f44c987d7c7f7c89801815962f61590d0c50831ac65b385b37746056fa7"
+  },
+  "delivery_verifier_sha256": "cb14bbeb926d8ddace1cf416e4f6febcbeb02945d32e183f8a828b1198242970",
+  "delivery_verifier_commit": "fc41598e1fc99dfb9cd9b0e6ef3050f57487dc4f",
+  "summary": {
+    "windows_inputs": 8,
+    "rejection_controls": 48,
+    "flat": 16,
+    "units": 25,
+    "native_controls": 18,
+    "cuda_rows": 48,
+    "cuda_max_physical_error": 1.1920928955078125e-07,
+    "max_held_observation_error": 0.0,
+    "max_selected_observation_error": 1.1920928955078125e-07,
+    "expected_accepts": 336,
+    "expected_refusals": 6,
+    "phase_controls": 4
+  },
+  "windows": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "torch": "2.6.0+cu124",
+    "mani_skill": "3.0.0b22",
+    "sapien": "3.0.3",
+    "binding_sha256": "8de191d412af8efb5aa921e0dd714ca314e9df4f70cee0301dabb1d6fe34a68a"
+  },
+  "slurm": {
+    "sdk": {
+      "family": "pipette",
+      "head": "6f88b83c8df2ae63daf74cfc58cd078334e55a3b",
+      "job": "164599",
+      "node": "lyg0295",
+      "physical_index": "0",
+      "uuid": "86fbc348-3f35-60a9-28c9-0b356e56fe0d",
+      "model": "NVIDIA A800-SXM4-40GB",
+      "artifact_sha256": "a358fc3c5c4b78b96025ddc73feea28dd4e6b1f646e9f5139525264e77bbe265",
+      "wheel_sha256": "6f39b4afb860aae767f4f734108c17e579a3b04c0360d6fdb2cc85c11caeefe1",
+      "capabilities": {
+        "indexed_gpu_apply_patch_version": 1
+      },
+      "launcher_sha256": "67a1a1c75b8588251909991feee9cf64a93762d0e9941ed59801e4963c7ca00f",
+      "entry_sha256": "7b5af772b39dbfaf47fd2a65684b45119eb4fd13ed16d345afb6b4991b1f9b87",
+      "finished": true
+    },
+    "submissions": 1,
+    "seconds_shared_across_four_families": 282,
+    "scheduler": "164599|dex-checkpoint|COMPLETED|0:0|00:04:42|282|2026-12-07T05:16:53|2026-12-07T05:21:35|lyg0295|billing=4,cpu=4,gres/shard=1,node=1",
+    "archive_sha256": "a5855c7938b5de7624920eec76d3dd92cf4803349264aac2ab41ca80edbfa982"
+  },
+  "test_inputs": {
+    "backend": "physx_cpu or physx_cuda",
+    "render_backend": "none",
+    "num_envs": [
+      1,
+      3
+    ],
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0,
+    "observations": [
+      "state",
+      "state_dict"
+    ],
+    "checkpoint_seeds": [
+      17,
+      23
+    ],
+    "cuda_selected_orders": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "held_row": 1
+  },
+  "commands": [
+    "python -m tools.variation.position_profiles.verify_checkpoint_inputs pipette windows-inputs.json",
+    "python -m tools.variation.position_profiles.verify_flat_state pipette flat.json",
+    "python -m tools.variation.position_profiles.verify_boundaries pipette output-directory",
+    "python -m tools.variation.position_profiles.verify_parked_transfer native-controls.json",
+    "python -m tools.variation.position_profiles.verify_restore_rows pipette cuda-rows.json",
+    "python -m tools.variation.position_profiles.verify_transfer_phase phase-rectangular.json --profile rectangular",
+    "python -m tools.variation.position_profiles.verify_transfer_phase phase-wide.json --profile wide"
+  ],
+  "artifacts": {
+    "windows-inputs.json": "df4c0d16a0847930adf87f785cadbf5844dcc14ac9fa720bfe6b8896af13dca1",
+    "flat.json": "3aa42bf9d52a8fb435ebfac241f3ce012ec096e6de5f6c102738710c436f8d5c",
+    "native-controls.json": "5ecf65c28bdea56f132a254c855b778d52a2d826777afc9046f6456713849b4c",
+    "units.json": "9b467bb50d53959b4fea0f1a611ab2ef28fcb5ad176ddccd32df606b565f596d",
+    "cuda-rows.json": "bd3b308e8997edb553b351024e55ecea44f7c8ea093804dcd7fecf483eeadd2d",
+    "assets.json": "6a3aed2154de357108315272e1ccc058d413b5f25e8276d1bb9191de1cc13a55",
+    "geometry.json": "a69bf26a7cb303f40f6ad3e806252ec73360670699331d206b06cdc0e77c38f8",
+    "phase-rectangular.json": "06b7b07484c071a4df74915426fbff9eb65abec7620cb23a8d3b2cbf4f2bbc40",
+    "phase-wide.json": "20ec900fe5e46ee4db4719320b83ab0d4ce7ee51c507b98bfc96c83c05cd906c",
+    "before.json": "6f4cd7be4200ea7099f744fd9d55e51a0b6d1efa584b7b89ff194aa9d7acd037"
+  },
+  "compressed_ledger_sha256": "f8e75483d5e519379237ee11f2cc696b72f28eb803cf3ac8ee14a66348278df1",
+  "uncompressed_ledger_sha256": "a7c355678d1de88cb774a9c043cc2598bb0d38ee0ec1bff6f6c0271f55e91177"
+}
