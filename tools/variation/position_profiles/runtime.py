@@ -1,13 +1,23 @@
 """A row-local, replayable source of layouts for normal Gym resets."""
 from contextlib import contextmanager
 from copy import deepcopy
+from functools import lru_cache
 from numbers import Integral
 import secrets
+import sys
 
 import numpy as np
 
 from . import checkpoint
 from .geometry import Draw, UnavailableLayout
+
+
+@lru_cache(maxsize=1)
+def _windows_material_context():
+    # SAPIEN 3.0 constructs render materials even for physics-only URDFs.
+    # Keep their Vulkan context alive across scene construction and destruction.
+    import sapien
+    return sapien.render.RenderSystem()
 
 
 class PositionProfile:
@@ -20,6 +30,8 @@ class PositionProfile:
         self._profile_streams = {}
         self._successful_step = None
         self._profile_entropy = secrets.randbits(32)
+        if sys.platform == "win32" and kwargs.get("render_backend", "auto") in ("none", None):
+            _windows_material_context()
         super().__init__(*args, position_workspace=self.family_spec.workspace_mode(self.stage), **kwargs)
 
     def reset(self, seed=None, options=None):
@@ -176,7 +188,7 @@ class PositionProfile:
         if isinstance(selection, Integral) and not isinstance(selection, bool):
             selection = [selection]
         selected = checkpoint.selected_rows(selection, self.num_envs)
-        if state is not getattr(self, "_prepared_restore", None):
+        if state is None or state is not getattr(self, "_prepared_restore", None):
             legacy = getattr(self.family_spec, "restore_batch", None)
             if legacy is not None:
                 state = legacy(self, state, selected)
@@ -208,7 +220,8 @@ class PositionProfile:
             cached_rows = checkpoint.take_rows(last_obs, indices, self.num_envs, "obs")
             counter = self._reconfig_counter
             controller = self.agent.controller
-            targets = [(c, key, value[indices].clone()) for c in controller.controllers.values()
+            children = getattr(controller, "controllers", {"agent": controller}).values()
+            targets = [(c, key, value[indices].clone()) for c in children
                        for key in ("_start_qpos", "_target_qpos")
                        if (value := getattr(c, key, None)) is not None]
         try:
