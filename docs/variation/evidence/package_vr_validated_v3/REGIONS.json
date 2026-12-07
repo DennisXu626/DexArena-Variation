@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "version": "package_opening_pose_vr_v3",
+  "created_date_local": "2026-12-07",
+  "units": "m",
+  "status": "operator_supported_finite_trials",
+  "source_pr_url": "https://github.com/DennisXu626/DexArena-Variation/pull/58",
+  "tested_source_head": "ec92651b623e6f0e5efac560fdb025f6fe7cd1f1",
+  "reference_xy": {
+    "box": [
+      -0.175,
+      -0.14
+    ],
+    "plate": [
+      -0.175,
+      0.32
+    ],
+    "apple_local": [
+      0.0,
+      0.0
+    ]
+  },
+  "objects": {
+    "box": {
+      "frame": "world",
+      "nominal_xy": [
+        -0.175,
+        -0.14
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.27,
+            -0.32
+          ],
+          [
+            -0.07,
+            -0.32
+          ],
+          [
+            -0.07,
+            -0.11
+          ],
+          [
+            -0.27,
+            -0.11
+          ]
+        ],
+        "area_m2": 0.042,
+        "shape_kind": "convex"
+      },
+      "rectangle": {
+        "x": [
+          -0.27,
+          -0.07
+        ],
+        "y": [
+          -0.32,
+          -0.11
+        ],
+        "vertices": [
+          [
+            -0.27,
+            -0.32
+          ],
+          [
+            -0.07,
+            -0.32
+          ],
+          [
+            -0.07,
+            -0.11
+          ],
+          [
+            -0.27,
+            -0.11
+          ]
+        ],
+        "area_m2": 0.042,
+        "inward_margin_m": 0.0
+      },
+      "interpretation": "Largest retained envelope supported by this finite operator campaign, not a global physical maximum."
+    },
+    "plate": {
+      "frame": "world",
+      "nominal_xy": [
+        -0.175,
+        0.32
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.29,
+            0.23
+          ],
+          [
+            0.03,
+            0.23
+          ],
+          [
+            -0.05,
+            0.39
+          ],
+          [
+            -0.29,
+            0.45
+          ]
+        ],
+        "area_m2": 0.052,
+        "shape_kind": "convex"
+      },
+      "rectangle": {
+        "x": [
+          -0.29,
+          -0.05
+        ],
+        "y": [
+          0.23,
+          0.39
+        ],
+        "vertices": [
+          [
+            -0.29,
+            0.23
+          ],
+          [
+            -0.05,
+            0.23
+          ],
+          [
+            -0.05,
+            0.39
+          ],
+          [
+            -0.29,
+            0.39
+          ]
+        ],
+        "area_m2": 0.0384,
+        "inward_margin_m": 0.0
+      },
+      "interpretation": "Largest retained envelope supported by this finite operator campaign, not a global physical maximum."
+    },
+    "apple_local": {
+      "frame": "box_root_local",
+      "nominal_xy": [
+        0.0,
+        0.0
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.035,
+            -0.045
+          ],
+          [
+            0.045,
+            -0.045
+          ],
+          [
+            0.045,
+            0.045
+          ],
+          [
+            -0.035,
+            0.045
+          ]
+        ],
+        "area_m2": 0.0072,
+        "shape_kind": "convex"
+      },
+      "rectangle": {
+        "x": [
+          -0.035,
+          0.045
+        ],
+        "y": [
+          -0.045,
+          0.045
+        ],
+        "vertices": [
+          [
+            -0.035,
+            -0.045
+          ],
+          [
+            0.045,
+            -0.045
+          ],
+          [
+            0.045,
+            0.045
+          ],
+          [
+            -0.035,
+            0.045
+          ]
+        ],
+        "area_m2": 0.0072,
+        "inward_margin_m": 0.0
+      },
+      "interpretation": "Largest retained envelope supported by this finite operator campaign, not a global physical maximum."
+    }
+  },
+  "scope": {
+    "sim_backend": "physx_cpu",
+    "num_envs": 1,
+    "seed": 7,
+    "robot_init_qpos_noise": 0,
+    "xy_campaign_yaw_offset_rad": 0,
+    "native_heights_unchanged": true,
+    "source_robots": {
+      "extract": "panda_sharpa_hand_right_angled_mobile_base",
+      "open": "panda_dual_sharpa_hand_angled_mobile_base",
+      "long": "panda_dual_sharpa_hand_angled_mobile_base"
+    }
+  },
+  "yaw_quick": {
+    "box_world_yaw_deg": [
+      -30,
+      30
+    ],
+    "box_test_stage": "open",
+    "apple_relative_yaw_deg": [
+      -30,
+      30
+    ],
+    "apple_test_stage": "extract",
+    "xy_reference": "N0",
+    "positive_direction": "counterclockwise around positive Z viewed from above",
+    "native_open_scene_has_apple": false,
+    "interval_interior_exhaustively_tested": false,
+    "joint_xy_yaw_tested": false,
+    "continuous_long_yaw_tested": false
+  },
+  "evidence": {
+    "reported_unique_cases": 36,
+    "strict_operator_pass": 31,
+    "operator_failed": 4,
+    "elevated_drop_only": 1,
+    "unreported_planned_cases": 14,
+    "closing_cases_reported_pass": 6,
+    "yaw_quick_cases_reported_pass": 4,
+    "attempt_counts_available": false,
+    "independent_native_success_audit": false
+  },
+  "rectangular_parameter_profile": {
+    "sampling_enabled": false,
+    "yaw_offset_deg": 0,
+    "box_xy": {
+      "x": [
+        -0.27,
+        -0.07
+      ],
+      "y": [
+        -0.32,
+        -0.11
+      ],
+      "vertices": [
+        [
+          -0.27,
+          -0.32
+        ],
+        [
+          -0.07,
+          -0.32
+        ],
+        [
+          -0.07,
+          -0.11
+        ],
+        [
+          -0.27,
+          -0.11
+        ]
+      ],
+      "area_m2": 0.042,
+      "inward_margin_m": 0.0
+    },
+    "plate_xy": {
+      "x": [
+        -0.29,
+        -0.05
+      ],
+      "y": [
+        0.23,
+        0.39
+      ],
+      "vertices": [
+        [
+          -0.29,
+          0.23
+        ],
+        [
+          -0.05,
+          0.23
+        ],
+        [
+          -0.05,
+          0.39
+        ],
+        [
+          -0.29,
+          0.39
+        ]
+      ],
+      "area_m2": 0.0384,
+      "inward_margin_m": 0.0
+    },
+    "apple_local_xy": {
+      "x": [
+        -0.035,
+        0.045
+      ],
+      "y": [
+        -0.045,
+        0.045
+      ],
+      "vertices": [
+        [
+          -0.035,
+          -0.045
+        ],
+        [
+          0.045,
+          -0.045
+        ],
+        [
+          0.045,
+          0.045
+        ],
+        [
+          -0.035,
+          0.045
+        ]
+      ],
+      "area_m2": 0.0072,
+      "inward_margin_m": 0.0
+    },
+    "independent_cartesian_product_certified": false
+  },
+  "rectangle_scope": {
+    "axis_alignment": "World X/Y for box and plate; box-root local X/Y for apple.",
+    "extra_inward_margin_m": 0.0,
+    "plate_newly_derived_corners_not_directly_tested": [
+      [
+        -0.29,
+        0.39
+      ],
+      [
+        -0.05,
+        0.23
+      ]
+    ],
+    "maximum_is_relative_to_supplied_polygon": true
+  },
+  "limits": [
+    "Finite operator feedback, not a continuous or global feasibility proof.",
+    "Normal placement and elevated-drop completion remain distinct; no task success predicate changed.",
+    "The N0 yaw endpoints do not establish arbitrary XY/yaw products.",
+    "This evidence update does not enable a training sampler or change native fixed-root yaw defaults."
+  ]
+}

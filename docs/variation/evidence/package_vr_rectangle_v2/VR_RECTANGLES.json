@@ -1,0 +1,167 @@
+{
+  "version": "package_opening_vr_rectangle_v2",
+  "created_date_local": "2026-12-07",
+  "status": "review_candidate_not_task_validated",
+  "units": "m",
+  "initial_yaw_offset_rad": 0,
+  "height_policy": "unchanged native task heights",
+  "purpose": "larger rectangles for human VR evaluation; not a new simulation-certified region or an RL sampling policy",
+  "runtime_integration": "not enabled; existing v1 layout validation continues to use v1",
+  "reference_xy": {
+    "box": [
+      -0.175,
+      -0.14
+    ],
+    "plate": [
+      -0.175,
+      0.32
+    ],
+    "apple_local": [
+      0.0,
+      0.0
+    ]
+  },
+  "objects": {
+    "box": {
+      "frame": "world",
+      "candidate_rectangle": {
+        "x": [
+          -0.27,
+          -0.07
+        ],
+        "y": [
+          -0.32,
+          -0.11
+        ],
+        "vertices": [
+          [
+            -0.27,
+            -0.32
+          ],
+          [
+            -0.07,
+            -0.32
+          ],
+          [
+            -0.07,
+            -0.11
+          ],
+          [
+            -0.27,
+            -0.11
+          ]
+        ]
+      },
+      "area_cm2": 420.0,
+      "previous_simulation_polygon_area_cm2": 105.0,
+      "area_ratio_to_previous_polygon": 4.0
+    },
+    "plate": {
+      "frame": "world",
+      "candidate_rectangle": {
+        "x": [
+          -0.29,
+          0.03
+        ],
+        "y": [
+          0.23,
+          0.45
+        ],
+        "vertices": [
+          [
+            -0.29,
+            0.23
+          ],
+          [
+            0.03,
+            0.23
+          ],
+          [
+            0.03,
+            0.45
+          ],
+          [
+            -0.29,
+            0.45
+          ]
+        ]
+      },
+      "area_cm2": 704.0,
+      "previous_simulation_polygon_area_cm2": 445.5,
+      "area_ratio_to_previous_polygon": 1.5802469135802468
+    },
+    "apple_local": {
+      "frame": "box_root_local",
+      "candidate_rectangle": {
+        "x": [
+          -0.035,
+          0.045
+        ],
+        "y": [
+          -0.045,
+          0.045
+        ],
+        "vertices": [
+          [
+            -0.035,
+            -0.045
+          ],
+          [
+            0.045,
+            -0.045
+          ],
+          [
+            0.045,
+            0.045
+          ],
+          [
+            -0.035,
+            0.045
+          ]
+        ]
+      },
+      "area_cm2": 72.0,
+      "previous_simulation_polygon_area_cm2": 18.0,
+      "area_ratio_to_previous_polygon": 4.0
+    }
+  },
+  "geometry_checks": {
+    "source": "v1 fixed-yaw asset geometry snapshot; no new SAPIEN rollout",
+    "table_bounds_cm": [
+      [
+        -42.450020474,
+        -120.90002076
+      ],
+      [
+        78.450021905,
+        120.90002076
+      ]
+    ],
+    "minimum_table_margin_cm": {
+      "box": 4.725610246715448,
+      "plate": 4.2000213989999935
+    },
+    "full_box_sweep_vs_plate_y_gap_cm": 2.1936483868256573,
+    "apple_complete_xy_projection_wall_gaps_cm": [
+      [
+        2.4735249999999933,
+        2.0748621999999948
+      ],
+      [
+        2.6618249999999932,
+        2.096237199999994
+      ]
+    ],
+    "minimum_apple_wall_gap_cm": 2.0748621999999948,
+    "limits": [
+      "XY envelopes only; full 3D contacts, closed-lid apple clearance, grasp clearance and stability require runtime/VR checks",
+      "base-to-root distance is a descriptive proxy, not hand reachability",
+      "geometric separation does not certify robot paths or independent task-success combinations"
+    ]
+  },
+  "source_sha256": {
+    "docs/variation/evidence/package_xy_v1/PACKAGE_OPENING_XY_V1.json": "5270d408f247159de3d7d5dfbdda4b9b6e49009607084c7fc7bd9fb3a2d176f8",
+    "docs/variation/evidence/package_xy_v1/geometry-v1/geometry.json": "cb00693a22ca25a6be32953a54e250662d5470b2f692f0c7496304f4e2f4d740"
+  },
+  "generator_sha256": "e337f8c7df26c442ce51ca139df79e406b50ae1175075e6427e4e572bd25ee7a"
+}
