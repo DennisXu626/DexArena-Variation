@@ -44,6 +44,54 @@ def take_rows(value, order, count, field):
     return value if order is None else value[order]
 
 
+def cached_observation(value, template, count, order, path="obs"):
+    """Check the SDK cache schema before reset, and own every selected row."""
+    if isinstance(template, dict):
+        if not isinstance(value, dict) or set(value) != set(template):
+            raise ValueError(f"{path} requires observation keys {sorted(template)}")
+        return {key: cached_observation(value[key], leaf, count, order, f"{path}/{key}")
+                for key, leaf in template.items()}
+    tensor = torch.as_tensor(value, device=template.device)
+    expected = (count, *template.shape[1:])
+    if tensor.shape != expected or tensor.dtype != template.dtype:
+        raise ValueError(f"{path} requires shape {expected} and dtype {template.dtype}, "
+                         f"got {tuple(tensor.shape)} and {tensor.dtype}")
+    return tensor.clone() if order is None else tensor[order]
+
+
+def restore_cached_rows(destination, indices, saved):
+    if isinstance(destination, dict):
+        for key, child in destination.items():
+            restore_cached_rows(child, indices, saved[key])
+    else:
+        destination[indices] = saved
+
+
+def prepare_state(env, state, count, order=None):
+    """Validate each supplied channel before the SDK clears the episode or writes a body."""
+    def prepare(value, template, path):
+        if isinstance(template, dict):
+            if not isinstance(value, dict) or value.keys() - template.keys():
+                raise ValueError(f"Unknown or invalid channels at {path}")
+            return {key: prepare(child, template[key], f"{path}/{key}") for key, child in value.items()}
+        task = path.endswith("_task_state")
+        if task and isinstance(value, dict) and set(value) == {"value"}:
+            value = value["value"]
+        data = torch.as_tensor(value, device=env.device)
+        if count == 1 and data.ndim == template.ndim - 1:
+            data = data.unsqueeze(0)
+        shapes = [(count, *template.shape[1:])]
+        if task:
+            shapes.extend((count, width) for width in getattr(env.family_spec, "LEGACY_TASK_WIDTHS", ()))
+        if tuple(data.shape) not in shapes or data.is_complex() or data.layout != torch.strided:
+            raise ValueError(f"{path} requires native rows shaped {shapes}, got {tuple(data.shape)}")
+        # Snapshot tensors may also alias live simulator buffers.
+        data = data.to(template.dtype)
+        return data.clone() if order is None else data[order]
+
+    return prepare(state, env._init_raw_state, "env_states")
+
+
 def unpack_flat(env, value, count):
     """Reverse ManiSkill's ordered flattening, including the short task's saved fields."""
     data = torch.as_tensor(value, device=env.device)

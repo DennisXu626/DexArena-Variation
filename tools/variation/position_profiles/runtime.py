@@ -1,4 +1,5 @@
 """A row-local, replayable source of layouts for normal Gym resets."""
+from contextlib import contextmanager
 from copy import deepcopy
 from numbers import Integral
 import secrets
@@ -51,18 +52,23 @@ class PositionProfile:
             state = payload["env_states"]
             if indices == requested_order:
                 order = None
-            for key in ("env_states", "obs"):
-                # A native single-row actor state can also be an unbatched 13-vector.
-                if payload.get(key) is not None and (len(indices) > 1 or "profile_checkpoint" in payload):
-                    payload[key] = checkpoint.take_rows(payload[key], order, len(indices), key)
+            payload["env_states"] = checkpoint.prepare_state(self, state, len(indices), order)
+            if payload.get("obs") is not None:
+                payload["obs"] = checkpoint.cached_observation(payload["obs"], self._last_obs, len(indices), order)
             metadata = payload.pop("profile_checkpoint", None)
             records, streams = {}, {}
             if metadata is not None:
                 # Verify in the original order, before the native reset can change the scene.
                 records, streams = checkpoint.verify(self, metadata, state, requested_order)
             self.profile_rows = {}
-            obs, info = super().reset(seed=seed, options={**options, "reset_to_env_states": payload})
-            self._successful_step = None
+            # The SDK calls set_state_dict with this exact, already validated tree.
+            self._prepared_restore = payload["env_states"]
+            try:
+                with self._guard_native_write(indices, resetting=True):
+                    obs, info = super().reset(seed=seed, options={**options, "reset_to_env_states": payload})
+            finally:
+                self._prepared_restore = None
+            self._discard_position_records(indices)
             for i, record in records.items():
                 self._restore_profile_record(i, record, info)
             self._profile_streams.update(streams)
@@ -170,18 +176,58 @@ class PositionProfile:
         if isinstance(selection, Integral) and not isinstance(selection, bool):
             selection = [selection]
         selected = checkpoint.selected_rows(selection, self.num_envs)
-        legacy = getattr(self.family_spec, "restore_batch", None)
-        if legacy is not None:
-            state = legacy(self, state, selected)
-        if selected != sorted(selected):
-            order = sorted(range(len(selected)), key=selected.__getitem__)
-            state = checkpoint.take_rows(state, order, len(selected), "env_states")
-            env_idx = sorted(selected)
+        if state is not getattr(self, "_prepared_restore", None):
+            legacy = getattr(self.family_spec, "restore_batch", None)
+            if legacy is not None:
+                state = legacy(self, state, selected)
+            order = None
+            if selected != sorted(selected):
+                order = sorted(range(len(selected)), key=selected.__getitem__)
+                env_idx = sorted(selected)
+            state = checkpoint.prepare_state(self, state, len(selected), order)
+            with self._guard_native_write(sorted(selected), resetting=False):
+                result = super().set_state_dict(state, env_idx=env_idx)
+            self._discard_position_records(selected)
+            return result
+        return super().set_state_dict(state, env_idx=env_idx)
+
+    def _discard_position_records(self, selected):
         for i in selected:
             if self.profile_records.pop(i, None) is not None:
                 self._forget_native_profile_record(i)
         self._successful_step = None
-        return super().set_state_dict(state, env_idx=env_idx)
+
+    @contextmanager
+    def _guard_native_write(self, indices, resetting):
+        """Recover selected native rows if an SDK write raises after changing the scene."""
+        before = checkpoint.take_rows(self.get_state_dict(), indices, self.num_envs, "env_states")
+        elapsed = self._elapsed_steps[indices].clone()
+        mask = self.scene._reset_mask.clone()
+        if resetting:
+            last_obs = self._last_obs
+            cached_rows = checkpoint.take_rows(last_obs, indices, self.num_envs, "obs")
+            counter = self._reconfig_counter
+            controller = self.agent.controller
+            targets = [(c, key, value[indices].clone()) for c in controller.controllers.values()
+                       for key in ("_start_qpos", "_target_qpos")
+                       if (value := getattr(c, key, None)) is not None]
+        try:
+            yield
+        except Exception:
+            # set_state_dict re-bases task counters against the current episode clock.
+            self._elapsed_steps[indices] = elapsed
+            self.scene._reset_mask = mask.clone()
+            try:
+                super().set_state_dict(before, env_idx=indices if len(indices) < self.num_envs else None)
+                if resetting:
+                    for child, key, value in targets:
+                        getattr(child, key)[indices] = value
+                    self._reconfig_counter = counter
+                    checkpoint.restore_cached_rows(last_obs, indices, cached_rows)
+                    self._last_obs = last_obs
+            finally:
+                self.scene._reset_mask = mask
+            raise
 
     def transfer_to(self, receiver):
         """Transfer compatible physical channels from a completed stage into a fresh receiver."""
