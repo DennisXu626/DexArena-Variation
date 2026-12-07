@@ -1,0 +1,74 @@
+{
+  "units": "cm",
+  "axis_alignment": "world X/Y",
+  "objective": "maximum area, equivalent to maximum log(width)+log(height)",
+  "rectangle": {
+    "x": [
+      -29,
+      -5
+    ],
+    "y": [
+      23,
+      39
+    ],
+    "area_cm2": 384
+  },
+  "polygon_area_cm2": 520,
+  "active_constraints": [
+    "xmin >= -29",
+    "ymin >= 23",
+    "2*xmax + ymax <= 29",
+    "xmax + 4*ymax <= 151"
+  ],
+  "nonnegative_log_area_kkt_multipliers": [
+    "1/24",
+    "1/16",
+    "5/336",
+    "1/84"
+  ],
+  "stationarity_exact": true,
+  "complementary_slackness_exact": true,
+  "global_optimum_reason": "Concave log-area objective over convex linear constraints, with an exact feasible KKT certificate.",
+  "scope": "A mathematical maximum inside the supplied envelope; not a global physical task maximum.",
+  "independent_numerical_checks": {
+    "box": {
+      "area_cm2": 420.0,
+      "numerical_optimum_cm2": 419.9999999999998,
+      "containment": true,
+      "x_cm": [
+        -27.0,
+        -7.000000000000001
+      ],
+      "y_cm": [
+        -32.0,
+        -11.0
+      ]
+    },
+    "plate": {
+      "area_cm2": 383.99999999999994,
+      "numerical_optimum_cm2": 383.99999999999983,
+      "containment": true,
+      "x_cm": [
+        -28.999999999999996,
+        -5.0
+      ],
+      "y_cm": [
+        23.0,
+        39.0
+      ]
+    },
+    "apple_local": {
+      "area_cm2": 72.0,
+      "numerical_optimum_cm2": 72.0,
+      "containment": true,
+      "x_cm": [
+        -3.5000000000000004,
+        4.5
+      ],
+      "y_cm": [
+        -4.5,
+        4.5
+      ]
+    }
+  }
+}
