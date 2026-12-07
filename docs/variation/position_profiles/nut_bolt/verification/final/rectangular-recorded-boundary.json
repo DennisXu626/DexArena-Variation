@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "family": "nut_bolt",
+  "profile": "rectangular",
+  "case": "recorded-boundary",
+  "trials": 1,
+  "rows": [
+    {
+      "stage": "SeatNut",
+      "env_id": "NutBoltSeatNutRectangular-Sharpa-v1",
+      "reset": {
+        "profile": "rectangular",
+        "stage": "SeatNut",
+        "mode": "fixed",
+        "seed": 717,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "component": "recorded",
+          "preset": "boundary"
+        },
+        "coordinates": {
+          "component": "recorded",
+          "preset": "boundary"
+        },
+        "bounds_m": {},
+        "layout": {
+          "upright_bolt_xy_m": [
+            -0.13509440422058105,
+            -0.012390566989779472
+          ],
+          "upright_bolt_yaw_deg": 37.01641082690586,
+          "table_nut_xy_m": [
+            0.16093823313713074,
+            -0.4253183603286743
+          ],
+          "free_nut_yaw_deg": -29.99184221643647,
+          "free_nut_handoff": [
+            0.008000013418495655,
+            0.9659443497657776,
+            9.728479000159496e-08,
+            2.547854478507361e-07,
+            -0.2587502598762512,
+            4.558195541903842e-06,
+            2.9592971259262413e-05,
+            7.5734460551757365e-06,
+            0.00040529784746468067,
+            0.00015413039363920689,
+            0.001455925521440804
+          ]
+        },
+        "native_reset_seed": 717,
+        "poses_xyz_wxyz": {
+          "bolt": [
+            -0.13509440422058105,
+            -0.012390566989779472,
+            0.03999999910593033,
+            0.9482781887054443,
+            0.0,
+            0.0,
+            0.3174404799938202
+          ],
+          "nut": [
+            0.16093823313713074,
+            -0.4253183603286743,
+            0.008000013418495655,
+            0.9659443497657776,
+            9.728479000159496e-08,
+            2.547854478507361e-07,
+            -0.2587502598762512
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "platform": [
+            -0.13509440422058105,
+            -0.012390566989779472,
+            0.05700000002980232,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "reset_success": false,
+      "first_step": {
+        "bolt_locked": 1,
+        "nut_released": 1,
+        "nut_geometric": 553,
+        "nut_threading_geometric": 553,
+        "success": 555,
+        "nut_ready": 555,
+        "stage_nut_placed": 555
+      },
+      "duration": 560,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": null,
+      "passed": true
+    }
+  ],
+  "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+  "sapien": "3.0.3",
+  "torch": "2.12.0.dev20260407+cu128",
+  "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c"
+}

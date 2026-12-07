@@ -1,0 +1,204 @@
+{
+  "original": "near/bolt/top/-15",
+  "original_N": 3,
+  "threshold": 2,
+  "accepted_failures": [
+    "bolt-093--15-near",
+    "bolt-219--15-near"
+  ],
+  "native": [
+    "bolt-055--15-near"
+  ],
+  "unknown": [],
+  "source": "boundary-only.json",
+  "source_sha256": "1c319e14b0fe3bd925d2a3c1f3632e04030a680f531f936d457b44ab74d47c95",
+  "failure_support": {
+    "bolt-093--15-near": {
+      "phase_review": "../review/nut_stress/near-north-reviewed.json",
+      "review_sha256": "80e811b744ba10d9e3a70f2a15dcf62f073a0ab2b393d81d0045b36036332b21",
+      "actions": [
+        {
+          "case": "bolt-093--15-near-v0",
+          "method": "v0",
+          "source": "b7b2df71099e634a00fa52bb653476c6f9b16ae3d27f8137ec2cea7d3c869f14",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-093--15-near-v0/shared/cpu-717/summary.json",
+              "sha256": "9494320aef612b872534618f841fcdf173f582ae8e2f237e3e189d1ae1d13e9b",
+              "stage_archive_sha256": "877f626b9624ac74d355781ccc42f81a29fc850eaeaa8d1b222d6899231c4e23",
+              "frames": 171,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-093--15-near-v0/shared/cpu-1917/summary.json",
+              "sha256": "949ef4dabe5f4af6c2a8fe47c8f520afc339c0ec38e5ebd606502bcb81370dc3",
+              "stage_archive_sha256": "9ad60297b9a0b5ba76b989d33065cc1da75a41a19bbb92cf53b1212083e35da9",
+              "frames": 171,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/bolt-093--15-near-v0/shared/cuda-forward/summary.json",
+              "sha256": "b4d454e7822bb00d531fa52d2b53ec1f76fecafc2a2de4cccabdfaf9a66bf21e",
+              "stage_archive_sha256": "da6f44cbbf6e8577a9cd515ce81cb0a251e97ed2dedd28f8dce41224adf87f99",
+              "frames": 171,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/bolt-093--15-near-v0/shared/cuda-forward/summary.json",
+              "sha256": "b4d454e7822bb00d531fa52d2b53ec1f76fecafc2a2de4cccabdfaf9a66bf21e",
+              "stage_archive_sha256": "da6f44cbbf6e8577a9cd515ce81cb0a251e97ed2dedd28f8dce41224adf87f99",
+              "frames": 171,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "bolt-093--15-near-mono-bolt-086-+30-after250-cf75f43-settled-head100",
+          "method": "mono-bolt-086-+30-after250-cf75f43-settled-head100",
+          "source": "4ad8f2d30b0929a59f818b17734a244e7c36405d6cd5512c325f67dc3f740669",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-093--15-near-mono-bolt-086-+30-after250-cf75f43-settled-head100/shared/cpu-717/summary.json",
+              "sha256": "6f553dcbbee24c7901c297e4430ea1a3df66b5170cfa892de22c75670ab619af",
+              "stage_archive_sha256": "b35cdf6c0ae02a36b0e6a4b267b2c802e84a9ce4a26f7db02ca0afc1bc35c565",
+              "frames": 499,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-093--15-near-mono-bolt-086-+30-after250-cf75f43-settled-head100/shared/cpu-1917/summary.json",
+              "sha256": "3f646bbeb7aa1d14c5aa544cd24a0598339e54b49e49d0969830c0f06dab6849",
+              "stage_archive_sha256": "fe0b28087d35bd7b00cc3795204434cac10de20b69911301e71bce5cca57f314",
+              "frames": 499,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/bolt-093--15-near-mono-bolt-086-+30-after250-cf75f43-settled-head100/shared/cuda-forward/summary.json",
+              "sha256": "3a750104d9b57a70c00c0eb0bf56d2d1ade6faf85b2a678d91a2a3051567f8ae",
+              "stage_archive_sha256": "0773cc6d938f4062462cd5efc8a71a6c9e1212b3bade65849aacac918765131c",
+              "frames": 499,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/bolt-093--15-near-mono-bolt-086-+30-after250-cf75f43-settled-head100/shared/cuda-forward/summary.json",
+              "sha256": "3a750104d9b57a70c00c0eb0bf56d2d1ade6faf85b2a678d91a2a3051567f8ae",
+              "stage_archive_sha256": "0773cc6d938f4062462cd5efc8a71a6c9e1212b3bade65849aacac918765131c",
+              "frames": 499,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    },
+    "bolt-219--15-near": {
+      "phase_review": "../review/nut_stress/near-north-reviewed.json",
+      "review_sha256": "80e811b744ba10d9e3a70f2a15dcf62f073a0ab2b393d81d0045b36036332b21",
+      "actions": [
+        {
+          "case": "bolt-219--15-near-v0",
+          "method": "v0",
+          "source": "6c645808d84850952dd36ea55a65ab08a3fbfb373af1e781e9237d7849ef3d10",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-219--15-near-v0/shared/cpu-717/summary.json",
+              "sha256": "ca8d2c98e2bd9daa847230d871ee90a5d6886e1b66849abd11829bcda9c74d4b",
+              "stage_archive_sha256": "d62ebb1c03fceb66cd97d209ece68733523c39e7fba5aab1a29fa17bc190f815",
+              "frames": 171,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-219--15-near-v0/shared/cpu-1917/summary.json",
+              "sha256": "bbc9059604d2ba6e57fc977a99d4dc5d0365995afbf3c22498688c27d5cd5c74",
+              "stage_archive_sha256": "d62ebb1c03fceb66cd97d209ece68733523c39e7fba5aab1a29fa17bc190f815",
+              "frames": 171,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/bolt-219--15-near-v0/shared/cuda-forward/summary.json",
+              "sha256": "3ed21e35460fa4a8de99c9db301446274aee27fe385b4a079ac2d539e46a77a6",
+              "stage_archive_sha256": "bc4970e1dc9d6a719b0f844e3256fb6e30e7e807fcbbd3327a85147ca3bde202",
+              "frames": 171,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/bolt-219--15-near-v0/shared/cuda-forward/summary.json",
+              "sha256": "3ed21e35460fa4a8de99c9db301446274aee27fe385b4a079ac2d539e46a77a6",
+              "stage_archive_sha256": "bc4970e1dc9d6a719b0f844e3256fb6e30e7e807fcbbd3327a85147ca3bde202",
+              "frames": 171,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "bolt-219--15-near-mono-bolt-127-+30-after60-d62ebb1-settled-head25",
+          "method": "mono-bolt-127-+30-after60-d62ebb1-settled-head25",
+          "source": "86d8fef2a6dfaad0e0e8e0bdc5b150cbe9ec200291be826f28059bce5972da3e",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-219--15-near-mono-bolt-127-+30-after60-d62ebb1-settled-head25/shared/cpu-717/summary.json",
+              "sha256": "92adf242e85ada3e690ed7ee77a2ea9cae6d2f744b36150f287b6b95648bf89e",
+              "stage_archive_sha256": "71e39d08336dcdad8a8e5a8a7c09a5f197870d0811a108ecb8c2f8f9a51340ab",
+              "frames": 459,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "../review/nut_stress/pressure-single/runs/bolt-219--15-near-mono-bolt-127-+30-after60-d62ebb1-settled-head25/shared/cpu-1917/summary.json",
+              "sha256": "b08b895b1694d9582d45e41a8da21e3ce934c210bfa432d33d2d59ef39596719",
+              "stage_archive_sha256": "545702454f3550626add817599665cb62140743158bd19fa500f1aaaadccf915",
+              "frames": 459,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/bolt-219--15-near-mono-bolt-127-+30-after60-d62ebb1-settled-head25/shared/cuda-forward/summary.json",
+              "sha256": "6bd8cbd6d2b147149e552c26b4063f46d5446d5c43fd3a12a69513df823d63ac",
+              "stage_archive_sha256": "8607818c596e766eb0f2961738a90ed22c682dbb6bead40ccda16a452b70f998",
+              "frames": 459,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/bolt-219--15-near-mono-bolt-127-+30-after60-d62ebb1-settled-head25/shared/cuda-forward/summary.json",
+              "sha256": "6bd8cbd6d2b147149e552c26b4063f46d5446d5c43fd3a12a69513df823d63ac",
+              "stage_archive_sha256": "8607818c596e766eb0f2961738a90ed22c682dbb6bead40ccda16a452b70f998",
+              "frames": 459,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    }
+  },
+  "activated": 1796373518.6591933
+}

@@ -1,0 +1,94 @@
+{
+  "source_receipt": "experiments/three-family-position-20261203/review/nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/summary.json",
+  "seed": 717,
+  "backend": "Windows PhysX CPU",
+  "stages": {
+    "PickBolt": {
+      "task": "NutBoltPickBolt-Sharpa-v1",
+      "archived_control_sha256": "7a6ea90e0e70e1a54d678ea90ed59a89c9c898f36158c006bba8fb01756304e1",
+      "archived_first_success": 142,
+      "first_success": 142,
+      "steps": 142,
+      "readback": {}
+    },
+    "SeatNut": {
+      "task": "NutBoltSeatNut-Sharpa-v1",
+      "archived_control_sha256": "946a40c0fe19f9a41ce642812e5989a1c8121e70aabb8fda5515c0e5db7c19a9",
+      "archived_first_success": 310,
+      "first_success": 310,
+      "steps": 310,
+      "readback": {
+        "donor": "panda_sharpa_hand_left_angled_mobile_base",
+        "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+        "errors": {
+          "actors/table-workspace": [
+            0.0
+          ],
+          "actors/bolt": [
+            0.0
+          ],
+          "actors/invisible_bolt_plate": [
+            0.0
+          ],
+          "actors/nut": [
+            0.0
+          ],
+          "articulations/nut_revolute": [
+            0.0
+          ],
+          "physical_task_fields": [
+            0.0
+          ]
+        },
+        "phase": [
+          2.0
+        ],
+        "passed": true
+      }
+    },
+    "TurnNut": {
+      "task": "NutBoltTurnNut-Sharpa-v1",
+      "archived_control_sha256": "9fe97605796b13b80dc369a90a918719c54f5d146689118127a7fd526f65b225",
+      "archived_first_success": 92,
+      "first_success": 92,
+      "steps": 601,
+      "readback": {
+        "donor": "panda_sharpa_hand_right_angled_mobile_base",
+        "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+        "errors": {
+          "actors/table-workspace": [
+            0.0
+          ],
+          "actors/bolt": [
+            0.0
+          ],
+          "actors/invisible_bolt_plate": [
+            0.0
+          ],
+          "actors/nut": [
+            0.0
+          ],
+          "articulations/panda_sharpa_hand_right_angled_mobile_base": [
+            0.0
+          ],
+          "articulations/nut_revolute": [
+            0.0
+          ],
+          "physical_task_fields": [
+            0.0
+          ],
+          "active_arm_q": [
+            0.0
+          ],
+          "active_arm_v": [
+            0.0
+          ]
+        },
+        "phase": [
+          3.0
+        ],
+        "passed": true
+      }
+    }
+  }
+}

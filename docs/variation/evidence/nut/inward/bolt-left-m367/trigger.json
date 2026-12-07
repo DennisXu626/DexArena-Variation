@@ -1,0 +1,48 @@
+{
+  "former_x_mm": -372,
+  "new_x_mm": -367,
+  "source": "boundary-only.json",
+  "source_sha256": "58c92d5d8d078de9f154a57f85bed28133a9a6d324f4f8b2cfaee8ee49ed1242",
+  "groups": {
+    "near/bolt/left/-15": {
+      "stage": "PickBolt",
+      "role": "bolt",
+      "edge": "left",
+      "angle": -15,
+      "layout": "near",
+      "fixed_neighbours_m": {
+        "nut": [
+          -0.085,
+          -0.119
+        ],
+        "free_nut_yaw": 26
+      },
+      "sites": [
+        "inward-m576-bolt-000--15-near",
+        "bolt-027--15-near",
+        "inward-p1014-bolt-055--15-near"
+      ],
+      "supplemental_long": [],
+      "N": 3,
+      "T": 2,
+      "P": [
+        "bolt-027--15-near"
+      ],
+      "F": [
+        "inward-m576-bolt-000--15-near",
+        "inward-p1014-bolt-055--15-near"
+      ],
+      "U": [],
+      "state": "内探5mm",
+      "native_without_executed_index_overlap": [
+        "bolt-027--15-near"
+      ],
+      "supplemental_state": "内探5mm",
+      "updated_corner": true,
+      "retired_original_corner": "bolt-055--15-near",
+      "dispatch_open": false,
+      "outward_dispatch_closed": true,
+      "reason_dispatch_closed": "A group on this same physical edge reached its inclusive majority and activated the 5 mm inward line."
+    }
+  }
+}

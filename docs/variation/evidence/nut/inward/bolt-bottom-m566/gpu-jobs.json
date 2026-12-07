@@ -1,0 +1,18 @@
+{
+  "156957": {
+    "card": 1,
+    "workers": 4,
+    "observed": "2026-12-04T13:29:29.873756+00:00",
+    "capacity": {
+      "index": 1,
+      "available_shards": 19,
+      "total_shards": 19,
+      "free_mib": 81920,
+      "used_mib": 0,
+      "total_mib": 81920,
+      "title": "GPU 1 · Shard 19/19 · 0/81920 MiB"
+    },
+    "command": "sbatch --export=NONE --parsable --gres=gpu:1 -c 4 -t 12:00:00 --job-name=nut-inward566-near-1 -o /mnt/ceph2/lyt/three-family-position-20261203/evidence/nut/job-%j.log /data/home/lyt/three-family-position-20261203/nut/short_one_order_job-14e4ce805e98.sh 1 /data/home/lyt/three-family-position-20261203/nut/inward-worker-566-near-ccdb2e28a859.py",
+    "state": "156957|RUNNING|gres/shard:idx1:1|4"
+  }
+}

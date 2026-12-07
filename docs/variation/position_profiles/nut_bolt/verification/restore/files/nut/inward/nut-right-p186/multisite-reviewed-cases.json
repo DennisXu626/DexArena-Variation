@@ -1,0 +1,24 @@
+{
+  "inward-p186-nut-065--15-near": {
+    "cases": [
+      "inward-p186-nut-065--15-near--priorad46ce98f90",
+      "inward-p186-nut-065--15-near--facete5cbe124a",
+      "inward-p186-nut-065--15-near--sweepe5cbe124a"
+    ],
+    "failure_phase": "Each cold seed reached SeatNut using its own real PickBolt event. Planar free-nut motion stayed at or below 0.203 mm, with no sustained lift.",
+    "physical_reason": "The fit using the measured hex facet kept the nut on the table. The separate initial and corrected site sweeps each moved the free nut about 0.227 mm, with zero force at the selected fingertip link. The changed post-sweep grasp also left the nut on the table and over 405 mm from the measured lock axis.",
+    "platform_assessment": "The link bounds leave contact possible. Both CPU originals and two registered physical remedies were reopened using the same layout and actual lock state. There is no same-input A100 receipt or eligible native event.",
+    "geometry": "inward/nut-right-p186/actual-free-reach.json"
+  },
+  "inward-p186-nut-071--15-near": {
+    "cases": [
+      "inward-p186-nut-071--15-near--prior34a0d2dff90",
+      "inward-p186-nut-071--15-near--facet396ab867d",
+      "inward-p186-nut-071--15-near--sweep396ab867d"
+    ],
+    "failure_phase": "Both independent original runs handed their actual native bolt locks to SeatNut. Neither lifted the loose nut and its planar motion stayed below 0.028 mm.",
+    "physical_reason": "The fitted hex grasp and the alternative rim sweep followed by a different facet grip each left the nut on the table. Both selected sweep fingertips read zero force and moved the nut only 0.031 mm. The changed action never came closer than 321 mm to its actual lock axis.",
+    "platform_assessment": "The link envelope comparison leaves direct contact possible. The evidence is the two original cold seeds and distinct targeted motion readbacks on the same enrolled input. There is no same-input A100 receipt or eligible native event.",
+    "geometry": "inward/nut-right-p186/actual-free-reach.json"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "family": "nut_bolt",
+  "previous_pr_head": "ab12c0cbacc945f70f92f7d5b5cc09e176d2c1f9",
+  "tested_commit": "597b8599e42d84994cce2b5e2b688c99246cb7a5",
+  "tested_tree": "5775d798ccbbde6a02e2f411eeb6f4d67c636315",
+  "base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "changed_file_sha256": {
+    "docs/variation/position_profiles/verify_delivery.py": "c1f19e97c6c3873f5000ec73cf87053678b056006560f1755af80c36956cfc71",
+    "tools/variation/position_profiles/checkpoint.py": "9269ba556e5115d6526f80da3f67eca5ee67cd1f42804f64b84995dd26a78d23",
+    "tools/variation/position_profiles/runtime.py": "eed0dccdfa8b216077730898788707f3cbefd9324cf39ad59a9bbce9635d057e",
+    "tools/variation/position_profiles/verify_checkpoint_inputs.py": "4c9d5ec4dd9f8b7ddce3f7dd26fb00d4f77446d8dea7fa971db3d118353dd0a2"
+  },
+  "delivery_verifier_sha256": "cb14bbeb926d8ddace1cf416e4f6febcbeb02945d32e183f8a828b1198242970",
+  "delivery_verifier_commit": "9072bc491c92ac415b68f0d3780a5a7f605bb751",
+  "summary": {
+    "windows_inputs": 12,
+    "rejection_controls": 72,
+    "flat": 36,
+    "units": 57,
+    "native_controls": 12,
+    "cuda_rows": 60,
+    "cuda_max_physical_error": 4.76837158203125e-07,
+    "max_held_observation_error": 0.0,
+    "max_selected_observation_error": 4.76837158203125e-07,
+    "expected_accepts": 272,
+    "expected_refusals": 22
+  },
+  "windows": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "torch": "2.6.0+cu124",
+    "mani_skill": "3.0.0b22",
+    "sapien": "3.0.3",
+    "binding_sha256": "8de191d412af8efb5aa921e0dd714ca314e9df4f70cee0301dabb1d6fe34a68a"
+  },
+  "slurm": {
+    "sdk": {
+      "family": "nut",
+      "head": "597b8599e42d84994cce2b5e2b688c99246cb7a5",
+      "job": "164599",
+      "node": "lyg0295",
+      "physical_index": "0",
+      "uuid": "86fbc348-3f35-60a9-28c9-0b356e56fe0d",
+      "model": "NVIDIA A800-SXM4-40GB",
+      "artifact_sha256": "25c0b48f4d4cf54b614f9f3d0884c38e6c57585ce9e0cc9afe9865d3769a97fb",
+      "wheel_sha256": "2ad5aff8c23859a2c270c8b296a797aba0dc76df592cf3b0c3f45b2f06e11590",
+      "capabilities": {
+        "indexed_gpu_apply_patch_version": 1,
+        "native_gpu_lock_sync_patch_version": 1
+      },
+      "launcher_sha256": "67a1a1c75b8588251909991feee9cf64a93762d0e9941ed59801e4963c7ca00f",
+      "entry_sha256": "7b5af772b39dbfaf47fd2a65684b45119eb4fd13ed16d345afb6b4991b1f9b87",
+      "finished": true
+    },
+    "submissions": 1,
+    "seconds_shared_across_four_families": 282,
+    "scheduler": "164599|dex-checkpoint|COMPLETED|0:0|00:04:42|282|2026-12-07T05:16:53|2026-12-07T05:21:35|lyg0295|billing=4,cpu=4,gres/shard=1,node=1",
+    "archive_sha256": "ee26f97dd958a17765cd8f11b5c3c072121c75415ff5e5922535e4d59c5dfa66"
+  },
+  "test_inputs": {
+    "backend": "physx_cpu or physx_cuda",
+    "render_backend": "none",
+    "num_envs": [
+      1,
+      3
+    ],
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0,
+    "observations": [
+      "state",
+      "state_dict"
+    ],
+    "checkpoint_seeds": [
+      17,
+      23
+    ],
+    "cuda_selected_orders": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "held_row": 1
+  },
+  "commands": [
+    "python -m tools.variation.position_profiles.verify_checkpoint_inputs nut_bolt windows-inputs.json",
+    "python -m tools.variation.position_profiles.verify_flat_state nut_bolt flat.json",
+    "python -m tools.variation.position_profiles.verify_boundaries nut_bolt output-directory",
+    "python -m tools.variation.position_profiles.verify_checkpoint_transfer nut_bolt native-controls.json",
+    "python -m tools.variation.position_profiles.verify_restore_rows nut_bolt cuda-rows.json"
+  ],
+  "artifacts": {
+    "windows-inputs.json": "f7659941a6dbeb9546cf25fc44d1a2ad329154621a73eeafbe5aafdbf9e382f3",
+    "flat.json": "1276f5fbec4f636571eb82fa56b7ec92dde822f8c748320bc964af8523d70853",
+    "native-controls.json": "89f5f41dcd23f0a64d4043596a23ab81e786bc6f672a2d106b48d6213bfb7436",
+    "units.json": "17ef936b74d17270005fc0f684ba04b87883de8c8769b3ad127e6a7d981457ed",
+    "cuda-rows.json": "d56034b907c027d100fbb439bfd8f16aa371d15f9f082e54e7c4bfabffa46d46",
+    "assets.json": "b853975ed9d3e37756a30d0bef71e34f01ba338e507d8de3ff7373e5fccc04e0",
+    "geometry.json": "e2e5db671e693224e5f02f41ba1257c7b3cee9095dbe9e6c5c31b656241e996d",
+    "before.json": "1f6fd3becfc5346e31a56f2a7394d03819e4422139ac511b6c6c5970a69bd294"
+  },
+  "compressed_ledger_sha256": "6915ef85ca81b42d5de020cfadb13671cfba8c98d6be0b892f5a405b3fe936cb",
+  "uncompressed_ledger_sha256": "5fb6cb058d98ba19c9a642176d41e5a7111371653cf0ebc8e37a63720abdc06a"
+}

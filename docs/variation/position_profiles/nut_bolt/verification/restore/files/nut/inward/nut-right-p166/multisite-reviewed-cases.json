@@ -1,0 +1,22 @@
+{
+  "inward-p166-nut-065--15-near": {
+    "cases": [
+      "inward-p166-nut-065--15-near--prior52384ff71a0",
+      "inward-p166-nut-065--15-near--facetb83b2ca79"
+    ],
+    "failure_phase": "Free-nut grasp after the actual bolt lock",
+    "physical_reason": "Initial tape and an independently fitted hex-facet grasp both entered SeatNut but did not lift. The maximum upward travel was 0.011 mm, with at most 14.988 mm of planar sliding. The closest approach to the actual axis remained 383.960 mm.",
+    "platform_assessment": "Original tape replayed in both cold seeds and both A100 slots. Fitted facet replayed in cold 717 and both A100 slots. The second candidate on this edge was able to slide the nut about 37 mm and has a pending measured post-slide grasp; its vote is not accepted here."
+  },
+  "inward-p166-nut-071--15-near": {
+    "cases": [
+      "inward-p166-nut-071--15-near--facetf45703e3f",
+      "inward-p166-nut-071--15-near--prior70363889e10",
+      "inward-p166-nut-071--15-near--regrip9162477es717r0",
+      "inward-p166-nut-071--15-near--regripffb9a0ees1917r1"
+    ],
+    "failure_phase": "Grasp after a realistic slip of the free nut following successful bolt lock",
+    "physical_reason": "Cold and paired runs reached SeatNut. One original contact slid the nut 37.419 mm without lifting it. Two independent cold runs preserved the real 201-step prefixes and attempted new grips from measured displacements; neither lifted the nut or approached within 265 mm of the locked axis.",
+    "platform_assessment": "Original tape: two independent cold seeds and paired A100. Fitted facet: cold seed 717 and paired A100. Regrasp: two own-prefix cold trials, each using a distinct reference grasp. Paired observations retain their own bolt-lock handoffs."
+  }
+}

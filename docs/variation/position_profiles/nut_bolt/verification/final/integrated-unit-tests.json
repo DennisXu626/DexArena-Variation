@@ -1,0 +1,112 @@
+{
+  "source": "70449be93252ac6e331f7e8f35f0a38f079addf9",
+  "family": "nut",
+  "tree_role": "combined",
+  "files": 4,
+  "executed": 57,
+  "skipped": 0,
+  "failed_suites": 0,
+  "runs": [
+    {
+      "file": "test_nut_bolt_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_appearance.py",
+      "sha256": "230ac51e26514ba1d0b2b7d26318931f8eb20c8e1cde6217c2baafd1ff0a8f30",
+      "ran": 28,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 1.129,
+      "output": [
+        "test_atomic_invalid_second_environment (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_empty_and_unknown_choices (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_explicit_does_not_consume_rng (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_full_reset_preserves_native_torch_draws (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_invalid_selection_indices (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_local_rng_and_records (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_memory_profile_cannot_override_physics (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_original_and_protected_roles (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_partial_reset_consumes_selected_task_rng_only (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_precedence (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_protected_task_formulas_and_physics_match_main (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_role_counts (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_unbound_second_environment_is_atomic (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+        "test_full_reseed_delegates_native_bit_stream (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_invalid_indices_rejected_before_parent_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_invalid_per_env_rejected_for_reset_and_adapter_construction (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_partial_seed_rejected_before_any_write (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_partial_without_seed_delegates_unchanged (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_position_request_uses_selected_short_task_and_preserves_native_long (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_position_request_validates_every_row_before_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_public_reset_checks_each_candidate_and_rejects_a_bad_random_tail (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_public_reset_checks_effective_constructor_config_before_initial_binding (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_public_reset_keeps_constructor_enablement_and_plain_restore (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_public_reset_rejects_invalid_selection_types_before_native_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_public_reset_rejects_last_explicit_id_before_native_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_public_reset_resolves_precedence_for_selected_environments (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_state_restore_conflict_is_atomic_and_plain_restore_delegates (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+        "test_valid_index_sequences_normalize_to_long_without_mutating_options (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok"
+      ]
+    },
+    {
+      "file": "test_nut_bolt_gpu_hold.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_gpu_hold.py",
+      "sha256": "a8dd579a0cac277fa432f2b070d6b00b034e230487610b65b87c1d3fe5913e2b",
+      "ran": 7,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.897,
+      "output": [
+        "test_hold_flip_uses_selected_state_and_native_body_indices_once (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "test_native_capability_gates_both_patches (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "test_nut_park_xy_comes_from_current_actor_buffer (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "test_partial_scope_never_touches_mismatched_unselected_flags (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "test_publish_is_indexed_int32_for_each_buffer (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "test_restore_keeps_all_nonzero_velocity_and_pose (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+        "test_swap_publishes_only_actual_selected_nut_and_articulation (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok"
+      ]
+    },
+    {
+      "file": "test_nut_bolt_runtime_evidence.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_bolt_runtime_evidence.py",
+      "sha256": "e97a6dffd7b58ee4ccb746253995a5f2e361a2a489d1f1caa738e0983b5449cf",
+      "ran": 10,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.841,
+      "output": [
+        "test_complete_canonical_pbr_and_explicit_null_textures (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_distinct_step_contexts_count_once_and_freeze_real_action (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_embedded_texture_has_owner_without_fabricated_file_digest (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_material_readback_is_frozen_before_later_restore (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_missing_named_texture_fails (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_missing_pbr_field_fails (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_native_helper_thin_wrapper_preserves_actual_reset_associations (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_priming_saves_real_before_after_and_both_private_controllers (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_real_texture_file_and_sampling_metadata (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+        "test_roles_use_actual_slot_positions_including_protected_parts (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok"
+      ]
+    },
+    {
+      "file": "test_nut_linux_recipe.py",
+      "command": "python -m unittest discover -v -s tests -p test_nut_linux_recipe.py",
+      "sha256": "68657f9e8830991ca7b57f60fe7650a3bec70320342dc40516bcbc4ab47f2de1",
+      "ran": 12,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.145,
+      "output": [
+        "test_common_profile_uses_only_the_private_host_and_pinned_patch_order (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_cuda_alias_requires_the_same_mapped_driver_and_handle (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_linux_fixtures_preserve_native_physics_and_raster_cases (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_marker_in_separate_object_is_rejected (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_non_linux_build_fails_before_writing (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_patch_is_locked_to_real_setter (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_raster_loader_records_live_vulkan_and_actual_teardown (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_release_headers_check_bytes_and_generated_config_separately (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_solver_gate_rejects_wrong_architecture_or_digest (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_wheel_build_requires_both_markers_before_writing_receipt (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_wheel_cli_help_and_invalid_jobs_preserve_the_original_exit (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+        "test_wrong_archive_does_not_create_work_directory (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok"
+      ]
+    }
+  ]
+}

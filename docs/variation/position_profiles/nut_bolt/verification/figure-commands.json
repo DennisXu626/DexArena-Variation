@@ -1,0 +1,17 @@
+{
+  "sha": "a32ef5b90dbed754020fe1819f5cd391e6ac688e",
+  "runs": [
+    {
+      "tag": "native-reference",
+      "command": "python -m tools.variation.position_profiles.measure_reference nut_bolt docs/variation/position_profiles/nut_bolt/verification/native-reference.json",
+      "exit_code": 0,
+      "elapsed_s": 11.983
+    },
+    {
+      "tag": "final-figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/nut_bolt/verification",
+      "exit_code": 0,
+      "elapsed_s": 2.318
+    }
+  ]
+}

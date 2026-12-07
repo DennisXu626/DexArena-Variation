@@ -1,0 +1,108 @@
+[
+  {
+    "profile": "wide",
+    "case": "seated",
+    "native_success": true,
+    "donor_step": 148,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1447281390428543,
+        -0.03366240859031677,
+        0.06800000369548798,
+        0.9924174547195435,
+        -4.5628294031985206e-08,
+        -8.651205973819742e-08,
+        0.12291301786899567
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/bolt": 0.0,
+      "actors/invisible_bolt_plate": 0.0,
+      "actors/nut": 0.0,
+      "articulations/nut_revolute": 0.0,
+      "screwing_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "lifted-after-success",
+    "native_success": true,
+    "donor_step": 148,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1447281390428543,
+        -0.03366240859031677,
+        0.11800000071525574,
+        0.9924174547195435,
+        -4.5628294031985206e-08,
+        -8.651205973819742e-08,
+        0.12291301786899567
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Engaged nut must still be seated on the receiving axis",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "seated",
+    "native_success": true,
+    "donor_step": 148,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1447281390428543,
+        -0.03366240859031677,
+        0.06800000369548798,
+        0.9924174547195435,
+        -4.5628294031985206e-08,
+        -8.651205973819742e-08,
+        0.12291301786899567
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/bolt": 0.0,
+      "actors/invisible_bolt_plate": 0.0,
+      "actors/nut": 0.0,
+      "articulations/nut_revolute": 0.0,
+      "screwing_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "lifted-after-success",
+    "native_success": true,
+    "donor_step": 148,
+    "observed": {
+      "xyz_wxyz": [
+        -0.1447281390428543,
+        -0.03366240859031677,
+        0.11800000071525574,
+        0.9924174547195435,
+        -4.5628294031985206e-08,
+        -8.651205973819742e-08,
+        0.12291301786899567
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Engaged nut must still be seated on the receiving axis",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  }
+]
