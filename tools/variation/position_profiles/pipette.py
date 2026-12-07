@@ -97,6 +97,11 @@ def transfer_channels(source, target, candidate):
     axis, wall = tube_guide_margins(source)
     if not (axis and wall):
         raise UnavailableLayout(f"Test tube must clear both guide grids at transfer (axis={axis}, wall={wall})")
+    # The aspiration task's native success stays true after dispensing. Only
+    # the parked state between the two real presses can start the receiver.
+    phase, first, second = state["pipette_task_state"][0, :3].tolist()
+    if phase != 1 or first != 1 or second != 0:
+        raise UnavailableLayout("Pipette transfer requires completed aspiration and no dispense press")
     candidate["pipette_task_state"] = state["pipette_task_state"].clone()
     return channels + [("pipette_task_state", None)], "Five objects and six evaluator channels; receiver arm start retained."
 
