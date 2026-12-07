@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import csv
+import gzip
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -301,6 +302,18 @@ def check_checkpoint_repair(profile, manifest):
             require(normal["passed"] and normal["receiver"] == dict(step=0, stage=1, second_press=False, success=False)
                     and late["passed"] and late["receiver_unchanged"] and late["native_tube_press"]
                     and late["observed"]["stage"] == 3, "checkpoint repair pipette transfer")
+    ledger = directory / "points.csv.gz"
+    require(digest(ledger) == receipt["compressed_ledger_sha256"]
+            and sha256(gzip.decompress(ledger.read_bytes())).hexdigest() == receipt["uncompressed_ledger_sha256"],
+            "checkpoint repair boundary ledger")
+    with gzip.open(ledger, mode="rt", encoding="utf-8", newline="") as handle:
+        counts = Counter(r["result"] for r in csv.DictReader(handle))
+    summary = receipt["summary"]
+    require(counts == {"expected acceptance": summary["expected_accepts"],
+                       "expected rejection": summary["expected_refusals"]}, "checkpoint repair positions")
+    require(all(r["passed"] for r in artifacts["flat.json"])
+            and all(r["exit_code"] == 0 and r["ran"] == r["expected"] and r["skipped"] == 0
+                    for r in artifacts["units.json"]), "checkpoint repair state and unit controls")
     return receipt
 
 
@@ -314,11 +327,17 @@ def check(root, family):
     require(baseline["tested_source"] == summary["source"] and baseline["tested_tree"] == summary["tree"], "source identity")
     restore = check_restore(profile, manifest, results)
     repair = check_checkpoint_repair(profile, manifest)
-    current_code = {**manifest["profile_code_sha256"], **repair["changed_file_sha256"]}
+    updated = dict(repair["changed_file_sha256"])
+    updated["docs/variation/position_profiles/verify_delivery.py"] = repair["delivery_verifier_sha256"]
+    current_code = {**manifest["profile_code_sha256"], **updated}
+    # The historical manifest also lists some source files relative to the
+    # evidence directory. Resolve both references to the same physical file.
     for folder, entries in ((root, current_code), (evidence, manifest["paths"])):
         for name, wanted in entries.items():
             path = (folder / name).resolve()
-            require(path.is_relative_to(root) and digest(path) == wanted, name)
+            require(path.is_relative_to(root), name)
+            relative = path.relative_to(root).as_posix()
+            require(digest(path) == updated.get(relative, wanted), name)
     with (results / "points.csv").open(encoding="utf-8", newline="") as handle:
         points = list(csv.DictReader(handle))
     require(len({r["sample_id"] for r in points}) == len(points), "duplicate sample ID")
