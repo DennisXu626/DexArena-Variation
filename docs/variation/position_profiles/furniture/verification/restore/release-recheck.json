@@ -1,0 +1,86 @@
+{
+  "physical_checkout": "a54b71b272c5d5ec7716a9ae9e01e371f306d94f",
+  "full_campaign": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+  "runs": [
+    {
+      "tag": "checkpoints",
+      "checkout": "a54b71b272c5d5ec7716a9ae9e01e371f306d94f",
+      "campaign_source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_transfer furniture ./measurements/checkpoints.json",
+      "backend": "cpu",
+      "exit_code": 0,
+      "elapsed_s": 14.76,
+      "outputs": {
+        "docs/variation/position_profiles/furniture/verification/restore/checkpoints.json": {
+          "archived_sha256": "896929239163465b775d290266b468da289ee2abb311eefe680edcb7f9fd24f2",
+          "rerun_sha256": "896929239163465b775d290266b468da289ee2abb311eefe680edcb7f9fd24f2"
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "tag": "points",
+      "checkout": "a54b71b272c5d5ec7716a9ae9e01e371f306d94f",
+      "campaign_source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries furniture ./measurements",
+      "backend": "cpu",
+      "exit_code": 0,
+      "elapsed_s": 19.04,
+      "outputs": {
+        "docs/variation/position_profiles/furniture/verification/final/points.csv": {
+          "archived_sha256": "e9e230052b8e09f1492116a2403eeecf2b83984ddcd2c61ca6e98168c8fba4f4",
+          "rerun_sha256": "e9e230052b8e09f1492116a2403eeecf2b83984ddcd2c61ca6e98168c8fba4f4"
+        },
+        "docs/variation/position_profiles/furniture/verification/final/geometry.json": {
+          "archived_sha256": "07ed57822f72243fb62effb72101eca55b883b216ed5d95e6713852fb94f6f2f",
+          "rerun_sha256": "07ed57822f72243fb62effb72101eca55b883b216ed5d95e6713852fb94f6f2f"
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "tag": "rows",
+      "checkout": "a54b71b272c5d5ec7716a9ae9e01e371f306d94f",
+      "campaign_source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows furniture ./measurements/rows.json",
+      "backend": "gpu",
+      "exit_code": 0,
+      "elapsed_s": 44.74,
+      "outputs": {
+        "docs/variation/position_profiles/furniture/verification/restore/rows.json": {
+          "archived_sha256": "a1c8c7277350120dd7e7b3d072a4f81b0b993e1544a2f657a4619eb1c03ccec1",
+          "rerun_sha256": "a1c8c7277350120dd7e7b3d072a4f81b0b993e1544a2f657a4619eb1c03ccec1"
+        }
+      },
+      "byte_identical": true
+    }
+  ],
+  "runtime": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "isolated_python": {
+    "before": "a54b71b272c5d5ec7716a9ae9e01e371f306d94f",
+    "after": "74a5b0feb474d2bc07834325797fbeeca5a0fdc9",
+    "control_exit_before": 1,
+    "message": "ModuleNotFoundError: No module named 'verify_delivery'",
+    "control_exit": 0,
+    "delivery_exit": 0
+  }
+}

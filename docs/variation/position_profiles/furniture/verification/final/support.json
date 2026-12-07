@@ -1,0 +1,612 @@
+[
+  {
+    "profile": "wide",
+    "case": "settled",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750805497169495,
+        -0.49751201272010803,
+        0.005999991670250893,
+        1.0,
+        -3.469744456197077e-07,
+        -2.3439790552970408e-08,
+        -7.06015998730436e-06
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "supported-edge",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.6384999752044678,
+        -0.49751201272010803,
+        0.005999991670250893,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "off-table",
+    "native_success": true,
+    "donor_step": 6,
+    "observed": {
+      "xyz_wxyz": [
+        0.949999988079071,
+        -0.49751201272010803,
+        0.2871362864971161,
+        1.0,
+        5.974200689706777e-08,
+        -1.2159345752493778e-09,
+        -2.3767295687093792e-08
+      ],
+      "linear_velocity": [
+        3.725307562429947e-11,
+        -1.1640465480411422e-08,
+        -0.4898567497730255
+      ],
+      "angular_velocity": [
+        2.3869074539106805e-06,
+        -9.536753253769348e-08,
+        -9.495851713836601e-07
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail footprint extends beyond the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "overhang",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.7400000095367432,
+        -0.49751225113868713,
+        0.005999989341944456,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail footprint extends beyond the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "floating",
+    "native_success": true,
+    "donor_step": 6,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750702679157257,
+        -0.49751225113868713,
+        0.2871362864971161,
+        1.0,
+        -8.844298804433492e-08,
+        1.1620114648280833e-08,
+        -8.229525519709568e-06
+      ],
+      "linear_velocity": [
+        4.466345626674695e-10,
+        -2.4286043398547008e-08,
+        -0.4898567795753479
+      ],
+      "angular_velocity": [
+        4.980051016900688e-06,
+        -1.0498720826035424e-07,
+        -1.9811866422969615e-06
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail support requires its base flat on the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "tilted",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750522375106812,
+        -0.4975127577781677,
+        0.005999986082315445,
+        0.9537169337272644,
+        0.0,
+        0.30070579051971436,
+        0.0
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail support requires its base flat on the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "moving",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750522375106812,
+        -0.4975127577781677,
+        0.005999986082315445,
+        1.0,
+        -2.3420820127739717e-07,
+        2.2349196271420624e-08,
+        -6.735313604622206e-07
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.20000000298023224
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail motion exceeds the receiving rest limits",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "wrong-heading",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750522375106812,
+        -0.4975127577781677,
+        0.005999986082315445,
+        0.7071068286895752,
+        0.0,
+        0.0,
+        0.7071068286895752
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail heading is outside the receiving range",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "on-panel",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.12999999523162842,
+        -0.05999999865889549,
+        0.005999986082315445,
+        1.0,
+        -2.3420820127739717e-07,
+        2.2349196271420624e-08,
+        -6.735313604622206e-07
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail clearance: rail and panel lack 0 m of projected clearance",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "settled",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750805497169495,
+        -0.49751201272010803,
+        0.005999991670250893,
+        1.0,
+        -3.469744456197077e-07,
+        -2.3439790552970408e-08,
+        -7.06015998730436e-06
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "supported-edge",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.6384999752044678,
+        -0.49751201272010803,
+        0.005999991670250893,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "off-table",
+    "native_success": true,
+    "donor_step": 6,
+    "observed": {
+      "xyz_wxyz": [
+        0.949999988079071,
+        -0.49751201272010803,
+        0.2871362864971161,
+        1.0,
+        5.974200689706777e-08,
+        -1.2159345752493778e-09,
+        -2.3767295687093792e-08
+      ],
+      "linear_velocity": [
+        3.725307562429947e-11,
+        -1.1640465480411422e-08,
+        -0.4898567497730255
+      ],
+      "angular_velocity": [
+        2.3869074539106805e-06,
+        -9.536753253769348e-08,
+        -9.495851713836601e-07
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail footprint extends beyond the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "overhang",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.7400000095367432,
+        -0.49751225113868713,
+        0.005999989341944456,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail footprint extends beyond the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "floating",
+    "native_success": true,
+    "donor_step": 6,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750702679157257,
+        -0.49751225113868713,
+        0.2871362864971161,
+        1.0,
+        -8.844298804433492e-08,
+        1.1620114648280833e-08,
+        -8.229525519709568e-06
+      ],
+      "linear_velocity": [
+        4.466345626674695e-10,
+        -2.4286043398547008e-08,
+        -0.4898567795753479
+      ],
+      "angular_velocity": [
+        4.980051016900688e-06,
+        -1.0498720826035424e-07,
+        -1.9811866422969615e-06
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail support requires its base flat on the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "tilted",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750522375106812,
+        -0.4975127577781677,
+        0.005999986082315445,
+        0.9537169337272644,
+        0.0,
+        0.30070579051971436,
+        0.0
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail support requires its base flat on the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "moving",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750522375106812,
+        -0.4975127577781677,
+        0.005999986082315445,
+        1.0,
+        -2.3420820127739717e-07,
+        2.2349196271420624e-08,
+        -6.735313604622206e-07
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.20000000298023224
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail motion exceeds the receiving rest limits",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "wrong-heading",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.14750522375106812,
+        -0.4975127577781677,
+        0.005999986082315445,
+        0.7071068286895752,
+        0.0,
+        0.0,
+        0.7071068286895752
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail heading is outside the receiving range",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "on-panel",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.12999999523162842,
+        -0.05999999865889549,
+        0.005999986082315445,
+        1.0,
+        -2.3420820127739717e-07,
+        2.2349196271420624e-08,
+        -6.735313604622206e-07
+      ],
+      "linear_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail clearance: rail and panel lack 0 m of projected clearance",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  }
+]

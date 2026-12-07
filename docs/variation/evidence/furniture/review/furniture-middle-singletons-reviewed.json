@@ -1,0 +1,1072 @@
+[
+  {
+    "uid": "nearest/s006",
+    "rack": [
+      0.035,
+      0.68,
+      -15
+    ],
+    "rail": [
+      -0.025,
+      -0.295,
+      0
+    ],
+    "stage": "LayFlatPanel",
+    "decision": "approved",
+    "reason": "Original failed to grasp, extract or control the panel on the way out of the rack. The separate decoded 0324 human grasp, extraction and release was retargeted to this same layout. Neither action had any native success in any of its four real lanes.",
+    "methods": [
+      {
+        "recipe": "original",
+        "tape": "7bdec6cfdab11c207d3ae6aca60c570d2da47b264ee4d55a4b92e3a89816084a",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/717-lane2/rows/s006.json",
+            "receipt_sha256": "b9c50b67156c9b2515c3cca60b2c47b17db96b0371c1c975a7ea40d7c504626e",
+            "trace": "5d93cf1c7fac83284262a8b118f89299912642f4c98ef218efce4e81c322b252",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 49,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.034659408032894135,
+              0.681359052658081,
+              0.10900001227855682
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/1917-lane2/rows/s006.json",
+            "receipt_sha256": "a7f57481604384674597b9c201bc16269414106d77362f7b968f19e27b1e1475",
+            "trace": "7562d8aced7feca1855ee23e506f85fe437bf4deab40b3299f0ced03f9131d76",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 48,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.03346911445260048,
+              0.6816526651382446,
+              0.10900904983282089
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s006.json",
+            "receipt_sha256": "22b3b7c26da9640a6dc56df1cfc1be7ada78983cc4833222fd39b2f0a0771f53",
+            "trace": "bee2cb59ad453d2db207f41a2794f0918e54743a092dd4e911578c039506c1be",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 45,
+              "extract_achieved": 60,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.2229480743408203,
+              0.44640254974365234,
+              0.05702744424343109
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s006.json",
+            "receipt_sha256": "22b3b7c26da9640a6dc56df1cfc1be7ada78983cc4833222fd39b2f0a0771f53",
+            "trace": "bee2cb59ad453d2db207f41a2794f0918e54743a092dd4e911578c039506c1be",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 46,
+              "extract_achieved": 59,
+              "is_flat_on_table": 94,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.29760172963142395,
+              -0.30234336853027344,
+              0.008999970741569996
+            ]
+          }
+        ]
+      },
+      {
+        "recipe": "distinct_human_grasp_and_release_0324",
+        "tape": "678ef3a8fd057b8cb4ad420733e5ef2b69e1d54a453a08988d4c8967919e675b",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/717-lane0/rows/s006m.json",
+            "receipt_sha256": "2a9d4a323aa8b70dbabd04da4edd7824020965bb3161b64f9325c44dece8fbe7",
+            "trace": "406c7e8ce99b78cc3484727dda92db858d0da8de24d170d1894513a56a4f7172",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 58,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.041243776679039,
+              0.6788082122802734,
+              0.10900001227855682
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/1917-lane0/rows/s006m.json",
+            "receipt_sha256": "00485dd7a7dd085f1c333d6837e81e46d198cf17093521ef0bab1680fb82faba",
+            "trace": "dc6ae9e467ed6876742862c6b4903e2b5640f38af11ad5f545ab31a85210e65b",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 55,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.03705112636089325,
+              0.6794084310531616,
+              0.10899999737739563
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s006m.json",
+            "receipt_sha256": "a14568a9d73a7ba50044ea764ec94808d53b3df45fa5ddd8782ce4e52401bcce",
+            "trace": "f33c230f447bd1bc7344b96764730d315552d28334cb6df2ba249eee2382b2c4",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": null,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.061014652252197266,
+              0.6741738319396973,
+              0.10900888592004776
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s006m.json",
+            "receipt_sha256": "a14568a9d73a7ba50044ea764ec94808d53b3df45fa5ddd8782ce4e52401bcce",
+            "trace": "f33c230f447bd1bc7344b96764730d315552d28334cb6df2ba249eee2382b2c4",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": null,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.06050003319978714,
+              0.6742939949035645,
+              0.10900968313217163
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uid": "nearest/s007",
+    "rack": [
+      0.035,
+      0.68,
+      15
+    ],
+    "rail": [
+      -0.025,
+      -0.295,
+      0
+    ],
+    "stage": "LayFlatPanel",
+    "decision": "unresolved",
+    "reason": "Both original cold seeds already delivered a flat panel near the fixed footprint but missed the target. The second recording addressed extraction and then lost placement. A correction to the measured endpoint placement remains available.",
+    "methods": [
+      {
+        "recipe": "original",
+        "tape": "92fb1978c3880364dc91144bab0b9bed76a309e195a69b962081612a9aed2b3f",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/717-lane3/rows/s007.json",
+            "receipt_sha256": "e0cfdd188eeeccdced0d4c46ecbe2c35b6d811530dc7adcaea8b3aa7a36ab8e1",
+            "trace": "c5cde97b72c78e3d2edafb3fb5a2a7ff14955b94fb0933330006aff806126535",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 39,
+              "extract_achieved": 65,
+              "is_flat_on_table": 147,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.08926168084144592,
+              -0.023982904851436615,
+              0.008999994024634361
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/1917-lane3/rows/s007.json",
+            "receipt_sha256": "8f32e91e751839b0b05a4528ad17fdb6fb848abbb4b3fc20088a383e873825d9",
+            "trace": "d41ea6f618ed0ac2045e3817f501accf07354a4f83a22dd91ba32dff456b22d3",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 39,
+              "extract_achieved": 65,
+              "is_flat_on_table": 147,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.08549294620752335,
+              -0.03375181928277016,
+              0.008999998681247234
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s007.json",
+            "receipt_sha256": "fa0c68ce86d89efe988fca346856e6c2eb1d626a19c0c49e41e8687dd4649d5b",
+            "trace": "0055d261e1b9da5bf6212c00886005f1badd59f9d6949ac644c1e9c3c84ef879",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 38,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.006598949432373047,
+              0.6676559448242188,
+              0.10900402069091797
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s007.json",
+            "receipt_sha256": "fa0c68ce86d89efe988fca346856e6c2eb1d626a19c0c49e41e8687dd4649d5b",
+            "trace": "0055d261e1b9da5bf6212c00886005f1badd59f9d6949ac644c1e9c3c84ef879",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 38,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.07918000966310501,
+              0.48227596282958984,
+              0.008999981917440891
+            ]
+          }
+        ]
+      },
+      {
+        "recipe": "distinct_human_grasp_and_release_0324",
+        "tape": "8552ccb30c348ca5d067c1dd99f45789c89b45972c6de83b2720ecce24a8ac77",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/717-lane0/rows/s007m.json",
+            "receipt_sha256": "cec3b9009a52f18fe8116bc1accc5623ce39f26aa29da82da177793ec14787e2",
+            "trace": "72e8601ef0ab7ac341601ab51ee42b92fc1fbc506e82c4c50e9e66580bf1271b",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 48,
+              "extract_achieved": 69,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.08839264512062073,
+              0.647139310836792,
+              0.1090000793337822
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/1917-lane0/rows/s007m.json",
+            "receipt_sha256": "8c4488c9dd28b79a7389b441c50ba170dfcc3e53d005f057d853af0dd482abed",
+            "trace": "1c64fe3d4a7e147cfdfc955126136491ca11c60af668d0f681bc47670cf82404",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 47,
+              "extract_achieved": 69,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.08874090015888214,
+              0.6467798352241516,
+              0.1090000718832016
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s007m.json",
+            "receipt_sha256": "f56439372866ce1e4b83dc462983dcae75416f083be1ae7a59a0906d4f7e622c",
+            "trace": "9d422b296c4e98f1c9691885017896d1273cf0c787c1aff7e5f5829359d3b34f",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 48,
+              "extract_achieved": 68,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.11965608596801758,
+              0.6376233100891113,
+              0.10899999737739563
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s007m.json",
+            "receipt_sha256": "f56439372866ce1e4b83dc462983dcae75416f083be1ae7a59a0906d4f7e622c",
+            "trace": "9d422b296c4e98f1c9691885017896d1273cf0c787c1aff7e5f5829359d3b34f",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 48,
+              "extract_achieved": 68,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.11950228363275528,
+              0.6389346122741699,
+              0.10900576412677765
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uid": "nearest/s011",
+    "rack": [
+      -0.08,
+      0.68,
+      15
+    ],
+    "rail": [
+      -0.0794444,
+      -0.295,
+      0
+    ],
+    "stage": "LayFlatPanel",
+    "decision": "approved",
+    "reason": "Original failed to grasp, extract or control the panel on the way out of the rack. The separate decoded 0324 human grasp, extraction and release was retargeted to this same layout. Neither action had any native success in any of its four real lanes.",
+    "methods": [
+      {
+        "recipe": "original",
+        "tape": "4b947f2ea8f08d1540d378d4edad895a20133fbb582df8bcca9bff8a0407511a",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/717-lane3/rows/s011.json",
+            "receipt_sha256": "a2d702fd1ebccd3362e508979f1151dfa620e7c65ded04539760c40218c8e138",
+            "trace": "17dd5913acabc799eb610a3a50ab82cddb38b0c3ee08c1ee6cc3a962b798378b",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": null,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.08340255171060562,
+              0.677726149559021,
+              0.10900519043207169
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/1917-lane3/rows/s011.json",
+            "receipt_sha256": "1ac4915ccfb9ff9a4d7db562673b2ca9958bd640375c127c1420addeb4b09513",
+            "trace": "daee3c256651b17cd1272cb48be7d7fb67f96f97669beec79646ee7a20337d2e",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": null,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.08113346993923187,
+              0.6783236265182495,
+              0.10900605469942093
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s011.json",
+            "receipt_sha256": "2904d181a460b9811c3bf1a25100ef9b79069ae35cf8967261871bb3f043fcee",
+            "trace": "2a5f9dc1a05a384a2f15a6d75d86cd49c4fb405769c92740de95efa00012e315",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 43,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.1462111473083496,
+              0.6612129211425781,
+              0.10900004953145981
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s011.json",
+            "receipt_sha256": "2904d181a460b9811c3bf1a25100ef9b79069ae35cf8967261871bb3f043fcee",
+            "trace": "2a5f9dc1a05a384a2f15a6d75d86cd49c4fb405769c92740de95efa00012e315",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 45,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.12825819849967957,
+              0.66668701171875,
+              0.10900002717971802
+            ]
+          }
+        ]
+      },
+      {
+        "recipe": "distinct_human_grasp_and_release_0324",
+        "tape": "7e0a67ec2798c3e89df3c9f05596b3d9d83c3da93fbd1ef2ac139877cfe734de",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/717-lane0/rows/s011m.json",
+            "receipt_sha256": "0f21fa25641484e503ef6b088bdaa2be28575dd126e2c859729bc3750e7a8eb8",
+            "trace": "abef8a0cc0c77fd6a06cdf627b445d19141d1fb4054bf03c193469caacd6f830",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 50,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.1160261407494545,
+              0.6703168153762817,
+              0.10900116711854935
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/1917-lane0/rows/s011m.json",
+            "receipt_sha256": "f49548a542456f0504c93bf2cafc8eb50aa74276d4dd5c7ea892f3271c1ba3ec",
+            "trace": "f524d1fd76673963188a721c77a9bce7480d906e70cc243a7b0be74ee5e6d385",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 50,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.12047333270311356,
+              0.6695050597190857,
+              0.10900002717971802
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s011m.json",
+            "receipt_sha256": "6933186f26ffb086ce4f41b6cd96e2d10788882232368cc4f7b0de702929a47c",
+            "trace": "46a0aa47e96b10a1b99a825f312e0a14fca5d6834e2e969e8d6b3c4426136d43",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 49,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.1383037567138672,
+              0.6642136573791504,
+              0.10900316387414932
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s011m.json",
+            "receipt_sha256": "6933186f26ffb086ce4f41b6cd96e2d10788882232368cc4f7b0de702929a47c",
+            "trace": "46a0aa47e96b10a1b99a825f312e0a14fca5d6834e2e969e8d6b3c4426136d43",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 49,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.1408148556947708,
+              0.6634273529052734,
+              0.10900359600782394
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uid": "nearest/s012",
+    "rack": [
+      -0.195,
+      0.45,
+      -15
+    ],
+    "rail": [
+      -0.1883333,
+      -0.295,
+      0
+    ],
+    "stage": "LayFlatPanel",
+    "decision": "stop_group",
+    "reason": "This point belongs only to a LayFlatPanel group already retained by positive witnesses.",
+    "methods": [
+      {
+        "recipe": "original",
+        "tape": "a9772be3e47b142490fe855f0521e9261e078508c6fce88b7d0f210fbed274b5",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/717-lane0/rows/s012.json",
+            "receipt_sha256": "2f4798972bf18887ed47102b08092e5cdeef35693202b7ddb6b13fefb4a8dc2a",
+            "trace": "c39fcdf4181a527bfb26f0d8a508647e901a2098a07bc72a8808fd4a865bd1ce",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 49,
+              "extract_achieved": 63,
+              "is_flat_on_table": 120,
+              "in_place_region": 106,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.14222967624664307,
+              -0.01857936568558216,
+              0.00900000799447298
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/1917-lane0/rows/s012.json",
+            "receipt_sha256": "888aee77657e6390117da5799feaa625f38a8989ac1fa49849b616a304d8e900",
+            "trace": "339740b0734828098a7a3eaa10dc4ef543df8aff2b0c76e6493d77c300e0ab39",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 49,
+              "extract_achieved": 63,
+              "is_flat_on_table": 105,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.16576911509037018,
+              -0.1377873420715332,
+              0.008999998681247234
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s012.json",
+            "receipt_sha256": "ca808786f0c96f4fe7266a09a25a0595891e452e6a0be770b9216778fe7ba9ed",
+            "trace": "e2f2c8b42cbb453db1fa323a3b8b6e230ab24f8d12fa8516cac35cb748324a8e",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 43,
+              "extract_achieved": 63,
+              "is_flat_on_table": 93,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.2545619010925293,
+              -0.20632648468017578,
+              0.008999968878924847
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s012.json",
+            "receipt_sha256": "ca808786f0c96f4fe7266a09a25a0595891e452e6a0be770b9216778fe7ba9ed",
+            "trace": "e2f2c8b42cbb453db1fa323a3b8b6e230ab24f8d12fa8516cac35cb748324a8e",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 43,
+              "extract_achieved": 63,
+              "is_flat_on_table": 93,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.23674049973487854,
+              -0.2227950096130371,
+              0.008999970741569996
+            ]
+          }
+        ]
+      },
+      {
+        "recipe": "distinct_human_grasp_and_release_0324",
+        "tape": "70324010b0835ae65d855dfefd9abe1d1f615f3d4ffbf429225e1dbbca0f9473",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/717-lane0/rows/s012m.json",
+            "receipt_sha256": "89a6488db9f79db2302ca8ec90ac5cb4570881b06cc6e3440254774331994575",
+            "trace": "2304fe0c73d1f723413ac7b0d41e7ad13de170ac788fbbba879a2a7771539431",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 47,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.21268823742866516,
+              0.45546337962150574,
+              0.10900004208087921
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/1917-lane0/rows/s012m.json",
+            "receipt_sha256": "847d6cd9252541b394086e836a8fa509b43fbae3b776e2c0aa5bf2855b9bb0d0",
+            "trace": "ae5b9a11dc81611d4dcf93e92fdf54858d1669084530422fefc2459cc2162e2e",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 47,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.20229502022266388,
+              0.45323631167411804,
+              0.10900628566741943
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s012m.json",
+            "receipt_sha256": "f46145bed4b1d1eaa8b9e75121d7a585c036f6caeea6dcf02523da28c8272c65",
+            "trace": "40e5751680c297169dcd642e17e35d693a07c7f1225488fa4bb7d6145c459ecb",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 47,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.20571184158325195,
+              0.4525580406188965,
+              0.10901135951280594
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s012m.json",
+            "receipt_sha256": "f46145bed4b1d1eaa8b9e75121d7a585c036f6caeea6dcf02523da28c8272c65",
+            "trace": "40e5751680c297169dcd642e17e35d693a07c7f1225488fa4bb7d6145c459ecb",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 47,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              -0.21200382709503174,
+              0.4535489082336426,
+              0.10900063812732697
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "uid": "nearest/s015",
+    "rack": [
+      0.035,
+      0.45,
+      15
+    ],
+    "rail": [
+      -0.025,
+      -0.295,
+      0
+    ],
+    "stage": "LayFlatPanel",
+    "decision": "approved",
+    "reason": "Original failed to grasp, extract or control the panel on the way out of the rack. The separate decoded 0324 human grasp, extraction and release was retargeted to this same layout. Neither action had any native success in any of its four real lanes.",
+    "methods": [
+      {
+        "recipe": "original",
+        "tape": "0cfaa77dc836761067a1207e33a0ada1748cdd235fdf32f67fb8cbdbe3097983",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/717-lane3/rows/s015.json",
+            "receipt_sha256": "ba10765d01b2a4c89a3c30970b49e52caffed8ed9641cef079d70fa40bdccfa3",
+            "trace": "63a02b0163b276748c37fc9c46316c59a66c88a6065a9382b1cb14532188a3e5",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 43,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.029452864080667496,
+              0.4472857415676117,
+              0.10900069028139114
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148348/1917-lane3/rows/s015.json",
+            "receipt_sha256": "17bcd2bcd51ce34e719b2dfc2f0f2222f1c26637565a40d5bc93717eed174dc6",
+            "trace": "ccb8ac954517ae457fbfed773637b2745c86b215b5c942cd82f88b6a38b37e02",
+            "sdk": "6cc6f4cd497fb4cde49eafb3e1912447f838dba7f8aaab1a0e29b7eb120551db",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 44,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.026420893147587776,
+              0.4464573860168457,
+              0.10900000482797623
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s015.json",
+            "receipt_sha256": "408bd3f42356c2b2be1a8087f24803aa8a935e7edb1c2190c262cb3ac2d9ef64",
+            "trace": "af625b7e3b17e5be55a281a5f252605d85c56975a13a2655179289f68d74ae1a",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 43,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.00942850112915039,
+              0.4419131278991699,
+              0.10900672525167465
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-148382/lane0/rows/s015.json",
+            "receipt_sha256": "408bd3f42356c2b2be1a8087f24803aa8a935e7edb1c2190c262cb3ac2d9ef64",
+            "trace": "af625b7e3b17e5be55a281a5f252605d85c56975a13a2655179289f68d74ae1a",
+            "sdk": "35d99a7ee70bfaa6b1fdd59dd7642c12d9f9d617741bd843b435cfc17449d462",
+            "steps": 188,
+            "first": {
+              "success": null,
+              "grasp_achieved": 43,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.013061389327049255,
+              0.4429793357849121,
+              0.10901430994272232
+            ]
+          }
+        ]
+      },
+      {
+        "recipe": "distinct_human_grasp_and_release_0324",
+        "tape": "c120550173ae8bb1be2d744ba77d28b6593399bf5e55fb46173f1133c87c00d1",
+        "rows": [
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/717-lane0/rows/s015m.json",
+            "receipt_sha256": "f606c516c776c532b8d32e952b4cb0226589f060d95a6eaabfd48f012df119c3",
+            "trace": "c233ac4250d2e2f8fdea89297df0dc24b3175f975f7f0c6cd5f7ad9e12bd5863",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 52,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.031601618975400925,
+              0.44776278734207153,
+              0.10900712013244629
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149935/1917-lane0/rows/s015m.json",
+            "receipt_sha256": "2b2478c89fa7c1570cf224a3b77fb211abe7c2ac49731cfac6a2a21a09d59cdf",
+            "trace": "19533994a5a8ccdd91a8f8452bac4cd00c23704e24eb02404f396fa1e6f3eb67",
+            "sdk": "7d4436777c39e5ea9d9572b82c73135c0ce44e71d9dbd5f09817e942a42c5c4c",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 52,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.031547125428915024,
+              0.44776487350463867,
+              0.1090078130364418
+            ]
+          },
+          {
+            "seed": 717,
+            "slot": 0,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s015m.json",
+            "receipt_sha256": "6a268ecbadce93d7352231555f80e2f0236ebd94bf57f213bc61df3680b27bab",
+            "trace": "b88ad9a3e278c02cbec5ed395f9179a06c7a41ce5ac67f99947223c06d6f0f1d",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 49,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.017297744750976562,
+              0.44415807723999023,
+              0.10901521146297455
+            ]
+          },
+          {
+            "seed": 1917,
+            "slot": 1,
+            "receipt": "cluster-evidence/coldgrid-149937/lane0/rows/s015m.json",
+            "receipt_sha256": "6a268ecbadce93d7352231555f80e2f0236ebd94bf57f213bc61df3680b27bab",
+            "trace": "b88ad9a3e278c02cbec5ed395f9179a06c7a41ce5ac67f99947223c06d6f0f1d",
+            "sdk": "97857fbbe9f4f6f4cc44863eb9e8511f3f4ba466be947269c099d29036a4da24",
+            "steps": 177,
+            "first": {
+              "success": null,
+              "grasp_achieved": 52,
+              "extract_achieved": null,
+              "is_flat_on_table": null,
+              "in_place_region": null,
+              "is_released": 1,
+              "is_static": 1
+            },
+            "terminal_panel_m": [
+              0.01379811018705368,
+              0.44333934783935547,
+              0.10901392996311188
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "reviewed_commit": "e47380bd96a5ca8bde916df232f13e8cdd2cfc68",
+  "backend": "Windows physx_cpu, single scene",
+  "observations": {
+    "cache42.log": {
+      "sha256": "3a5d2aea2720d13910324eafeeb224334077ed3aa49fe8434068d416c7a8fbf1",
+      "stdout": [
+        "cloned same storage True accepted True",
+        "original same storage True RuntimeError unsupported operation: some elements of the input tensor and the written-to tensor refer to a single memory location. Please clone() the tensor before performing the operation. has record False"
+      ]
+    },
+    "obs-shape.log": {
+      "sha256": "c57409deec845bc2a49a3b6bef7fc277de74ab9b3c4169deec6530ec86a9b191",
+      "stdout": [
+        "RuntimeError shape mismatch: value tensor of shape [2] cannot be broadcast to indexing result of shape [1, 134]",
+        "saved-xy [-0.1286669820547104, 0.5653502941131592] before-xy [-0.19465482234954834, 0.514825165271759] after-xy [-0.1286669820547104, 0.5653502941131592] state-preserved False clock before/after 1 0 record before/after True False"
+      ]
+    }
+  }
+}

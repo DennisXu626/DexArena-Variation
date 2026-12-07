@@ -1,0 +1,20 @@
+{
+  "label": "old-42",
+  "family": "furniture",
+  "head": "b6e08dd9fae870fed334f42b71c0f2f1f90bfc02",
+  "platform": "Windows-10-10.0.20348-SP0",
+  "win32_version": [
+    "10",
+    "10.0.20348",
+    "SP0",
+    "Multiprocessor Free"
+  ],
+  "python": "3.11.9",
+  "pillow": "13.0.0",
+  "git": "git version 2.56.1.windows.2",
+  "autocrlf": "true",
+  "clean": true,
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"V:\\review\\old-42\\docs\\variation\\position_profiles\\verify_delivery.py\", line 138, in <module>\n    print(json.dumps(check(Path(__file__).resolve().parents[3], args.family), indent=2))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"V:\\review\\old-42\\docs\\variation\\position_profiles\\verify_delivery.py\", line 59, in check\n    require(path.is_relative_to(root) and digest(path) == wanted, name)\n  File \"V:\\review\\old-42\\docs\\variation\\position_profiles\\verify_delivery.py\", line 23, in require\n    raise ValueError(message)\nValueError: docs/variation/position_profiles/build_review.py"
+}
