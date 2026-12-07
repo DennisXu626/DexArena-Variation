@@ -272,6 +272,38 @@ def run_check(script, *arguments):
     return json.loads(process.stdout)
 
 
+def check_checkpoint_repair(profile, manifest):
+    directory = profile / "verification/checkpoint-repair"
+    receipt = load(directory / "receipt.json")
+    require(receipt["family"] == profile.name and len(receipt["tested_commit"]) == 40
+            and receipt["base"] == manifest["target_main"], "checkpoint repair source")
+    artifacts = {name: load(directory / name) for name, wanted in receipt["artifacts"].items()
+                 if digest(directory / name) == wanted}
+    require(set(artifacts) == set(receipt["artifacts"]), "checkpoint repair artifact digest")
+    rows = artifacts["windows-inputs.json"]
+    stages = {r["stage"] for r in load(profile / "verification/restore/inputs.json")}
+    expected = {(stage, mode, obs) for stage in stages for mode in ("rectangular", "wide")
+                for obs in ("state", "state_dict")}
+    require(len(rows) == len(expected) and {(r["stage"], r["profile"], r["observation_mode"]) for r in rows} == expected
+            and all(r["passed"] and r["exit_code"] == 0 and r["native_cached_observation"] and
+                    len(r["rejection_controls"]) == 6 and all(c["passed"] and c["preserved"] and c["reason"]
+                    for c in r["rejection_controls"]) for r in rows), "checkpoint repair Windows rows")
+    cuda = artifacts["cuda-rows.json"]
+    def case(r):
+        return (r["stage"], r["profile"], r["observation_mode"], tuple(r["order"]), r["state_format"],
+                r["cached_observation"])
+    expected_cuda = {case(r) for r in load(profile / "verification/restore/rows.json")}
+    require(len(cuda) == len(expected_cuda) and {case(r) for r in cuda} == expected_cuda
+            and all(r["passed"] for r in cuda), "checkpoint repair CUDA rows")
+    if profile.name == "pipette":
+        for mode in ("wide", "rectangular"):
+            normal, late = artifacts[f"phase-{mode}.json"]
+            require(normal["passed"] and normal["receiver"] == dict(step=0, stage=1, second_press=False, success=False)
+                    and late["passed"] and late["receiver_unchanged"] and late["native_tube_press"]
+                    and late["observed"]["stage"] == 3, "checkpoint repair pipette transfer")
+    return receipt
+
+
 def check(root, family):
     profile = root / "docs/variation/position_profiles" / family
     results = profile / "verification/final"
@@ -281,7 +313,9 @@ def check(root, family):
     baseline = manifest["baseline_campaign"]
     require(baseline["tested_source"] == summary["source"] and baseline["tested_tree"] == summary["tree"], "source identity")
     restore = check_restore(profile, manifest, results)
-    for folder, entries in ((root, manifest["profile_code_sha256"]), (evidence, manifest["paths"])):
+    repair = check_checkpoint_repair(profile, manifest)
+    current_code = {**manifest["profile_code_sha256"], **repair["changed_file_sha256"]}
+    for folder, entries in ((root, current_code), (evidence, manifest["paths"])):
         for name, wanted in entries.items():
             path = (folder / name).resolve()
             require(path.is_relative_to(root) and digest(path) == wanted, name)
@@ -359,7 +393,7 @@ def check(root, family):
         extra["notebook_sources"] = run_check(profile / "verify_notebooks.py")
     platforms = check_platforms(profile / "verification/restore", manifest)
     return dict(family=family, platforms=platforms, source=manifest["tested_source"], baseline_source=summary["source"], restore=restore, points=totals, evidence_hashes=len(manifest["paths"]),
-                source_hashes=len(manifest["profile_code_sha256"]), commands=commands, reset_directions=len(paired),
+                source_hashes=len(current_code), checkpoint_repair_source=repair["tested_commit"], commands=commands, reset_directions=len(paired),
                 faults=len(faults), integrated_matches=len(comparison["matched_files"]),
                 stage_frames=len(recording["frames"]), browser_sizes=len(browser["viewports"]), **extra)
 
