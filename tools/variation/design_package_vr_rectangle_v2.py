@@ -37,7 +37,7 @@ proposal={'version':'package_opening_vr_rectangle_v2','created_date_local':'2026
   'limits':['XY envelopes only; full 3D contacts, closed-lid apple clearance, grasp clearance and stability require runtime/VR checks',
             'base-to-root distance is a descriptive proxy, not hand reachability',
             'geometric separation does not certify robot paths or independent task-success combinations']},
- 'source_sha256':{str(p.relative_to(ROOT)):sha(p) for p in (OLD,GEO)},
+ 'source_sha256':{p.relative_to(ROOT).as_posix():sha(p) for p in (OLD,GEO)},
  'generator_sha256':sha(Path(__file__))}
 for name,(x,y) in bounds.items():
     v=vertices(x,y);previous=np.array(old['objects'][name]['polygon']['vertices'])*100
@@ -46,7 +46,7 @@ for name,(x,y) in bounds.items():
     proposal['objects'][name]={'frame':'box_root_local' if name=='apple_local' else 'world',
       'candidate_rectangle':{'x':[n/100 for n in x],'y':[n/100 for n in y],'vertices':(v/100).tolist()},
       'area_cm2':area,'previous_simulation_polygon_area_cm2':old_area,'area_ratio_to_previous_polygon':area/old_area}
-(OUT/'VR_RECTANGLES.json').write_text(json.dumps(proposal,indent=2)+'\n')
+(OUT/'VR_RECTANGLES.json').write_text(json.dumps(proposal,indent=2)+'\n',newline='\n')
 
 rows=[];nominal={'box':[-17.5,-14.],'plate':[-17.5,32.],'apple_local':[0.,0.]}
 def add(ident,name,xy,tag,overrides=None):
@@ -68,7 +68,7 @@ for ident,tag,layout in [
     ('J3','optional_long_transfer',{'box':[-27.,-32.],'plate':[3.,45.],'apple_local':[-3.5,-4.5]})]:
     add(ident,'joint',None,tag,layout)
 with (OUT/'VR_POINTS.csv').open('w',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 
 plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False})
 fig,axes=plt.subplots(1,3,figsize=(17,6.8),layout='constrained')
@@ -101,6 +101,7 @@ for h,l in zip(ah,al):
 fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,-.085),ncol=3,frameon=False,fontsize=10)
 fig.suptitle('Package Opening | v2 rectangles proposed for VR review\nFixed initial yaw; enlarged areas are NOT simulation-validated',fontsize=16,fontweight='bold')
 fig.savefig(OUT/'REGIONS_COMPARISON.png',dpi=180,bbox_inches='tight');fig.savefig(OUT/'REGIONS_COMPARISON.svg',bbox_inches='tight');plt.close(fig)
+svg=OUT/'REGIONS_COMPARISON.svg';svg.write_bytes(b'\n'.join(line.rstrip() for line in svg.read_bytes().splitlines())+b'\n')
 
 fig,ax=plt.subplots(figsize=(8,9),layout='constrained')
 ax.add_patch(Rectangle(table[0],*(table[1]-table[0]),fc='#faf3e4',ec='#8b806e',label='Table XY bounds'))
