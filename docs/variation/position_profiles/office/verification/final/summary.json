@@ -1,0 +1,158 @@
+{
+  "family": "office",
+  "base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "prior": "65034dc6925f82a14aa61ebf5a12084685c9b041",
+  "source": "a7a29ba2eb888c50dde324727f5f2238ec34ef01",
+  "tree": "440ed88ff758ff06d0f2670a3ffc1ec4fb142476",
+  "combined_source": "70449be93252ac6e331f7e8f35f0a38f079addf9",
+  "combined_tree": "0c489f4304bef45545d8f90a2f6590fe45b44c39",
+  "points": {
+    "total": 536,
+    "accept": 529,
+    "reject": 7,
+    "mismatch": 0
+  },
+  "groups": {
+    "seed_replay": [
+      18,
+      0,
+      0
+    ],
+    "boundary": [
+      162,
+      0,
+      0
+    ],
+    "interpolation": [
+      54,
+      0,
+      0
+    ],
+    "extrapolation": [
+      54,
+      0,
+      0
+    ],
+    "xy_only": [
+      162,
+      0,
+      0
+    ],
+    "yaw_only": [
+      54,
+      0,
+      0
+    ],
+    "operator": [
+      22,
+      0,
+      0
+    ],
+    "joint": [
+      3,
+      7,
+      0
+    ]
+  },
+  "reasons": {
+    "outer_heading": 1,
+    "outer_neighbours": 1,
+    "desk_component": 5
+  },
+  "margins": {
+    "table": {
+      "m": 0.007705838555908118,
+      "pair": "keyboard/table",
+      "sample": "ClickMouse/rectangular/boundary/keyboard/B2"
+    },
+    "pair": {
+      "m": 0.06978109808906155,
+      "pair": "laptop/keyboard",
+      "sample": "TypeKeys/rectangular/operator/-/near-plus15"
+    }
+  },
+  "paired": 12,
+  "faults": 9,
+  "actions": [
+    {
+      "file": "wide-representative.json",
+      "case": "representative",
+      "profile": "wide",
+      "stages": [
+        "OpenLaptop",
+        "TypeKeys",
+        "ClickMouse"
+      ],
+      "first_steps": [
+        102,
+        439,
+        47
+      ],
+      "passed": 3,
+      "handoffs": 0
+    },
+    {
+      "file": "wide-outer-plus.json",
+      "case": "outer-plus",
+      "profile": "wide",
+      "stages": [
+        "OpenLaptop"
+      ],
+      "first_steps": [
+        296
+      ],
+      "passed": 1,
+      "handoffs": 0
+    },
+    {
+      "file": "wide-outer-minus.json",
+      "case": "outer-minus",
+      "profile": "wide",
+      "stages": [
+        "OpenLaptop"
+      ],
+      "first_steps": [
+        297
+      ],
+      "passed": 1,
+      "handoffs": 0
+    },
+    {
+      "file": "rectangular-representative.json",
+      "case": "representative",
+      "profile": "rectangular",
+      "stages": [
+        "OpenLaptop",
+        "TypeKeys",
+        "ClickMouse"
+      ],
+      "first_steps": [
+        102,
+        439,
+        47
+      ],
+      "passed": 3,
+      "handoffs": 0
+    }
+  ],
+  "unit_tests": 25,
+  "command_exits": {
+    "passed": 24,
+    "total": 24
+  },
+  "files_reviewed": 574,
+  "python_sources": 47,
+  "source_text_lines": 1200493,
+  "human": {
+    "completed": 0,
+    "named_rows": 12,
+    "applicable_profile_cases": 22
+  },
+  "figures": 36,
+  "existing_family_tests": {
+    "files": 3,
+    "family_passed": 28,
+    "combined_passed": 28,
+    "skipped": 0
+  }
+}

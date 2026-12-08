@@ -1,0 +1,201 @@
+{
+  "task": "ClickMouse",
+  "make": {
+    "position_workspace": true,
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb+segmentation",
+    "render_mode": "rgb_array",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0,
+    "reward_mode": "sparse",
+    "robot_init_qpos_noise": 0,
+    "sim_config": {
+      "gpu_memory_config": {
+        "max_rigid_contact_count": 131072,
+        "max_rigid_patch_count": 65536,
+        "found_lost_pairs_capacity": 1048576
+      }
+    },
+    "mouse_appearance": {
+      "enabled": true,
+      "scheme_id": "original"
+    }
+  },
+  "trials": [
+    {
+      "selected": 1,
+      "request": {
+        "env_idx": [
+          1
+        ],
+        "workspace_placement": {
+          "1": "far"
+        },
+        "mouse_appearance": {
+          "scheme_id": "ivory_matte"
+        }
+      },
+      "held_changed_pixels": 0,
+      "selected_changed_pixels": 2688,
+      "before": [
+        {
+          "png": "initial-0.png",
+          "sha256": "2d2ec1c03ca77920de86537f76cc69a2ad631f006649cd0a9bf01db95a775a9a",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1549
+          },
+          "schemes": {
+            "mouse_appearance": "original"
+          }
+        },
+        {
+          "png": "initial-1.png",
+          "sha256": "526ee6ee40af141248c0209e1d1a2b0fa66600958bfdb3b11df3c74d1dfeca62",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1549
+          },
+          "schemes": {
+            "mouse_appearance": "original"
+          }
+        }
+      ],
+      "after": [
+        {
+          "png": "after-env1-0.png",
+          "sha256": "2d2ec1c03ca77920de86537f76cc69a2ad631f006649cd0a9bf01db95a775a9a",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1549
+          },
+          "schemes": {
+            "mouse_appearance": "original"
+          }
+        },
+        {
+          "png": "after-env1-1.png",
+          "sha256": "ddcc4714590882c6775cc220eecc2b83dae8ebdcedbad97571f0d607ef25de47",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1425
+          },
+          "schemes": {
+            "mouse_appearance": "ivory_matte"
+          }
+        }
+      ]
+    },
+    {
+      "selected": 0,
+      "request": {
+        "env_idx": [
+          0
+        ],
+        "position_layout": {
+          "0": {}
+        },
+        "mouse_appearance": {
+          "scheme_id": "ivory_matte"
+        }
+      },
+      "held_changed_pixels": 0,
+      "selected_changed_pixels": 2844,
+      "before": [
+        {
+          "png": "after-env1-0.png",
+          "sha256": "2d2ec1c03ca77920de86537f76cc69a2ad631f006649cd0a9bf01db95a775a9a",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1549
+          },
+          "schemes": {
+            "mouse_appearance": "original"
+          }
+        },
+        {
+          "png": "after-env1-1.png",
+          "sha256": "ddcc4714590882c6775cc220eecc2b83dae8ebdcedbad97571f0d607ef25de47",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1425
+          },
+          "schemes": {
+            "mouse_appearance": "ivory_matte"
+          }
+        }
+      ],
+      "after": [
+        {
+          "png": "after-env0-0.png",
+          "sha256": "45eca7513019e0084239e57b3b59244680feed5447b0d2c8aee2771e9fd74eec",
+          "visible_pixels": {
+            "laptop": 11995,
+            "keyboard": 8053,
+            "mouse": 1295
+          },
+          "schemes": {
+            "mouse_appearance": "ivory_matte"
+          }
+        },
+        {
+          "png": "after-env0-1.png",
+          "sha256": "ddcc4714590882c6775cc220eecc2b83dae8ebdcedbad97571f0d607ef25de47",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8053,
+            "mouse": 1425
+          },
+          "schemes": {
+            "mouse_appearance": "ivory_matte"
+          }
+        }
+      ]
+    }
+  ],
+  "intrinsic_cv": [
+    [
+      384.0,
+      0.0,
+      384.0
+    ],
+    [
+      0.0,
+      384.0,
+      384.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "extrinsic_cv": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.09999999403953552
+    ],
+    [
+      -0.9396926164627075,
+      0.0,
+      -0.34202009439468384,
+      0.0024486780166625977
+    ],
+    [
+      0.34202009439468384,
+      0.0,
+      -0.9396926164627075,
+      1.1484206914901733
+    ]
+  ]
+}

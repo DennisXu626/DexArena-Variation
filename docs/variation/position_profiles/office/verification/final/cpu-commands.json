@@ -1,0 +1,209 @@
+{
+  "source": "a7a29ba2eb888c50dde324727f5f2238ec34ef01",
+  "tree": "440ed88ff758ff06d0f2670a3ffc1ec4fb142476",
+  "backend": "cpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries office docs/variation/position_profiles/office/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 14.818,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Matched acceptance and readback 536 / 536"
+      ]
+    },
+    {
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults office docs/variation/position_profiles/office/verification/final/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 10.129,
+      "output": [
+        "OpenLaptop/wide/joint/-/zero at 180 mm Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "tag": "figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/office/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 5.499,
+      "output": [
+        "Boundary sheets 36"
+      ]
+    },
+    {
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling office docs/variation/position_profiles/office/verification/final/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 10.423,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Partial request / fixed replay / rejection controls 7 / 7"
+      ]
+    },
+    {
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify office --output docs/variation/position_profiles/office/verification/final/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 9.483,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseRectangular-Sharpa-v1 7 / 7",
+        "Passed 40 / 40"
+      ]
+    },
+    {
+      "tag": "outer-grid",
+      "command": "python -m tools.variation.position_profiles.verify_outer_edge docs/variation/position_profiles/office/verification/final/outer-grid.json",
+      "exit_code": 0,
+      "elapsed_s": 38.295,
+      "output": [
+        "Frozen terminal successes 4 / 10",
+        "Protected points 4 / 4 truncated hold controls 4 / 4"
+      ]
+    },
+    {
+      "tag": "neighbours",
+      "command": "python -m tools.variation.position_profiles.verify_office_neighbours docs/variation/position_profiles/office/verification/final/neighbours.json",
+      "exit_code": 0,
+      "elapsed_s": 10.694,
+      "output": [
+        "ClickMouse wide 15 99.69999986055839 99.69999986055839 0.0",
+        "ClickMouse rectangular 15 99.69999986055839 99.69999986055839 0.0",
+        "Native hinge and roots 12 / 12"
+      ]
+    },
+    {
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles office wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.519,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "keyboard",
+        "laptop",
+        "mouse"
+      ]
+    },
+    {
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles office rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.483,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "keyboard",
+        "laptop",
+        "mouse"
+      ]
+    },
+    {
+      "tag": "test_office_devices_appearance",
+      "command": "python -m unittest discover -s tests -p test_office_devices_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 0.905,
+      "output": [
+        "----------------------------------------------------------------------",
+        "Ran 22 tests in 0.071s",
+        "OK"
+      ]
+    },
+    {
+      "tag": "test_office_position_workspace",
+      "command": "python -m unittest discover -s tests -p test_office_position_workspace.py",
+      "exit_code": 0,
+      "elapsed_s": 0.076,
+      "output": [
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.010s",
+        "OK"
+      ]
+    },
+    {
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 89, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ],
+      "initial_attempt": {
+        "exit_code": 1,
+        "output": [
+          "  File \"tools/variation/check_static.py\", line 37, in <module>",
+          "    assert (path.parent / target).exists(), f'{path}: broken link {target}'",
+          "AssertionError: README.md: broken link docs/variation/evidence/meal_preparation/README.md"
+        ],
+        "elapsed_s": 0.185,
+        "reason": "Tracked README target was outside the initial sparse checkout."
+      },
+      "rerun": "Same source, with the tracked documentation inputs checked out."
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case representative --output docs/variation/position_profiles/office/verification/final/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 13.629,
+      "output": [
+        "OfficeDeskClickMouseWide-Sharpa-v1 first native success 47 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "wide-outer-plus",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case outer-plus --output docs/variation/position_profiles/office/verification/final/wide-outer-plus.json",
+      "exit_code": 0,
+      "elapsed_s": 6.018,
+      "output": [
+        "OfficeDeskOpenLaptopWide-Sharpa-v1 first native success 296 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "tag": "wide-outer-minus",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case outer-minus --output docs/variation/position_profiles/office/verification/final/wide-outer-minus.json",
+      "exit_code": 0,
+      "elapsed_s": 5.822,
+      "output": [
+        "OfficeDeskOpenLaptopWide-Sharpa-v1 first native success 297 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay office rectangular --case representative --output docs/variation/position_profiles/office/verification/final/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 10.737,
+      "output": [
+        "OfficeDeskClickMouseRectangular-Sharpa-v1 first native success 47 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    }
+  ]
+}

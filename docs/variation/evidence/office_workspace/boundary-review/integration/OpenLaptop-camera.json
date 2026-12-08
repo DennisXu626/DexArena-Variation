@@ -1,0 +1,239 @@
+{
+  "task": "OpenLaptop",
+  "make": {
+    "position_workspace": true,
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb+segmentation",
+    "render_mode": "rgb_array",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0,
+    "reward_mode": "sparse",
+    "robot_init_qpos_noise": 0,
+    "sim_config": {
+      "gpu_memory_config": {
+        "max_rigid_contact_count": 131072,
+        "max_rigid_patch_count": 65536,
+        "found_lost_pairs_capacity": 1048576
+      }
+    },
+    "human_render_camera_configs": {
+      "pose": {
+        "p": [
+          [
+            -0.37299999594688416,
+            -0.05999999865889549,
+            0.47999998927116394
+          ]
+        ],
+        "q": [
+          [
+            0.9244580268859863,
+            -0.035395171493291855,
+            0.3691439628601074,
+            0.08864115923643112
+          ]
+        ]
+      },
+      "fov": 0.78
+    },
+    "office_devices_appearance": {
+      "enabled": true,
+      "scheme_id": "original"
+    },
+    "office_keyboard_appearance": {
+      "enabled": true,
+      "scheme_id": "original"
+    }
+  },
+  "trials": [
+    {
+      "selected": 1,
+      "request": {
+        "env_idx": [
+          1
+        ],
+        "workspace_placement": {
+          "1": "far"
+        },
+        "office_devices_appearance": {
+          "scheme_id": "variant_1"
+        },
+        "office_keyboard_appearance": {
+          "scheme_id": "variant_2"
+        }
+      },
+      "held_changed_pixels": 0,
+      "selected_changed_pixels": 11665,
+      "before": [
+        {
+          "png": "initial-0.png",
+          "sha256": "43e4e9f592debcc75c151dd2f286a32e3fa41f9724bea59e54c6b91babe9a4a1",
+          "visible_pixels": {
+            "laptop": 8194,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          }
+        },
+        {
+          "png": "initial-1.png",
+          "sha256": "853276cc41e2918bc225201394251f183ebb8a062e34c481de79180984737de2",
+          "visible_pixels": {
+            "laptop": 8188,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          }
+        }
+      ],
+      "after": [
+        {
+          "png": "after-env1-0.png",
+          "sha256": "43e4e9f592debcc75c151dd2f286a32e3fa41f9724bea59e54c6b91babe9a4a1",
+          "visible_pixels": {
+            "laptop": 8194,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          }
+        },
+        {
+          "png": "after-env1-1.png",
+          "sha256": "a15c4283525ec910616b031fe87f9f0295b6ff2480cf27ffc8a73bb3863d57a9",
+          "visible_pixels": {
+            "laptop": 7396,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          }
+        }
+      ]
+    },
+    {
+      "selected": 0,
+      "request": {
+        "env_idx": [
+          0
+        ],
+        "position_layout": {
+          "0": {}
+        },
+        "office_devices_appearance": {
+          "scheme_id": "variant_1"
+        },
+        "office_keyboard_appearance": {
+          "scheme_id": "variant_2"
+        }
+      },
+      "held_changed_pixels": 0,
+      "selected_changed_pixels": 14624,
+      "before": [
+        {
+          "png": "after-env1-0.png",
+          "sha256": "43e4e9f592debcc75c151dd2f286a32e3fa41f9724bea59e54c6b91babe9a4a1",
+          "visible_pixels": {
+            "laptop": 8194,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          }
+        },
+        {
+          "png": "after-env1-1.png",
+          "sha256": "a15c4283525ec910616b031fe87f9f0295b6ff2480cf27ffc8a73bb3863d57a9",
+          "visible_pixels": {
+            "laptop": 7396,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          }
+        }
+      ],
+      "after": [
+        {
+          "png": "after-env0-0.png",
+          "sha256": "3e10af7e182ee50d223264bf26c3720fcc663f2f18ccd8ab3c8e513f3fc64ece",
+          "visible_pixels": {
+            "laptop": 8805,
+            "keyboard": 8017,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          }
+        },
+        {
+          "png": "after-env0-1.png",
+          "sha256": "a15c4283525ec910616b031fe87f9f0295b6ff2480cf27ffc8a73bb3863d57a9",
+          "visible_pixels": {
+            "laptop": 7396,
+            "keyboard": 8053,
+            "mouse": 1420
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          }
+        }
+      ]
+    }
+  ],
+  "intrinsic_cv": [
+    [
+      384.0,
+      0.0,
+      384.0
+    ],
+    [
+      0.0,
+      384.0,
+      384.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "extrinsic_cv": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.09999999403953552
+    ],
+    [
+      -0.9396926164627075,
+      0.0,
+      -0.34202009439468384,
+      0.0024486780166625977
+    ],
+    [
+      0.34202009439468384,
+      0.0,
+      -0.9396926164627075,
+      1.1484206914901733
+    ]
+  ]
+}

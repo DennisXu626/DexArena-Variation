@@ -1,0 +1,17 @@
+{
+  "sha": "43734d71bf8b0703420b5756aa5760900780fa2a",
+  "runs": [
+    {
+      "tag": "native-reference",
+      "command": "python -m tools.variation.position_profiles.measure_reference office docs/variation/position_profiles/office/verification/native-reference.json",
+      "exit_code": 0,
+      "elapsed_s": 6.825
+    },
+    {
+      "tag": "final-figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/office/verification",
+      "exit_code": 0,
+      "elapsed_s": 5.574
+    }
+  ]
+}

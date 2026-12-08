@@ -1,0 +1,106 @@
+{
+  "family": "office",
+  "base_main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "previous_profile_head": "2e4b965a419b9648cb9f40ec097a16cd6d452f71",
+  "runtime_sha": "0170231ade827b5b984be525f4041ac1a18e89c5",
+  "runtime_tree": "909670b2a345747cab185dabbd7edde53d5d457b",
+  "figures_sha": "43734d71bf8b0703420b5756aa5760900780fa2a",
+  "figures_tree": "ac7bc670debc055765fd1277b4640f9e089b020d",
+  "point_ledger_sha": "b9eda4aca759e43cbca92ffb80ea5463bb89618b",
+  "point_ledger_tree": "aafa74b0c16d43b96e11e03ef56358d2a86881f8",
+  "point_counts": {
+    "seed_replay": {
+      "expected_acceptance": 18,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "boundary": {
+      "expected_acceptance": 162,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "interpolation": {
+      "expected_acceptance": 54,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "extrapolation": {
+      "expected_acceptance": 54,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "xy_only": {
+      "expected_acceptance": 162,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "yaw_only": {
+      "expected_acceptance": 54,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "operator": {
+      "expected_acceptance": 22,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "joint": {
+      "expected_acceptance": 3,
+      "expected_rejection": 7,
+      "mismatch": 0
+    }
+  },
+  "original_grid": {
+    "accepted": 288,
+    "expected_rejections": 0,
+    "mismatches": 0,
+    "total": 288
+  },
+  "expanded_reset_grid": {
+    "accepted": 529,
+    "expected_rejections": 7,
+    "mismatches": 0,
+    "total": 536
+  },
+  "paired": {
+    "passed": 12,
+    "measured": 12,
+    "largest_requested_xy_error_m": 1.397866651731226e-07,
+    "held_channel_changes": 0,
+    "displaced_pose_rejected": 12
+  },
+  "sampling": {
+    "passed": 7,
+    "fixed_reset_controls": 40
+  },
+  "native_actions": {
+    "stages": 6,
+    "met": 6,
+    "handoffs": 0
+  },
+  "additional_actions": {
+    "stages": 2,
+    "met": 2,
+    "handoffs": 0
+  },
+  "software_operator_mirror_pairs": 6,
+  "human": {
+    "completed": 0,
+    "named_rows": 12,
+    "applicable_profile_cases": 22
+  },
+  "unit_regressions": [
+    {
+      "command": "python -m unittest discover -s tests -p test_office_devices_appearance.py",
+      "tests": 22,
+      "passed": true
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_office_position_workspace.py",
+      "tests": 3,
+      "passed": true
+    }
+  ],
+  "asset_command": "PYTHONPATH=. python docs/variation/position_profiles/office/verification/reproduce/runtime_assets.py office docs/variation/position_profiles/office/verification/assets.json",
+  "restore_command": "PYTHONPATH=. python docs/variation/position_profiles/office/verification/reproduce/restore_controls.py office docs/variation/position_profiles/office/verification/restore.json"
+}

@@ -484,10 +484,28 @@ def verify(base, ids, native, *, keycap_ids=None):
         assert len(appearance.records) == sum(appearance.episodes)
         assert all(row['catalog_version'] == appearance.catalog['version'] for row in appearance.records)
     actual=C.materials(base);slots=logical_slots(base)
+
+    def slot_key(row):
+        return (row['entity'], row['source_visual'], row['source_native_part'], row['logical_group'],
+                row['triangle_attributes_sha256'])
+
     for i in range(base.num_envs):
-        native_slots={(row['entity'],row['source_visual'],row['source_native_part'],row['logical_group']):logical_material(row) for row in native[i]}
-        assert len(native_slots)==len(native[i]), 'Native Office slot identity is ambiguous'
-        expected=[copy.deepcopy(native_slots[(row['entity'],row['source_visual'],row['source_native_part'],row['logical_group'])]) for row in actual[i]]
+        native_slots = {}
+        for row in native[i]:
+            key = slot_key(row)
+            material = logical_material(row)
+            previous, count = native_slots.get(key, (material, 0))
+            assert material == previous, f'Native Office slot has conflicting materials: {key}'
+            native_slots[key] = material, count + 1
+        expected = []
+        for row in actual[i]:
+            key = slot_key(row)
+            assert key in native_slots, f'Office slot has no native equivalent: {key}'
+            material, count = native_slots[key]
+            assert count > 0, f'Office slot multiplicity exceeds native count: {key}'
+            native_slots[key] = material, count - 1
+            expected.append(copy.deepcopy(material))
+        assert all(count == 0 for _, count in native_slots.values()), 'Native Office slots are missing'
         changed = set()
         for a, selections in channels:
             name = selections[i]

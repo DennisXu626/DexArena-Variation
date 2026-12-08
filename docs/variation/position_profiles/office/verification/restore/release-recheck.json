@@ -1,0 +1,86 @@
+{
+  "physical_checkout": "3c47215b2a564fd76a886d10537bce90472bf5ff",
+  "full_campaign": "f74607eff449af0b24632a83f731bef762250301",
+  "runs": [
+    {
+      "tag": "outer-grid",
+      "checkout": "3c47215b2a564fd76a886d10537bce90472bf5ff",
+      "campaign_source": "f74607eff449af0b24632a83f731bef762250301",
+      "command": "python -m tools.variation.position_profiles.verify_outer_edge ./measurements/outer-grid.json",
+      "backend": "cpu",
+      "exit_code": 0,
+      "elapsed_s": 34.27,
+      "outputs": {
+        "docs/variation/position_profiles/office/verification/final/outer-grid.json": {
+          "archived_sha256": "9d4add6f81aa357a977843274814fc76258f219b5f4b2cd4aadc84b028efade0",
+          "rerun_sha256": "9d4add6f81aa357a977843274814fc76258f219b5f4b2cd4aadc84b028efade0"
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "tag": "points",
+      "checkout": "3c47215b2a564fd76a886d10537bce90472bf5ff",
+      "campaign_source": "f74607eff449af0b24632a83f731bef762250301",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries office ./measurements",
+      "backend": "cpu",
+      "exit_code": 0,
+      "elapsed_s": 15.07,
+      "outputs": {
+        "docs/variation/position_profiles/office/verification/final/points.csv": {
+          "archived_sha256": "8ab27d391383caf7ccea3ec7de6e180771f2fab1f409f26987f47f55aa28f7c6",
+          "rerun_sha256": "8ab27d391383caf7ccea3ec7de6e180771f2fab1f409f26987f47f55aa28f7c6"
+        },
+        "docs/variation/position_profiles/office/verification/final/geometry.json": {
+          "archived_sha256": "8133ca5dde4be52bb273c5131ad601eba42c63be4b7ed89dbe7e3fd757154126",
+          "rerun_sha256": "8133ca5dde4be52bb273c5131ad601eba42c63be4b7ed89dbe7e3fd757154126"
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "tag": "rows",
+      "checkout": "3c47215b2a564fd76a886d10537bce90472bf5ff",
+      "campaign_source": "f74607eff449af0b24632a83f731bef762250301",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows office ./measurements/rows.json",
+      "backend": "gpu",
+      "exit_code": 0,
+      "elapsed_s": 39.31,
+      "outputs": {
+        "docs/variation/position_profiles/office/verification/restore/rows.json": {
+          "archived_sha256": "1ade0cff28cf95cefe480917a9659f560c2674d1fed32d9b1d04d62c5f6e4ce1",
+          "rerun_sha256": "1ade0cff28cf95cefe480917a9659f560c2674d1fed32d9b1d04d62c5f6e4ce1"
+        }
+      },
+      "byte_identical": true
+    }
+  ],
+  "runtime": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "isolated_python": {
+    "before": "3c47215b2a564fd76a886d10537bce90472bf5ff",
+    "after": "54640b1bcee6e0a9ea4ebe575c60b00846974d33",
+    "control_exit_before": 1,
+    "message": "ModuleNotFoundError: No module named 'verify_delivery'",
+    "control_exit": 0,
+    "delivery_exit": 0
+  }
+}
