@@ -40,7 +40,7 @@ def cases(family, stage, profile):
             yield {"component": component}
             yield {"component": component, "cell": 0}
         if stage == "OpenLaptop":
-            yield {"component": "outer", "laptop_uv": [.5, .5]}
+            yield {"laptop_yaw_deg": 30., "mouse_yaw_deg": -30.}
 
 
 def check(env, point):
@@ -70,7 +70,7 @@ def check(env, point):
     passed = (rollback and retained and replayed and all(r["mode"] == "partial" for r in partial) and
               all(r["mode"] == "fixed" for r in fixed) and counts["partial"]["draw_index"] == 3 and
               counts["partial"]["native_reset_seed"] == 3 and counts["free"]["coordinates"] == 3 and
-              (point.get("component") == "outer" or counts["partial"]["coordinates"] > 1))
+              counts["partial"]["coordinates"] > 1)
     return dict(request=point, partial=partial, free=free, fixed=fixed, unique=counts, retained=retained,
                 fixed_replayed=replayed, rejected_request=reason, rolled_back=rollback, passed=passed)
 

@@ -1,31 +1,19 @@
-# Office desk position profiles
+# Office desk position variation
 
-Current state and handoff verification ran at `f74607eff449`. 60/60 three-scene restores passed and 66/66 reset/hold snapshots matched the previous reviewed behaviour. [Current engineering review](verification/restore/README.md)
+A single reset places the laptop, keyboard and mouse in world XY. Each device accepts independent centre coordinates in metres and yaw in degrees, from −30° through +30°. Mouse yaw is relative to the reversed native pose. The geometry check accounts for the lid sweep, visible controls, reach and the other devices.
 
-Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. Four of ten outer-edge tapes reached terminal native success. Six sampled placements remain open action cases. These ten trials measure these commands at one seed. [Boundary and action evidence](verification/final/README.md) · [Interactive review](../../evidence/office_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
+| Device | Final X (mm) | Final Y (mm) | Regular short episodes |
+|---|---:|---:|---:|
+| Laptop | −120 to −55 | 310 to 390 | 65/65 |
+| Keyboard | −240 to −190 | −270 to −120 | 80/80 |
+| Mouse | −80 to 120 | −290 to −120 | 175/175 |
 
-The laptop, keyboard and mouse are present together. OpenLaptop uses the right hand, TypeKeys uses the left and ClickMouse uses the right. Each stage starts independently with its own native task and device state.
-
-| Device | Rectangular centre domain in world mm | Wide domain |
-| --- | --- | --- |
-| Laptop | X −85 to 145, Y −246 to −135 | The same core plus an opening-only strip at X 145 to 180, with regular neighbours and an evidenced heading of −30 or +30 degrees. |
-| Keyboard | X −240 to −60, Y 355 to 777 | Same supported rectangle. The other devices can vary simultaneously in the core. |
-| Mouse | X −335 to −109, Y −792 to −575 | Same supported rectangle. Mouse yaw is relative to its native reversed orientation. |
-
-The core samples each device independently with continuous relative yaw from −30 to +30 degrees, then screens the rotated footprints, the laptop lid sweep and table support. For the outer strip use `component=outer`, `laptop_uv` and `laptop_yaw_deg`. The archived votes support the two nonzero extreme headings with regular neighbours. The fixed zero heading in this strip is rejected. TypeKeys holds its marker over the target key while the keyboard translates or turns. The paired GPU check compares the held row's marker, device states, joint targets and RGB cameras.
-
-At X = 180 mm the original regular-neighbour edge groups recorded 5/5 positive votes at each of −30 and +30 degrees, and 0/5 at zero degrees. A retargeted Linux opening trace completed 0/20 outer-edge attempts across five Y positions and two headings. Following the hinge arc with the fingertip at Y = −190.5 mm and seed 17 gave a full native opening and hold in both headings. The bundled `outer-plus` and `outer-minus` traces first succeeded at steps 296 and 297. These two fixed points are also named in the hardware worklist.
+The close-neighbour runs reached native success in 45/45 episodes. Four continuous episodes open the lid with the right hand, type P-A-I-R-Enter with the left and click the left mouse button with the right. Each episode starts with both arms in the native Long scene. Open the review page in a browser to play the four full recordings. [Review page with both maps and four films](../../evidence/office_workspace/boundary-review/index.html) · [Evidence and reproduction](screen/README.md)
 
 ```bash
-python -m tools.variation.position_profiles office rectangular TypeKeys --case keyboard-corner --headless
-python -m tools.variation.position_profiles office wide OpenLaptop --case outer-plus --headless
-python -m tools.variation.position_profiles.replay office wide
-python -m tools.variation.position_profiles.replay office wide --case outer-plus
-python -m tools.variation.position_profiles.replay office wide --case outer-minus
+python -m tools.variation.position_profiles office wide overview --seed 17 --count 3 --headless
+python -m tools.variation.position_profiles office rectangular Long --case minimum-gap --headless
+python -m tools.variation.position_profiles.office_long_replay --case minimum-gap --output replay --video
 ```
 
-[Original per-edge votes and independent stages](../../evidence/office_workspace/boundary-review/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Initial profile campaign](machine.json) · [Human review points](operator_points.csv)
-
-![Device centres and projected wide samples](ranges.png)
-
-![Rendered three-device tables](overview.png)
+The sampler checks the complete joint layout for both profiles. Rectangular limits apply to device centres. Each device's XY and yaw may also be specified together through the public `profile_layout` reset option. [Final bounds](../../../../tools/variation/position_profiles/office_rectangles.json) · [Operator cases](operator_points.csv)

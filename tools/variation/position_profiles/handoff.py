@@ -9,7 +9,8 @@ from .geometry import UnavailableLayout
 
 def transfer(source, target):
     if (not hasattr(target, "family_spec") or source.family_spec is not target.family_spec
-            or source.profile != target.profile or source.overview or target.overview):
+            or source.profile != target.profile or source.overview or target.overview
+            or "Long" in (source.profile_stage, target.profile_stage)):
         raise ValueError("Both stages must belong to the same family and profile")
     spec = source.family_spec
     stages = list(spec.STAGES)

@@ -1,6 +1,7 @@
 """Three co-present devices; XY in metres and yaw relative to the native model."""
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -8,59 +9,56 @@ import sapien
 import torch
 
 from tasks.office_desk import office_desk_click_mouse, office_desk_open_laptop, office_desk_type_keys
+from tasks.office_desk import office_desk_long
 from tasks.office_desk.position_workspace import shared_desk_bounds
-from .geometry import UnavailableLayout, clear_table, rotation
+from .geometry import UnavailableLayout
+from . import position_grid
 
 STAGES = {s: f"OfficeDesk{s}-Sharpa-v1" for s in ("OpenLaptop", "TypeKeys", "ClickMouse")}
+LONG = "OfficeDeskLong-Sharpa-v1"
 OVERVIEW = "OpenLaptop"
 REQUEST_FIELDS = {'component'} | {
     role + suffix for role in ('laptop', 'keyboard', 'mouse') for suffix in ("_xy_m", "_uv", "_yaw_deg")
 }
 ACTIVE = dict(zip(STAGES, ("laptop", "keyboard", "mouse")))
 GEOM = json.loads(Path(__file__).with_name("office_geometry.json").read_bytes())
+RECTANGLES = json.loads(Path(__file__).with_name("office_rectangles.json").read_bytes())["rectangles_mm"]
+
+
+@lru_cache(maxsize=1)
+def screen():
+    return position_grid.load(Path(__file__).with_name("office_screen.npz"))
+
+
 DEVICES = shared_desk_bounds()["devices"]
 
 
 def workspace_mode(stage):
-    return True
+    return None if stage == "Long" else True
 
 
 def layout(stage, profile, draw):
-    # The yaw-dependent wing only has full-edge witnesses at the two recorded
-    # headings with the regular fixed neighbours (every 5 mm through x=180 mm).
-    key = "component"
-    draw.used.add(key)
-    branch = draw.request.get(key)
-    if branch is None:
-        branch = ("outer" if profile == "wide" and stage == "OpenLaptop" and not draw.request
-                  and draw.rng.random() < 35 / 265 else "desk")
-    if branch not in ("desk", "outer") or (branch == "outer" and (stage != "OpenLaptop" or profile != "wide")):
+    draw.used.add("component")
+    component = draw.request.get("component", "desk")
+    if component == "outer" and profile == "wide" and stage in ("OpenLaptop", "Long"):
+        if "laptop_xy_m" not in draw.request:
+            raise UnavailableLayout("The historical strip needs an explicit world laptop_xy_m", "desk_component")
+    elif component != "desk":
         raise UnavailableLayout("Unavailable desk component", "desk_component")
-    draw.applied[key] = branch
-    if branch == "outer" and any(k.startswith(("keyboard_", "mouse_")) for k in draw.request):
-        raise UnavailableLayout("Outer strip requires the recorded keyboard and mouse", "outer_neighbours")
-    poses, outlines = {}, {}
-    for name, spec in DEVICES.items():
-        rect = np.asarray(spec["rect_mm"]).reshape(2, 2) / 1000
-        if branch == "outer" and name != "laptop":
-            x, y, yaw = DEVICES["laptop"]["neighbours_m_deg"]["regular"][name]
-            xy = np.array([x, y])
+    draw.applied["component"] = "desk"
+    poses = {}
+    data, meta = screen()
+    for name in DEVICES:
+        yaw = draw.parameter(name + "_yaw_deg", -30, 30)
+        mask = position_grid.allowed(data, name, "all", yaw)
+        if profile == "rectangular":
+            xy = draw.xy(name, np.asarray(RECTANGLES[name]).reshape(2, 2) / 1000)
+            position_grid.require_cell(name, mask, data, xy)
         else:
-            if branch == "outer":
-                rect[0, 0], rect[1, 0] = .145, .180
-            angle = name + "_yaw_deg"
-            if branch == "outer" and angle not in draw.request:
-                draw.sampled = True
-                heading = float(draw.rng.choice([-30, 30]))
-                yaw = draw.parameter(angle, heading, heading)
-            else:
-                yaw = draw.parameter(angle, -30, 30)
-            if branch == "outer" and yaw not in (-30, 30):
-                raise UnavailableLayout("Outer strip requires an evidenced -30 or +30 degree heading", "outer_heading")
-            xy = draw.xy(name, rect)
+            xy = position_grid.placement(draw, name, mask, data)
         poses[name] = [*xy.tolist(), yaw]
-        outlines[name] = np.asarray(GEOM[name]) @ rotation(yaw).T + xy
-    clear_table(outlines, GEOM["table"])
+    position_grid.joint(meta, {key: (pose[:2], pose[2]) for key, pose in poses.items()},
+                        {key: "all" for key in poses})
     return poses
 
 
@@ -122,3 +120,23 @@ class ApplyLayout:
         result = {active: (getattr(self, active), i)}
         result.update({name: (actors[i], 0) for name, actors in self._workspace_neighbours.devices.items()})
         return result
+
+
+class ApplyLong:
+    def _initial_device_offsets(self, env_idx):
+        if not self.profile_rows:
+            return super()._initial_device_offsets(env_idx)
+        row = self.profile_rows[int(env_idx[0])]
+        origins = {"laptop": (office_desk_long.LAPTOP_X, 0.), "keyboard": (office_desk_long.KEYBOARD_X, 0.),
+                   "mouse": (office_desk_long.MOUSE_X, office_desk_long.MOUSE_Y)}
+        return [(row[role][0] - x, row[role][1] - y, math.radians(row[role][2]))
+                for role, (x, y) in origins.items()]
+
+    def _forget_native_profile_record(self, i):
+        pass
+
+    def _publish_profile_record(self, i, record, info):
+        pass
+
+    def profile_objects(self, i):
+        return {role: (getattr(self, role), i) for role in DEVICES}

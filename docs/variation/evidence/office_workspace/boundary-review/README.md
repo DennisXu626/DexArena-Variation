@@ -1,10 +1,15 @@
 # Office Desk · 共桌位置边界
 
-The latest tested code is `f74607eff449`. [State and transfer review](../../../position_profiles/office/verification/restore/README.md) · [Interactive evidence](index.html#review)
+The December 8 review covers the rebuilt geometric domains, final rectangular profiles and four continuous two-arm episodes. [Current review](index.html) · [Reproduction and evidence](../../../position_profiles/office/screen/README.md)
+
+## Archived boundary campaign
+
+
+The latest tested code is `f74607eff449`. [State and transfer review](../../../position_profiles/office/verification/restore/README.md) · [Interactive evidence](archive-20261207.html#review)
 
 ## Current position profiles
 
-529 accepted, 7 expected refusals and 0 mismatches in 536 requests. Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. [Interactive page](index.html) · [Current verification](../../../position_profiles/office/verification/restore/README.md) · [Full point ledger](../../../position_profiles/office/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
+529 accepted, 7 expected refusals and 0 mismatches in 536 requests. Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently. [Interactive page](archive-20261207.html) · [Current verification](../../../position_profiles/office/verification/restore/README.md) · [Full point ledger](../../../position_profiles/office/verification/final/points.csv) · [Evidence hashes](review-manifest.json)
 
 ![Current desktop review](../../../position_profiles/office/verification/restore/visual/desktop.png)
 

@@ -692,19 +692,18 @@ class OfficeDeskLongEnv(BaseEnv):
     # Episode reset
     # ------------------------------------------------------------------
 
+    def _initial_device_offsets(self, env_idx):
+        rng = layout_rng(self, int(env_idx[0]))
+        return [uniform_offset(rng, limits[:2], limits[2])
+                for limits in (LONG_LAPTOP_RANDOM, LONG_KEYBOARD_RANDOM, LONG_MOUSE_RANDOM)]
+
     def _initialize_episode(self, env_idx: torch.Tensor, options: dict):
         with torch.device(self.device):
             self.table_scene.initialize(env_idx)
             # TableSceneBuilder.initialize restores its own stock pose.
             set_work_table_pose(self)
 
-            # Per-episode layout, from the episode RNG, with the SAME
-            # half-ranges the three subtasks use by default (laptop_xy_noise, keyboard_random_*,
-            # mouse_xy_noise: 20 mm / 5 deg). Draw order: laptop, keyboard, mouse.
-            rng = layout_rng(self, int(env_idx[0]))
-            ldx, ldy, lyaw = uniform_offset(rng, LONG_LAPTOP_RANDOM[:2], LONG_LAPTOP_RANDOM[2])
-            kdx, kdy, kyaw = uniform_offset(rng, LONG_KEYBOARD_RANDOM[:2], LONG_KEYBOARD_RANDOM[2])
-            mdx, mdy, myaw = uniform_offset(rng, LONG_MOUSE_RANDOM[:2], LONG_MOUSE_RANDOM[2])
+            (ldx, ldy, lyaw), (kdx, kdy, kyaw), (mdx, mdy, myaw) = self._initial_device_offsets(env_idx)
 
             start_angle = np.deg2rad(
                 0.5 * (self.laptop_cfg["start_angle_min_deg"] + self.laptop_cfg["start_angle_max_deg"])

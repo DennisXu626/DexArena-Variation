@@ -32,7 +32,10 @@ class PositionProfile:
         self._profile_entropy = secrets.randbits(32)
         if sys.platform == "win32" and kwargs.get("render_backend", "auto") in ("none", None):
             _windows_material_context()
-        super().__init__(*args, position_workspace=self.family_spec.workspace_mode(self.stage), **kwargs)
+        workspace = self.family_spec.workspace_mode(self.profile_stage)
+        if workspace is not None:
+            kwargs["position_workspace"] = workspace
+        super().__init__(*args, **kwargs)
 
     def reset(self, seed=None, options=None):
         options = dict(options or {})
@@ -111,18 +114,18 @@ class PositionProfile:
             for attempt in range(1, 129):
                 draw = Draw(request, rng)
                 try:
-                    rows[i] = self.family_spec.layout(self.stage, self.profile, draw)
+                    rows[i] = self.family_spec.layout(self.profile_stage, self.profile, draw)
                     if self.overview and hasattr(self.family_spec, "overview_layout"):
                         rows[i].update(self.family_spec.overview_layout(self.profile, draw, rows[i]))
                 except UnavailableLayout as exc:
                     if (request and not draw.sampled) or attempt == 128:
-                        raise UnavailableLayout(f"{self.stage} env {i}, seed {base}, draw {count}, "
+                        raise UnavailableLayout(f"{self.profile_stage} env {i}, seed {base}, draw {count}, "
                                                 f"request {request}: {exc}", exc.code) from exc
                     continue
                 draw.finish()
                 break
             mode = "random" if not request else ("partial" if draw.sampled else "fixed")
-            records[i] = dict(profile=self.profile, stage="overview" if self.overview else self.stage,
+            records[i] = dict(profile=self.profile, stage="overview" if self.overview else self.profile_stage,
                               mode=mode, seed=int(base), draw_index=int(count),
                               attempts=attempt, request=checkpoint.portable_request(request), coordinates=draw.applied,
                               bounds_m=draw.bounds, layout=deepcopy(rows[i]))

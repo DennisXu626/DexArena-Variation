@@ -24,15 +24,17 @@ def register(family, profile, stage):
     spec = import_module(f"{__name__}.{family}")
     overview = stage == "overview"
     stage = spec.OVERVIEW if overview else stage
-    if stage not in spec.STAGES:
+    long = stage == "Long" and hasattr(spec, "LONG")
+    if not long and stage not in spec.STAGES:
         raise ValueError(f"Unknown {family} stage {stage!r}; choose from {', '.join(spec.STAGES)} or overview")
-    native_id = spec.STAGES[stage]
+    native_id = spec.LONG if long else spec.STAGES[stage]
     original = REGISTERED_ENVS[native_id]
     suffix = ("Overview" if overview else "") + profile.title()
     uid = native_id.replace("-Sharpa-v1", f"{suffix}-Sharpa-v1")
     if uid not in REGISTERED_ENVS:
-        cls = type(uid.split("-")[0], (PositionProfile, spec.ApplyLayout, original.cls), {
-            "profile": profile, "stage": stage, "overview": overview,
+        cls = type(uid.split("-")[0], (PositionProfile, spec.ApplyLong if long else spec.ApplyLayout, original.cls), {
+            "profile": profile, "profile_stage": stage, "overview": overview,
+            **({} if long else {"stage": stage}),
             "family_spec": spec, "__module__": spec.__name__,
         })
         register_env(uid, max_episode_steps=original.max_episode_steps,
