@@ -25,6 +25,28 @@ The four cold replays matched the source robot joint positions frame by frame. T
 
 A checkout of the GitHub merge preview passed 11/11 commands on PairPC. Its four Long runs matched the accepted joint traces exactly. The checkout used 867/867 verified office mesh files and 76/76 verified robot asset files. The integration receipt lists the tested tree, commands and source changes since the A800 run. [Merge preview and asset checks](receipts/integration.json)
 
+## Paired CPU and A800 replays
+
+PairPC reached the native final stage in 4/4 episodes. Replaying each of the same 58-channel command streams in its own A800 PhysX CUDA scene reached that stage in 0/4. The four GPU runs ended in the laptop stage. Their maximum hinge openings were 84.23°, 68.13°, 68.13° and 45.00°. Each replay used the original seed, layout, one reset and the complete recorded command budget. Initial robot joint coordinates matched and the maximum initial device translation difference was below 0.00002 mm. The four videos on the display page show the CPU episodes. [Paired per-layout measurements and archive hash](receipts/long-cuda.json)
+
+| Layout | PairPC success step | A800 job | A800 peak hinge angle | Scheduler receipt |
+| --- | ---: | ---: | ---: | --- |
+| outer-lid | 1026 | 165677 | 84.23° | Completed, exit 0:0, 5110 allocated shard-seconds |
+| far-keyboard | 1116 | 165678 | 68.13° | Completed, exit 0:0, 6688 allocated shard-seconds |
+| far-mouse | 1006 | 165679 | 68.13° | Native trace and SDK receipt returned. Controller record expired. |
+| minimum-gap | 1003 | 165680 | 45.00° | Native trace and SDK receipt returned. Controller record expired. |
+
+The raw archive contains the commands, native events, joint states, device motion and runtime receipts. It was opened and hashed on lyg0295 as `lyt`. The team can read the archive at `/mnt/ceph2/DexArena/position-variation-20261208/pr-43/cross-backend/office-long-cuda-raw.zip`. Its SHA-256 is `dfa4ca67487a1f5cb600f928be4f68729f679e16e831434c45f84335bd176e97`. The two jobs with expired controller entries have no verified exit code or allocation time in this report.
+
+To reproduce a GPU run on the tested Slurm installation, submit from the retained office run directory under the same account. Replace `outer-lid` with any layout ID in the table. Each submission creates a separate output directory keyed by its job ID.
+
+```bash
+cd /data/home/lyt/variation-20261208-run/office-long-cuda
+sbatch -p a800 --gres=gpu:0 --cpus-per-task=2 --mem=8G --time=04:00:00 \
+  --output="$PWD/output/%j.log" ../office-merge-fc5fea30/gpu_task.sh \
+  office "$PWD/replay_one.py" "$PWD" outer-lid
+```
+
 ## Commands
 
 Run from the root of the office PR checkout with the matching Sharpa assets, ManiSkill and SAPIEN. The archived environment records the CPU binding, A800 SDK digest, source-file hashes, and the head and base observed before publication. Geometry rebuilds can be directed to a separate folder. The two short manifests contain one fixed tape per complete layout. Replace `--all` with `--case ID` to replay any row from the votes.
