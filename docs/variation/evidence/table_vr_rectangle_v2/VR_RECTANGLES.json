@@ -1,0 +1,361 @@
+{
+  "version": "table_cleaning_vr_rectangle_v2",
+  "created_date_local": "2026-12-08",
+  "status": "approved_candidate_pending_teleoperation",
+  "units": "m",
+  "initial_yaw_offset_rad": 0,
+  "height_policy": "native",
+  "objects": {
+    "pan": {
+      "frame": "world",
+      "native_xy": [
+        -0.11999999731779099,
+        -0.5199999809265137
+      ],
+      "candidate_rectangle": {
+        "x": [
+          -0.265,
+          0.035
+        ],
+        "y": [
+          -0.7,
+          -0.47
+        ],
+        "vertices": [
+          [
+            -0.265,
+            -0.7
+          ],
+          [
+            0.035,
+            -0.7
+          ],
+          [
+            0.035,
+            -0.47
+          ],
+          [
+            -0.265,
+            -0.47
+          ]
+        ]
+      },
+      "area_cm2": 690.0,
+      "previous_polygon_area_cm2": 199.99999999999994,
+      "area_ratio": 3.450000000000001,
+      "applies_to": [
+        "pick",
+        "dump",
+        "long"
+      ]
+    },
+    "bin": {
+      "frame": "world",
+      "native_xy": [
+        -0.11999999731779099,
+        0.03999999910593033
+      ],
+      "candidate_rectangle": {
+        "x": [
+          -0.275,
+          0.05
+        ],
+        "y": [
+          0.02,
+          0.3
+        ],
+        "vertices": [
+          [
+            -0.275,
+            0.02
+          ],
+          [
+            0.05,
+            0.02
+          ],
+          [
+            0.05,
+            0.3
+          ],
+          [
+            -0.275,
+            0.3
+          ]
+        ]
+      },
+      "area_cm2": 910.0,
+      "previous_polygon_area_cm2": 475.0,
+      "area_ratio": 1.9157894736842105,
+      "applies_to": [
+        "pick",
+        "dump",
+        "long"
+      ]
+    },
+    "debris_1": {
+      "frame": "world",
+      "native_xy": [
+        -0.1333441436290741,
+        -0.33055880665779114
+      ],
+      "candidate_rectangle": {
+        "x": [
+          -0.35,
+          -0.106
+        ],
+        "y": [
+          -0.38,
+          -0.32
+        ],
+        "vertices": [
+          [
+            -0.35,
+            -0.38
+          ],
+          [
+            -0.106,
+            -0.38
+          ],
+          [
+            -0.106,
+            -0.32
+          ],
+          [
+            -0.35,
+            -0.32
+          ]
+        ]
+      },
+      "area_cm2": 146.39999999999998,
+      "previous_polygon_area_cm2": 87.50000000000001,
+      "area_ratio": 1.6731428571428566,
+      "applies_to": [
+        "pick",
+        "long"
+      ]
+    },
+    "debris_2": {
+      "frame": "world",
+      "native_xy": [
+        -0.07150023430585861,
+        -0.27891695499420166
+      ],
+      "candidate_rectangle": {
+        "x": [
+          -0.075,
+          0.075
+        ],
+        "y": [
+          -0.36,
+          -0.12
+        ],
+        "vertices": [
+          [
+            -0.075,
+            -0.36
+          ],
+          [
+            0.075,
+            -0.36
+          ],
+          [
+            0.075,
+            -0.12
+          ],
+          [
+            -0.075,
+            -0.12
+          ]
+        ]
+      },
+      "area_cm2": 360.0,
+      "previous_polygon_area_cm2": 175.00000000000003,
+      "area_ratio": 2.057142857142857,
+      "applies_to": [
+        "pick",
+        "long"
+      ]
+    },
+    "debris_3": {
+      "frame": "world",
+      "native_xy": [
+        -0.13613316416740417,
+        -0.28534629940986633
+      ],
+      "candidate_rectangle": {
+        "x": [
+          -0.26,
+          -0.12
+        ],
+        "y": [
+          -0.29,
+          -0.15
+        ],
+        "vertices": [
+          [
+            -0.26,
+            -0.29
+          ],
+          [
+            -0.12,
+            -0.29
+          ],
+          [
+            -0.12,
+            -0.15
+          ],
+          [
+            -0.26,
+            -0.15
+          ]
+        ]
+      },
+      "area_cm2": 196.0,
+      "previous_polygon_area_cm2": 75.0,
+      "area_ratio": 2.6133333333333333,
+      "applies_to": [
+        "pick",
+        "long"
+      ]
+    }
+  },
+  "source_sha256": {
+    "docs/variation/evidence/table_xy_v1/TABLE_CLEANING_XY_V1.json": "104b96e726a4f27480b063da3c96b8bd8535949c43dd36135e4860fdbd119f42",
+    "docs/variation/evidence/table_vr_rectangle_v2/GEOMETRY_SOURCE.json": "17779bc7f4b1d4d519705c2fcbb92f59c41c7977faddf9c9057af00c6c4a97fa"
+  },
+  "generator_sha256": "dbc45be2c23f619f5a1b9403c1b44d622375aaffdeb8df248809cc97e6b5dfb5",
+  "runtime_integration": "not enabled; v1 is unchanged",
+  "constraints": [
+    "Keep all other objects at native reference for single-variable tests.",
+    "Three table debris centres must remain at least 0.035 m apart; rectangles are not independently composable without this condition.",
+    "Debris world-XY domains apply only to Pick/Long. Dump uses native debris loaded inside the pan, moving with the pan.",
+    "No brush is loaded. Keep native root yaw; do not add the model-baked 90-degree pan rotation again.",
+    "XY envelope checks do not certify reachability, full 3D contact, stability, robot paths or success."
+  ],
+  "geometry_checks": {
+    "basis": "prior measured cooked AABBs and v1 shared table bounds; no new SAPIEN run",
+    "objects": {
+      "pan": {
+        "table_margin_cm": 3.15069037602683,
+        "translated_cooked_envelope_cm": [
+          [
+            -39.29933009797317,
+            -76.10245447404401
+          ],
+          [
+            15.592059914783881,
+            -40.89800900485659
+          ]
+        ]
+      },
+      "bin": {
+        "table_margin_cm": 3.336381348348823,
+        "translated_cooked_envelope_cm": [
+          [
+            -39.113639125651176,
+            -9.613639079521782
+          ],
+          [
+            16.613639125651176,
+            41.61363907952178
+          ]
+        ]
+      },
+      "debris_1": {
+        "table_margin_cm": 6.452656511766932,
+        "translated_cooked_envelope_cm": [
+          [
+            -35.99736396223307,
+            -38.98096001893282
+          ],
+          [
+            -9.59184200912714,
+            -31.037726037204266
+          ]
+        ]
+      },
+      "debris_2": {
+        "table_margin_cm": 33.95265651176693,
+        "translated_cooked_envelope_cm": [
+          [
+            -8.497363962233067,
+            -36.98096001893282
+          ],
+          [
+            8.50815799087286,
+            -11.037726037204266
+          ]
+        ]
+      },
+      "debris_3": {
+        "table_margin_cm": 15.452656511766932,
+        "translated_cooked_envelope_cm": [
+          [
+            -26.997363962233067,
+            -29.98096001893282
+          ],
+          [
+            -10.99184200912714,
+            -14.037726037204266
+          ]
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "a": "pan",
+        "b": "bin",
+        "minimum_separating_axis_gap_cm": 31.284369925334808
+      },
+      {
+        "a": "pan",
+        "b": "debris_1",
+        "minimum_separating_axis_gap_cm": 1.9170489859237705
+      },
+      {
+        "a": "pan",
+        "b": "debris_2",
+        "minimum_separating_axis_gap_cm": 3.9170489859237705
+      },
+      {
+        "a": "pan",
+        "b": "debris_3",
+        "minimum_separating_axis_gap_cm": 10.91704898592377
+      },
+      {
+        "a": "bin",
+        "b": "debris_1",
+        "minimum_separating_axis_gap_cm": 21.424086957682484
+      },
+      {
+        "a": "bin",
+        "b": "debris_2",
+        "minimum_separating_axis_gap_cm": 1.4240869576824835
+      },
+      {
+        "a": "bin",
+        "b": "debris_3",
+        "minimum_separating_axis_gap_cm": 4.4240869576824835
+      },
+      {
+        "a": "debris_1",
+        "b": "debris_2",
+        "minimum_separating_axis_gap_cm": 1.0944780468940731
+      },
+      {
+        "a": "debris_1",
+        "b": "debris_3",
+        "minimum_separating_axis_gap_cm": 1.0567660182714462
+      },
+      {
+        "a": "debris_2",
+        "b": "debris_3",
+        "minimum_separating_axis_gap_cm": 2.4944780468940735
+      }
+    ],
+    "minimum_table_margin_cm": 3.15069037602683,
+    "minimum_pair_envelope_gap_cm": 1.0567660182714462,
+    "debris_minimum_possible_centre_gap_cm": 3.0,
+    "independent_rectangle_product_meets_3_5cm_centre_rule": false
+  }
+}
