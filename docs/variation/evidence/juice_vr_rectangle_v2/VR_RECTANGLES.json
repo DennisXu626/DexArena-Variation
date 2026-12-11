@@ -1,0 +1,393 @@
+{
+  "version": "juice_preparation_vr_rectangle_v2",
+  "date_local": "2026-12-11",
+  "status": "approved_candidate_pending_vr_validation",
+  "units": "m",
+  "initial_extra_yaw_rad": 0,
+  "evidence_scope": "Prior Juice v1 is source-asset geometry only, not a successful-trajectory or task-validated region. No new simulation or VR in v2.",
+  "main_policy": "Approved VR candidate: fridge body supported; suspended door projection may overhang. VR validation pending.",
+  "alternative_policy": "Keep the entire fridge door sweep within the table; use alternative fridge rectangle instead, not in union with main.",
+  "native_reference_xy_m": {
+    "fridge": [
+      0.07,
+      0.18
+    ],
+    "blender": [
+      -0.16,
+      -0.22
+    ],
+    "lid": [
+      -0.22,
+      -0.44
+    ],
+    "apple_local": [
+      -0.1,
+      -0.035
+    ]
+  },
+  "candidate_test_anchor_xy_m": {
+    "fridge": [
+      0.07,
+      0.18
+    ],
+    "blender": [
+      -0.16,
+      -0.22
+    ],
+    "lid": [
+      -0.22,
+      -0.62
+    ],
+    "apple_local": [
+      -0.1,
+      -0.035
+    ]
+  },
+  "objects": {
+    "fridge": {
+      "frame": "world",
+      "rectangle": {
+        "x": [
+          -0.04,
+          0.16
+        ],
+        "y": [
+          0.12,
+          0.38
+        ],
+        "vertices": [
+          [
+            -0.04,
+            0.12
+          ],
+          [
+            0.16,
+            0.12
+          ],
+          [
+            0.16,
+            0.38
+          ],
+          [
+            -0.04,
+            0.38
+          ]
+        ]
+      },
+      "area_cm2": 520.0,
+      "area_ratio_to_v1_xy": 2.4074074074074074,
+      "fixed_native_yaw_deg": 0
+    },
+    "blender": {
+      "frame": "world",
+      "rectangle": {
+        "x": [
+          -0.32,
+          0.02
+        ],
+        "y": [
+          -0.37,
+          -0.16
+        ],
+        "vertices": [
+          [
+            -0.32,
+            -0.37
+          ],
+          [
+            0.02,
+            -0.37
+          ],
+          [
+            0.02,
+            -0.16
+          ],
+          [
+            -0.32,
+            -0.16
+          ]
+        ]
+      },
+      "area_cm2": 714.0,
+      "area_ratio_to_v1_xy": 1.6227272727272728,
+      "fixed_native_yaw_deg": -90
+    },
+    "lid": {
+      "frame": "world",
+      "rectangle": {
+        "x": [
+          -0.35,
+          -0.07
+        ],
+        "y": [
+          -0.8,
+          -0.53
+        ],
+        "vertices": [
+          [
+            -0.35,
+            -0.8
+          ],
+          [
+            -0.07,
+            -0.8
+          ],
+          [
+            -0.07,
+            -0.53
+          ],
+          [
+            -0.35,
+            -0.53
+          ]
+        ]
+      },
+      "area_cm2": 756.0,
+      "area_ratio_to_v1_xy": 1.894736842105263,
+      "fixed_native_yaw_deg": 0
+    },
+    "apple_local": {
+      "frame": "fridge_root_local",
+      "rectangle": {
+        "x": [
+          -0.12,
+          0.06
+        ],
+        "y": [
+          -0.105,
+          0.105
+        ],
+        "vertices": [
+          [
+            -0.12,
+            -0.105
+          ],
+          [
+            0.06,
+            -0.105
+          ],
+          [
+            0.06,
+            0.105
+          ],
+          [
+            -0.12,
+            0.105
+          ]
+        ]
+      },
+      "area_cm2": 378.0,
+      "area_ratio_to_v1_xy": 2.3625,
+      "fixed_native_yaw_deg": 18
+    }
+  },
+  "geometry_main": {
+    "objects": {
+      "fridge": {
+        "full_envelope_cm": [
+          [
+            -57.55314089839808,
+            -6.031609969477692
+          ],
+          [
+            33.73160925682966,
+            75.86569764435285
+          ]
+        ],
+        "body_or_static_support_envelope_cm": [
+          [
+            -22.700000043213368,
+            -6.000000715255737
+          ],
+          [
+            33.70000000260771,
+            57.40000004321337
+          ]
+        ],
+        "support_table_margin_cm": 19.75002043078663,
+        "full_table_margin_cm": -15.103120424398078
+      },
+      "blender": {
+        "full_envelope_cm": [
+          [
+            -39.43219352478613,
+            -44.97392420713996
+          ],
+          [
+            8.810879627320968,
+            -8.184666666666669
+          ]
+        ],
+        "body_or_static_support_envelope_cm": [
+          [
+            -39.43219352478613,
+            -44.97392420713996
+          ],
+          [
+            8.810879627320968,
+            -8.184666666666669
+          ]
+        ],
+        "support_table_margin_cm": 3.0178269492138696,
+        "full_table_margin_cm": 3.0178269492138696
+      },
+      "lid": {
+        "full_envelope_cm": [
+          [
+            -40.66473431901997,
+            -85.67145302535319
+          ],
+          [
+            -1.3341808671675803,
+            -47.340899573500806
+          ]
+        ],
+        "body_or_static_support_envelope_cm": [
+          [
+            -40.66473431901997,
+            -85.67145302535319
+          ],
+          [
+            -1.3341808671675803,
+            -47.340899573500806
+          ]
+        ],
+        "support_table_margin_cm": 1.785286154980028,
+        "full_table_margin_cm": 1.785286154980028
+      }
+    },
+    "pairs": [
+      {
+        "a": "fridge",
+        "b": "blender",
+        "separating_axis_gap_cm": 2.153056697188976
+      },
+      {
+        "a": "fridge",
+        "b": "lid",
+        "separating_axis_gap_cm": 41.309289604023114
+      },
+      {
+        "a": "blender",
+        "b": "lid",
+        "separating_axis_gap_cm": 2.3669753663608475
+      }
+    ],
+    "minimum_external_pair_gap_cm": 2.153056697188976
+  },
+  "geometry_strict_alternative": {
+    "objects": {
+      "fridge": {
+        "full_envelope_cm": [
+          [
+            -38.55314089839808,
+            -6.031609969477692
+          ],
+          [
+            52.73160925682966,
+            75.86569764435285
+          ]
+        ],
+        "body_or_static_support_envelope_cm": [
+          [
+            -3.700000043213368,
+            -6.000000715255737
+          ],
+          [
+            52.70000000260771,
+            57.40000004321337
+          ]
+        ],
+        "support_table_margin_cm": 25.75002190239229,
+        "full_table_margin_cm": 3.896879575601922
+      },
+      "blender": {
+        "full_envelope_cm": [
+          [
+            -39.43219352478613,
+            -44.97392420713996
+          ],
+          [
+            8.810879627320968,
+            -8.184666666666669
+          ]
+        ],
+        "body_or_static_support_envelope_cm": [
+          [
+            -39.43219352478613,
+            -44.97392420713996
+          ],
+          [
+            8.810879627320968,
+            -8.184666666666669
+          ]
+        ],
+        "support_table_margin_cm": 3.0178269492138696,
+        "full_table_margin_cm": 3.0178269492138696
+      },
+      "lid": {
+        "full_envelope_cm": [
+          [
+            -40.66473431901997,
+            -85.67145302535319
+          ],
+          [
+            -1.3341808671675803,
+            -47.340899573500806
+          ]
+        ],
+        "body_or_static_support_envelope_cm": [
+          [
+            -40.66473431901997,
+            -85.67145302535319
+          ],
+          [
+            -1.3341808671675803,
+            -47.340899573500806
+          ]
+        ],
+        "support_table_margin_cm": 1.785286154980028,
+        "full_table_margin_cm": 1.785286154980028
+      }
+    },
+    "pairs": [
+      {
+        "a": "fridge",
+        "b": "blender",
+        "separating_axis_gap_cm": 2.153056697188976
+      },
+      {
+        "a": "fridge",
+        "b": "lid",
+        "separating_axis_gap_cm": 41.309289604023114
+      },
+      {
+        "a": "blender",
+        "b": "lid",
+        "separating_axis_gap_cm": 2.3669753663608475
+      }
+    ],
+    "minimum_external_pair_gap_cm": 2.153056697188976
+  },
+  "apple_minimum_wall_axis_margin_cm": 1.4088310677050515,
+  "source_sha256": {
+    "docs/variation/evidence/juice_vr_rectangle_v2/GEOMETRY_SOURCE.json": "529ba560e949257ddc77fa0c885d682a74f93a0498c6ca62bd1fd3416cd066d6"
+  },
+  "generator_sha256": "c77d83058f8af42e567344144877f51d23c3430babc2342f3e490267583043a4",
+  "limits": [
+    "Source-asset XY envelopes, not cooked backend contacts or support stability; shared historical table bounds.",
+    "No robot reach, robot/platform/door collision, grasp, closed-door apple 3D clearance, camera or task-success certificate.",
+    "User approved candidate policy A for VR testing; this is not a task-success certificate. Original native reference also has overhang.",
+    "No runtime integration, default initialization edits, yaw variation or RL sampling policy."
+  ],
+  "alternative_fridge_rectangle_m": {
+    "x": [
+      0.15,
+      0.35
+    ],
+    "y": [
+      0.12,
+      0.38
+    ]
+  }
+}
