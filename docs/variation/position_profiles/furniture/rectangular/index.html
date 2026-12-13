@@ -9,8 +9,9 @@
 </head>
 <body><main>
 <nav><a href="#ranges">工作范围</a><a href="#long">场景首帧</a><a href="#operator">遥操</a><a href="#checks">验证与限制</a></nav>
-<header><span class="tag">阶段版 · 尚未最终验收</span><h1>家具装配位置变化</h1>
+<header><span class="tag">最终候选矩形 · 待遥操审核</span><h1>家具装配位置变化</h1>
 <p>在原任务工作侧独立设置板架和散轨的初始位置与偏航。选择 <code>rectangular</code> 进入位置变化，铺板、插轨和拧紧沿用原生任务判据。</p></header>
+<p><strong>CPU + CUDA</strong> · 38 / 38 每端复位检查　<a href="../final/README.md">审核说明</a>　<a href="../operator_points.csv">操作表</a>　<a href="../final/points.csv">逐点读回</a></p>
 <section id="ranges"><h2>板架与散轨的中心范围</h2>
 <p>下表为世界坐标，单位 mm。初始偏航相对原始朝向绕世界 +Z 轴旋转。两个物体各自最远的 Y 边留出 20 mm 操作余量，靠近铺板区的边和左右边保持粗筛结果。</p>
 <div class="scroll"><table><thead><tr><th>对象</th><th>粗筛 X</th><th>粗筛 Y</th><th>阶段 X</th><th>阶段 Y</th><th>偏航</th></tr></thead><tbody>
@@ -38,7 +39,7 @@
 <p>遥操请在已配置 MANUS 的环境运行。左手铺板用 <code>LayFlatPanel / stage-panel</code>，右手插轨用 <code>InsertRail / stage-rail</code>，右手拧紧用 <code>FastenScrew / stage-screw</code>。镜像与操作端使用同一阶段和用例。<a href="../README.md">双进程命令</a> · <a href="../operator_points.csv">操作记录表</a></p>
 </section>
 <section id="checks"><h2>验证与限制</h2>
-<p>单环境 PhysX CPU 已核四阶段的默认、随机、显式位置与角度、拒绝后复位，22 组非法输入均被拒绝。本轮未做硬件遥操、阶段 CUDA 复测或完整轨迹验收。</p>
+<p>单环境 PhysX CPU 已核四阶段的默认、随机、显式位置与角度、拒绝后复位，22 组非法输入均被拒绝。已补 CUDA 初态与双向隔离复验，硬件遥操待进行。</p>
 <p>远角抓板时手腕可能接近关节限位。插轨要留意手指触桌、提起后滚转与滑脱。板架 (125, 492.5) mm、−30° 的历史铺板动作曾带动待取散轨，不能靠初态几何保证搬运净距。实际交接需另查落板、支撑及碰撞。</p>
 <nav><a href="stage/physx_cpu.json">逐次读回</a><a href="reserved-zone-certificate.json">粗筛证书</a><a href="fine/short-edges/approved.json">原审批记录</a><a href="../RESUME.md">恢复与复核</a></nav>
 </section>

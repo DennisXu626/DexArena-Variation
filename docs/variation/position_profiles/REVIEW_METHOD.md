@@ -1,4 +1,17 @@
-# Reviewing a position variation
+# Position review
+
+Use the installed family's `final/README.md` and `operator_points.csv` for the current rectangular review. Start with a control and a named challenge. The command-line preview performs resets. A continuous Long episode needs an operator controller.
+
+- `verify` checks seeded and random replays. `verify --paired` covers the supported CUDA short tasks.
+- `verify_sampling` checks the published profile, partial draws, fixed replays and rejection rollback.
+- `review_points` records root poses, yaw, short holds, boundary requests and just-outside refusals.
+- `review_approach` screens a static, position-only index-tip target on CPU.
+
+## Historical dual-profile campaigns
+
+The earlier wide and rectangular checkers, review generator and original receipts below belong to their recorded revisions. Use the matching revision for those campaigns. The manual-review release does not reopen their motion votes.
+
+### Reviewing a position variation
 
 Use the same named request from the object-domain decision through the physical measurement and the review page. A reset, a native action and a handoff each answer a different question. Report the result and denominator for the operation that produced it.
 

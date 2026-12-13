@@ -1,4 +1,8 @@
-# 家具装配 · 阶段位置范围
+# 家具装配 · 位置范围
+
+**[最终候选矩形与实测](final/README.md)** · [操作表](operator_points.csv) · [逐点读回](final/points.csv)
+
+先用左手取板，再用右手试提散轨。F1 在远端叠加 −30°，食指离参考点仍差 14.51 mm，优先观察腕限和取板角度。F2 看翼头和提轨滚转，F3 看铺板是否带动等待轨。长任务使用真实落板姿态。
 
 [范围图与主相机首帧](rectangular/index.html) · [单环境 CPU 读回](rectangular/stage/physx_cpu.json) · [复核与恢复](RESUME.md)
 
