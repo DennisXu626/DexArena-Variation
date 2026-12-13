@@ -1,5 +1,7 @@
 # Pipette Transfer · resume from the stage release
 
+> This archive describes the earlier stage. Current CPU and CUDA checks, isolation and operator instructions are in the [2026-12-13 review](final/README.md).
+
 ## Preserved state
 
 The approved [coarse certificate](screen/global-coarse/edge-coverage/reset-safe/certificate.json) supersedes an older stand range that intersected the left initial hand. The [reset checks](screen/global-coarse/edge-coverage/reset-safe/proof/review.json), 1 mm and 5 mm [cell masks](screen/global-coarse/edge-coverage/reset-safe/cells.npz) and [native obstruction witnesses](screen/global-coarse/edge-coverage/reset-safe/proof/replayed-obstructions.json.gz) identify the correction. Static reach, native support, the camera and hand clearance permit the retained bounds. Individual motion failures provide no evidence for removing an entire side. The [approval record](../../../../tasks/pipette_transfer/rectangular_changes.json) therefore remains at zero. Do not count the coarse reset correction as a fine inset.

@@ -1,5 +1,9 @@
 # Pipette Transfer · provisional placement ranges
 
+**[Final rectangles and measured checks](final/README.md)** · [Operator sheet](operator_points.csv) · [Readbacks](final/points.csv)
+
+Start with `AspirateLiquid / anchor` and repeat with `P1`. Review the combined layout with `Long / outer`. Human trials are pending.
+
 [Stage maps and original 1024 px frames](../../evidence/pipette_workspace/boundary-review/index.html) · [Bounds and anchor](../../../../tasks/pipette_transfer/rectangular_bounds.json) · [Recovery and outstanding checks](RECOVERY.md)
 
 The opt-in `rectangular` profile places a stand with its supported pipette, a sample cup and a rack with one tube. It leaves the native task IDs, evaluation, physics and appearance controls in place. The stage uses the corrected coarse bounds with zero approved fine insets. These are candidate ranges for human trials. Motion qualification remains incomplete.
