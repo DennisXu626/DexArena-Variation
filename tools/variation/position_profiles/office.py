@@ -10,19 +10,19 @@ import torch
 
 from tasks.office_desk import office_desk_click_mouse, office_desk_open_laptop, office_desk_type_keys
 from tasks.office_desk import office_desk_long
-from tasks.office_desk.position_workspace import shared_desk_bounds
+from tasks.office_desk.position_workspace import rectangular_workspace, shared_desk_bounds
 from .geometry import UnavailableLayout
 from . import position_grid
 
 STAGES = {s: f"OfficeDesk{s}-Sharpa-v1" for s in ("OpenLaptop", "TypeKeys", "ClickMouse")}
 LONG = "OfficeDeskLong-Sharpa-v1"
 OVERVIEW = "OpenLaptop"
-REQUEST_FIELDS = {'component'} | {
+REQUEST_FIELDS = {'component','passive_lid_deg'} | {
     role + suffix for role in ('laptop', 'keyboard', 'mouse') for suffix in ("_xy_m", "_uv", "_yaw_deg")
 }
 ACTIVE = dict(zip(STAGES, ("laptop", "keyboard", "mouse")))
 GEOM = json.loads(Path(__file__).with_name("office_geometry.json").read_bytes())
-RECTANGLES = json.loads(Path(__file__).with_name("office_rectangles.json").read_bytes())["rectangles_mm"]
+RECTANGLES = rectangular_workspace()["rectangles_mm"]
 
 
 @lru_cache(maxsize=1)
@@ -38,27 +38,24 @@ def workspace_mode(stage):
 
 
 def layout(stage, profile, draw):
+    if profile != "rectangular":
+        raise UnavailableLayout("Office accepts the rectangular position profile", "profile")
     draw.used.add("component")
-    component = draw.request.get("component", "desk")
-    if component == "outer" and profile == "wide" and stage in ("OpenLaptop", "Long"):
-        if "laptop_xy_m" not in draw.request:
-            raise UnavailableLayout("The historical strip needs an explicit world laptop_xy_m", "desk_component")
-    elif component != "desk":
+    if draw.request.get("component", "desk") != "desk":
         raise UnavailableLayout("Unavailable desk component", "desk_component")
     draw.applied["component"] = "desk"
+    # The whole product, including every independent yaw combination, is checked before freezing.
+    if set(RECTANGLES) != set(DEVICES):
+        raise UnavailableLayout("Office rectangular results are awaiting paired physical screening", "unreleased_rectangles")
     poses = {}
-    data, meta = screen()
-    for name in DEVICES:
-        yaw = draw.parameter(name + "_yaw_deg", -30, 30)
-        mask = position_grid.allowed(data, name, "all", yaw)
-        if profile == "rectangular":
-            xy = draw.xy(name, np.asarray(RECTANGLES[name]).reshape(2, 2) / 1000)
-            position_grid.require_cell(name, mask, data, xy)
-        else:
-            xy = position_grid.placement(draw, name, mask, data)
+    for name, rect in RECTANGLES.items():
+        xy = draw.xy(name, np.asarray(rect, dtype=float).reshape(2, 2) / 1000.)
+        yaw = draw.parameter(name + "_yaw_deg", -30., 30.)
         poses[name] = [*xy.tolist(), yaw]
-    position_grid.joint(meta, {key: (pose[:2], pose[2]) for key, pose in poses.items()},
-                        {key: "all" for key in poses})
+    if "passive_lid_deg" in draw.request:
+        if stage not in ("TypeKeys","ClickMouse"):
+            raise UnavailableLayout("Only a passive laptop accepts an initial open-lid angle","passive_lid")
+        poses["passive_lid_deg"]=draw.parameter("passive_lid_deg",85.,100.)
     return poses
 
 
@@ -92,13 +89,19 @@ class ApplyLayout:
             if at_witness and all(np.allclose(row[k], pose, atol=3e-8, rtol=0)
                                   for k, pose in spec["neighbours_m_deg"]["near"].items()):
                 near[str(i)] = ([x,y], math.radians(yaw))
-        super()._reset_workspace_neighbours(env_idx, {**options, "position_layout": near})
+        native_options = {k: v for k, v in options.items() if k != "_workspace_devices"}
+        super()._reset_workspace_neighbours(env_idx, {**native_options, "position_layout": near})
         for i in env_idx.tolist():
             for name, actors in self._workspace_neighbours.devices.items():
                 x, y, deg = self.profile_rows[i][name]
                 a = math.radians(deg + (180 if name == "mouse" else 0)) / 2
                 z = shared_desk_bounds()["passive_root_z_m"][name]
                 actors[i].set_pose(sapien.Pose([x,y,z], [math.cos(a),0,0,math.sin(a)]))
+                if name=="laptop" and "passive_lid_deg" in self.profile_rows[i]:
+                    cfg=self._workspace_neighbours.laptop_cfg
+                    q=actors[i].qpos.clone()
+                    q[:,cfg["hinge_joint_index"]]=cfg["qpos_closed"]+math.radians(self.profile_rows[i]["passive_lid_deg"])
+                    actors[i].set_qpos(q)
 
     def _forget_native_profile_record(self, i):
         self.position_workspace.episodes[i] = None

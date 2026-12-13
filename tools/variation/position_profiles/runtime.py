@@ -21,7 +21,14 @@ def _windows_material_context():
 
 
 class PositionProfile:
+    def _setup_sensors(self, options):
+        super()._setup_sensors(options)
+        if self._display_views:
+            from ..display_camera import install_display_cameras
+            install_display_cameras(self)
+
     def __init__(self, *args, **kwargs):
+        self._display_views = kwargs.pop("display_views", False)
         self.profile_rows = {}
         if self.overview and (kwargs.get("num_envs", 1) != 1 or kwargs.get("sim_backend", "auto") not in
                               ("auto", "cpu", "physx_cpu")):

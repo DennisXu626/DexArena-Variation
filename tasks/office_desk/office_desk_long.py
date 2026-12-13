@@ -298,6 +298,7 @@ class OfficeDeskLongEnv(BaseEnv):
         render_height: int = 720,
         num_envs: int = 1,
         reconfiguration_freq=None,
+        position_workspace: bool = False,
         **kwargs,
     ):
         runtime_sim_config = kwargs.pop("sim_config", None)
@@ -314,6 +315,15 @@ class OfficeDeskLongEnv(BaseEnv):
                 f"Unsupported office robot {robot_uids!r}; expected one of "
                 f"{sorted(ROBOT_UIDS)}"
             )
+        if not isinstance(position_workspace, bool):
+            raise ValueError("Office position_workspace must be Boolean")
+        if position_workspace and (robot_uids != ROBOT_UID_SHARPA or target_finger_id != 1):
+            raise ValueError("Office rectangular placement requires the screened Sharpa and index fingertips")
+        self.position_workspace = None
+        if position_workspace:
+            from tasks.office_desk.position_workspace import OfficeWorkspace
+            self.position_workspace = OfficeWorkspace("laptop", num_envs)
+        self._workspace_scene = None
         self.show_guidance_markers = pop_guidance_marker_flag(kwargs)
         self.robot_init_qpos_noise = float(robot_init_qpos_noise)
         self.target_finger_id = int(target_finger_id)
@@ -692,7 +702,31 @@ class OfficeDeskLongEnv(BaseEnv):
     # Episode reset
     # ------------------------------------------------------------------
 
+    def reset(self, seed=None, options=None):
+        options = dict(options or {})
+        if self.position_workspace is None:
+            if "workspace_placement" in options:
+                raise ValueError("workspace_placement requires position_workspace=True")
+            return super().reset(seed=seed, options=options)
+        if options.get("env_idx") is not None and list(options["env_idx"]) != [0]:
+            raise ValueError("Native Office Long has one environment")
+        if "position_layout" in options:
+            raise ValueError("Use workspace_placement to place all three devices")
+        workspace = self.position_workspace
+        prepared, pending = workspace.prepare([0], seed, options)
+        self._workspace_scene = prepared.get("_workspace_devices", {}).get("0")
+        try:
+            result = super().reset(seed=seed, options=options)
+        finally:
+            self._workspace_scene = None
+        workspace.seeds, workspace.counts, workspace.episodes = pending
+        return result
+
     def _initial_device_offsets(self, env_idx):
+        if self._workspace_scene is not None:
+            origins = {"laptop": (LAPTOP_X, 0.), "keyboard": (KEYBOARD_X, 0.), "mouse": (MOUSE_X, MOUSE_Y)}
+            return [(self._workspace_scene[name][0] - x, self._workspace_scene[name][1] - y,
+                     math.radians(self._workspace_scene[name][2])) for name, (x, y) in origins.items()]
         rng = layout_rng(self, int(env_idx[0]))
         return [uniform_offset(rng, limits[:2], limits[2])
                 for limits in (LONG_LAPTOP_RANDOM, LONG_KEYBOARD_RANDOM, LONG_MOUSE_RANDOM)]

@@ -1,0 +1,284 @@
+{
+ "scope": "Local CPU smoke test on the exported task and profile sources. No actions, hardware, or paired votes.",
+ "parent": "f9600757056320c1709cf8728107c96c1fc0aaef",
+ "tested_tree": "e42bf1f9af807795909e0593db41c429ecdbe13e",
+ "runtime_git_blobs": {
+  "tasks/office_desk/office_desk_long.py": "de5aa5556bf49d97ce84ff9bd047dc25eeb3b1b7",
+  "tasks/office_desk/position_workspace.py": "4b77ba4600b5c41f939999e2222950ea75c83c9b",
+  "tasks/office_desk/workspace_neighbours.py": "4648d94014e3d724f7ca3d9eb16f815f2f1643c9",
+  "tools/variation/display_camera.py": "1ad0138462a0b1ecd3b245576d734c3bd17e28d1",
+  "tools/variation/position_profiles/__init__.py": "2b0eb2a433636627f02a7cbef8606122a657d41c",
+  "tools/variation/position_profiles/office.py": "e4318c57eaa46fabced9339137990c6f20b92515",
+  "tools/variation/position_profiles/office_approved.json": "b8554d3db2b30ab54c4370810e5e52c48a6adec2",
+  "tools/variation/position_profiles/office_entrypoints.py": "79c55297b4b9e9d6738769d4c694099816865307",
+  "tools/variation/position_profiles/office_ordered_entries.py": "872ca52541903184be3475ef4d4bad19114b44e3",
+  "tools/variation/position_profiles/office_preview_review.py": "ff75e7061d2bc8436f0b815f7854b3d7b1431ce9",
+  "tools/variation/position_profiles/office_preview_stills.py": "7fb4696f92c66be8dd6de3b9b5e25c022ee84964",
+  "tools/variation/position_profiles/office_rectangles.json": "491378cce795602ae6d8d72c8c2f231613aaabf6",
+  "tools/variation/position_profiles/reference_office.py": "eba650aebeb42fac367fbe0a9b65b1ac7e063152",
+  "tools/variation/position_profiles/runtime.py": "17594bfebcd71e4bcdf97655840f19cfb7c65323",
+  "tools/variation/rectangular_audit.py": "8c7fb06c8c201a5488f883d7bbe17602c63121d0",
+  "tools/variation/rectangular_coverage.py": "0a4fdc5e3ea588ab6ce67978d255b1520bd47267",
+  "tools/variation/rectangular_extension.py": "732acf0571dcc2a50a6e5e4417fb926be8c16a54",
+  "tools/variation/rectangular_release.py": "789069b817cf238ffffe988a0eba21fa4fdcb981",
+  "tools/variation/rectangular_short.py": "3ad71e3d3a24fb063ba497252ba39ae20dc46d1e"
+ },
+ "launcher_git_blobs": {
+  "__main__.py": "4e435913cb70c76baa7669b8f85eee210b21cc4c",
+  "operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+  "review.py": "b94fbf348d42b5fd362ae864f0f0d01522c1f154"
+ },
+ "command": "python -Bu -m tools.variation.position_profiles office rectangular Long --seed 717 --count 2 --headless",
+ "environment": {
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.22",
+  "packages": {
+   "sapien": "3.0.3",
+   "mani_skill": "3.0.0b22",
+   "gymnasium": "0.29.1",
+   "torch": "2.6.0+cu124",
+   "numpy": "2.2.6",
+   "coacd": "1.0.14"
+  },
+  "assets": "Native local task assets. No independent asset bundle revision recorded.",
+  "sim_backend": "physx_cpu",
+  "render_backend": "none",
+  "num_envs": 1,
+  "reconfiguration_freq": 0,
+  "render_mode": "rgb_array"
+ },
+ "reset_calls": [
+  {
+   "seed": 717,
+   "options": {}
+  },
+  {
+   "seed": null,
+   "options": {}
+  }
+ ],
+ "rows": [
+  {
+   "attempts": 1,
+   "bounds_m": {
+    "keyboard": [
+     [
+      -0.242,
+      0.499
+     ],
+     [
+      -0.043,
+      0.69
+     ]
+    ],
+    "laptop": [
+     [
+      -0.201,
+      -0.223
+     ],
+     [
+      0.129,
+      -0.022
+     ]
+    ],
+    "mouse": [
+     [
+      -0.338,
+      -0.845
+     ],
+     [
+      -0.03,
+      -0.601
+     ]
+    ]
+   },
+   "coordinates": {
+    "component": "desk",
+    "keyboard_uv": [
+     0.13319411577090268,
+     0.011461332601051977
+    ],
+    "keyboard_yaw_deg": -1.8848791072090414,
+    "laptop_uv": [
+     0.5380539523708804,
+     0.4351712896952177
+    ],
+    "laptop_yaw_deg": -1.867196327826079,
+    "mouse_uv": [
+     0.5613854308481927,
+     0.9565522888244498
+    ],
+    "mouse_yaw_deg": 14.444126114906943
+   },
+   "draw_index": 0,
+   "layout": {
+    "keyboard": [
+     -0.21549437096159035,
+     0.5011891145268009,
+     -1.8848791072090414
+    ],
+    "laptop": [
+     -0.02344219571760947,
+     -0.13553057077126124,
+     -1.867196327826079
+    ],
+    "mouse": [
+     -0.16509328729875664,
+     -0.6116012415268343,
+     14.444126114906943
+    ]
+   },
+   "mode": "random",
+   "native_reset_seed": 717,
+   "poses_xyz_wxyz": {
+    "keyboard": [
+     -0.21549436450004578,
+     0.501189112663269,
+     0.014531663618981838,
+     0.9998648166656494,
+     0.0,
+     0.0,
+     -0.01644793339073658
+    ],
+    "laptop": [
+     -0.02344219572842121,
+     -0.13553057610988617,
+     0.013228001073002815,
+     0.9998672604560852,
+     0.0,
+     0.0,
+     -0.016293641179800034
+    ],
+    "mouse": [
+     -0.1650932878255844,
+     -0.6116012334823608,
+     0.015476783737540245,
+     -0.1257152557373047,
+     0.0,
+     0.0,
+     0.9920663833618164
+    ]
+   },
+   "profile": "rectangular",
+   "request": {},
+   "seed": 717,
+   "stage": "Long"
+  },
+  {
+   "attempts": 1,
+   "bounds_m": {
+    "keyboard": [
+     [
+      -0.242,
+      0.499
+     ],
+     [
+      -0.043,
+      0.69
+     ]
+    ],
+    "laptop": [
+     [
+      -0.201,
+      -0.223
+     ],
+     [
+      0.129,
+      -0.022
+     ]
+    ],
+    "mouse": [
+     [
+      -0.338,
+      -0.845
+     ],
+     [
+      -0.03,
+      -0.601
+     ]
+    ]
+   },
+   "coordinates": {
+    "component": "desk",
+    "keyboard_uv": [
+     0.2810115501150404,
+     0.6994135326858953
+    ],
+    "keyboard_yaw_deg": 26.94072769860889,
+    "laptop_uv": [
+     0.8870858385129935,
+     0.14309845105933217
+    ],
+    "laptop_yaw_deg": 1.8397384657657732,
+    "mouse_uv": [
+     0.806919780914447,
+     0.855832963015404
+    ],
+    "mouse_yaw_deg": 23.795427707522094
+   },
+   "draw_index": 1,
+   "layout": {
+    "keyboard": [
+     -0.18607870152710695,
+     0.632587984743006,
+     26.94072769860889
+    ],
+    "laptop": [
+     0.09173832670928783,
+     -0.19423721133707422,
+     1.8397384657657732
+    ],
+    "mouse": [
+     -0.08946870747835028,
+     -0.6361767570242414,
+     23.795427707522094
+    ]
+   },
+   "mode": "random",
+   "native_reset_seed": 3786972691,
+   "poses_xyz_wxyz": {
+    "keyboard": [
+     -0.18607869744300842,
+     0.6325879693031311,
+     0.014531663618981838,
+     0.9724905490875244,
+     0.0,
+     0.0,
+     0.2329423725605011
+    ],
+    "laptop": [
+     0.09173832833766937,
+     -0.19423721730709076,
+     0.013228001073002815,
+     0.9998711347579956,
+     0.0,
+     0.0,
+     0.016054056584835052
+    ],
+    "mouse": [
+     -0.08946871012449265,
+     -0.6361767649650574,
+     0.015476783737540245,
+     -0.2061651349067688,
+     0.0,
+     0.0,
+     0.9785172343254089
+    ]
+   },
+   "profile": "rectangular",
+   "request": {},
+   "seed": 717,
+   "stage": "Long"
+  }
+ ],
+ "tests": {
+  "command": "python -Bu -m unittest discover -s tests -p \"test_*.py\"",
+  "exported_tests": {
+   "tests/test_office_position_workspace.py": "d373fa4a372615931182eeecceee62decd116d3a",
+   "tests/test_office_preview.py": "47f869dd0e19cd017fcf38b039ce113a96bb6407"
+  },
+  "passed": 7,
+  "result": "Ran 7 tests in 0.093s\n\nOK"
+ },
+ "dependency_note": "Initial run stopped in the native mouse loader before reset. Both rows below were collected after making CoACD available."
+}

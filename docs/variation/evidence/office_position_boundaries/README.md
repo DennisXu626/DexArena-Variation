@@ -1,6 +1,6 @@
 # Office Desk 位置变化
 
-三个短任务当前采用[三物共桌最终边界与人工复核入口](../office_workspace/boundary-review/README.md)。本页归档原显式位置接口的历史测量。
+[当前三设备遥操范围与实景](../office_workspace/boundary-review/index.html)涵盖三个短任务和双臂长任务的重置。本页归档原显式位置接口的历史测量。
 
 三个短任务独立复现同一办公流程的操作。位置变化以桌面世界 XY 和各设备根为基准。范围与样点按 [场景位置工作指南](../../position/README.md) 建立，图面组织沿用 [Cabinet](../cabinet_position_boundaries/README.md) 和 [Drawer](../drawer_position_boundaries/RESULTS.md) 的整桌与等比例局部对照。
 

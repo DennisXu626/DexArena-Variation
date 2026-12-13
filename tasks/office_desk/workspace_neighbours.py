@@ -39,7 +39,11 @@ class WorkspaceNeighbours:
             layout = "regular" if lid is None else "near"
             if lid is None:
                 lid = bounds["regular_passive_lid_deg"]
-            for device, pose in self.table["neighbours_m_deg"][layout].items():
+            scene = options.get("_workspace_devices", {}).get(str(slot))
+            if scene is not None:
+                lid = scene.get("passive_lid_deg", bounds["regular_passive_lid_deg"])
+            for device in self.devices:
+                pose = self.table["neighbours_m_deg"][layout][device] if scene is None else scene[device]
                 art = self.devices[device][slot]
                 x, y, deg = pose
                 a = math.radians(deg + (180 if device == "mouse" else 0)) / 2

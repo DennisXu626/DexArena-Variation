@@ -4,7 +4,7 @@ from importlib.util import find_spec
 
 
 _FAMILIES = ("furniture", "office", "pipette", "nut_bolt")
-PROFILES = ("wide", "rectangular")
+PROFILES = ("rectangular",)
 
 
 def families():
