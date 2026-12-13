@@ -15,7 +15,7 @@ from tasks.office_desk.office_desk_type_keys import _key_target_marker_pose
 from tools.variation import check_office_devices_runtime as office
 from tools.variation import check_ten_environment_paired as paired
 from . import register
-from .office import DEVICES, STAGES
+from .office import STAGES
 
 
 # Prime both controller rows and instrument the same callbacks as the archived R2 run.
@@ -206,7 +206,8 @@ def position(env, profile, case, indices):
         return {"workspace_placement": {str(i): case for i in indices}}
     xy, yaw = base.position_workspace.fixed("reference" if case == "nominal" else case)
     point = {"keyboard_xy_m": list(xy), "keyboard_yaw_deg": yaw}
-    for device, (x, y, deg) in DEVICES["keyboard"]["neighbours_m_deg"]["regular"].items():
+    for device in ("laptop", "mouse"):
+        (x, y), deg = base.position_workspace.fixed("reference", device)
         point.update({device + "_xy_m": [x, y], device + "_yaw_deg": deg})
     return {"profile_layout": {str(i): deepcopy(point) for i in indices}}
 
@@ -288,7 +289,7 @@ def run(profile, root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=("original", "wide", "rectangular"))
+    parser.add_argument("profile", choices=("original", "rectangular"))
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     office.configure_runtime()

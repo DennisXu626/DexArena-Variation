@@ -8,7 +8,7 @@ from pathlib import Path
 
 import gymnasium as gym
 
-from . import families, register
+from . import PROFILES, families, register
 from .verify import snapshot
 
 
@@ -25,8 +25,8 @@ def cases(family, stage, profile):
         if stage == "TurnNut":
             yield {"donor_index": 0}
         else:
-            yield {("bolt_uv" if stage == "PickBolt" else "axis_uv"): [.5, .5]}
-        if stage != "PickBolt":
+            yield {("bolt_uv" if stage in ("PickBolt", "Long") else "axis_uv"): [.5, .5]}
+        if stage not in ("PickBolt", "Long"):
             point = {"axis_uv": [.5, .5]}
             if stage == "SeatNut":
                 point["nut_uv"] = [.5, .5]
@@ -34,13 +34,6 @@ def cases(family, stage, profile):
     else:
         yield {"furniture": {"rack_uv": [.5, .5]}, "office": {"laptop_uv": [.5, .5]},
                "pipette": {"stand_yaw_deg": 90}}[family]
-    if profile == "wide":
-        if family in ("pipette", "furniture"):
-            component = "joint_cell" if family == "pipette" else "native_cell"
-            yield {"component": component}
-            yield {"component": component, "cell": 0}
-        if stage == "OpenLaptop":
-            yield {"laptop_yaw_deg": 30., "mouse_yaw_deg": -30.}
 
 
 def check(env, point):
@@ -81,8 +74,12 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     rows = []
-    for stage in import_module("tools.variation.position_profiles." + args.family).STAGES:
-        for profile in ("wide", "rectangular"):
+    spec = import_module("tools.variation.position_profiles." + args.family)
+    stages = list(spec.STAGES)
+    if "Long" not in stages and hasattr(spec, "LONG"):
+        stages.append("Long")
+    for stage in stages:
+        for profile in PROFILES:
             uid = register(args.family, profile, stage)
             with closing(gym.make(uid, sim_backend="physx_cpu", render_backend="none", obs_mode="state",
                                   control_mode="pd_joint_pos", reconfiguration_freq=0)) as env:

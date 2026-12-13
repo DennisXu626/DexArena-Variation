@@ -168,7 +168,7 @@ class PositionProfile:
 
     def step(self, action):
         result = super().step(action)
-        if self.num_envs == 1 and not self.gpu_sim_enabled:
+        if self.num_envs == 1 and (not self.gpu_sim_enabled or getattr(self.family_spec, "CUDA_HANDOFF", False)):
             self._successful_step = int(self.elapsed_steps.item()) if result[4]["success"].item() else None
         return result
 
