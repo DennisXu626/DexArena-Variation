@@ -1,0 +1,126 @@
+{
+  "actions_sha256": "506c553e6b02ad337f9b21d8afb10f9dd82897a582a1edb50f5b3cae6ed8d483",
+  "cases": {
+    "representative": [
+      {
+        "stage": "PickBolt",
+        "seed": 14,
+        "point": {
+          "bolt_yaw_deg": 12.293643791214066,
+          "nut_yaw_deg": -2.7060697283284867,
+          "bolt_xy_m": [
+            -0.20503751933574677,
+            -0.19403110444545746
+          ],
+          "nut_xy_m": [
+            -0.085,
+            -0.20720016956329346
+          ]
+        },
+        "transfer": false,
+        "tape": "PickBolt",
+        "source_before_retargeting": {
+          "file": "source_089f56035cf319a/episode.npz",
+          "sha256": "089f56035cf319aaae6d62b219c88dd2c7dc30c90ad7d03f91eb27de9bf874f5"
+        },
+        "command_shape": [
+          133,
+          29
+        ],
+        "milestones": [
+          "success",
+          "bolt_locked"
+        ]
+      },
+      {
+        "stage": "SeatNut",
+        "seed": 56,
+        "point": {
+          "donor_index": 97,
+          "axis_xy_m": [
+            -0.1569436937570572,
+            -0.007713356986641884
+          ],
+          "nut_xy_m": [
+            -0.08317919820547104,
+            -0.20717786252498627
+          ]
+        },
+        "transfer": true,
+        "tape": "handoff-SeatNut",
+        "source_before_retargeting": {
+          "file": "source_075d26e7a39f5de/episode.npz",
+          "sha256": "075d26e7a39f5de4e62eb3e983a98ca4ab0da8d557f49d1e9015e4760b7f386d"
+        },
+        "command_shape": [
+          148,
+          29
+        ],
+        "milestones": [
+          "success",
+          "nut_geometric",
+          "nut_threading_geometric",
+          "nut_released",
+          "bolt_locked"
+        ]
+      },
+      {
+        "stage": "TurnNut",
+        "seed": 5,
+        "point": {
+          "donor_index": 15,
+          "axis_xy_m": [
+            -0.11811770498752594,
+            -0.04438120499253273
+          ]
+        },
+        "transfer": true,
+        "tape": "handoff-TurnNut",
+        "source_before_retargeting": {
+          "file": "source_a562a417a1fa620/episode.npz",
+          "sha256": "a562a417a1fa620a14eb2350c7271f90362a8d7e7d23e4999a0d1eb4935feeb0"
+        },
+        "command_shape": [
+          175,
+          29
+        ],
+        "milestones": [
+          "success"
+        ]
+      }
+    ],
+    "recorded-boundary": [
+      {
+        "stage": "SeatNut",
+        "seed": 717,
+        "point": {
+          "component": "recorded",
+          "preset": "boundary"
+        },
+        "transfer": false,
+        "tape": "seat-after-sweep-zero-5",
+        "source_before_retargeting": {
+          "method": "Contact the loose nut with the right fingers, draw it within grasp, then pick up and seat it on the original locked bolt.",
+          "sweep_generator_sha256": "47bdbe64e47f506387b1752e2c45be3e9d7bdb9cd659fb2ecab4b9f3d36d4844",
+          "sweep_commands_sha256": "b629011b578d25b69168062332471db0c89d0ee27531ea60cd5b022fe16d04eb",
+          "pickup_generator_sha256": "3aabc25a12f55f545f829cf89efce8fd1e7c22a4beaaafcb411af9b38a9dce43",
+          "pickup_source": "source_729c776934992a8/episode.npz",
+          "pickup_source_sha256": "729c776934992a87f579037a18dc9b8684db37d3142ab5aad5df20d0b0da643c"
+        },
+        "command_shape": [
+          560,
+          29
+        ],
+        "milestones": [
+          "success",
+          "bolt_locked",
+          "nut_geometric",
+          "nut_threading_geometric",
+          "nut_ready",
+          "nut_released",
+          "stage_nut_placed"
+        ]
+      }
+    ]
+  }
+}

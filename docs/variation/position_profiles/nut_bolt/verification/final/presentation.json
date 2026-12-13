@@ -1,0 +1,33 @@
+{
+  "pr": 45,
+  "name": "Nut & bolt",
+  "lead": "The left hand stands the bolt upright. The right hand seats the loose nut on the locked axis and turns the engaged assembly.",
+  "alt": "Simulated nut-and-bolt desktop with the loose-object regions and the upright goal.",
+  "stages": [
+    [
+      "PickBolt",
+      "Left hand",
+      "Pick up the loose bolt, stand it on its head in the goal disc and release it until the native lock engages."
+    ],
+    [
+      "SeatNut",
+      "Right hand",
+      "Receive the locked bolt and a settled loose nut. Bring the nut to the support platform until it engages."
+    ],
+    [
+      "TurnNut",
+      "Right hand",
+      "Receive the engaged nut on the measured axis and turn it with the native joint, phase and counters."
+    ]
+  ],
+  "wide": "The locked axis can occupy the receiving disc. Corners of its bounding square are explicit refusal cases. A public recorded preset preserves the measured loose nut.",
+  "rect": "The axis varies inside the published inner rectangle. The loose nut and lying bolt have their own centre boxes. Native locking can succeed outside the receiving rectangle.",
+  "control_title": "Support and engagement",
+  "control_intro": "The receiver checks the bolt's measured lock, the loose nut's bottom ring and motion, or the engaged nut's position on the axis. A settled boundary preset includes its small measured XY drift.",
+  "limit": "Physical restore matched in 9/9 cases. Strict whole-state equality was 0/9 after rebasing the fresh episode clock. Same-frame rereads and the next physical step have their own counter measurements.",
+  "examples": [
+    "bounding-box corner",
+    "recorded-boundary",
+    "axis rim"
+  ]
+}

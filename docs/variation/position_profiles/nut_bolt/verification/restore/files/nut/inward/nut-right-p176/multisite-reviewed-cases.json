@@ -1,0 +1,26 @@
+{
+  "inward-p176-nut-065--15-near": {
+    "cases": [
+      "inward-p176-nut-065--15-near--prior6ab965f9e70",
+      "inward-p176-nut-065--15-near--facetaed645a17",
+      "inward-p176-nut-065--15-near--sweepaed645a17",
+      "inward-p176-nut-065--15-near--facetaed645a17-donor992f3c77r0"
+    ],
+    "failure_phase": "Both original cold inputs attained native PickBolt and reached SeatNut without lifting the nut. Its planar movement remained at or below 0.189 mm.",
+    "physical_reason": "Direct hex approach and physically measured rim sweep into a different grip left the nut at table height. The two sweep tips read zero force and moved it about 0.215 mm. A separate measured opposed-contact donor gave 1.268 mm lift and 5.040 mm planar motion, but remained at least 395 mm from the live axis and did not seat.",
+    "platform_assessment": "Both original CPU seeds, the two physical remedies and the additional measured grasp gave only failures at this enrolled input. The model leaves contact possible, and the donor produced measured motion. No same-input A100 or eligible native event was found.",
+    "geometry": "inward/nut-right-p176/actual-free-reach.json"
+  },
+  "inward-p176-nut-071--15-near": {
+    "cases": [
+      "inward-p176-nut-071--15-near--prior90b4a52a1c0",
+      "inward-p176-nut-071--15-near--facet68cabddfc",
+      "inward-p176-nut-071--15-near--sweep68cabddfc",
+      "inward-p176-nut-071--15-near--facet68cabddfc-donor992f3c77r0"
+    ],
+    "failure_phase": "Both original cold runs advanced to SeatNut from their own real bolt lock. The free nut stayed at table height and moved at most 0.030 mm in XY.",
+    "physical_reason": "The fitted grasp, measured rim sweep into a different grasp, and separately measured opposed-contact fit all left the nut on the table. The two initial fingertip strokes registered zero force and shifted it by about 0.039 mm. The later grasp fits did not approach within 312 mm of the actual bolt axis.",
+    "platform_assessment": "Both original CPU seeds and the same-input targeted repairs were reopened with their observed lock. Collision envelopes leave contact possible. No A100 or eligible native result was recorded at this enrolled input.",
+    "geometry": "inward/nut-right-p176/actual-free-reach.json"
+  }
+}

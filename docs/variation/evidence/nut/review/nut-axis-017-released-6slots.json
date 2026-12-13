@@ -1,0 +1,1269 @@
+{
+  "site": "axis-017--30",
+  "case": "short-axis-017--30-isolated1a6a6156c3",
+  "registered_xy_mm": [
+    -69.0,
+    1.0
+  ],
+  "requested_deg": -30,
+  "source_sha256": "9b9d2ebbf8709abda33cf18d490f2eaddd8af26f5897bbcae47f60aa620221a4",
+  "finished_lanes": {
+    "cpu-717": {
+      "receipt": "nut/short-co-table/short-axis-017--30-isolated1a6a6156c3/shared/cpu-717/summary.json",
+      "summary_sha256": "617970f1b0d35411ddf41f1502b03be41418161b6b6ebd8cfcd0fdebabb1afe4"
+    },
+    "cpu-1917": {
+      "receipt": "nut/short-co-table/short-axis-017--30-isolated1a6a6156c3/shared/cpu-1917/summary.json",
+      "summary_sha256": "82f195537d8f3da94c9246133bdb11b312ad7a7e4dbc8bf6bc1d1ec284f1c3c7"
+    },
+    "cuda-forward": {
+      "receipt": "nut/pair/short-co-table/short-axis-017--30-isolated1a6a6156c3/shared/cuda-forward/summary.json",
+      "summary_sha256": "24b7b94b55c612783eff342ad8bceda122cc1dc2fefe08063a9fcd930c6e0631",
+      "job": "151564",
+      "card": "1",
+      "sdk_sha256": "24b1368e78347253206d5066af222cca79e9f59f201b47c69ac036856747e2c4"
+    },
+    "cuda-reverse": {
+      "receipt": "nut/pair/short-co-table/short-axis-017--30-isolated1a6a6156c3/shared/cuda-reverse/summary.json",
+      "summary_sha256": "64fd0d58f8724c1af17a682af66c5231cdd1cf97e2b2898c3d373124ac7211d9",
+      "job": "151565",
+      "card": "5",
+      "sdk_sha256": "188de86d9da9bb454ca578458d6b876c0c7a68856634629f18d3c1e9dca128ad"
+    }
+  },
+  "rows": [
+    {
+      "lane": "cpu-717",
+      "seed": 717,
+      "slot": 0,
+      "P": 293,
+      "S": 191,
+      "T": 348,
+      "lock_xy_mm": [
+        -68.58361053466797,
+        0.8235324025154114
+      ],
+      "actual_turn_start_deg": -28.881179809570312,
+      "passive_nut_pick_mm_deg": [
+        1.0671992786228657,
+        0.03654493621224299
+      ],
+      "nonoverlapping_handoffs": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "before": "PickBolt",
+          "after": "SeatNut",
+          "event": 293,
+          "predecessor_end_exclusive": 293,
+          "successor_begin": 700,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        },
+        {
+          "seed": 717,
+          "slot": 0,
+          "before": "SeatNut",
+          "after": "TurnNut",
+          "event": 191,
+          "predecessor_end_exclusive": 891,
+          "successor_begin": 1500,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        }
+      ],
+      "transfer_max_components": {
+        "SeatNut": {
+          "actors__bolt": 0.0,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 0.0,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "screwing_task_state": 0.0
+        },
+        "TurnNut": {
+          "actors__bolt": 0.0,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 0.0,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "articulations__panda_sharpa_hand_right_angled_mobile_base": 0.0,
+          "screwing_task_state": 0.0
+        }
+      },
+      "first_five_pi": 355,
+      "final_five_min_rad": 5.352519512176514,
+      "terminal_open_command_frames": 25,
+      "final_hand_absmax": 0.0,
+      "terminal_fixed_max_mm_deg": {
+        "root": [
+          0.0,
+          0.0
+        ],
+        "bolt": [
+          0.0,
+          0.0
+        ],
+        "platform": [
+          0.0,
+          0.0
+        ]
+      },
+      "registered_failure": false,
+      "passed": true
+    },
+    {
+      "lane": "cpu-1917",
+      "seed": 1917,
+      "slot": 0,
+      "P": 295,
+      "S": 190,
+      "T": 142,
+      "lock_xy_mm": [
+        -70.04368591308594,
+        1.129286289215088
+      ],
+      "actual_turn_start_deg": -28.322731018066406,
+      "passive_nut_pick_mm_deg": [
+        1.0681372368708253,
+        0.036490301848336335
+      ],
+      "nonoverlapping_handoffs": [
+        {
+          "seed": 1917,
+          "slot": 0,
+          "before": "PickBolt",
+          "after": "SeatNut",
+          "event": 295,
+          "predecessor_end_exclusive": 295,
+          "successor_begin": 700,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        },
+        {
+          "seed": 1917,
+          "slot": 0,
+          "before": "SeatNut",
+          "after": "TurnNut",
+          "event": 190,
+          "predecessor_end_exclusive": 890,
+          "successor_begin": 1500,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        }
+      ],
+      "transfer_max_components": {
+        "SeatNut": {
+          "actors__bolt": 0.0,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 0.0,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "screwing_task_state": 0.0
+        },
+        "TurnNut": {
+          "actors__bolt": 0.0,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 0.0,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "articulations__panda_sharpa_hand_right_angled_mobile_base": 0.0,
+          "screwing_task_state": 0.0
+        }
+      },
+      "first_five_pi": 142,
+      "final_five_min_rad": 9.632872581481934,
+      "terminal_open_command_frames": 25,
+      "final_hand_absmax": 0.0,
+      "terminal_fixed_max_mm_deg": {
+        "root": [
+          0.0,
+          0.0
+        ],
+        "bolt": [
+          0.0,
+          0.0
+        ],
+        "platform": [
+          0.0,
+          0.0
+        ]
+      },
+      "registered_failure": false,
+      "passed": true
+    },
+    {
+      "lane": "cuda-forward",
+      "seed": 717,
+      "slot": 0,
+      "P": 271,
+      "S": 184,
+      "T": 260,
+      "lock_xy_mm": [
+        -68.78996276855469,
+        1.1730194091796875
+      ],
+      "actual_turn_start_deg": -28.540531158447266,
+      "passive_nut_pick_mm_deg": [
+        1.0000290349125862,
+        0.011214706780788916
+      ],
+      "nonoverlapping_handoffs": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "before": "PickBolt",
+          "after": "SeatNut",
+          "event": 271,
+          "predecessor_end_exclusive": 271,
+          "successor_begin": 700,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        },
+        {
+          "seed": 717,
+          "slot": 0,
+          "before": "SeatNut",
+          "after": "TurnNut",
+          "event": 184,
+          "predecessor_end_exclusive": 884,
+          "successor_begin": 1500,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        }
+      ],
+      "transfer_max_components": {
+        "SeatNut": {
+          "actors__bolt": 4.76837158203125e-07,
+          "actors__invisible_bolt_plate": 5.960464477539063e-08,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "screwing_task_state": 0.0
+        },
+        "TurnNut": {
+          "actors__bolt": 4.76837158203125e-07,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "articulations__panda_sharpa_hand_right_angled_mobile_base": 0.0,
+          "screwing_task_state": 0.0
+        }
+      },
+      "first_five_pi": 269,
+      "final_five_min_rad": 11.760238647460938,
+      "terminal_open_command_frames": 25,
+      "final_hand_absmax": 0.0,
+      "terminal_fixed_max_mm_deg": {
+        "root": [
+          0.0,
+          0.0
+        ],
+        "bolt": [
+          1.1175870895385742e-05,
+          9.809246272519259e-07
+        ],
+        "platform": [
+          0.0,
+          0.0
+        ]
+      },
+      "registered_failure": false,
+      "passed": true
+    },
+    {
+      "lane": "cuda-forward",
+      "seed": 1917,
+      "slot": 1,
+      "P": 274,
+      "S": 184,
+      "T": 152,
+      "lock_xy_mm": [
+        -68.5124282836914,
+        1.596212387084961
+      ],
+      "actual_turn_start_deg": -28.690753936767578,
+      "passive_nut_pick_mm_deg": [
+        1.0000386973842978,
+        0.015171163937068041
+      ],
+      "nonoverlapping_handoffs": [
+        {
+          "seed": 1917,
+          "slot": 1,
+          "before": "PickBolt",
+          "after": "SeatNut",
+          "event": 274,
+          "predecessor_end_exclusive": 274,
+          "successor_begin": 700,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        },
+        {
+          "seed": 1917,
+          "slot": 1,
+          "before": "SeatNut",
+          "after": "TurnNut",
+          "event": 184,
+          "predecessor_end_exclusive": 884,
+          "successor_begin": 1500,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        }
+      ],
+      "transfer_max_components": {
+        "SeatNut": {
+          "actors__bolt": 4.172325134277344e-07,
+          "actors__invisible_bolt_plate": 5.960464477539063e-08,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "screwing_task_state": 0.0
+        },
+        "TurnNut": {
+          "actors__bolt": 4.172325134277344e-07,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "articulations__panda_sharpa_hand_right_angled_mobile_base": 0.0,
+          "screwing_task_state": 0.0
+        }
+      },
+      "first_five_pi": 260,
+      "final_five_min_rad": 9.768762588500977,
+      "terminal_open_command_frames": 25,
+      "final_hand_absmax": 0.0,
+      "terminal_fixed_max_mm_deg": {
+        "root": [
+          0.0,
+          0.0
+        ],
+        "bolt": [
+          1.1175870895385742e-05,
+          4.0456511151033383e-07
+        ],
+        "platform": [
+          0.0,
+          0.0
+        ]
+      },
+      "registered_failure": false,
+      "passed": true
+    },
+    {
+      "lane": "cuda-reverse",
+      "seed": 1917,
+      "slot": 0,
+      "P": 273,
+      "S": 185,
+      "T": 267,
+      "lock_xy_mm": [
+        -68.27354431152344,
+        1.5270709991455078
+      ],
+      "actual_turn_start_deg": -28.424253463745117,
+      "passive_nut_pick_mm_deg": [
+        1.0000290349125862,
+        0.011310278471083889
+      ],
+      "nonoverlapping_handoffs": [
+        {
+          "seed": 1917,
+          "slot": 0,
+          "before": "PickBolt",
+          "after": "SeatNut",
+          "event": 273,
+          "predecessor_end_exclusive": 273,
+          "successor_begin": 700,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        },
+        {
+          "seed": 1917,
+          "slot": 0,
+          "before": "SeatNut",
+          "after": "TurnNut",
+          "event": 185,
+          "predecessor_end_exclusive": 885,
+          "successor_begin": 1500,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        }
+      ],
+      "transfer_max_components": {
+        "SeatNut": {
+          "actors__bolt": 3.5762786865234375e-07,
+          "actors__invisible_bolt_plate": 5.960464477539063e-08,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "screwing_task_state": 0.0
+        },
+        "TurnNut": {
+          "actors__bolt": 3.5762786865234375e-07,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "articulations__panda_sharpa_hand_right_angled_mobile_base": 0.0,
+          "screwing_task_state": 0.0
+        }
+      },
+      "first_five_pi": 267,
+      "final_five_min_rad": 9.767382621765137,
+      "terminal_open_command_frames": 25,
+      "final_hand_absmax": 0.0,
+      "terminal_fixed_max_mm_deg": {
+        "root": [
+          0.0,
+          0.0
+        ],
+        "bolt": [
+          7.450580596923828e-06,
+          1.4989805109334087e-06
+        ],
+        "platform": [
+          0.0,
+          0.0
+        ]
+      },
+      "registered_failure": false,
+      "passed": true
+    },
+    {
+      "lane": "cuda-reverse",
+      "seed": 717,
+      "slot": 1,
+      "P": 274,
+      "S": 188,
+      "T": 260,
+      "lock_xy_mm": [
+        -68.2776870727539,
+        1.100778579711914
+      ],
+      "actual_turn_start_deg": -29.607980728149414,
+      "passive_nut_pick_mm_deg": [
+        1.0000386973842978,
+        0.015171163937068041
+      ],
+      "nonoverlapping_handoffs": [
+        {
+          "seed": 717,
+          "slot": 1,
+          "before": "PickBolt",
+          "after": "SeatNut",
+          "event": 274,
+          "predecessor_end_exclusive": 274,
+          "successor_begin": 700,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        },
+        {
+          "seed": 717,
+          "slot": 1,
+          "before": "SeatNut",
+          "after": "TurnNut",
+          "event": 188,
+          "predecessor_end_exclusive": 888,
+          "successor_begin": 1500,
+          "reused_source_indices": [],
+          "identical_handoff_fields": 7
+        }
+      ],
+      "transfer_max_components": {
+        "SeatNut": {
+          "actors__bolt": 3.5762786865234375e-07,
+          "actors__invisible_bolt_plate": 5.960464477539063e-08,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "screwing_task_state": 0.0
+        },
+        "TurnNut": {
+          "actors__bolt": 3.5762786865234375e-07,
+          "actors__invisible_bolt_plate": 0.0,
+          "actors__nut": 4.76837158203125e-07,
+          "actors__table-workspace": 0.0,
+          "articulations__nut_revolute": 0.0,
+          "articulations__panda_sharpa_hand_right_angled_mobile_base": 0.0,
+          "screwing_task_state": 0.0
+        }
+      },
+      "first_five_pi": 268,
+      "final_five_min_rad": 13.371390342712402,
+      "terminal_open_command_frames": 25,
+      "final_hand_absmax": 0.0,
+      "terminal_fixed_max_mm_deg": {
+        "root": [
+          0.0,
+          0.0
+        ],
+        "bolt": [
+          7.450580596923828e-06,
+          2.2282719287290118e-06
+        ],
+        "platform": [
+          0.0,
+          0.0
+        ]
+      },
+      "registered_failure": false,
+      "passed": true
+    }
+  ],
+  "pairs": [
+    {
+      "slots": [
+        0,
+        1
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          0.0,
+          0.0
+        ],
+        "initial_free_nut": [
+          0.0,
+          0.0
+        ],
+        "initial_plate": [
+          0.0,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          1.4917458174750209,
+          0.13968551713363464
+        ],
+        "pick_plate": [
+          1.4917458174750209,
+          0.0
+        ],
+        "seat_lock": [
+          1.4917458174750209,
+          0.13968551713363464
+        ],
+        "seat_root": [
+          1.4917458174750209,
+          0.13968551713363464
+        ],
+        "seat_plate": [
+          1.4917458174750209,
+          0.0
+        ],
+        "seated_nut": [
+          1.4917458174750209,
+          0.41876308862477285
+        ]
+      },
+      "turn_start_gap_deg": 0.5584487915039062,
+      "comparable": true
+    },
+    {
+      "slots": [
+        0,
+        2
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          2.9802322387695312e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          8.024520781191313e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          0.0,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.4058595804963261,
+          1.1860231700797985
+        ],
+        "pick_plate": [
+          0.4058595804963261,
+          0.0
+        ],
+        "seat_lock": [
+          0.4058595804963261,
+          1.186025095348755
+        ],
+        "seat_root": [
+          0.4058595804963261,
+          1.1860231700797985
+        ],
+        "seat_plate": [
+          0.4058595804963261,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          0.4058595804963261,
+          0.8453749913555
+        ]
+      },
+      "turn_start_gap_deg": 0.3406486511230469,
+      "comparable": true
+    },
+    {
+      "slots": [
+        0,
+        3
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          3.332000986233652e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          2.9802322387695312e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.7759518921375275,
+          1.107337816204801
+        ],
+        "pick_plate": [
+          0.7759518921375275,
+          0.0
+        ],
+        "seat_lock": [
+          0.7759518921375275,
+          1.1073397459731251
+        ],
+        "seat_root": [
+          0.7759518921375275,
+          1.107337816204801
+        ],
+        "seat_plate": [
+          0.7759518921375275,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          0.7759518921375275,
+          0.9169179498363258
+        ]
+      },
+      "turn_start_gap_deg": 0.19042587280273438,
+      "comparable": true
+    },
+    {
+      "slots": [
+        0,
+        4
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          2.9802322387695312e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          8.024520781191313e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          0.0,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.7688340847380459,
+          1.0377313349321793
+        ],
+        "pick_plate": [
+          0.7688340847380459,
+          0.0
+        ],
+        "seat_lock": [
+          0.7688340847380459,
+          1.0377346102986773
+        ],
+        "seat_root": [
+          0.7688340847380459,
+          1.0377313349321793
+        ],
+        "seat_plate": [
+          0.7688340847380459,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          0.7688340847380459,
+          0.5808005485326151
+        ]
+      },
+      "turn_start_gap_deg": 0.4569263458251953,
+      "comparable": true
+    },
+    {
+      "slots": [
+        0,
+        5
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          3.332000986233652e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          2.9802322387695312e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.4128595464862883,
+          0.18948336110762695
+        ],
+        "pick_plate": [
+          0.4128595464862883,
+          0.0
+        ],
+        "seat_lock": [
+          0.4128595464862883,
+          0.18948536489826226
+        ],
+        "seat_root": [
+          0.4128595464862883,
+          0.18948336110762695
+        ],
+        "seat_plate": [
+          0.4128595464862883,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          0.4128595464862883,
+          0.5372883386495724
+        ]
+      },
+      "turn_start_gap_deg": 0.7268009185791016,
+      "comparable": true
+    },
+    {
+      "slots": [
+        1,
+        2
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          2.9802322387695312e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          8.024520781191313e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          0.0,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          1.2544866185635328,
+          1.0463376529461683
+        ],
+        "pick_plate": [
+          1.2544866185635328,
+          0.0
+        ],
+        "seat_lock": [
+          1.2544866185635328,
+          1.0463395782151208
+        ],
+        "seat_root": [
+          1.2544866185635328,
+          1.0463376529461683
+        ],
+        "seat_plate": [
+          1.2544866185635328,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          1.2544866185635328,
+          1.2641380799800748
+        ]
+      },
+      "turn_start_gap_deg": 0.21780014038085938,
+      "comparable": true
+    },
+    {
+      "slots": [
+        1,
+        3
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          3.332000986233652e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          2.9802322387695312e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          1.600865856744349,
+          0.9676522990711673
+        ],
+        "pick_plate": [
+          1.600865856744349,
+          0.0
+        ],
+        "seat_lock": [
+          1.600865856744349,
+          0.9676542288394911
+        ],
+        "seat_root": [
+          1.600865856744349,
+          0.9676522990711673
+        ],
+        "seat_plate": [
+          1.600865856744349,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          1.600865856744349,
+          1.3356810384609246
+        ]
+      },
+      "turn_start_gap_deg": 0.3680229187011719,
+      "comparable": true
+    },
+    {
+      "slots": [
+        1,
+        4
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          2.9802322387695312e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          8.024520781191313e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          0.0,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          1.8142833141610026,
+          0.8980458177985532
+        ],
+        "pick_plate": [
+          1.8142833141610026,
+          0.0
+        ],
+        "seat_lock": [
+          1.8142833141610026,
+          0.8980490931650481
+        ],
+        "seat_root": [
+          1.8142833141610026,
+          0.8980458177985532
+        ],
+        "seat_plate": [
+          1.8142833141610026,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          1.8142833141610026,
+          0.9995636371570197
+        ]
+      },
+      "turn_start_gap_deg": 0.10152244567871094,
+      "comparable": true
+    },
+    {
+      "slots": [
+        1,
+        5
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          3.332000986233652e-05,
+          4.887191720808591e-06
+        ],
+        "initial_free_nut": [
+          2.9802322387695312e-05,
+          1.5396262586873851e-07
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          6.557021744359157e-07
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          1.7662262544035912,
+          0.32916887824126473
+        ],
+        "pick_plate": [
+          1.7662262544035912,
+          0.0
+        ],
+        "seat_lock": [
+          1.7662262544035912,
+          0.32917088203189354
+        ],
+        "seat_root": [
+          1.7662262544035912,
+          0.32916887824126473
+        ],
+        "seat_plate": [
+          1.7662262544035912,
+          6.557021744359157e-07
+        ],
+        "seated_nut": [
+          1.7662262544035912,
+          0.9560514272738768
+        ]
+      },
+      "turn_start_gap_deg": 1.2852497100830078,
+      "comparable": true
+    },
+    {
+      "slots": [
+        2,
+        3
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          1.4901161193847656e-05,
+          0.0
+        ],
+        "initial_free_nut": [
+          7.450580596923828e-05,
+          0.0
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.5060805124230683,
+          0.07868535387499687
+        ],
+        "pick_plate": [
+          0.5060805124230683,
+          0.0
+        ],
+        "seat_lock": [
+          0.5060805124230683,
+          0.0786853493756241
+        ],
+        "seat_root": [
+          0.5060805124230683,
+          0.07868535387499687
+        ],
+        "seat_plate": [
+          0.5060805124230683,
+          0.0
+        ],
+        "seated_nut": [
+          0.5060805124230683,
+          0.07154295848086935
+        ]
+      },
+      "turn_start_gap_deg": 0.1502227783203125,
+      "comparable": true
+    },
+    {
+      "slots": [
+        2,
+        4
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          0.0,
+          0.0
+        ],
+        "initial_free_nut": [
+          0.0,
+          0.0
+        ],
+        "initial_plate": [
+          0.0,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.626128283329308,
+          0.14829183514761302
+        ],
+        "pick_plate": [
+          0.626128283329308,
+          0.0
+        ],
+        "seat_lock": [
+          0.626128283329308,
+          0.14829048505007716
+        ],
+        "seat_root": [
+          0.626128283329308,
+          0.14829183514761302
+        ],
+        "seat_plate": [
+          0.626128283329308,
+          0.0
+        ],
+        "seated_nut": [
+          0.626128283329308,
+          0.26457444282316817
+        ]
+      },
+      "turn_start_gap_deg": 0.11627769470214844,
+      "comparable": true
+    },
+    {
+      "slots": [
+        2,
+        5
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          1.4901161193847656e-05,
+          0.0
+        ],
+        "initial_free_nut": [
+          7.450580596923828e-05,
+          0.0
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.5173407844267786,
+          1.3755065311874244
+        ],
+        "pick_plate": [
+          0.5173407844267786,
+          0.0
+        ],
+        "seat_lock": [
+          0.5173407844267786,
+          1.3755104602470198
+        ],
+        "seat_root": [
+          0.5173407844267786,
+          1.3755065311874244
+        ],
+        "seat_plate": [
+          0.5173407844267786,
+          0.0
+        ],
+        "seated_nut": [
+          0.5173407844267786,
+          0.3080866527064716
+        ]
+      },
+      "turn_start_gap_deg": 1.0674495697021484,
+      "comparable": true
+    },
+    {
+      "slots": [
+        3,
+        4
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          1.4901161193847656e-05,
+          0.0
+        ],
+        "initial_free_nut": [
+          7.450580596923828e-05,
+          0.0
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.24868542095646262,
+          0.06960648127261336
+        ],
+        "pick_plate": [
+          0.24868542095646262,
+          0.0
+        ],
+        "seat_lock": [
+          0.24868542095646262,
+          0.06960513567444716
+        ],
+        "seat_root": [
+          0.24868542095646262,
+          0.06960648127261336
+        ],
+        "seat_plate": [
+          0.24868542095646262,
+          0.0
+        ],
+        "seated_nut": [
+          0.24868542095646262,
+          0.33611740130403583
+        ]
+      },
+      "turn_start_gap_deg": 0.26650047302246094,
+      "comparable": true
+    },
+    {
+      "slots": [
+        3,
+        5
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          0.0,
+          0.0
+        ],
+        "initial_free_nut": [
+          0.0,
+          0.0
+        ],
+        "initial_plate": [
+          0.0,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.5482304259203374,
+          1.2968211773124299
+        ],
+        "pick_plate": [
+          0.5482304259203374,
+          0.0
+        ],
+        "seat_lock": [
+          0.5482304259203374,
+          1.2968251108713904
+        ],
+        "seat_root": [
+          0.5482304259203374,
+          1.2968211773124299
+        ],
+        "seat_plate": [
+          0.5482304259203374,
+          0.0
+        ],
+        "seated_nut": [
+          0.5482304259203374,
+          0.3796296111873211
+        ]
+      },
+      "turn_start_gap_deg": 0.9172267913818359,
+      "comparable": true
+    },
+    {
+      "slots": [
+        4,
+        5
+      ],
+      "poses_mm_deg": {
+        "initial_bolt": [
+          1.4901161193847656e-05,
+          0.0
+        ],
+        "initial_free_nut": [
+          7.450580596923828e-05,
+          0.0
+        ],
+        "initial_plate": [
+          1.9984014443252818e-12,
+          0.0
+        ],
+        "initial_root": [
+          0.0,
+          0.0
+        ],
+        "pick_lock": [
+          0.4263125592842698,
+          1.2272146960398114
+        ],
+        "pick_plate": [
+          0.4263125592842698,
+          0.0
+        ],
+        "seat_lock": [
+          0.4263125592842698,
+          1.2272199751969382
+        ],
+        "seat_root": [
+          0.4263125592842698,
+          1.2272146960398114
+        ],
+        "seat_plate": [
+          0.4263125592842698,
+          0.0
+        ],
+        "seated_nut": [
+          0.4263125592842698,
+          0.04351220988362296
+        ]
+      },
+      "turn_start_gap_deg": 1.1837272644042969,
+      "comparable": true
+    }
+  ],
+  "six_qualified": true
+}

@@ -1,0 +1,36 @@
+{
+  "source": "69ec262c358ad23b2b7f6da6bdf46bc05661b608",
+  "tree": "7ebb54d78d9acac9bacfd42fbd302f41886fa706",
+  "backend": "gpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3+dexarena.gpu1.linuxnut1",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "4470274f3880e1bdbc6a5279019b76c477973d11c58543cae7c593d32d653693",
+    "indexed": 1,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify nut_bolt --paired --output docs/variation/position_profiles/nut_bolt/verification/final/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 34.302,
+      "output": [
+        "NutBoltTurnNutWide-Sharpa-v1 2 / 2",
+        "NutBoltTurnNutRectangular-Sharpa-v1 2 / 2",
+        "Passed 12 / 12"
+      ]
+    },
+    {
+      "tag": "indexed-restore",
+      "command": "python -m tools.variation.position_profiles.verify_nut_restore --paired docs/variation/position_profiles/nut_bolt/verification/final/indexed-restore.json",
+      "exit_code": 0,
+      "elapsed_s": 9.551,
+      "output": [
+        "Indexed restore and next step 2 / 2"
+      ]
+    }
+  ]
+}

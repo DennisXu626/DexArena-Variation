@@ -1,0 +1,637 @@
+{
+  "status": "coarse only, no action qualification",
+  "world_mm": {
+    "bolt": [
+      -372,
+      -60,
+      146,
+      806
+    ],
+    "nut": [
+      -394,
+      -862,
+      87,
+      -146
+    ]
+  },
+  "area_product_mm4": 154491912848,
+  "joint_bound": {
+    "upper_mm4": 154491912848,
+    "trial_mm": {
+      "bolt": [
+        -372,
+        -60,
+        146,
+        806
+      ],
+      "nut": [
+        -394,
+        -862,
+        87,
+        -146
+      ]
+    },
+    "failed": [],
+    "branches": {
+      "nut_left": {
+        "upper_mm4": 94886084608,
+        "trial_mm": {
+          "bolt": [
+            -243,
+            -387,
+            133,
+            827
+          ],
+          "nut": [
+            -394,
+            -863,
+            -266,
+            761
+          ]
+        },
+        "failed": [
+          "bolt/nut/gap",
+          "bolt/nut/projection"
+        ]
+      },
+      "nut_right": {
+        "upper_mm4": 90495787600,
+        "trial_mm": {
+          "bolt": [
+            -372,
+            -505,
+            47,
+            945
+          ],
+          "nut": [
+            26,
+            -653,
+            198,
+            213
+          ]
+        },
+        "failed": [
+          "bolt/nut/gap",
+          "bolt/nut/projection",
+          "lock/nut/projection"
+        ]
+      },
+      "bolt_above": {
+        "upper_mm4": 154491912848,
+        "trial_mm": {
+          "bolt": [
+            -372,
+            -60,
+            146,
+            806
+          ],
+          "nut": [
+            -394,
+            -862,
+            87,
+            -146
+          ]
+        },
+        "failed": []
+      },
+      "bolt_below": {
+        "upper_mm4": 36579465216,
+        "trial_mm": {
+          "bolt": [
+            -372,
+            -484,
+            64,
+            60
+          ],
+          "nut": [
+            -394,
+            146,
+            -16,
+            554
+          ]
+        },
+        "failed": []
+      },
+      "short_y": {
+        "upper_mm4": 10560645225
+      }
+    },
+    "span_counts": [
+      231540,
+      392705
+    ],
+    "cut_offset_mm": -22.64101615137755,
+    "gap_y_mm": 86,
+    "lock_inner_radius_mm": 145.1540325454895,
+    "witness": {
+      "offset_x_mm": -22.64101615137755,
+      "test_dy_mm": 85,
+      "required_dy_mm": 86,
+      "head_z_mm": 21.784609690826528,
+      "nut_z_mm": 17,
+      "distance_mm": 19.652680470834138,
+      "nut_yaw_deg": 1.246900840169797
+    }
+  },
+  "lower_mm4": 154491912848,
+  "upper_mm4": 154491912848,
+  "gap_mm4": 0,
+  "scope": "Full table, integer-mm boundaries, continuous interiors and yaw. Selectable native pick faces with calibrated tip reach.",
+  "nominal_anchor_required": false,
+  "grid_optimum_proven": true,
+  "camera_source": "tools.variation.display_camera.camera_spec(coarse)",
+  "limits_1mm": {
+    "bolt/xmin": {
+      "failure": [
+        "bolt/table"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 4.8495409483186895,
+          "image_bounds_px": [
+            29.46178657827312,
+            106.49782338342806,
+            154.49443596850793,
+            178.7188796746718
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 0.025216294884330637
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.9859418502126,
+            116.10708484181586,
+            254.83089544769985,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": 0.1871352878511061
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 20.0215791889142,
+          "image_separation_px": 1.2067987832627078
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617655576
+        }
+      }
+    },
+    "bolt/ymin": {
+      "failure": [
+        "bolt/nut/gap"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.496515967800363,
+            106.49782338342806,
+            154.61699991883324,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 0.025216294884330637
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.9859418502126,
+            116.10708484181586,
+            254.83089544769985,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": 0.1871352878511061
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 19.021579188914203,
+          "image_separation_px": 1.0935720620106746
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617655576
+        }
+      }
+    },
+    "bolt/xmax": {
+      "failure": [
+        "bolt/reach"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.496515967800363,
+            106.40262375578331,
+            154.48509811312064,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": -0.8003948876516915
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.9859418502126,
+            116.10708484181586,
+            254.83089544769985,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": 0.1871352878511061
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 20.0215791889142,
+          "image_separation_px": 1.2067987832627067
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617655576
+        }
+      }
+    },
+    "bolt/ymax": {
+      "failure": [
+        "bolt/reach"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.364614162087776,
+            106.49782338342806,
+            154.48509811312064,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": -0.4734545741457623
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.9859418502126,
+            116.10708484181586,
+            254.83089544769985,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": 0.1871352878511061
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 20.021579188914206,
+          "image_separation_px": 1.2067987832627078
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617655576
+        }
+      }
+    },
+    "nut/xmin": {
+      "failure": [
+        "nut/table"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.496515967800363,
+            106.49782338342806,
+            154.48509811312064,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 0.025216294884330637
+          }
+        },
+        "nut": {
+          "support_mm": 4.315631780044498,
+          "image_bounds_px": [
+            151.9859418502126,
+            116.10708484181586,
+            254.87449883128573,
+            178.68019477546767
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": 0.1871352878511061
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 20.021579188914203,
+          "image_separation_px": 1.2067987832627078
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617655825
+        }
+      }
+    },
+    "nut/ymin": {
+      "failure": [
+        "nut/reach"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.496515967800363,
+            106.49782338342806,
+            154.48509811312064,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 0.025216294884330637
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.9859418502126,
+            116.10708484181586,
+            254.9595141511279,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": -0.3496914045315407
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 20.021579188914206,
+          "image_separation_px": 1.2067987832627078
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617655576
+        }
+      }
+    },
+    "nut/xmax": {
+      "failure": [
+        "nut/reach"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.496515967800363,
+            106.49782338342806,
+            154.48509811312064,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 0.025216294884330637
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.9789858265113,
+            116.0078556097775,
+            254.83089544769985,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": -0.6127951112589471
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 20.021579188914206,
+          "image_separation_px": 1.2064485558367222
+        },
+        "lock/nut": {
+          "gap_mm": 20.84596745451048,
+          "image_separation_px": 0.18549295617656053
+        }
+      }
+    },
+    "nut/ymax": {
+      "failure": [
+        "bolt/nut/gap",
+        "lock/nut/gap"
+      ],
+      "metrics": {
+        "bolt": {
+          "support_mm": 5.8495409483186895,
+          "image_bounds_px": [
+            29.496515967800363,
+            106.49782338342806,
+            154.48509811312064,
+            178.5758469894181
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 0.025216294884330637
+          }
+        },
+        "nut": {
+          "support_mm": 5.315631780044498,
+          "image_bounds_px": [
+            151.87737717994438,
+            116.10708484181586,
+            254.83089544769985,
+            178.5410606343674
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "right": 0.1871352878511061
+          }
+        },
+        "lock": {
+          "support_mm": 200.72819028794348,
+          "image_bounds_px": [
+            127.53396765936223,
+            127.00901348919776,
+            153.20025541884195,
+            153.26378070612617
+          ],
+          "camera": true,
+          "reach_margin_mm": {
+            "left": 229.48925732751718,
+            "right": 229.02884741468802
+          }
+        },
+        "bolt/nut": {
+          "gap_mm": 19.021579188914203,
+          "image_separation_px": 1.0983950527715012
+        },
+        "lock/nut": {
+          "gap_mm": 19.84596745451048,
+          "image_separation_px": 0.07091236715243503
+        }
+      }
+    }
+  },
+  "failure": [],
+  "metrics": {
+    "bolt": {
+      "support_mm": 5.8495409483186895,
+      "image_bounds_px": [
+        29.496515967800363,
+        106.49782338342806,
+        154.48509811312064,
+        178.5758469894181
+      ],
+      "camera": true,
+      "reach_margin_mm": {
+        "left": 0.025216294884330637
+      }
+    },
+    "nut": {
+      "support_mm": 5.315631780044498,
+      "image_bounds_px": [
+        151.9859418502126,
+        116.10708484181586,
+        254.83089544769985,
+        178.5410606343674
+      ],
+      "camera": true,
+      "reach_margin_mm": {
+        "right": 0.1871352878511061
+      }
+    },
+    "lock": {
+      "support_mm": 200.72819028794348,
+      "image_bounds_px": [
+        127.53396765936223,
+        127.00901348919776,
+        153.20025541884195,
+        153.26378070612617
+      ],
+      "camera": true,
+      "reach_margin_mm": {
+        "left": 229.48925732751718,
+        "right": 229.02884741468802
+      }
+    },
+    "bolt/nut": {
+      "gap_mm": 20.021579188914206,
+      "image_separation_px": 1.2067987832627078
+    },
+    "lock/nut": {
+      "gap_mm": 20.84596745451048,
+      "image_separation_px": 0.18549295617655576
+    }
+  }
+}

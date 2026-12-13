@@ -1,0 +1,3182 @@
+{
+  "edge": "nut-right-p181",
+  "state": "再次内探5mm",
+  "groups": {
+    "regular/nut/right-p181/-30": {
+      "N": 12,
+      "T": 7,
+      "state": "待定",
+      "F": 0,
+      "P": 0,
+      "U": 12
+    },
+    "regular/nut/right-p181/+0": {
+      "N": 12,
+      "T": 7,
+      "state": "待定",
+      "F": 0,
+      "P": 0,
+      "U": 12
+    },
+    "regular/nut/right-p181/+30": {
+      "N": 12,
+      "T": 7,
+      "state": "待定",
+      "F": 0,
+      "P": 0,
+      "U": 12
+    },
+    "near/nut/right-p181/-15": {
+      "N": 3,
+      "T": 2,
+      "state": "内探5mm",
+      "F": 2,
+      "P": 0,
+      "U": 1
+    },
+    "near/nut/right-p181/+15": {
+      "N": 3,
+      "T": 2,
+      "state": "待定",
+      "F": 0,
+      "P": 0,
+      "U": 3
+    }
+  },
+  "cpu_trials": 8,
+  "same_card_cuda_trials": 4,
+  "results": [
+    {
+      "case": "inward-p181-nut-065--15-near--facete1a906887",
+      "site": "inward-p181-nut-065--15-near",
+      "xy_mm": [
+        181,
+        -285.90909
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--facete1a906887/shared/cuda-forward/summary.json",
+      "receipt_sha256": "5ffbf6972d702f963c6ba7256f79b02aed28a34b736b15b409605f9a10c2ae9b",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-065--15-near--facete1a906887/manifest.json",
+      "source_sha256": "03a0ef92f32ba465ecd15d05c4212c491f0f65450c74a11dd8c68daed0d3ffaa",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            143,
+            144
+          ],
+          "sha256": "3ea4ec9f7f6188ff8166dd1337c0d1a2239451f2407d4a3fc07b1495f9e52669",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 267,
+          "first_native": [
+            null,
+            null
+          ],
+          "sha256": "6e23b51cefbfd75722d28affcc47b40edc2bb61c7fe903c8617e618a28ce2bf9",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0,
+                0.0
+              ],
+              "actors/bolt": [
+                4.76837158203125e-07,
+                3.5762786865234375e-07
+              ],
+              "actors/invisible_bolt_plate": [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              "actors/nut": [
+                4.172325134277344e-07,
+                3.5762786865234375e-07
+              ],
+              "articulations/nut_revolute": [
+                0.0,
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0,
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true,
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0,
+              1
+            ],
+            "phase": [
+              2.0,
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--facete1a906887/shared/cuda-forward/PickBolt-event-state.npz",
+              "sha256": "ba9fb8b53df3ffef588fe556dbbffd0cc6aa46bb99704b2e0be12d79b2ddd249"
+            },
+            "source": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--facete1a906887/shared/cuda-forward/SeatNut-source.npz",
+              "sha256": "ba9fb8b53df3ffef588fe556dbbffd0cc6aa46bb99704b2e0be12d79b2ddd249"
+            },
+            "readback": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--facete1a906887/shared/cuda-forward/SeatNut-readback.npz",
+              "sha256": "a5505215c214ef43325995501f9d65911dfaa416d0be1712383f8349a5684d7f"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 4.76837158203125e-07,
+            "actors__nut": 4.172325134277344e-07,
+            "actors__invisible_bolt_plate": 5.960464477539063e-08
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.1789999008178711,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.12343549728393555,
+                -0.027230024337768555,
+                0.03999999910593033,
+                0.9657011032104492,
+                0.0,
+                0.0,
+                0.25965628027915955
+              ],
+              "support_at_pick": [
+                -0.12343549728393555,
+                -0.027230024337768555,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 143
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "pick_event_heading_deg": -14.998335803281167,
+              "seat_initial_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "seat_initial_heading_deg": -14.998329563341926,
+              "seat_minus_enrolled_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "xy_error_mm": 0.0,
+              "signed_heading_error_deg": 0.0016724618053842732,
+              "full_rotation_error_deg": 0.0016748993524284405,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 6.2399392400778315e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            1.1175870895385742e-08,
+            2.5206267848273913e-06
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9999942779541,
+            -285.90917587280273
+          ],
+          "max_lift_mm": 9.313225746154785e-07,
+          "peak_lift_frame": 32,
+          "max_lift_from_first_frame_mm": 9.313225746154785e-07,
+          "max_travel_mm": 0.022147276612484716,
+          "nearest_axis_mm": 399.47461808965176,
+          "nearest_axis_frame": 1
+        },
+        {
+          "seed": 1917,
+          "slot": 1,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                1.9984014443252818e-15,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.12463254481554031,
+                -0.025513410568237305,
+                0.03999999910593033,
+                0.9544342160224915,
+                0.0,
+                0.0,
+                0.29842135310173035
+              ],
+              "support_at_pick": [
+                -0.12463254481554031,
+                -0.025513410568237305,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                181.1661571264267,
+                -285.90917587280273
+              ],
+              "pick_event_heading_deg": -14.969635225281753,
+              "seat_initial_xy_mm": [
+                181.1661571264267,
+                -285.90917587280273
+              ],
+              "seat_initial_heading_deg": -14.969638351925486,
+              "seat_minus_enrolled_xy_mm": [
+                0.16616284847259521,
+                0.0
+              ],
+              "xy_error_mm": 0.16616284847259521,
+              "signed_heading_error_deg": 0.03036367322181377,
+              "full_rotation_error_deg": 0.03036379048781833,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 3.1266437325588106e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            7.450580596923828e-09,
+            4.1292031415857007e-07
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            181.1661571264267,
+            -285.90917587280273
+          ],
+          "max_lift_mm": 5.587935447692871e-06,
+          "peak_lift_frame": 258,
+          "max_lift_from_first_frame_mm": 1.862645149230957e-06,
+          "max_travel_mm": 0.309482216835022,
+          "nearest_axis_mm": 401.64592336830486,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "sdk": {
+        "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--facete1a906887/shared/cuda-forward/sdk.json",
+        "sha256": "e8cde20926d80ed5abcc7f1c9683155b3176b38108fa8ef440a34867308e5435",
+        "job": "156956",
+        "physical_card": "5",
+        "uuid": "104a5b82-26a3-01bd-9a3f-0c6737e9cab3"
+      }
+    },
+    {
+      "case": "inward-p181-nut-065--15-near--prioraf0b369b9e0",
+      "site": "inward-p181-nut-065--15-near",
+      "xy_mm": [
+        181,
+        -285.90909
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cuda-forward/summary.json",
+      "receipt_sha256": "71e024e1a88143d8e991fcf71eb19e8dc26bd34444e61fbb3c0443a0fd99539e",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-065--15-near--prioraf0b369b9e0/manifest.json",
+      "source_sha256": "9c2423468b6597da861b54ea399ab42c694974858f442e0bf37f0940a786dfe6",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            143,
+            144
+          ],
+          "sha256": "3ea4ec9f7f6188ff8166dd1337c0d1a2239451f2407d4a3fc07b1495f9e52669",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 290,
+          "first_native": [
+            null,
+            null
+          ],
+          "sha256": "d3ce659496c6b33ba428c5ca7f9acde78fb313537488f15178d48ff1368b08fa",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0,
+                0.0
+              ],
+              "actors/bolt": [
+                4.76837158203125e-07,
+                3.5762786865234375e-07
+              ],
+              "actors/invisible_bolt_plate": [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              "actors/nut": [
+                4.172325134277344e-07,
+                3.5762786865234375e-07
+              ],
+              "articulations/nut_revolute": [
+                0.0,
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0,
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true,
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0,
+              1
+            ],
+            "phase": [
+              2.0,
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cuda-forward/PickBolt-event-state.npz",
+              "sha256": "ba9fb8b53df3ffef588fe556dbbffd0cc6aa46bb99704b2e0be12d79b2ddd249"
+            },
+            "source": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cuda-forward/SeatNut-source.npz",
+              "sha256": "ba9fb8b53df3ffef588fe556dbbffd0cc6aa46bb99704b2e0be12d79b2ddd249"
+            },
+            "readback": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cuda-forward/SeatNut-readback.npz",
+              "sha256": "a5505215c214ef43325995501f9d65911dfaa416d0be1712383f8349a5684d7f"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 4.76837158203125e-07,
+            "actors__nut": 4.172325134277344e-07,
+            "actors__invisible_bolt_plate": 5.960464477539063e-08
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.1789999008178711,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.12343549728393555,
+                -0.027230024337768555,
+                0.03999999910593033,
+                0.9657011032104492,
+                0.0,
+                0.0,
+                0.25965628027915955
+              ],
+              "support_at_pick": [
+                -0.12343549728393555,
+                -0.027230024337768555,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 143
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "pick_event_heading_deg": -14.998335803281167,
+              "seat_initial_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "seat_initial_heading_deg": -14.998329563341926,
+              "seat_minus_enrolled_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "xy_error_mm": 0.0,
+              "signed_heading_error_deg": 0.0016724618053842732,
+              "full_rotation_error_deg": 0.0016748993524284405,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 6.2399392400778315e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            1.1175870895385742e-08,
+            2.5206267848273913e-06
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9999942779541,
+            -285.90917587280273
+          ],
+          "max_lift_mm": 9.313225746154785e-07,
+          "peak_lift_frame": 32,
+          "max_lift_from_first_frame_mm": 9.313225746154785e-07,
+          "max_travel_mm": 0.022147276612484716,
+          "nearest_axis_mm": 399.47461808965176,
+          "nearest_axis_frame": 1
+        },
+        {
+          "seed": 1917,
+          "slot": 1,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                1.9984014443252818e-15,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.12463254481554031,
+                -0.025513410568237305,
+                0.03999999910593033,
+                0.9544342160224915,
+                0.0,
+                0.0,
+                0.29842135310173035
+              ],
+              "support_at_pick": [
+                -0.12463254481554031,
+                -0.025513410568237305,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90917587280273
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                181.1661571264267,
+                -285.90917587280273
+              ],
+              "pick_event_heading_deg": -14.969635225281753,
+              "seat_initial_xy_mm": [
+                181.1661571264267,
+                -285.90917587280273
+              ],
+              "seat_initial_heading_deg": -14.969638351925486,
+              "seat_minus_enrolled_xy_mm": [
+                0.16616284847259521,
+                0.0
+              ],
+              "xy_error_mm": 0.16616284847259521,
+              "signed_heading_error_deg": 0.03036367322181377,
+              "full_rotation_error_deg": 0.03036379048781833,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 3.1266437325588106e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            7.450580596923828e-09,
+            4.1292031415857007e-07
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            181.1661571264267,
+            -285.90917587280273
+          ],
+          "max_lift_mm": 5.587935447692871e-06,
+          "peak_lift_frame": 258,
+          "max_lift_from_first_frame_mm": 1.862645149230957e-06,
+          "max_travel_mm": 0.336378812789917,
+          "nearest_axis_mm": 401.64592336830486,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "sdk": {
+        "file": "inward/audit-p181-p176/runs/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cuda-forward/sdk.json",
+        "sha256": "e8cde20926d80ed5abcc7f1c9683155b3176b38108fa8ef440a34867308e5435",
+        "job": "156956",
+        "physical_card": "5",
+        "uuid": "104a5b82-26a3-01bd-9a3f-0c6737e9cab3"
+      }
+    },
+    {
+      "case": "inward-p181-nut-071--15-near--facet61efa74a2",
+      "site": "inward-p181-nut-071--15-near",
+      "xy_mm": [
+        181,
+        -119.0
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--facet61efa74a2/shared/cuda-forward/summary.json",
+      "receipt_sha256": "d91d82f895ddd526e810d794c277aab9a8e442d6fe58a05d4eb222930c5849f3",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-071--15-near--facet61efa74a2/manifest.json",
+      "source_sha256": "40b4f74da542bf38c71b0a60dc69e1e218ee2d51882c264b1422d77a2b581397",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            143,
+            144
+          ],
+          "sha256": "d425797d87107b0fb766ff77e589884bc19a4d5eb20c8065a64422eebf5880fd",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 261,
+          "first_native": [
+            null,
+            null
+          ],
+          "sha256": "3792d1753c9eb9ff5e0d9138fc4832f35fa305db27445071f5ea8f80ec909416",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0,
+                0.0
+              ],
+              "actors/bolt": [
+                3.5762786865234375e-07,
+                3.5762786865234375e-07
+              ],
+              "actors/invisible_bolt_plate": [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              "actors/nut": [
+                4.172325134277344e-07,
+                3.5762786865234375e-07
+              ],
+              "articulations/nut_revolute": [
+                0.0,
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0,
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true,
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0,
+              1
+            ],
+            "phase": [
+              2.0,
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--facet61efa74a2/shared/cuda-forward/PickBolt-event-state.npz",
+              "sha256": "a8810c942dc1222d1a9cbe795dcda19e7018e523efd905efadd693c0e6aba83c"
+            },
+            "source": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--facet61efa74a2/shared/cuda-forward/SeatNut-source.npz",
+              "sha256": "a8810c942dc1222d1a9cbe795dcda19e7018e523efd905efadd693c0e6aba83c"
+            },
+            "readback": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--facet61efa74a2/shared/cuda-forward/SeatNut-readback.npz",
+              "sha256": "2f2cd76621efa29b7e5c4fa2f97046de0fb60190f7293571b375b11c9a692ec0"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 3.5762786865234375e-07,
+            "actors__nut": 4.172325134277344e-07,
+            "actors__invisible_bolt_plate": 5.960464477539063e-08
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.1789999008178711,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.1234288215637207,
+                -0.026820898056030273,
+                0.03999999910593033,
+                0.955976128578186,
+                0.0,
+                0.0,
+                0.29344451427459717
+              ],
+              "support_at_pick": [
+                -0.1234288215637207,
+                -0.026820898056030273,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215393647551537,
+            "events": {
+              "PickBolt": 143
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "pick_event_heading_deg": -14.99881437401083,
+              "seat_initial_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "seat_initial_heading_deg": -14.998813212695682,
+              "seat_minus_enrolled_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "xy_error_mm": 0.0,
+              "signed_heading_error_deg": 0.0011888124516303833,
+              "full_rotation_error_deg": 0.0011945196218165902,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 1.161315145269104e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            1.1175870895385742e-08,
+            1.0333059011063067e-06
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9999942779541,
+            -118.99995803833008
+          ],
+          "max_lift_mm": 9.313225746154785e-07,
+          "peak_lift_frame": 10,
+          "max_lift_from_first_frame_mm": 9.313225746154785e-07,
+          "max_travel_mm": 0.021961703236178107,
+          "nearest_axis_mm": 318.0610790021191,
+          "nearest_axis_frame": 1
+        },
+        {
+          "seed": 1917,
+          "slot": 1,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                1.9984014443252818e-15,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.12482418864965439,
+                -0.025602102279663086,
+                0.03999999910593033,
+                0.9565048217773438,
+                0.0,
+                0.0,
+                0.291716605424881
+              ],
+              "support_at_pick": [
+                -0.12482418864965439,
+                -0.025602102279663086,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                181.17067217826843,
+                -118.99995803833008
+              ],
+              "pick_event_heading_deg": -14.978461313037824,
+              "seat_initial_xy_mm": [
+                181.17067217826843,
+                -118.99995803833008
+              ],
+              "seat_initial_heading_deg": -14.97846274348614,
+              "seat_minus_enrolled_xy_mm": [
+                0.17067790031433105,
+                0.0
+              ],
+              "xy_error_mm": 0.17067790031433105,
+              "signed_heading_error_deg": 0.02153928166114838,
+              "full_rotation_error_deg": 0.021539637029299105,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 1.4304483169186123e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            7.450580596923828e-09,
+            2.1552145558902482e-06
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            181.17067217826843,
+            -118.99995803833008
+          ],
+          "max_lift_mm": 3.725290298461914e-06,
+          "peak_lift_frame": 49,
+          "max_lift_from_first_frame_mm": 4.656612873077393e-06,
+          "max_travel_mm": 0.3122389316558838,
+          "nearest_axis_mm": 319.9325191639565,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "sdk": {
+        "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--facet61efa74a2/shared/cuda-forward/sdk.json",
+        "sha256": "e8cde20926d80ed5abcc7f1c9683155b3176b38108fa8ef440a34867308e5435",
+        "job": "156956",
+        "physical_card": "5",
+        "uuid": "104a5b82-26a3-01bd-9a3f-0c6737e9cab3"
+      }
+    },
+    {
+      "case": "inward-p181-nut-071--15-near--prioraab24268f20",
+      "site": "inward-p181-nut-071--15-near",
+      "xy_mm": [
+        181,
+        -119.0
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--prioraab24268f20/shared/cuda-forward/summary.json",
+      "receipt_sha256": "95cde331ce976e7fc1076168b611cf25ecb91b7f917423fadd8b818bf6645f3c",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-071--15-near--prioraab24268f20/manifest.json",
+      "source_sha256": "2d761f3cbe3d838288a0d7c02f0c6590f47cc4a4d29886e8dd3f367a82531495",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            143,
+            144
+          ],
+          "sha256": "d425797d87107b0fb766ff77e589884bc19a4d5eb20c8065a64422eebf5880fd",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 320,
+          "first_native": [
+            null,
+            null
+          ],
+          "sha256": "9601e265e6d6d0cba861923a3d1473e77ad91ab77f6ac2b6f435c9a17f4076ae",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0,
+                0.0
+              ],
+              "actors/bolt": [
+                3.5762786865234375e-07,
+                3.5762786865234375e-07
+              ],
+              "actors/invisible_bolt_plate": [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              "actors/nut": [
+                4.172325134277344e-07,
+                3.5762786865234375e-07
+              ],
+              "articulations/nut_revolute": [
+                0.0,
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0,
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true,
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0,
+              1
+            ],
+            "phase": [
+              2.0,
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--prioraab24268f20/shared/cuda-forward/PickBolt-event-state.npz",
+              "sha256": "a8810c942dc1222d1a9cbe795dcda19e7018e523efd905efadd693c0e6aba83c"
+            },
+            "source": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--prioraab24268f20/shared/cuda-forward/SeatNut-source.npz",
+              "sha256": "a8810c942dc1222d1a9cbe795dcda19e7018e523efd905efadd693c0e6aba83c"
+            },
+            "readback": {
+              "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--prioraab24268f20/shared/cuda-forward/SeatNut-readback.npz",
+              "sha256": "2f2cd76621efa29b7e5c4fa2f97046de0fb60190f7293571b375b11c9a692ec0"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 3.5762786865234375e-07,
+            "actors__nut": 4.172325134277344e-07,
+            "actors__invisible_bolt_plate": 5.960464477539063e-08
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.1789999008178711,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.1234288215637207,
+                -0.026820898056030273,
+                0.03999999910593033,
+                0.955976128578186,
+                0.0,
+                0.0,
+                0.29344451427459717
+              ],
+              "support_at_pick": [
+                -0.1234288215637207,
+                -0.026820898056030273,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215393647551537,
+            "events": {
+              "PickBolt": 143
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "pick_event_heading_deg": -14.99881437401083,
+              "seat_initial_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "seat_initial_heading_deg": -14.998813212695682,
+              "seat_minus_enrolled_xy_mm": [
+                0.0,
+                0.0
+              ],
+              "xy_error_mm": 0.0,
+              "signed_heading_error_deg": 0.0011888124516303833,
+              "full_rotation_error_deg": 0.0011945196218165902,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 1.161315145269104e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            1.1175870895385742e-08,
+            1.0333059011063067e-06
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9999942779541,
+            -118.99995803833008
+          ],
+          "max_lift_mm": 9.313225746154785e-07,
+          "peak_lift_frame": 10,
+          "max_lift_from_first_frame_mm": 9.313225746154785e-07,
+          "max_travel_mm": 0.021961703236178107,
+          "nearest_axis_mm": 318.0610790021191,
+          "nearest_axis_frame": 1
+        },
+        {
+          "seed": 1917,
+          "slot": 1,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                1.9984014443252818e-15,
+                0.0,
+                -0.20000000298023224,
+                0.9999999403953552,
+                0.0,
+                0.0,
+                5.72208058713386e-09
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000743865967,
+                0.02178460918366909,
+                0.7069991230964661,
+                0.34281226992607117,
+                0.6184496879577637,
+                0.012340704910457134
+              ],
+              "lock_at_pick": [
+                -0.12482418864965439,
+                -0.025602102279663086,
+                0.03999999910593033,
+                0.9565048217773438,
+                0.0,
+                0.0,
+                0.291716605424881
+              ],
+              "support_at_pick": [
+                -0.12482418864965439,
+                -0.025602102279663086,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -118.99995803833008
+              ],
+              "pick_initial_heading_deg": -15.000002025147301,
+              "pick_event_xy_mm": [
+                181.17067217826843,
+                -118.99995803833008
+              ],
+              "pick_event_heading_deg": -14.978461313037824,
+              "seat_initial_xy_mm": [
+                181.17067217826843,
+                -118.99995803833008
+              ],
+              "seat_initial_heading_deg": -14.97846274348614,
+              "seat_minus_enrolled_xy_mm": [
+                0.17067790031433105,
+                0.0
+              ],
+              "xy_error_mm": 0.17067790031433105,
+              "signed_heading_error_deg": 0.02153928166114838,
+              "full_rotation_error_deg": 0.021539637029299105,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 1.4304483169186123e-06,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            7.450580596923828e-09,
+            2.1552145558902482e-06
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            181.17067217826843,
+            -118.99995803833008
+          ],
+          "max_lift_mm": 6.51925802230835e-06,
+          "peak_lift_frame": 299,
+          "max_lift_from_first_frame_mm": 7.450580596923828e-06,
+          "max_travel_mm": 0.3833174705505371,
+          "nearest_axis_mm": 319.9325191639565,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "sdk": {
+        "file": "inward/audit-p181-p176/runs/inward-p181-nut-071--15-near--prioraab24268f20/shared/cuda-forward/sdk.json",
+        "sha256": "e8cde20926d80ed5abcc7f1c9683155b3176b38108fa8ef440a34867308e5435",
+        "job": "156956",
+        "physical_card": "5",
+        "uuid": "104a5b82-26a3-01bd-9a3f-0c6737e9cab3"
+      }
+    },
+    {
+      "case": "inward-p181-nut-065--15-near--facete1a906887",
+      "site": "inward-p181-nut-065--15-near",
+      "xy_mm": [
+        181,
+        -285.90909
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-1917/summary.json",
+      "receipt_sha256": "bbe609ebb6e55a90fd456e7ebd6c9b6a787ec273ff5bc0ac3394057148292ada",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-065--15-near--facete1a906887/manifest.json",
+      "source_sha256": "03a0ef92f32ba465ecd15d05c4212c491f0f65450c74a11dd8c68daed0d3ffaa",
+      "stages": {
+        "PickBolt": {
+          "frames": 141,
+          "first_native": [
+            141
+          ],
+          "sha256": "37e6bfc33afbeacb7ebdb26616cb8914b8bd0ecf428b3be84fd050272a7d502f",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 267,
+          "first_native": [
+            null
+          ],
+          "sha256": "5e00f5599a9b09774123faba9f41d097b2d14938fc729afc3b81ac75b1861e9c",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-1917/PickBolt-event-state.npz",
+              "sha256": "9c11118d75a71e522718c021419061b4caa70ad69d70f1a86c02494171aab4cc"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-1917/SeatNut-source.npz",
+              "sha256": "9c11118d75a71e522718c021419061b4caa70ad69d70f1a86c02494171aab4cc"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-1917/SeatNut-readback.npz",
+              "sha256": "f8c0a8276b7fb7de8ea532993ec15bec68b5af95801b4bdfd7d9f8cac2f01b2e"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 1917,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.03999999910593033,
+                0.934588611125946,
+                0.0,
+                0.0,
+                0.3557303845882416
+              ],
+              "support_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 141
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90908646583557
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.98993599414825,
+                -285.9797477722168
+              ],
+              "pick_event_heading_deg": -15.000918896223975,
+              "seat_initial_xy_mm": [
+                180.98993599414825,
+                -285.9797477722168
+              ],
+              "seat_initial_heading_deg": -15.000918896223975,
+              "seat_minus_enrolled_xy_mm": [
+                -0.010058283805847168,
+                -0.07066130638122559
+              ],
+              "xy_error_mm": 0.07137358960161945,
+              "signed_heading_error_deg": -0.0009183838187709625,
+              "full_rotation_error_deg": 0.0009187110220197662,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.98993599414825,
+            -285.9797477722168
+          ],
+          "max_lift_mm": 3.5390257835388184e-05,
+          "peak_lift_frame": 51,
+          "max_lift_from_first_frame_mm": 1.862645149230957e-05,
+          "max_travel_mm": 0.18134789821287242,
+          "nearest_axis_mm": 394.9069964741975,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-1917/contacts.json",
+        "receipt_sha256": "b74a49c8ea574925ca1512c7594073794de6ed09adc6882ad32c45177bf9fdc2",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-1917/contacts-by-substep.json.gz",
+        "raw_sha256": "98bad04be786fc26d0e7e7e3ce3b91763e2f6a7d00c65796870529ba8fe86411",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.001052209991030395,
+            "sum_impulse_Ns": 13.096263890905561,
+            "first_frame": 1,
+            "last_frame": 267,
+            "frames_with_contact": 267
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-065--15-near--facete1a906887",
+      "site": "inward-p181-nut-065--15-near",
+      "xy_mm": [
+        181,
+        -285.90909
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-717/summary.json",
+      "receipt_sha256": "6ab965f9e7940efe2f343a24bf6a63b4995ee75ab44ed8eeb01b85a4465febdd",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-065--15-near--facete1a906887/manifest.json",
+      "source_sha256": "03a0ef92f32ba465ecd15d05c4212c491f0f65450c74a11dd8c68daed0d3ffaa",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            144
+          ],
+          "sha256": "42f2c480e664c41f429193fa45ac55dabaacb4562bcd2a278e04d1ba55d78bfa",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 267,
+          "first_native": [
+            null
+          ],
+          "sha256": "93b4ff4b53993ea669f015c0b5349b952acdebdfd1708e8b92a28164a41ff09a",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-717/PickBolt-event-state.npz",
+              "sha256": "a7ce45255325da04d19e0254f8dc25ed2a2b007f7e70f02e0a759bc889da1c80"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-717/SeatNut-source.npz",
+              "sha256": "a7ce45255325da04d19e0254f8dc25ed2a2b007f7e70f02e0a759bc889da1c80"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-717/SeatNut-readback.npz",
+              "sha256": "cb589031c93191f76e1f0b6efa692ab3244c2da4c72ff48b14e445dbadb89352"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.03999999910593033,
+                0.9537407755851746,
+                0.0,
+                0.0,
+                0.3006303310394287
+              ],
+              "support_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90908646583557
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.9895932674408,
+                -285.9814167022705
+              ],
+              "pick_event_heading_deg": -15.00104248062237,
+              "seat_initial_xy_mm": [
+                180.9895932674408,
+                -285.9814167022705
+              ],
+              "seat_initial_heading_deg": -15.00104248062237,
+              "seat_minus_enrolled_xy_mm": [
+                -0.010401010513305664,
+                -0.07233023643493652
+              ],
+              "xy_error_mm": 0.07307423706363081,
+              "signed_heading_error_deg": -0.001041968217180056,
+              "full_rotation_error_deg": 0.0010421533111150997,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9895932674408,
+            -285.9814167022705
+          ],
+          "max_lift_mm": 6.51925802230835e-06,
+          "peak_lift_frame": 232,
+          "max_lift_from_first_frame_mm": 2.514570951461792e-05,
+          "max_travel_mm": 0.10920278949068668,
+          "nearest_axis_mm": 401.49222178855246,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-717/contacts.json",
+        "receipt_sha256": "c6813ac605d4389ab1d4ab222b0560d62c8013803050cec837bb30193b501244",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--facete1a906887/shared/cpu-717/contacts-by-substep.json.gz",
+        "raw_sha256": "485474b14c7f7ef703f2d5408ad5fb1937e71d3b4e56dd0794bab7b7442b0be1",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.00105872075073421,
+            "sum_impulse_Ns": 13.096301332371425,
+            "first_frame": 1,
+            "last_frame": 267,
+            "frames_with_contact": 267
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-065--15-near--prioraf0b369b9e0",
+      "site": "inward-p181-nut-065--15-near",
+      "xy_mm": [
+        181,
+        -285.90909
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-1917/summary.json",
+      "receipt_sha256": "07533e9f28e0a56e9549976ef749ee84fce21f0d61e27c1ec5e9fa78e8d7ccec",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-065--15-near--prioraf0b369b9e0/manifest.json",
+      "source_sha256": "9c2423468b6597da861b54ea399ab42c694974858f442e0bf37f0940a786dfe6",
+      "stages": {
+        "PickBolt": {
+          "frames": 141,
+          "first_native": [
+            141
+          ],
+          "sha256": "37e6bfc33afbeacb7ebdb26616cb8914b8bd0ecf428b3be84fd050272a7d502f",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 290,
+          "first_native": [
+            null
+          ],
+          "sha256": "fd3a0fc4e8570d2c43690803ffbece07d59ce0cb9e3f4b38b4ef86e5ef36e885",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-1917/PickBolt-event-state.npz",
+              "sha256": "9c11118d75a71e522718c021419061b4caa70ad69d70f1a86c02494171aab4cc"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-1917/SeatNut-source.npz",
+              "sha256": "9c11118d75a71e522718c021419061b4caa70ad69d70f1a86c02494171aab4cc"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-1917/SeatNut-readback.npz",
+              "sha256": "f8c0a8276b7fb7de8ea532993ec15bec68b5af95801b4bdfd7d9f8cac2f01b2e"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 1917,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.03999999910593033,
+                0.934588611125946,
+                0.0,
+                0.0,
+                0.3557303845882416
+              ],
+              "support_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 141
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90908646583557
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.98993599414825,
+                -285.9797477722168
+              ],
+              "pick_event_heading_deg": -15.000918896223975,
+              "seat_initial_xy_mm": [
+                180.98993599414825,
+                -285.9797477722168
+              ],
+              "seat_initial_heading_deg": -15.000918896223975,
+              "seat_minus_enrolled_xy_mm": [
+                -0.010058283805847168,
+                -0.07066130638122559
+              ],
+              "xy_error_mm": 0.07137358960161945,
+              "signed_heading_error_deg": -0.0009183838187709625,
+              "full_rotation_error_deg": 0.0009187110220197662,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.98993599414825,
+            -285.9797477722168
+          ],
+          "max_lift_mm": 3.5390257835388184e-05,
+          "peak_lift_frame": 51,
+          "max_lift_from_first_frame_mm": 1.862645149230957e-05,
+          "max_travel_mm": 0.18894422315874013,
+          "nearest_axis_mm": 394.9069964741975,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-1917/contacts.json",
+        "receipt_sha256": "865c5d3887e405bfd791f2f601b160f1fba6f2ee55efe589393e8ede8921eca1",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-1917/contacts-by-substep.json.gz",
+        "raw_sha256": "f22bead754b9882b4f4757d7e9dc40b34272363169d751fa8100669440af883b",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.001052209991030395,
+            "sum_impulse_Ns": 14.224403226963837,
+            "first_frame": 1,
+            "last_frame": 290,
+            "frames_with_contact": 290
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-065--15-near--prioraf0b369b9e0",
+      "site": "inward-p181-nut-065--15-near",
+      "xy_mm": [
+        181,
+        -285.90909
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-717/summary.json",
+      "receipt_sha256": "e1a9068873b1a750defcc8c6e8ce646e7640bc3033c38a31700844fe796843e3",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-065--15-near--prioraf0b369b9e0/manifest.json",
+      "source_sha256": "9c2423468b6597da861b54ea399ab42c694974858f442e0bf37f0940a786dfe6",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            144
+          ],
+          "sha256": "42f2c480e664c41f429193fa45ac55dabaacb4562bcd2a278e04d1ba55d78bfa",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 290,
+          "first_native": [
+            null
+          ],
+          "sha256": "7117446d4c5f19f760eaee55c56371a2a7ac9570490521ff143be1886410f1ab",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-717/PickBolt-event-state.npz",
+              "sha256": "a7ce45255325da04d19e0254f8dc25ed2a2b007f7e70f02e0a759bc889da1c80"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-717/SeatNut-source.npz",
+              "sha256": "a7ce45255325da04d19e0254f8dc25ed2a2b007f7e70f02e0a759bc889da1c80"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-717/SeatNut-readback.npz",
+              "sha256": "cb589031c93191f76e1f0b6efa692ab3244c2da4c72ff48b14e445dbadb89352"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.03999999910593033,
+                0.9537407755851746,
+                0.0,
+                0.0,
+                0.3006303310394287
+              ],
+              "support_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -285.90908646583557
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.9895932674408,
+                -285.9814167022705
+              ],
+              "pick_event_heading_deg": -15.00104248062237,
+              "seat_initial_xy_mm": [
+                180.9895932674408,
+                -285.9814167022705
+              ],
+              "seat_initial_heading_deg": -15.00104248062237,
+              "seat_minus_enrolled_xy_mm": [
+                -0.010401010513305664,
+                -0.07233023643493652
+              ],
+              "xy_error_mm": 0.07307423706363081,
+              "signed_heading_error_deg": -0.001041968217180056,
+              "full_rotation_error_deg": 0.0010421533111150997,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9895932674408,
+            -285.9814167022705
+          ],
+          "max_lift_mm": 6.51925802230835e-06,
+          "peak_lift_frame": 232,
+          "max_lift_from_first_frame_mm": 2.514570951461792e-05,
+          "max_travel_mm": 0.11785821252325826,
+          "nearest_axis_mm": 401.49222178855246,
+          "nearest_axis_frame": 1
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-717/contacts.json",
+        "receipt_sha256": "b14dabc4d89653cd2294e70e71bcff2c74bc2f04274481550d7270095ab46999",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-065--15-near--prioraf0b369b9e0/shared/cpu-717/contacts-by-substep.json.gz",
+        "raw_sha256": "e3accf7732704ebf27252f958d9f1675cc500a40dd232e3170d4b8f9fc7e6009",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.00105872075073421,
+            "sum_impulse_Ns": 14.224448024722896,
+            "first_frame": 1,
+            "last_frame": 290,
+            "frames_with_contact": 290
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-071--15-near--facet61efa74a2",
+      "site": "inward-p181-nut-071--15-near",
+      "xy_mm": [
+        181,
+        -119.0
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-1917/summary.json",
+      "receipt_sha256": "3f0fd1e416c31bb5a1236ad033d4ace27cf9a4fb99474f9f22fa8740b43ec792",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-071--15-near--facet61efa74a2/manifest.json",
+      "source_sha256": "40b4f74da542bf38c71b0a60dc69e1e218ee2d51882c264b1422d77a2b581397",
+      "stages": {
+        "PickBolt": {
+          "frames": 141,
+          "first_native": [
+            141
+          ],
+          "sha256": "6536a3d765ae894b809386708e3d1441f026ba752dd2b30b25296b7dd58d6e89",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 261,
+          "first_native": [
+            null
+          ],
+          "sha256": "da9babf0a6edf7685a1258e170931e799c87fa6fb09b900394c5fff7a50b3890",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-1917/PickBolt-event-state.npz",
+              "sha256": "fed07961c947db66a422d9dc66ef0e30e40046352d353b170e9cd26699830fcf"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-1917/SeatNut-source.npz",
+              "sha256": "fed07961c947db66a422d9dc66ef0e30e40046352d353b170e9cd26699830fcf"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-1917/SeatNut-readback.npz",
+              "sha256": "8cf97bbd7f4a060285c9b20e94128ff52c10040cdf2f7223cb1a07041d249732"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 1917,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.03999999910593033,
+                0.934588611125946,
+                0.0,
+                0.0,
+                0.3557303845882416
+              ],
+              "support_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 141
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -119.00000274181366
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.9932142496109,
+                -119.01527643203735
+              ],
+              "pick_event_heading_deg": -15.004554114440719,
+              "seat_initial_xy_mm": [
+                180.9932142496109,
+                -119.01527643203735
+              ],
+              "seat_initial_heading_deg": -15.004554114440719,
+              "seat_minus_enrolled_xy_mm": [
+                -0.006780028343200684,
+                -0.015273690223693848
+              ],
+              "xy_error_mm": 0.016710906539860893,
+              "signed_heading_error_deg": -0.004553602035514359,
+              "full_rotation_error_deg": 0.004553621573169773,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9932142496109,
+            -119.01527643203735
+          ],
+          "max_lift_mm": 2.2351741790771484e-05,
+          "peak_lift_frame": 162,
+          "max_lift_from_first_frame_mm": 1.0244548320770264e-05,
+          "max_travel_mm": 0.03158949524935,
+          "nearest_axis_mm": 308.06270341210546,
+          "nearest_axis_frame": 257
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-1917/contacts.json",
+        "receipt_sha256": "f10735ef21c7265a58b249d06a418eafcd650033357ec3681efea3b8a24d0d0d",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-1917/contacts-by-substep.json.gz",
+        "raw_sha256": "daa2f296e66573c7301c214587aaf2adbdb9432e8deee7fb694e1651b0801996",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.0010437087621539831,
+            "sum_impulse_Ns": 12.801997885758396,
+            "first_frame": 1,
+            "last_frame": 261,
+            "frames_with_contact": 261
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-071--15-near--facet61efa74a2",
+      "site": "inward-p181-nut-071--15-near",
+      "xy_mm": [
+        181,
+        -119.0
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-717/summary.json",
+      "receipt_sha256": "90b4a52a1ca8c58918398a1f31782683598e828d6045bca5df1b63efc5de49cd",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-071--15-near--facet61efa74a2/manifest.json",
+      "source_sha256": "40b4f74da542bf38c71b0a60dc69e1e218ee2d51882c264b1422d77a2b581397",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            144
+          ],
+          "sha256": "0d74d2975c024f6683ca296738091cd552a900e40be2a6904812535af5b79a2e",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 261,
+          "first_native": [
+            null
+          ],
+          "sha256": "d1bc471b2f4871a99528a87bcbc26c7512b9d8b254c842597ccc842d76635f45",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-717/PickBolt-event-state.npz",
+              "sha256": "f23ea59d7f368293ec41768d619cc62e6245887d258fbae8c1a2ab2158c20c0f"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-717/SeatNut-source.npz",
+              "sha256": "f23ea59d7f368293ec41768d619cc62e6245887d258fbae8c1a2ab2158c20c0f"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-717/SeatNut-readback.npz",
+              "sha256": "15cd84b0e39c762f3c250b5aa453b0d6a34348b342cad25a810672a488d88b89"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.03999999910593033,
+                0.9537407755851746,
+                0.0,
+                0.0,
+                0.3006303310394287
+              ],
+              "support_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -119.00000274181366
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.99302053451538,
+                -119.01538819074631
+              ],
+              "pick_event_heading_deg": -15.004703364231446,
+              "seat_initial_xy_mm": [
+                180.99302053451538,
+                -119.01538819074631
+              ],
+              "seat_initial_heading_deg": -15.004703364231446,
+              "seat_minus_enrolled_xy_mm": [
+                -0.006973743438720703,
+                -0.015385448932647705
+              ],
+              "xy_error_mm": 0.016892161981469703,
+              "signed_heading_error_deg": -0.004702851826237975,
+              "full_rotation_error_deg": 0.004703066217574424,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.99302053451538,
+            -119.01538819074631
+          ],
+          "max_lift_mm": 2.2351741790771484e-05,
+          "peak_lift_frame": 88,
+          "max_lift_from_first_frame_mm": 2.8870999813079834e-05,
+          "max_travel_mm": 0.03229188556973612,
+          "nearest_axis_mm": 317.141729788327,
+          "nearest_axis_frame": 252
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-717/contacts.json",
+        "receipt_sha256": "6f7e10be7e1337742e13afe8cf4ba0b409b5450fd9c5d72d1dfa8ce8632e7f29",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--facet61efa74a2/shared/cpu-717/contacts-by-substep.json.gz",
+        "raw_sha256": "ddca4c4e4a86bac380e50e541bc15183bc4016b0d9b79f87e345e1037cb877f8",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.001054025604389608,
+            "sum_impulse_Ns": 12.801997264649358,
+            "first_frame": 1,
+            "last_frame": 261,
+            "frames_with_contact": 261
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-071--15-near--prioraab24268f20",
+      "site": "inward-p181-nut-071--15-near",
+      "xy_mm": [
+        181,
+        -119.0
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-1917/summary.json",
+      "receipt_sha256": "81fe9d7d1138dd6389797fe460a6f9f069c4c6702ee834d22bf15cca97e73e4b",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-071--15-near--prioraab24268f20/manifest.json",
+      "source_sha256": "2d761f3cbe3d838288a0d7c02f0c6590f47cc4a4d29886e8dd3f367a82531495",
+      "stages": {
+        "PickBolt": {
+          "frames": 141,
+          "first_native": [
+            141
+          ],
+          "sha256": "6536a3d765ae894b809386708e3d1441f026ba752dd2b30b25296b7dd58d6e89",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 320,
+          "first_native": [
+            null
+          ],
+          "sha256": "ed059eeb87230cbb4214bcc739d0abf0ca4d71ca2a5e6f579de1b738abe72e48",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-1917/PickBolt-event-state.npz",
+              "sha256": "fed07961c947db66a422d9dc66ef0e30e40046352d353b170e9cd26699830fcf"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-1917/SeatNut-source.npz",
+              "sha256": "fed07961c947db66a422d9dc66ef0e30e40046352d353b170e9cd26699830fcf"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-1917/SeatNut-readback.npz",
+              "sha256": "8cf97bbd7f4a060285c9b20e94128ff52c10040cdf2f7223cb1a07041d249732"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 1917,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.03999999910593033,
+                0.934588611125946,
+                0.0,
+                0.0,
+                0.3557303845882416
+              ],
+              "support_at_pick": [
+                -0.11061877012252808,
+                -0.01967991143465042,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 141
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -119.00000274181366
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.9932142496109,
+                -119.01527643203735
+              ],
+              "pick_event_heading_deg": -15.004554114440719,
+              "seat_initial_xy_mm": [
+                180.9932142496109,
+                -119.01527643203735
+              ],
+              "seat_initial_heading_deg": -15.004554114440719,
+              "seat_minus_enrolled_xy_mm": [
+                -0.006780028343200684,
+                -0.015273690223693848
+              ],
+              "xy_error_mm": 0.016710906539860893,
+              "signed_heading_error_deg": -0.004553602035514359,
+              "full_rotation_error_deg": 0.004553621573169773,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.9932142496109,
+            -119.01527643203735
+          ],
+          "max_lift_mm": 2.2351741790771484e-05,
+          "peak_lift_frame": 162,
+          "max_lift_from_first_frame_mm": 1.0244548320770264e-05,
+          "max_travel_mm": 0.03789685875668026,
+          "nearest_axis_mm": 308.0621759376763,
+          "nearest_axis_frame": 320
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-1917/contacts.json",
+        "receipt_sha256": "731d7074b81418178a4e0ed5ee63631f67a16953f3866bb40b689775a6b09fe8",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-1917/contacts-by-substep.json.gz",
+        "raw_sha256": "5dd53f3e9542f57335556e20e264d210ab95c416c5274784f647e9140e2d56f2",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.0010437087621539831,
+            "sum_impulse_Ns": 15.69593655826531,
+            "first_frame": 1,
+            "last_frame": 320,
+            "frames_with_contact": 320
+          }
+        }
+      }
+    },
+    {
+      "case": "inward-p181-nut-071--15-near--prioraab24268f20",
+      "site": "inward-p181-nut-071--15-near",
+      "xy_mm": [
+        181,
+        -119.0
+      ],
+      "yaw_deg": -15,
+      "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-717/summary.json",
+      "receipt_sha256": "61efa74a2f5c35b834709f1b8534ea8c4e015c92638d0927a2eab9bf866a7050",
+      "source": "inward/nut-right-p181/sources/inward-p181-nut-071--15-near--prioraab24268f20/manifest.json",
+      "source_sha256": "2d761f3cbe3d838288a0d7c02f0c6590f47cc4a4d29886e8dd3f367a82531495",
+      "stages": {
+        "PickBolt": {
+          "frames": 144,
+          "first_native": [
+            144
+          ],
+          "sha256": "0d74d2975c024f6683ca296738091cd552a900e40be2a6904812535af5b79a2e",
+          "handoff": null
+        },
+        "SeatNut": {
+          "frames": 320,
+          "first_native": [
+            null
+          ],
+          "sha256": "9035f2bbf8daec2a097978a6c127ee41e34f87e5f308fd7f2a14300e01de053a",
+          "handoff": {
+            "donor": "panda_sharpa_hand_left_angled_mobile_base",
+            "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+            "copied": [
+              "actors/table-workspace",
+              "actors/bolt",
+              "actors/invisible_bolt_plate",
+              "actors/nut",
+              "articulations/nut_revolute"
+            ],
+            "errors": {
+              "actors/table-workspace": [
+                0.0
+              ],
+              "actors/bolt": [
+                0.0
+              ],
+              "actors/invisible_bolt_plate": [
+                0.0
+              ],
+              "actors/nut": [
+                0.0
+              ],
+              "articulations/nut_revolute": [
+                0.0
+              ],
+              "physical_task_fields": [
+                0.0
+              ]
+            },
+            "passed": true,
+            "valid_predecessor_slots": [
+              true
+            ],
+            "inactive_policy": "natural",
+            "source_slot_for_restoration": [
+              0
+            ],
+            "phase": [
+              2.0
+            ]
+          },
+          "handoff_raw": {
+            "predecessor_event": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-717/PickBolt-event-state.npz",
+              "sha256": "f23ea59d7f368293ec41768d619cc62e6245887d258fbae8c1a2ab2158c20c0f"
+            },
+            "source": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-717/SeatNut-source.npz",
+              "sha256": "f23ea59d7f368293ec41768d619cc62e6245887d258fbae8c1a2ab2158c20c0f"
+            },
+            "readback": {
+              "file": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-717/SeatNut-readback.npz",
+              "sha256": "15cd84b0e39c762f3c250b5aa453b0d6a34348b342cad25a810672a488d88b89"
+            }
+          },
+          "handoff_maximum_actor_absolute_errors": {
+            "actors__bolt": 0.0,
+            "actors__nut": 0.0,
+            "actors__invisible_bolt_plate": 0.0
+          }
+        }
+      },
+      "rows": [
+        {
+          "seed": 717,
+          "slot": 0,
+          "native": false,
+          "preserved": true,
+          "eligible": true,
+          "strict": false,
+          "signature": {
+            "poses": {
+              "platform": [
+                0.0,
+                0.0,
+                -0.20000000298023224,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nut_root": [
+                0.0,
+                0.0,
+                5.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "initial_bolt": [
+                -0.17900000512599945,
+                -0.2720000147819519,
+                0.02178460918366909,
+                0.7069990634918213,
+                0.3428121507167816,
+                0.6184495091438293,
+                0.01234071608632803
+              ],
+              "lock_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.03999999910593033,
+                0.9537407755851746,
+                0.0,
+                0.0,
+                0.3006303310394287
+              ],
+              "support_at_pick": [
+                -0.12061579525470734,
+                -0.020971953868865967,
+                0.05700000002980232,
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "degrees": {
+              "initial_joint": 0.0
+            }
+          },
+          "reached_task": true,
+          "actual_initial_layout_verified": true,
+          "first_native": null,
+          "observed": {
+            "peak_bolt_lift_m": 0.018215389922261238,
+            "events": {
+              "PickBolt": 144
+            },
+            "free_nut_site": {
+              "pick_initial_xy_mm": [
+                180.9999942779541,
+                -119.00000274181366
+              ],
+              "pick_initial_heading_deg": -15.000000512405201,
+              "pick_event_xy_mm": [
+                180.99302053451538,
+                -119.01538819074631
+              ],
+              "pick_event_heading_deg": -15.004703364231446,
+              "seat_initial_xy_mm": [
+                180.99302053451538,
+                -119.01538819074631
+              ],
+              "seat_initial_heading_deg": -15.004703364231446,
+              "seat_minus_enrolled_xy_mm": [
+                -0.006973743438720703,
+                -0.015385448932647705
+              ],
+              "xy_error_mm": 0.016892161981469703,
+              "signed_heading_error_deg": -0.004702851826237975,
+              "full_rotation_error_deg": 0.004703066217574424,
+              "true_transfer_xy_mm": 0.0,
+              "true_transfer_angle_deg": 0.0,
+              "within_2mm_2deg": true,
+              "seat_heading_in_closed_interval": true
+            }
+          },
+          "bolt_motion_m_deg": [
+            0.0,
+            0.0
+          ],
+          "monotonic_source": true,
+          "source_index_conflicts": [],
+          "physical_stage_quality": false,
+          "initial_xy_mm": [
+            180.99302053451538,
+            -119.01538819074631
+          ],
+          "max_lift_mm": 2.7939677238464355e-05,
+          "peak_lift_frame": 317,
+          "max_lift_from_first_frame_mm": 3.4458935260772705e-05,
+          "max_travel_mm": 0.04036306224101119,
+          "nearest_axis_mm": 317.141729788327,
+          "nearest_axis_frame": 252
+        }
+      ],
+      "contacts": {
+        "receipt": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-717/contacts.json",
+        "receipt_sha256": "2d601171a59d8a660d1f44c2778919188c92c0e7a013a9f7b961dd2d5b106bd5",
+        "raw": "inward/nut-right-p181/contact-recheck/inward-p181-nut-071--15-near--prioraab24268f20/shared/cpu-717/contacts-by-substep.json.gz",
+        "raw_sha256": "d0b71576a70c7474babe2d6d1493f2e08a6f2ba7ad15080c3e1b496cecf13d6e",
+        "target_stage_partners": {
+          "scene-0_table-workspace": {
+            "peak_point_impulse_Ns": 0.001054025604389608,
+            "sum_impulse_Ns": 15.695936223018734,
+            "first_frame": 1,
+            "last_frame": 320,
+            "frames_with_contact": 320
+          }
+        }
+      }
+    }
+  ]
+}

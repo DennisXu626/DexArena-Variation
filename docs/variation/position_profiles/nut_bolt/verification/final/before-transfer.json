@@ -1,0 +1,407 @@
+{
+  "source": "a3577ab2a0aa6e2c5db9adade3e0818a7d063faf",
+  "backend": "physx_cpu",
+  "fixture": "same verify_support / verify_guided_transfer fixture as the corrected source",
+  "rows": [
+    {
+      "profile": "wide",
+      "case": "settled",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.037998754531145096,
+          -0.27200278639793396,
+          0.008000025525689125,
+          1.000000238418579,
+          -6.83581546923051e-08,
+          2.4937909870459407e-07,
+          1.817941665649414e-06
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": true,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": true
+    },
+    {
+      "profile": "wide",
+      "case": "recorded-boundary",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.16093823313713074,
+          -0.4253183603286743,
+          0.008000013418495655,
+          0.9659443497657776,
+          9.728479000159496e-08,
+          2.547854478507361e-07,
+          -0.2587502598762512
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": true,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": true
+    },
+    {
+      "profile": "wide",
+      "case": "floating",
+      "native_success": true,
+      "donor_step": 4,
+      "observed": {
+        "xyz_wxyz": [
+          0.037998754531145096,
+          -0.27200278639793396,
+          0.4871246814727783,
+          1.000000238418579,
+          -6.83581546923051e-08,
+          2.4937909870459407e-07,
+          1.817941665649414e-06
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -0.490499883890152
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": false,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": false
+    },
+    {
+      "profile": "wide",
+      "case": "tilted",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.03799896314740181,
+          -0.27200162410736084,
+          0.008000008761882782,
+          0.9537169337272644,
+          0.0,
+          0.30070579051971436,
+          0.0
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": false,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": false
+    },
+    {
+      "profile": "wide",
+      "case": "bouncing",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.03799896314740181,
+          -0.27200162410736084,
+          0.008000008761882782,
+          1.000000238418579,
+          -1.3207126059455732e-08,
+          1.1147552214652023e-07,
+          -3.606081008911133e-06
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.20000000298023224
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": false,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": false
+    },
+    {
+      "profile": "rectangular",
+      "case": "settled",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.037998754531145096,
+          -0.27200278639793396,
+          0.008000025525689125,
+          1.000000238418579,
+          -6.83581546923051e-08,
+          2.4937909870459407e-07,
+          1.817941665649414e-06
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": true,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": true
+    },
+    {
+      "profile": "rectangular",
+      "case": "recorded-boundary",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.16093823313713074,
+          -0.4253183603286743,
+          0.008000013418495655,
+          0.9659443497657776,
+          9.728479000159496e-08,
+          2.547854478507361e-07,
+          -0.2587502598762512
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": true,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": true
+    },
+    {
+      "profile": "rectangular",
+      "case": "floating",
+      "native_success": true,
+      "donor_step": 4,
+      "observed": {
+        "xyz_wxyz": [
+          0.037998754531145096,
+          -0.27200278639793396,
+          0.4871246814727783,
+          1.000000238418579,
+          -6.83581546923051e-08,
+          2.4937909870459407e-07,
+          1.817941665649414e-06
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -0.490499883890152
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": false,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": false
+    },
+    {
+      "profile": "rectangular",
+      "case": "tilted",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.03799896314740181,
+          -0.27200162410736084,
+          0.008000008761882782,
+          0.9537169337272644,
+          0.0,
+          0.30070579051971436,
+          0.0
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": false,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": false
+    },
+    {
+      "profile": "rectangular",
+      "case": "bouncing",
+      "native_success": true,
+      "donor_step": 3,
+      "observed": {
+        "xyz_wxyz": [
+          0.03799896314740181,
+          -0.27200162410736084,
+          0.008000008761882782,
+          1.000000238418579,
+          -1.3207126059455732e-08,
+          1.1147552214652023e-07,
+          -3.606081008911133e-06
+        ],
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.20000000298023224
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected_accept": false,
+      "accepted": true,
+      "reason": "",
+      "receiver_unchanged": false,
+      "channel_errors": {
+        "actors/table-workspace": 0.0,
+        "actors/bolt": 0.0,
+        "actors/invisible_bolt_plate": 0.0,
+        "actors/nut": 0.0,
+        "articulations/nut_revolute": 0.0,
+        "screwing_task_state": 0.0
+      },
+      "passed": false
+    }
+  ]
+}

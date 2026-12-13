@@ -1,0 +1,218 @@
+{
+  "case": "short-axis-001-+30-edgeordered6bfbce8ccf",
+  "carrier": "shared",
+  "seeds": [
+    1917
+  ],
+  "backend": "cpu",
+  "layout": {
+    "bolt": [
+      -0.25,
+      -0.22
+    ],
+    "nut": [
+      -0.08,
+      -0.22
+    ],
+    "bolt_yaw": 0,
+    "free_nut_yaw": 0
+  },
+  "frozen_source_sha256": "380f563777e23e5fafc47d012180f069bf498cd1e828a085af36817720b8be76",
+  "stages": {
+    "PickBolt": {
+      "registration": "NutBoltPickBolt-Sharpa-v1",
+      "registered_source_sha256": "fd8d4d0e5411b5df66e556334351596ae2b4f37be3de6d5cf9909d5e1b162b24",
+      "actual_class": "NutBoltPickBoltEnv",
+      "action_map": {
+        "arm": [
+          0,
+          7
+        ],
+        "hand": [
+          7,
+          29
+        ]
+      },
+      "robot": "panda_sharpa_hand_left_angled_mobile_base",
+      "has_nut": true,
+      "has_platform": true,
+      "source_start": 0,
+      "source_end": 700,
+      "active_slots": [
+        true
+      ],
+      "first_native": [
+        141
+      ],
+      "frames": 141,
+      "archive_sha256": "c19403a19cdfbd67a06eabf24e812e9e7eceb12b1999783d50865580828b5482",
+      "loose_nut_max_xy_drift_m": [
+        0.00018506782362237573
+      ]
+    },
+    "SeatNut": {
+      "registration": "NutBoltSeatNut-Sharpa-v1",
+      "registered_source_sha256": "58f4826da725f05b8cef05ba7c93e12b7ac22911b5d603c8fd1764a841f42e65",
+      "actual_class": "NutBoltSeatNutEnv",
+      "action_map": {
+        "arm": [
+          0,
+          7
+        ],
+        "hand": [
+          7,
+          29
+        ]
+      },
+      "robot": "panda_sharpa_hand_right_angled_mobile_base",
+      "has_nut": true,
+      "has_platform": true,
+      "source_start": 700,
+      "source_end": 1500,
+      "handoff": {
+        "donor": "panda_sharpa_hand_left_angled_mobile_base",
+        "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+        "copied": [
+          "actors/table-workspace",
+          "actors/bolt",
+          "actors/invisible_bolt_plate",
+          "actors/nut",
+          "articulations/nut_revolute"
+        ],
+        "errors": {
+          "actors/table-workspace": [
+            0.0
+          ],
+          "actors/bolt": [
+            0.0
+          ],
+          "actors/invisible_bolt_plate": [
+            0.0
+          ],
+          "actors/nut": [
+            0.0
+          ],
+          "articulations/nut_revolute": [
+            0.0
+          ],
+          "physical_task_fields": [
+            0.0
+          ]
+        },
+        "passed": true,
+        "valid_predecessor_slots": [
+          true
+        ],
+        "inactive_policy": "natural",
+        "source_slot_for_restoration": [
+          0
+        ],
+        "phase": [
+          2.0
+        ]
+      },
+      "active_slots": [
+        true
+      ],
+      "first_native": [
+        306
+      ],
+      "frames": 306,
+      "archive_sha256": "fdafa424544a0c4dea3f0b7a68904ef9be90a921b77679be7e9e8fe4aa749013"
+    },
+    "TurnNut": {
+      "registration": "NutBoltTurnNut-Sharpa-v1",
+      "registered_source_sha256": "25c1163e57b96910219beeb3d5d4fe192da878a91a2b58309811be1221cdc1f6",
+      "actual_class": "NutBoltTurnNutEnv",
+      "action_map": {
+        "arm": [
+          0,
+          7
+        ],
+        "hand": [
+          7,
+          29
+        ]
+      },
+      "robot": "panda_sharpa_hand_right_angled_mobile_base",
+      "has_nut": true,
+      "has_platform": true,
+      "source_start": 1500,
+      "source_end": 2101,
+      "handoff": {
+        "donor": "panda_sharpa_hand_right_angled_mobile_base",
+        "receiver": "panda_sharpa_hand_right_angled_mobile_base",
+        "copied": [
+          "actors/table-workspace",
+          "actors/bolt",
+          "actors/invisible_bolt_plate",
+          "actors/nut",
+          "articulations/panda_sharpa_hand_right_angled_mobile_base",
+          "articulations/nut_revolute"
+        ],
+        "errors": {
+          "actors/table-workspace": [
+            0.0
+          ],
+          "actors/bolt": [
+            0.0
+          ],
+          "actors/invisible_bolt_plate": [
+            0.0
+          ],
+          "actors/nut": [
+            0.0
+          ],
+          "articulations/panda_sharpa_hand_right_angled_mobile_base": [
+            0.0
+          ],
+          "articulations/nut_revolute": [
+            1.1920928955078125e-07
+          ],
+          "physical_task_fields": [
+            0.0
+          ],
+          "active_arm_q": [
+            0.0
+          ],
+          "active_arm_v": [
+            0.0
+          ]
+        },
+        "passed": true,
+        "valid_predecessor_slots": [
+          true
+        ],
+        "inactive_policy": "natural",
+        "source_slot_for_restoration": [
+          0
+        ],
+        "phase": [
+          3.0
+        ]
+      },
+      "active_slots": [
+        true
+      ],
+      "first_native": [
+        159
+      ],
+      "frames": 601,
+      "archive_sha256": "05cf710fd19e52adc48fc12da34a384daa4a74b249b7a6de2a988bbdbea976e6",
+      "net_last_five_rad": [
+        [
+          9.238615989685059,
+          9.238615989685059,
+          9.238615989685059,
+          9.238615989685059,
+          9.238615989685059
+        ]
+      ],
+      "first_five_signed_pi": [
+        264
+      ]
+    }
+  },
+  "donor_type": "fresh same run",
+  "program_sha256": "4d39ca64c444086a1eb717125dcb79da8ae8df9854cb82d20ce449cc0a131b8c"
+}
