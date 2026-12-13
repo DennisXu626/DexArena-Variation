@@ -1,42 +1,33 @@
-"""Read millimetre workstation boxes and the intersection of the native route catalogues."""
-from functools import lru_cache
+"""Independent pose arithmetic for the rectangular Pipette readback."""
+import json
+from pathlib import Path
+
 import numpy as np
+from scipy.spatial import ConvexHull
 
-from .reference import catalogue, point, rectangle, separation
-
-
-@lru_cache(maxsize=1)
-def cells():
-    data = catalogue("pipette_transfer/workspace_cells.json")
-    tasks = data["tasks"]
-    result = []
-    for yaw, centers in tasks["Long"]["cells"].items():
-        aspiration = set(map(tuple, tasks["AspirateLiquid"]["cells"][yaw]))
-        dispensing = set(map(tuple, tasks["DispenseLiquid"]["cells"][yaw]))
-        for center in centers:
-            if tuple(center[:4]) in aspiration and tuple(center[:2] + center[4:]) in dispensing:
-                result.append((int(yaw), np.array(center).reshape(3, 2), data["half_mm"]))
-    return result
+from .reference import catalogue, point, rectangle, rotate, separation
 
 
 def expected(stage, mode, values):
-    names = ("stand", "cup", "rack")
-    if values["component"] == "joint_cell":
-        yaw, centers, half = cells()[values["cell"]]
-        bounds = {k: np.stack((c - half, c + half)) / 1000 for k, c in zip(names, centers)}
-    else:
-        raw = catalogue("pipette_transfer/shared_table_bounds.json")["rect_mm"]
-        bounds = {k: np.asarray(v).reshape(2, 2) / 1000 for k, v in raw.items()}
-        yaw = values["stand_yaw_deg"]
-    result = {k: [*point(values, k, bounds[k]), yaw if k == "stand" else 0] for k in names}
-    result["test_tube"] = result["rack"].copy()
-    result["pipette"] = [*result["stand"][:2], 0]
-    return result
+    if mode != "rectangular":
+        raise ValueError(f"Unsupported Pipette profile {mode}")
+    bounds = catalogue("pipette_transfer/rectangular_bounds.json")["rect_mm"]
+    centres = {k:point(values,k,np.asarray(r).reshape(2,2)/1000) for k,r in bounds.items()}
+    yaw, rack_yaw = values["stand_yaw_deg"], values["rack_yaw_deg"]
+    hole = values["tube_hole"]
+    local = .035*np.array([hole%3-1,hole//3-1])
+    # The native root is 220 mm up the axis from the physical gun tip.
+    slope = np.tan(np.deg2rad(values["pipette_tilt_xy_deg"]))
+    delta = np.asarray(values["pipette_tip_offset_xy_m"]) + .220*slope/np.sqrt(1+slope@slope)
+    gun = centres["stand"] + rotate(delta,yaw)
+    return {"stand":[*centres["stand"],yaw],"rack":[*centres["rack"],rack_yaw],"cup":[*centres["cup"],0.],
+            "test_tube":[*(centres["rack"]+rotate(local,rack_yaw)),0.],"pipette":[*gun,0.]}
 
 
 def cup_rack_gap(request):
-    """Signed separating-axis projection of the published conservative envelopes."""
-    angles = np.deg2rad(np.arange(0, 360, 360 / 32))
-    cup = np.asarray(request["cup_xy_m"]) + (.059 / np.cos(np.pi / 32)) * np.column_stack((np.cos(angles), np.sin(angles)))
-    rack = np.asarray(request["rack_xy_m"]) + rectangle([-.0685, -.0685], [.0685, .0685])
-    return separation(cup, rack)
+    path = Path(__file__).parents[3]/"docs/variation/position_profiles/pipette/screen/geometry-input.json"
+    vertices = np.asarray(json.loads(path.read_bytes())["collision_hulls"]["cup"])[:,:2]
+    cup = np.asarray(request["cup_xy_m"])+vertices[ConvexHull(vertices).vertices]
+    rack = rectangle([-.0685,-.0685],[.0685,.0685])
+    rack = np.asarray(request["rack_xy_m"])+np.array([rotate(v,request.get("rack_yaw_deg",0)) for v in rack])
+    return separation(cup,rack)

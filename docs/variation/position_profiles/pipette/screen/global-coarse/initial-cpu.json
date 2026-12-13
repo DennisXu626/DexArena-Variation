@@ -1,0 +1,3488 @@
+{
+  "backend": "physx_cpu",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "sapien": "3.0.3",
+  "point": {
+    "stand_xy_m": [
+      -0.2,
+      0.0045
+    ],
+    "cup_xy_m": [
+      -0.2565,
+      -0.504
+    ],
+    "rack_xy_m": [
+      -0.141,
+      0.5684
+    ],
+    "stand_yaw_deg": 90.0,
+    "rack_yaw_deg": 30.0,
+    "tube_hole": 8,
+    "pipette_tilt_xy_deg": [
+      0.0,
+      0.0
+    ],
+    "pipette_tip_offset_xy_m": [
+      0.0,
+      0.0
+    ]
+  },
+  "seed": 717,
+  "binding_sha256": "8de191d412af8efb5aa921e0dd714ca314e9df4f70cee0301dabb1d6fe34a68a",
+  "reference_sha256": null,
+  "results": {
+    "AspirateLiquid/default/1": [
+      {
+        "row": 0,
+        "seed": 717,
+        "readback": {
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "xy_errors_mm": {
+            "stand": 2.986521332407891e-06,
+            "cup": 9.92233850174709e-06,
+            "rack": 2.5502943440130832e-05,
+            "tube": 1.2668123450502799e-05
+          },
+          "stand_yaw_deg": 90.0,
+          "rack_yaw_deg": 30.00000024011171,
+          "gun_root_error_mm": 7.971564153272856e-06,
+          "gun_orientation_error_deg": 0.0,
+          "passed": true
+        },
+        "native_noise": 0.02,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7",
+          "right_thumb_CMC_FE",
+          "right_index_MCP_FE",
+          "right_middle_MCP_FE",
+          "right_ring_MCP_FE",
+          "right_pinky_CMC",
+          "right_thumb_CMC_AA",
+          "right_index_MCP_AA",
+          "right_middle_MCP_AA",
+          "right_ring_MCP_AA",
+          "right_pinky_MCP_FE",
+          "right_thumb_MCP_FE",
+          "right_index_PIP",
+          "right_middle_PIP",
+          "right_ring_PIP",
+          "right_pinky_MCP_AA",
+          "right_thumb_MCP_AA",
+          "right_index_DIP",
+          "right_middle_DIP",
+          "right_ring_DIP",
+          "right_pinky_PIP",
+          "right_thumb_IP",
+          "right_pinky_DIP"
+        ],
+        "qpos": [
+          -0.5031255483627319,
+          -0.20524220168590546,
+          -0.013983317650854588,
+          -2.607819080352783,
+          0.04043864831328392,
+          2.440534830093384,
+          0.7287349104881287,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qvel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "controller_targets": {
+          "arm": [
+            -0.5031255483627319,
+            -0.20524220168590546,
+            -0.013983317650854588,
+            -2.607819080352783,
+            0.04043864831328392,
+            2.440534830093384,
+            0.7287349104881287
+          ],
+          "hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links_world_xyz_wxyz": {
+          "panda_link1": [
+            -0.8700000643730164,
+            -0.22000007331371307,
+            0.3330000936985016,
+            0.968524694442749,
+            2.9802322387695312e-08,
+            -5.960464477539063e-08,
+            -0.24891793727874756
+          ],
+          "panda_link8": [
+            -0.4978630840778351,
+            -0.43139973282814026,
+            0.3273333013057709,
+            -0.016676919534802437,
+            0.8030529022216797,
+            -0.5954239368438721,
+            0.017275752499699593
+          ],
+          "right_hand_C_MC": [
+            -0.4484783709049225,
+            -0.4620845317840576,
+            0.2973894774913788,
+            -0.6944029927253723,
+            -0.21202710270881653,
+            -0.6617547869682312,
+            0.18689487874507904
+          ],
+          "right_index_elastomer": [
+            -0.2855960726737976,
+            -0.531097948551178,
+            0.3037918508052826,
+            0.8775380849838257,
+            -0.0037574167363345623,
+            -0.028887774795293808,
+            0.4786211848258972
+          ]
+        },
+        "channel_hashes": {
+          "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+          "state/actors/sample_cup_0": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/tube_rack_0": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/test_tube_0": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/pipette_stand_0": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/actors/sample_cup": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/test_tube": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/tube_rack": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/pipette_stand": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "ef96bb6f18e2b31b6d0180b82a893a9258d3a881db5604e53d5b86b98c168419",
+          "state/articulations/pipette_0": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/articulations/pipette": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+          "elapsed": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "controller/arm": "853b45f788b23d6678a6f5d165183d212b6cfd68abdb43932cbcf324fc3898b5",
+          "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "object/pipette_stand": "1ccb5894048d04a1d5119b4e35496bb7db2bcf1d7cda4b480f6f312c98356a0e",
+          "object/pipette": "f4cef935665ca89c91229528f345a68f19eddb81a214d9d555c84b2dc51ba26e",
+          "object/sample_cup": "a1049825e8eda3281b71589c8a7bda14116578311725455f7e7984482f80246f",
+          "object/tube_rack": "400c51b2a9e38cce4614005b51c3089ec89ad131f0b289eff18a12b07ba4a3e5",
+          "object/test_tube": "dd1d28fd830f6cf8c1baaa9c86a872677453ab3d9807737c27e7e67fa2ebe5b1"
+        },
+        "native_initial_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "profile": {
+          "profile": "rectangular",
+          "stage": "AspirateLiquid",
+          "mode": "fixed",
+          "seed": 717,
+          "draw_index": 0,
+          "attempts": 1,
+          "request": {
+            "stand_xy_m": [
+              -0.2,
+              0.0045
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "cup_uv": [
+              0.49999999999999994,
+              0.5000000000000001
+            ],
+            "rack_uv": [
+              1.0,
+              0.8
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          "bounds_m": {
+            "stand": [
+              [
+                -0.341,
+                -0.107
+              ],
+              [
+                -0.059,
+                0.116
+              ]
+            ],
+            "cup": [
+              [
+                -0.361,
+                -0.67
+              ],
+              [
+                -0.152,
+                -0.338
+              ]
+            ],
+            "rack": [
+              [
+                -0.325,
+                0.31
+              ],
+              [
+                -0.141,
+                0.633
+              ]
+            ]
+          },
+          "layout": {
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "stand_xy_m": [
+              -0.2,
+              0.004500000000000004
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ]
+          },
+          "native_reset_seed": 717,
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ],
+    "AspirateLiquid/explicit-zero/1": [
+      {
+        "row": 0,
+        "seed": 717,
+        "readback": {
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "xy_errors_mm": {
+            "stand": 2.986521332407891e-06,
+            "cup": 9.92233850174709e-06,
+            "rack": 2.5502943440130832e-05,
+            "tube": 1.2668123450502799e-05
+          },
+          "stand_yaw_deg": 90.0,
+          "rack_yaw_deg": 30.00000024011171,
+          "gun_root_error_mm": 7.971564153272856e-06,
+          "gun_orientation_error_deg": 0.0,
+          "passed": true
+        },
+        "native_noise": 0.0,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7",
+          "right_thumb_CMC_FE",
+          "right_index_MCP_FE",
+          "right_middle_MCP_FE",
+          "right_ring_MCP_FE",
+          "right_pinky_CMC",
+          "right_thumb_CMC_AA",
+          "right_index_MCP_AA",
+          "right_middle_MCP_AA",
+          "right_ring_MCP_AA",
+          "right_pinky_MCP_FE",
+          "right_thumb_MCP_FE",
+          "right_index_PIP",
+          "right_middle_PIP",
+          "right_ring_PIP",
+          "right_pinky_MCP_AA",
+          "right_thumb_MCP_AA",
+          "right_index_DIP",
+          "right_middle_DIP",
+          "right_ring_DIP",
+          "right_pinky_PIP",
+          "right_thumb_IP",
+          "right_pinky_DIP"
+        ],
+        "qpos": [
+          -0.5,
+          -0.20000000298023224,
+          0.0,
+          -2.5999999046325684,
+          0.0,
+          2.4000000953674316,
+          0.7853981852531433,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qvel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "controller_targets": {
+          "arm": [
+            -0.5,
+            -0.20000000298023224,
+            0.0,
+            -2.5999999046325684,
+            0.0,
+            2.4000000953674316,
+            0.7853981852531433
+          ],
+          "hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links_world_xyz_wxyz": {
+          "panda_link1": [
+            -0.8700000643730164,
+            -0.22000008821487427,
+            0.333000123500824,
+            0.9689124822616577,
+            0.0,
+            -2.9802322387695312e-08,
+            -0.2474040985107422
+          ],
+          "panda_link8": [
+            -0.4958963096141815,
+            -0.42437395453453064,
+            0.324658066034317,
+            8.940698137394065e-08,
+            0.8004809021949768,
+            -0.5993584394454956,
+            2.980232594040899e-08
+          ],
+          "right_hand_C_MC": [
+            -0.4482804536819458,
+            -0.45569974184036255,
+            0.29258835315704346,
+            -0.6781875491142273,
+            -0.20853537321090698,
+            -0.6765460968017578,
+            0.1971299946308136
+          ],
+          "right_index_elastomer": [
+            -0.2859225571155548,
+            -0.5262228846549988,
+            0.29165780544281006,
+            0.8801976442337036,
+            0.004882685840129852,
+            -0.006520986557006836,
+            0.4745374321937561
+          ]
+        },
+        "channel_hashes": {
+          "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+          "state/actors/sample_cup_0": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/tube_rack_0": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/test_tube_0": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/pipette_stand_0": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/actors/sample_cup": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/test_tube": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/tube_rack": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/pipette_stand": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "678cb60f509edba0b2d46482e70bd440fae2a67c69c565c75231700abcaea319",
+          "state/articulations/pipette_0": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/articulations/pipette": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+          "elapsed": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "controller/arm": "fe25a0c071b01beb4cd69fce44d917361dbba16a57e383a5ff7e6a42e959afbd",
+          "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "object/pipette_stand": "1ccb5894048d04a1d5119b4e35496bb7db2bcf1d7cda4b480f6f312c98356a0e",
+          "object/pipette": "f4cef935665ca89c91229528f345a68f19eddb81a214d9d555c84b2dc51ba26e",
+          "object/sample_cup": "a1049825e8eda3281b71589c8a7bda14116578311725455f7e7984482f80246f",
+          "object/tube_rack": "400c51b2a9e38cce4614005b51c3089ec89ad131f0b289eff18a12b07ba4a3e5",
+          "object/test_tube": "dd1d28fd830f6cf8c1baaa9c86a872677453ab3d9807737c27e7e67fa2ebe5b1"
+        },
+        "native_initial_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "profile": {
+          "profile": "rectangular",
+          "stage": "AspirateLiquid",
+          "mode": "fixed",
+          "seed": 717,
+          "draw_index": 0,
+          "attempts": 1,
+          "request": {
+            "stand_xy_m": [
+              -0.2,
+              0.0045
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "cup_uv": [
+              0.49999999999999994,
+              0.5000000000000001
+            ],
+            "rack_uv": [
+              1.0,
+              0.8
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          "bounds_m": {
+            "stand": [
+              [
+                -0.341,
+                -0.107
+              ],
+              [
+                -0.059,
+                0.116
+              ]
+            ],
+            "cup": [
+              [
+                -0.361,
+                -0.67
+              ],
+              [
+                -0.152,
+                -0.338
+              ]
+            ],
+            "rack": [
+              [
+                -0.325,
+                0.31
+              ],
+              [
+                -0.141,
+                0.633
+              ]
+            ]
+          },
+          "layout": {
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "stand_xy_m": [
+              -0.2,
+              0.004500000000000004
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ]
+          },
+          "native_reset_seed": 717,
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ],
+    "DispenseLiquid/default/1": [
+      {
+        "row": 0,
+        "seed": 717,
+        "readback": {
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "xy_errors_mm": {
+            "stand": 2.986521332407891e-06,
+            "cup": 9.92233850174709e-06,
+            "rack": 2.5502943440130832e-05,
+            "tube": 1.2668123450502799e-05
+          },
+          "stand_yaw_deg": 90.0,
+          "rack_yaw_deg": 30.00000024011171,
+          "gun_root_error_mm": 7.971564153272856e-06,
+          "gun_orientation_error_deg": 0.0,
+          "passed": true
+        },
+        "native_noise": 0.02,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7",
+          "left_thumb_CMC_FE",
+          "left_index_MCP_FE",
+          "left_middle_MCP_FE",
+          "left_ring_MCP_FE",
+          "left_pinky_CMC",
+          "left_thumb_CMC_AA",
+          "left_index_MCP_AA",
+          "left_middle_MCP_AA",
+          "left_ring_MCP_AA",
+          "left_pinky_MCP_FE",
+          "left_thumb_MCP_FE",
+          "left_index_PIP",
+          "left_middle_PIP",
+          "left_ring_PIP",
+          "left_pinky_MCP_AA",
+          "left_thumb_MCP_AA",
+          "left_index_DIP",
+          "left_middle_DIP",
+          "left_ring_DIP",
+          "left_pinky_PIP",
+          "left_thumb_IP",
+          "left_pinky_DIP"
+        ],
+        "qpos": [
+          -0.5031255483627319,
+          -0.20524220168590546,
+          -0.013983317650854588,
+          -2.607819080352783,
+          0.04043864831328392,
+          2.440534830093384,
+          0.7287349104881287,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qvel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "controller_targets": {
+          "arm": [
+            -0.5031255483627319,
+            -0.20524220168590546,
+            -0.013983317650854588,
+            -2.607819080352783,
+            0.04043864831328392,
+            2.440534830093384,
+            0.7287349104881287
+          ],
+          "hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links_world_xyz_wxyz": {
+          "panda_link1": [
+            -0.8700000643730164,
+            0.2200000137090683,
+            0.3330000936985016,
+            0.968524694442749,
+            2.9802322387695312e-08,
+            -5.960464477539063e-08,
+            -0.24891793727874756
+          ],
+          "panda_link8": [
+            -0.4978630840778351,
+            0.008600354194641113,
+            0.3273333013057709,
+            -0.016676919534802437,
+            0.8030529022216797,
+            -0.5954239368438721,
+            0.017275752499699593
+          ],
+          "left_hand_C_MC": [
+            -0.4484784007072449,
+            -0.022084426134824753,
+            0.2973894774913788,
+            -0.6944029331207275,
+            -0.2120271772146225,
+            -0.6617547273635864,
+            0.18689489364624023
+          ],
+          "left_index_elastomer": [
+            -0.31833112239837646,
+            -0.14201581478118896,
+            0.30093711614608765,
+            0.8775390386581421,
+            -0.0037588472478091717,
+            -0.028888728469610214,
+            0.47861945629119873
+          ]
+        },
+        "channel_hashes": {
+          "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+          "state/actors/sample_cup_0": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/tube_rack_0": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/test_tube_0": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/pipette_stand_0": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/actors/sample_cup": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/test_tube": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/tube_rack": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/pipette_stand": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "ef96bb6f18e2b31b6d0180b82a893a9258d3a881db5604e53d5b86b98c168419",
+          "state/articulations/pipette_0": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/articulations/pipette": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/pipette_task_state": "4446e01a501c5127de81d2ec68e184169a6e526381ac27edfd79fc3552eeea94",
+          "elapsed": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "controller/arm": "853b45f788b23d6678a6f5d165183d212b6cfd68abdb43932cbcf324fc3898b5",
+          "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "object/pipette_stand": "1ccb5894048d04a1d5119b4e35496bb7db2bcf1d7cda4b480f6f312c98356a0e",
+          "object/pipette": "f4cef935665ca89c91229528f345a68f19eddb81a214d9d555c84b2dc51ba26e",
+          "object/sample_cup": "a1049825e8eda3281b71589c8a7bda14116578311725455f7e7984482f80246f",
+          "object/tube_rack": "400c51b2a9e38cce4614005b51c3089ec89ad131f0b289eff18a12b07ba4a3e5",
+          "object/test_tube": "dd1d28fd830f6cf8c1baaa9c86a872677453ab3d9807737c27e7e67fa2ebe5b1"
+        },
+        "native_initial_state": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "profile": {
+          "profile": "rectangular",
+          "stage": "DispenseLiquid",
+          "mode": "fixed",
+          "seed": 717,
+          "draw_index": 0,
+          "attempts": 1,
+          "request": {
+            "stand_xy_m": [
+              -0.2,
+              0.0045
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "cup_uv": [
+              0.49999999999999994,
+              0.5000000000000001
+            ],
+            "rack_uv": [
+              1.0,
+              0.8
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          "bounds_m": {
+            "stand": [
+              [
+                -0.341,
+                -0.107
+              ],
+              [
+                -0.059,
+                0.116
+              ]
+            ],
+            "cup": [
+              [
+                -0.361,
+                -0.67
+              ],
+              [
+                -0.152,
+                -0.338
+              ]
+            ],
+            "rack": [
+              [
+                -0.325,
+                0.31
+              ],
+              [
+                -0.141,
+                0.633
+              ]
+            ]
+          },
+          "layout": {
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "stand_xy_m": [
+              -0.2,
+              0.004500000000000004
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ]
+          },
+          "native_reset_seed": 717,
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ],
+    "DispenseLiquid/explicit-zero/1": [
+      {
+        "row": 0,
+        "seed": 717,
+        "readback": {
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "xy_errors_mm": {
+            "stand": 2.986521332407891e-06,
+            "cup": 9.92233850174709e-06,
+            "rack": 2.5502943440130832e-05,
+            "tube": 1.2668123450502799e-05
+          },
+          "stand_yaw_deg": 90.0,
+          "rack_yaw_deg": 30.00000024011171,
+          "gun_root_error_mm": 7.971564153272856e-06,
+          "gun_orientation_error_deg": 0.0,
+          "passed": true
+        },
+        "native_noise": 0.0,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7",
+          "left_thumb_CMC_FE",
+          "left_index_MCP_FE",
+          "left_middle_MCP_FE",
+          "left_ring_MCP_FE",
+          "left_pinky_CMC",
+          "left_thumb_CMC_AA",
+          "left_index_MCP_AA",
+          "left_middle_MCP_AA",
+          "left_ring_MCP_AA",
+          "left_pinky_MCP_FE",
+          "left_thumb_MCP_FE",
+          "left_index_PIP",
+          "left_middle_PIP",
+          "left_ring_PIP",
+          "left_pinky_MCP_AA",
+          "left_thumb_MCP_AA",
+          "left_index_DIP",
+          "left_middle_DIP",
+          "left_ring_DIP",
+          "left_pinky_PIP",
+          "left_thumb_IP",
+          "left_pinky_DIP"
+        ],
+        "qpos": [
+          -0.5,
+          -0.20000000298023224,
+          0.0,
+          -2.5999999046325684,
+          0.0,
+          2.4000000953674316,
+          0.7853981852531433,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qvel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "controller_targets": {
+          "arm": [
+            -0.5,
+            -0.20000000298023224,
+            0.0,
+            -2.5999999046325684,
+            0.0,
+            2.4000000953674316,
+            0.7853981852531433
+          ],
+          "hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links_world_xyz_wxyz": {
+          "panda_link1": [
+            -0.8700000643730164,
+            0.2199999988079071,
+            0.333000123500824,
+            0.9689124822616577,
+            0.0,
+            -2.9802322387695312e-08,
+            -0.2474040985107422
+          ],
+          "panda_link8": [
+            -0.4958963096141815,
+            0.015626154839992523,
+            0.324658066034317,
+            8.940698137394065e-08,
+            0.8004809021949768,
+            -0.5993584394454956,
+            2.980232594040899e-08
+          ],
+          "left_hand_C_MC": [
+            -0.4482804536819458,
+            -0.015699604526162148,
+            0.29258835315704346,
+            -0.6781874299049377,
+            -0.20853538811206818,
+            -0.6765459775924683,
+            0.19713012874126434
+          ],
+          "left_index_elastomer": [
+            -0.3192253112792969,
+            -0.13684237003326416,
+            0.2906810939311981,
+            0.88019859790802,
+            0.004880949854850769,
+            -0.006521731615066528,
+            0.47453564405441284
+          ]
+        },
+        "channel_hashes": {
+          "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+          "state/actors/sample_cup_0": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/tube_rack_0": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/test_tube_0": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/pipette_stand_0": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/actors/sample_cup": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/test_tube": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/tube_rack": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/pipette_stand": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "678cb60f509edba0b2d46482e70bd440fae2a67c69c565c75231700abcaea319",
+          "state/articulations/pipette_0": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/articulations/pipette": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/pipette_task_state": "4446e01a501c5127de81d2ec68e184169a6e526381ac27edfd79fc3552eeea94",
+          "elapsed": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "controller/arm": "fe25a0c071b01beb4cd69fce44d917361dbba16a57e383a5ff7e6a42e959afbd",
+          "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+          "object/pipette_stand": "1ccb5894048d04a1d5119b4e35496bb7db2bcf1d7cda4b480f6f312c98356a0e",
+          "object/pipette": "f4cef935665ca89c91229528f345a68f19eddb81a214d9d555c84b2dc51ba26e",
+          "object/sample_cup": "a1049825e8eda3281b71589c8a7bda14116578311725455f7e7984482f80246f",
+          "object/tube_rack": "400c51b2a9e38cce4614005b51c3089ec89ad131f0b289eff18a12b07ba4a3e5",
+          "object/test_tube": "dd1d28fd830f6cf8c1baaa9c86a872677453ab3d9807737c27e7e67fa2ebe5b1"
+        },
+        "native_initial_state": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "profile": {
+          "profile": "rectangular",
+          "stage": "DispenseLiquid",
+          "mode": "fixed",
+          "seed": 717,
+          "draw_index": 0,
+          "attempts": 1,
+          "request": {
+            "stand_xy_m": [
+              -0.2,
+              0.0045
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "cup_uv": [
+              0.49999999999999994,
+              0.5000000000000001
+            ],
+            "rack_uv": [
+              1.0,
+              0.8
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          "bounds_m": {
+            "stand": [
+              [
+                -0.341,
+                -0.107
+              ],
+              [
+                -0.059,
+                0.116
+              ]
+            ],
+            "cup": [
+              [
+                -0.361,
+                -0.67
+              ],
+              [
+                -0.152,
+                -0.338
+              ]
+            ],
+            "rack": [
+              [
+                -0.325,
+                0.31
+              ],
+              [
+                -0.141,
+                0.633
+              ]
+            ]
+          },
+          "layout": {
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "stand_xy_m": [
+              -0.2,
+              0.004500000000000004
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ]
+          },
+          "native_reset_seed": 717,
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ],
+    "Long/default/1": [
+      {
+        "row": 0,
+        "seed": 717,
+        "readback": {
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "xy_errors_mm": {
+            "stand": 2.986521332407891e-06,
+            "cup": 9.92233850174709e-06,
+            "rack": 2.5502943440130832e-05,
+            "tube": 1.2668123450502799e-05
+          },
+          "stand_yaw_deg": 90.0,
+          "rack_yaw_deg": 30.00000024011171,
+          "gun_root_error_mm": 7.971564153272856e-06,
+          "gun_orientation_error_deg": 0.0,
+          "passed": true
+        },
+        "native_noise": 0.02,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "joint_names": [
+          "left_panda_joint1",
+          "right_panda_joint1",
+          "left_panda_joint2",
+          "right_panda_joint2",
+          "left_panda_joint3",
+          "right_panda_joint3",
+          "left_panda_joint4",
+          "right_panda_joint4",
+          "left_panda_joint5",
+          "right_panda_joint5",
+          "left_panda_joint6",
+          "right_panda_joint6",
+          "left_panda_joint7",
+          "right_panda_joint7",
+          "left_thumb_CMC_FE",
+          "left_index_MCP_FE",
+          "left_middle_MCP_FE",
+          "left_ring_MCP_FE",
+          "left_pinky_CMC",
+          "right_thumb_CMC_FE",
+          "right_index_MCP_FE",
+          "right_middle_MCP_FE",
+          "right_ring_MCP_FE",
+          "right_pinky_CMC",
+          "left_thumb_CMC_AA",
+          "left_index_MCP_AA",
+          "left_middle_MCP_AA",
+          "left_ring_MCP_AA",
+          "left_pinky_MCP_FE",
+          "right_thumb_CMC_AA",
+          "right_index_MCP_AA",
+          "right_middle_MCP_AA",
+          "right_ring_MCP_AA",
+          "right_pinky_MCP_FE",
+          "left_thumb_MCP_FE",
+          "left_index_PIP",
+          "left_middle_PIP",
+          "left_ring_PIP",
+          "left_pinky_MCP_AA",
+          "right_thumb_MCP_FE",
+          "right_index_PIP",
+          "right_middle_PIP",
+          "right_ring_PIP",
+          "right_pinky_MCP_AA",
+          "left_thumb_MCP_AA",
+          "left_index_DIP",
+          "left_middle_DIP",
+          "left_ring_DIP",
+          "left_pinky_PIP",
+          "right_thumb_MCP_AA",
+          "right_index_DIP",
+          "right_middle_DIP",
+          "right_ring_DIP",
+          "right_pinky_PIP",
+          "left_thumb_IP",
+          "left_pinky_DIP",
+          "right_thumb_IP",
+          "right_pinky_DIP"
+        ],
+        "qpos": [
+          -0.5031255483627319,
+          -0.4813288450241089,
+          -0.20524220168590546,
+          -0.16850584745407104,
+          -0.013983317650854588,
+          -0.0015136614674702287,
+          -2.607819080352783,
+          -2.603496789932251,
+          0.04043864831328392,
+          0.01065035816282034,
+          2.440534830093384,
+          2.4093496799468994,
+          0.7287349104881287,
+          0.7968834042549133,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qvel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "controller_targets": {
+          "left_arm": [
+            -0.5031255483627319,
+            -0.20524220168590546,
+            -0.013983317650854588,
+            -2.607819080352783,
+            0.04043864831328392,
+            2.440534830093384,
+            0.7287349104881287
+          ],
+          "right_arm": [
+            -0.4813288450241089,
+            -0.16850584745407104,
+            -0.0015136614674702287,
+            -2.603496789932251,
+            0.01065035816282034,
+            2.4093496799468994,
+            0.7968834042549133
+          ],
+          "left_hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "right_hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links_world_xyz_wxyz": {
+          "left_panda_link1": [
+            -0.8700000643730164,
+            0.2200000137090683,
+            0.3330000936985016,
+            0.968524694442749,
+            2.9802322387695312e-08,
+            -5.960464477539063e-08,
+            -0.24891793727874756
+          ],
+          "right_panda_link1": [
+            -0.8700000643730164,
+            -0.22000005841255188,
+            0.3330000638961792,
+            0.9711798429489136,
+            -2.9802322387695312e-08,
+            2.9802322387695312e-08,
+            -0.2383480668067932
+          ],
+          "left_panda_link8": [
+            -0.4978630840778351,
+            0.008600354194641113,
+            0.3273333013057709,
+            -0.016676919534802437,
+            0.8030529022216797,
+            -0.5954239368438721,
+            0.017275752499699593
+          ],
+          "right_panda_link8": [
+            -0.49299734830856323,
+            -0.4175460934638977,
+            0.31064292788505554,
+            -0.0015862137079238892,
+            0.7997156381607056,
+            -0.6002311706542969,
+            -0.013231635093688965
+          ],
+          "left_hand_C_MC": [
+            -0.4484784007072449,
+            -0.022084426134824753,
+            0.2973894774913788,
+            -0.6944029331207275,
+            -0.2120271772146225,
+            -0.6617547273635864,
+            0.18689489364624023
+          ],
+          "right_hand_C_MC": [
+            -0.44608616828918457,
+            -0.44837743043899536,
+            0.2770898938179016,
+            -0.6694575548171997,
+            -0.21363866329193115,
+            -0.6845962405204773,
+            0.1936832219362259
+          ],
+          "left_index_elastomer": [
+            -0.31833112239837646,
+            -0.14201581478118896,
+            0.30093711614608765,
+            0.8775390386581421,
+            -0.0037588472478091717,
+            -0.028888728469610214,
+            0.47861945629119873
+          ],
+          "right_index_elastomer": [
+            -0.283952534198761,
+            -0.5192183256149292,
+            0.2717299163341522,
+            0.8806860446929932,
+            0.017547784373164177,
+            -0.0024060008581727743,
+            0.47336918115615845
+          ]
+        },
+        "channel_hashes": {
+          "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+          "state/actors/sample_cup_0": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/tube_rack_0": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/test_tube_0": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/pipette_stand_0": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/actors/sample_cup": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/test_tube": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/tube_rack": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/pipette_stand": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "0c1dde116bf926bbf843ed23638168b1b01143c7d31a3a0cf75b22673f789ed3",
+          "state/articulations/pipette_0": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/articulations/pipette": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+          "elapsed": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "controller/left_arm": "853b45f788b23d6678a6f5d165183d212b6cfd68abdb43932cbcf324fc3898b5",
+          "controller/right_arm": "12d83ccfcf26f345fa14574c5aae7665d20d0a42d731a6616934a426b98d84e7",
+          "controller/left_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "controller/right_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "drive/position": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+          "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+          "object/pipette_stand": "1ccb5894048d04a1d5119b4e35496bb7db2bcf1d7cda4b480f6f312c98356a0e",
+          "object/pipette": "f4cef935665ca89c91229528f345a68f19eddb81a214d9d555c84b2dc51ba26e",
+          "object/sample_cup": "a1049825e8eda3281b71589c8a7bda14116578311725455f7e7984482f80246f",
+          "object/tube_rack": "400c51b2a9e38cce4614005b51c3089ec89ad131f0b289eff18a12b07ba4a3e5",
+          "object/test_tube": "dd1d28fd830f6cf8c1baaa9c86a872677453ab3d9807737c27e7e67fa2ebe5b1"
+        },
+        "native_initial_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "profile": {
+          "profile": "rectangular",
+          "stage": "Long",
+          "mode": "fixed",
+          "seed": 717,
+          "draw_index": 0,
+          "attempts": 1,
+          "request": {
+            "stand_xy_m": [
+              -0.2,
+              0.0045
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "cup_uv": [
+              0.49999999999999994,
+              0.5000000000000001
+            ],
+            "rack_uv": [
+              1.0,
+              0.8
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          "bounds_m": {
+            "stand": [
+              [
+                -0.341,
+                -0.107
+              ],
+              [
+                -0.059,
+                0.116
+              ]
+            ],
+            "cup": [
+              [
+                -0.361,
+                -0.67
+              ],
+              [
+                -0.152,
+                -0.338
+              ]
+            ],
+            "rack": [
+              [
+                -0.325,
+                0.31
+              ],
+              [
+                -0.141,
+                0.633
+              ]
+            ]
+          },
+          "layout": {
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "stand_xy_m": [
+              -0.2,
+              0.004500000000000004
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ]
+          },
+          "native_reset_seed": 717,
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ],
+    "Long/explicit-zero/1": [
+      {
+        "row": 0,
+        "seed": 717,
+        "readback": {
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "xy_errors_mm": {
+            "stand": 2.986521332407891e-06,
+            "cup": 9.92233850174709e-06,
+            "rack": 2.5502943440130832e-05,
+            "tube": 1.2668123450502799e-05
+          },
+          "stand_yaw_deg": 90.0,
+          "rack_yaw_deg": 30.00000024011171,
+          "gun_root_error_mm": 7.971564153272856e-06,
+          "gun_orientation_error_deg": 0.0,
+          "passed": true
+        },
+        "native_noise": 0.0,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "joint_names": [
+          "left_panda_joint1",
+          "right_panda_joint1",
+          "left_panda_joint2",
+          "right_panda_joint2",
+          "left_panda_joint3",
+          "right_panda_joint3",
+          "left_panda_joint4",
+          "right_panda_joint4",
+          "left_panda_joint5",
+          "right_panda_joint5",
+          "left_panda_joint6",
+          "right_panda_joint6",
+          "left_panda_joint7",
+          "right_panda_joint7",
+          "left_thumb_CMC_FE",
+          "left_index_MCP_FE",
+          "left_middle_MCP_FE",
+          "left_ring_MCP_FE",
+          "left_pinky_CMC",
+          "right_thumb_CMC_FE",
+          "right_index_MCP_FE",
+          "right_middle_MCP_FE",
+          "right_ring_MCP_FE",
+          "right_pinky_CMC",
+          "left_thumb_CMC_AA",
+          "left_index_MCP_AA",
+          "left_middle_MCP_AA",
+          "left_ring_MCP_AA",
+          "left_pinky_MCP_FE",
+          "right_thumb_CMC_AA",
+          "right_index_MCP_AA",
+          "right_middle_MCP_AA",
+          "right_ring_MCP_AA",
+          "right_pinky_MCP_FE",
+          "left_thumb_MCP_FE",
+          "left_index_PIP",
+          "left_middle_PIP",
+          "left_ring_PIP",
+          "left_pinky_MCP_AA",
+          "right_thumb_MCP_FE",
+          "right_index_PIP",
+          "right_middle_PIP",
+          "right_ring_PIP",
+          "right_pinky_MCP_AA",
+          "left_thumb_MCP_AA",
+          "left_index_DIP",
+          "left_middle_DIP",
+          "left_ring_DIP",
+          "left_pinky_PIP",
+          "right_thumb_MCP_AA",
+          "right_index_DIP",
+          "right_middle_DIP",
+          "right_ring_DIP",
+          "right_pinky_PIP",
+          "left_thumb_IP",
+          "left_pinky_DIP",
+          "right_thumb_IP",
+          "right_pinky_DIP"
+        ],
+        "qpos": [
+          -0.5,
+          -0.5,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          -2.5999999046325684,
+          -2.5999999046325684,
+          0.0,
+          0.0,
+          2.4000000953674316,
+          2.4000000953674316,
+          0.7853981852531433,
+          0.7853981852531433,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qvel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "controller_targets": {
+          "left_arm": [
+            -0.5,
+            -0.20000000298023224,
+            0.0,
+            -2.5999999046325684,
+            0.0,
+            2.4000000953674316,
+            0.7853981852531433
+          ],
+          "right_arm": [
+            -0.5,
+            -0.20000000298023224,
+            0.0,
+            -2.5999999046325684,
+            0.0,
+            2.4000000953674316,
+            0.7853981852531433
+          ],
+          "left_hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "right_hand": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links_world_xyz_wxyz": {
+          "left_panda_link1": [
+            -0.8700000643730164,
+            0.2199999988079071,
+            0.333000123500824,
+            0.9689124822616577,
+            0.0,
+            -2.9802322387695312e-08,
+            -0.2474040985107422
+          ],
+          "right_panda_link1": [
+            -0.8700000643730164,
+            -0.22000008821487427,
+            0.333000123500824,
+            0.9689124822616577,
+            0.0,
+            -2.9802322387695312e-08,
+            -0.2474040985107422
+          ],
+          "left_panda_link8": [
+            -0.4958963096141815,
+            0.015626154839992523,
+            0.324658066034317,
+            8.940698137394065e-08,
+            0.8004809021949768,
+            -0.5993584394454956,
+            2.980232594040899e-08
+          ],
+          "right_panda_link8": [
+            -0.4958963096141815,
+            -0.42437395453453064,
+            0.324658066034317,
+            8.940698137394065e-08,
+            0.8004809021949768,
+            -0.5993584394454956,
+            2.980232594040899e-08
+          ],
+          "left_hand_C_MC": [
+            -0.4482804536819458,
+            -0.015699604526162148,
+            0.29258835315704346,
+            -0.6781874299049377,
+            -0.20853538811206818,
+            -0.6765459775924683,
+            0.19713012874126434
+          ],
+          "right_hand_C_MC": [
+            -0.4482804536819458,
+            -0.45569974184036255,
+            0.29258835315704346,
+            -0.6781875491142273,
+            -0.20853537321090698,
+            -0.6765460968017578,
+            0.1971299946308136
+          ],
+          "left_index_elastomer": [
+            -0.3192253112792969,
+            -0.13684237003326416,
+            0.2906810939311981,
+            0.88019859790802,
+            0.004880949854850769,
+            -0.006521731615066528,
+            0.47453564405441284
+          ],
+          "right_index_elastomer": [
+            -0.2859225571155548,
+            -0.5262228846549988,
+            0.29165780544281006,
+            0.8801976442337036,
+            0.004882685840129852,
+            -0.006520986557006836,
+            0.4745374321937561
+          ]
+        },
+        "channel_hashes": {
+          "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+          "state/actors/sample_cup_0": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/tube_rack_0": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/test_tube_0": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/pipette_stand_0": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/actors/sample_cup": "37972f8688471fc61a17e19d9adc4288ba3f7a2fa8bc4138184222c6a3911a67",
+          "state/actors/test_tube": "a10320ecc223a01a01f5da8ca1f23bd6b6a9c97f1ba7897c183cc5fbe5e297f4",
+          "state/actors/tube_rack": "260e4690b99d510b886d6bbe568ed3a7ed59d27b42435d1446262c9522123927",
+          "state/actors/pipette_stand": "2040ad02f3f17208ca207c6cd7582c9f3ca3d64eeb5d4c2e3057144f6e74df8d",
+          "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "dadd0b20c6845ddd3042169b77d4a507156a7355d09be8da54b59934cce2cce6",
+          "state/articulations/pipette_0": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/articulations/pipette": "92725541e8790ea14b9df47797b3a5d8c674016557f685ec58b698656f5f7ced",
+          "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+          "elapsed": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "controller/left_arm": "fe25a0c071b01beb4cd69fce44d917361dbba16a57e383a5ff7e6a42e959afbd",
+          "controller/right_arm": "fe25a0c071b01beb4cd69fce44d917361dbba16a57e383a5ff7e6a42e959afbd",
+          "controller/left_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "controller/right_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+          "drive/position": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+          "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+          "object/pipette_stand": "1ccb5894048d04a1d5119b4e35496bb7db2bcf1d7cda4b480f6f312c98356a0e",
+          "object/pipette": "f4cef935665ca89c91229528f345a68f19eddb81a214d9d555c84b2dc51ba26e",
+          "object/sample_cup": "a1049825e8eda3281b71589c8a7bda14116578311725455f7e7984482f80246f",
+          "object/tube_rack": "400c51b2a9e38cce4614005b51c3089ec89ad131f0b289eff18a12b07ba4a3e5",
+          "object/test_tube": "dd1d28fd830f6cf8c1baaa9c86a872677453ab3d9807737c27e7e67fa2ebe5b1"
+        },
+        "native_initial_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "profile": {
+          "profile": "rectangular",
+          "stage": "Long",
+          "mode": "fixed",
+          "seed": 717,
+          "draw_index": 0,
+          "attempts": 1,
+          "request": {
+            "stand_xy_m": [
+              -0.2,
+              0.0045
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "stand_uv": [
+              0.5,
+              0.5
+            ],
+            "cup_uv": [
+              0.49999999999999994,
+              0.5000000000000001
+            ],
+            "rack_uv": [
+              1.0,
+              0.8
+            ],
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          "bounds_m": {
+            "stand": [
+              [
+                -0.341,
+                -0.107
+              ],
+              [
+                -0.059,
+                0.116
+              ]
+            ],
+            "cup": [
+              [
+                -0.361,
+                -0.67
+              ],
+              [
+                -0.152,
+                -0.338
+              ]
+            ],
+            "rack": [
+              [
+                -0.325,
+                0.31
+              ],
+              [
+                -0.141,
+                0.633
+              ]
+            ]
+          },
+          "layout": {
+            "stand_yaw_deg": 90.0,
+            "rack_yaw_deg": 30.0,
+            "tube_hole": 8,
+            "pipette_tip_offset_xy_m": [
+              0.0,
+              0.0
+            ],
+            "pipette_tilt_xy_deg": [
+              0.0,
+              0.0
+            ],
+            "stand_xy_m": [
+              -0.2,
+              0.004500000000000004
+            ],
+            "cup_xy_m": [
+              -0.2565,
+              -0.504
+            ],
+            "rack_xy_m": [
+              -0.141,
+              0.5684
+            ]
+          },
+          "native_reset_seed": 717,
+          "poses_xyz_wxyz": {
+            "pipette_stand": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.0,
+              0.7071068286895752,
+              0.0,
+              0.0,
+              0.7071068286895752
+            ],
+            "pipette": [
+              -0.20000000298023224,
+              0.0044999998062849045,
+              0.23899999260902405,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sample_cup": [
+              -0.2565000057220459,
+              -0.5040000081062317,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tube_rack": [
+              -0.14100000262260437,
+              0.5684000253677368,
+              0.0,
+              0.9659258127212524,
+              0.0,
+              0.0,
+              0.258819043636322
+            ],
+            "test_tube": [
+              -0.1281891167163849,
+              0.6162108778953552,
+              0.003000000026077032,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "comparisons": {}
+}

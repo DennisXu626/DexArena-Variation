@@ -2,6 +2,7 @@
 from itertools import product
 
 import numpy as np
+from tasks.pipette_transfer.rectangular_layout import CENTER_HOLE, hole_offset
 
 # Same 20 micrometre position resolution used for physical handoff readback.
 # Signed clearances, including small solver contact penetrations, are reported separately.
@@ -10,9 +11,10 @@ SIGNS = np.array(list(product((-1., 1.), repeat=3)))
 EDGE_I, EDGE_J = np.where(np.triu(np.sum(SIGNS[:, None] != SIGNS[None, :], axis=2) == 1, 1))
 
 
-def geometry(env):
-    pair = (env.test_tube._bodies[0], env.tube_rack._bodies[0])
-    cached = getattr(env, "_measured_tube_guide", None)
+def geometry(env, hole=CENTER_HOLE, row=0):
+    pair = (env.test_tube._bodies[row], env.tube_rack._bodies[row])
+    cache = getattr(env, "_measured_tube_guides", {})
+    cached = cache.get((row,hole))
     if cached is not None and all(a is b for a, b in zip(cached[0], pair)):
         return cached[1:]
     boxes, spheres = [], []
@@ -25,30 +27,37 @@ def geometry(env):
         else:
             raise ValueError("Unmeasured test tube collision primitive")
     levels = {}
+    centre = hole_offset(hole,0)
     for shape in pair[1].get_collision_shapes():
         half = np.asarray(shape.half_size)
         pos = np.asarray(shape.local_pose.p)
-        # The bars cross the X or Y axis. The corner posts and feet cross neither.
+        # Only orthogonal bars reaching the real selected hole can bound its opening.
         along = int(np.argmax(half[:2]))
-        if abs(pos[along]) > half[along] or half[1-along] >= half[along]:
+        if abs(pos[along]-centre[along]) > half[along] or half[1-along] >= half[along]:
             continue
         slab = (float(pos[2]-half[2]), float(pos[2]+half[2]))
         low, high = levels.setdefault(slab, (np.full(2, -np.inf), np.full(2, np.inf)))
         axis = 1 - along
-        if pos[axis] < 0:
-            low[axis] = max(low[axis], pos[axis]+half[axis])
+        local = pos[axis]-centre[axis]
+        if local < 0:
+            low[axis] = max(low[axis], local+half[axis])
         else:
-            high[axis] = min(high[axis], pos[axis]-half[axis])
+            high[axis] = min(high[axis], local-half[axis])
     if len(levels) != 2 or not boxes or any(not np.isfinite(bounds).all() for bounds in levels.values()):
         raise ValueError("Expected two bounded rack apertures and a measured tube wall")
     result = (np.asarray(boxes), spheres, sorted(levels.items()))
-    env._measured_tube_guide = (pair, *result)
+    cache[row,hole] = (pair, *result)
+    env._measured_tube_guides = cache
     return result
 
 
-def measure(env):
-    boxes, spheres, levels = geometry(env)
-    f = (env.tube_rack.pose.inv() * env.test_tube.pose).to_transformation_matrix()[0].cpu().numpy()
+def measure(env, row=0):
+    f = (env.tube_rack.pose.inv() * env.test_tube.pose).to_transformation_matrix()[row].cpu().numpy()
+    layout = getattr(env, "profile_records", {}).get(row, {}).get("layout", {})
+    # Historic placement records always used the central hole.
+    hole=layout.get("tube_hole", CENTER_HOLE)
+    boxes, spheres, levels = geometry(env,hole,row)
+    f[:2, 3] -= hole_offset(hole, 0)
     bottom, axis = f[:3, 3], f[:3, 2]
     world = boxes @ f[:3, :3].T + bottom
     starts, ends = world[:, EDGE_I], world[:, EDGE_J]
