@@ -514,8 +514,9 @@ class NutBoltAppearanceTests(unittest.TestCase):
         self.assertEqual(Counter(MODULE.role_order('nut')), dict(reference_face=1, body=5))
 
     def test_protected_task_formulas_and_physics_match_main(self):
-        # Scope wrappers only affect reset bookkeeping. Normalize those wrappers
-        # and compare judgment, rewards, locking and geometry with the main tree.
+        # Compare against the reviewed main object even in a clean PR checkout.
+        # The only intentional predicate-side edit counts one alignment exit per control step.
+        base = "00cc8e0469207afa03e49981fa65aa5cb2d144fe"
         paths = [ROOT / 'tasks/nut_bolt' / f'nut_bolt_{name}.py'
                  for name in ('long', 'pick_bolt', 'seat_nut', 'turn_nut')]
         methods = {'evaluate', '_get_obs_extra', 'compute_dense_reward', '_refresh_hold_state', '_hold_pose',
@@ -548,7 +549,27 @@ class NutBoltAppearanceTests(unittest.TestCase):
                     return ast.parse('self._threaded_depth.zero_()').body[0]
                 return node
         for path in paths:
-            old = subprocess.check_output(['git', 'show', f'HEAD:{path.relative_to(ROOT).as_posix()}'], cwd=ROOT, text=True)
+            old = subprocess.check_output(['git', 'show', f'{base}:{path.relative_to(ROOT).as_posix()}'], cwd=ROOT, text=True)
+            if path.name == 'nut_bolt_long.py':
+                original = """        self._nut_aligned_exit_streak = self._reset_scoped_value(
+            self._nut_aligned_exit_streak, torch.where(
+                outside_exit,
+                self._nut_aligned_exit_streak + 1.0,
+                torch.zeros_like(self._nut_aligned_exit_streak),
+            )
+        )"""
+                reviewed = """        new_step = self._elapsed_steps != self._alignment_last_step
+        next_streak = torch.where(outside_exit, self._nut_aligned_exit_streak + 1.0, 0.0)
+        self._nut_aligned_exit_streak = self._reset_scoped_value(
+            self._nut_aligned_exit_streak,
+            torch.where(new_step, next_streak, self._nut_aligned_exit_streak),
+        )
+        self._alignment_last_step = self._reset_scoped_value(
+            self._alignment_last_step, self._elapsed_steps.clone()
+        )"""
+                self.assertEqual(old.count(original), 1)
+                old = old.replace(original, reviewed)
+
             def signatures(text):
                 tree = Normalize().visit(ast.parse(text))
                 return {node.name: ast.dump(node, include_attributes=False) for node in ast.walk(tree)

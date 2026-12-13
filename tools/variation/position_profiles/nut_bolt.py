@@ -13,6 +13,7 @@ from tasks.nut_bolt.workspace import _shared_receiving_catalog, shared_pick_cata
 from tasks.nut_bolt.nut_bolt_long import NutBoltLongEnv
 from .geometry import UnavailableLayout, clear_table, footprint
 
+CUDA_HANDOFF = True
 STAGES = {s: f"NutBolt{s}-Sharpa-v1" for s in ("PickBolt", "SeatNut", "TurnNut", "Long")}
 LEGACY_TASK_WIDTHS = (19, 20, 22)
 OVERVIEW = "PickBolt"

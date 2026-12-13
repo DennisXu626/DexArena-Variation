@@ -135,7 +135,7 @@ def unpack_flat(env, value, count):
 
 def identity(env):
     return dict(version=1, family=env.family_spec.__name__.rsplit(".", 1)[-1],
-                profile=env.profile, stage="overview" if env.overview else env.stage)
+                profile=env.profile, stage="overview" if env.overview else env.profile_stage)
 
 
 def row_digest(header, record, stream, state, slot):

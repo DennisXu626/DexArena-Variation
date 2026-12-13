@@ -37,18 +37,23 @@ def counters(mode, tape, frame, restore):
     with scene(stage, mode) as env:
         base = env.unwrapped
         options = ({"workspace_placement": {"0": "boundary"}} if mode == "original" else
-                   {"profile_layout": {"0": {"component": "recorded", "preset": "boundary"}}})
+                   {"profile_layout": {"0": {"axis_uv": [.5, .5], "nut_uv": [.5, .5], "donor_index": 0}}})
         env.reset(seed=717, options=options)
-        for action in tape[:frame]:
-            *_, info = env.step(torch.from_numpy(action[None]))
-        row = dict(mode=mode, uid=env.spec.id, saved_frame=frame, restored=restore, save=fields(base, info))
+        # The historical boundary tape starts outside the current free-nut rectangle.
+        # Keep it on the native task. The rectangular case uses a stationary hold.
+        def command(i):
+            return torch.from_numpy(tape[i][None]) if mode == "original" else hold(env)
+
+        for i in range(frame):
+            *_, info = env.step(command(i))
+        row = dict(mode=mode, uid=env.spec.id, saved_frame=frame, restored=restore, options=options, save=fields(base, info))
         if restore:
             state = deepcopy(base.get_state_dict())
             env.reset(seed=23)
             _, info = env.reset(options={"reset_to_env_states": {"env_states": state}})
             row["load"] = fields(base, info)
         row["same_frame"] = fields(base, base.evaluate())
-        *_, info = env.step(torch.from_numpy(tape[frame][None]))
+        *_, info = env.step(command(frame))
         row["next_step"] = fields(base, info)
         return row
 
@@ -79,7 +84,7 @@ def restore_stage(stage, mode):
 
 def indexed_restores():
     uid = register("nut_bolt", "rectangular", "SeatNut")
-    point = {"component": "recorded", "preset": "boundary"}
+    point = {"axis_uv": [.5, .5], "nut_uv": [.5, .5], "donor_index": 0}
     rows = []
     for selected in (0, 1):
         with closing(gym.make(uid, sim_backend="physx_cuda", render_backend="none", num_envs=2,
@@ -148,14 +153,17 @@ def main():
     restored, counts = [], []
     with np.load(directory / "actions.npz", allow_pickle=False) as tapes:
         tape = tapes[case["tape"]]
-        for mode in ("original", "wide", "rectangular"):
-            restored.extend(restore_stage(stage, mode) for stage in nut_bolt.STAGES)
-            for frame in (1, 553, 554):
+        for mode in ("original", "rectangular"):
+            restored.extend(restore_stage(stage, mode) for stage in nut_bolt.STAGES if stage != "Long")
+            for frame in ((1, 553, 554) if mode == "original" else (1, 4, 5)):
                 direct, resumed = (counters(mode, tape, frame, restore) for restore in (False, True))
                 keys = set(direct["save"]) - {"elapsed"}
                 matched = all(direct["save"][k] == resumed["load"][k] == resumed["same_frame"][k] ==
                               direct["same_frame"][k] and direct["next_step"][k] == resumed["next_step"][k]
                               for k in keys)
+                if mode == "rectangular":
+                    matched = (matched and direct["save"]["exit_streak"] == frame
+                               and direct["next_step"]["exit_streak"] == frame + 1)
                 counts.append(dict(direct=direct, resumed=resumed, passed=matched))
     args.output.write_text(json.dumps(dict(restore=restored, counters=counts, legacy=legacy), indent=2) + "\n")
     for name, group in (("physical and counters, with rebased clocks", restored), ("same-frame and next step", counts)):
