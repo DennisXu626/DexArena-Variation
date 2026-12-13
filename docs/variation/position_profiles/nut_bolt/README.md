@@ -1,5 +1,9 @@
 # Nut & Bolt · operator review
 
+**[Final rectangles and measured checks](final/README.md)** · [Operator sheet](operator_points.csv) · [Readbacks](final/points.csv)
+
+Start with `PickBolt / center` and repeat with `N1`. Review the combined layout with `Long / opposite`. Human trials are pending.
+
 [Scene and plots](index.html) · [Reset readbacks](manual/entry.json) · [Review limits](../../../../tools/variation/position_profiles/nut_review_bounds.json) · [Operator sheet](operator_points.csv) · [Coverage and recovery](manual/RESUME.md)
 
 The registered rectangular profile is provisional. Existing native task IDs keep their own initialisation. The GUI shows layouts. Your usual controller supplies actions through the registered Gym environment. Use the task asset and SDK setup of the target checkout.
@@ -27,4 +31,4 @@ print(info["profile_layout"]["0"])
 
 Omit the point for sampling. Use `PickBolt` for pickup, `SeatNut` for an independent locked bolt and free nut, or `TurnNut` for the engaged mechanism. The latter two take `axis_xy_m`, `axis_yaw_deg` and optional `donor_index`. The receiving pose must fit the native placement circle. An actual long episode always takes the axis from its own locked bolt. Keep the same scene through the handoff.
 
-The reset [photo](rectangular/paired/long/rim/trial/reset.png) and [video](rectangular/paired/long/rim/trial/trial.mp4) document an earlier CPU episode. Its request appears in the current reset checks under Long → camera. No new replay or CUDA success is claimed.
+The reset [photo](rectangular/paired/long/rim/trial/reset.png) and [video](rectangular/paired/long/rim/trial/trial.mp4) document an earlier CPU episode. Its request appears in the current reset checks under Long → camera. See the current report for reset and isolation checks. Motion review is pending.

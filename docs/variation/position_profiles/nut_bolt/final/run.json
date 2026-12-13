@@ -1,0 +1,194 @@
+{
+  "main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "heads": {
+    "42": "53a176b75ea8440c85fe920a9aaade0219333661",
+    "43": "d1122f45ba00438ae9da8cf5a3b353ca2e956149",
+    "44": "288b2d3648c6b1134ebc738cc9d04623191baaed",
+    "45": "aa40aeb9e357ee2a1e7edeb3f02edfb1b42b7e2a"
+  },
+  "local_integration": {
+    "final": "bd22a63639bfb8ed0c615ba2f7f20e93ec23eecd",
+    "tree": "6b63e475a41b1cb3bf19fd4381351df0184f81cd",
+    "intermediate": {
+      "43": "34bb83cb4e8afa5ef1a22e185d40583a4663ce05",
+      "44": "8d1ec39e9830eb1b87fcd2db72626515c4ca9574",
+      "45": "6b63e475a41b1cb3bf19fd4381351df0184f81cd"
+    }
+  },
+  "author_test_revision": "aa40aeb9e357ee2a1e7edeb3f02edfb1b42b7e2a",
+  "profile": "rectangular",
+  "date": "2026-12-13",
+  "family": "nut_bolt",
+  "native_default_differences": [
+    {
+      "key": "/Long/reset/screwing_task_state/0/18",
+      "main": 1.0,
+      "review": 0.0
+    },
+    {
+      "key": "/SeatNut/hold/screwing_task_state/0/18",
+      "main": 2.0,
+      "review": 1.0
+    },
+    {
+      "key": "/SeatNut/reset/screwing_task_state/0/18",
+      "main": 1.0,
+      "review": 0.0
+    }
+  ],
+  "windows": {
+    "python": "3.10.22",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "gymnasium": "0.29.1",
+      "sapien": "3.0.3",
+      "mani-skill": "3.0.0b22",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.2.6",
+      "coacd": "1.0.14"
+    }
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU, 617.71, 8188 MiB",
+  "cuda": {
+    "pairs": {
+      "version": "3.0.3+dexarena.gpu1.wininterop7",
+      "artifact_sha256": "d6dc0cebfb1a2f7adef54909de8cd37c054281a94d09902092d225c89be083d0",
+      "indexed_gpu_apply_patch_version": 1,
+      "binaries_unchanged": true,
+      "python_source_unchanged": true,
+      "launcher": {
+        "file": "run_task_check.py",
+        "sha256": "e30fa2382d142ad6a16763235a0527d844ab31fed01d13a77675a9c5eb3bf848",
+        "checker": "tools/variation/position_profiles/check_cuda.py",
+        "checker_sha256": "c9fbdf12497f478154b2d9aaa584c1eaf70ddc16ee1bb025aff0a3b1fbc3415f",
+        "validator": "tools/variation/sapien_sdk/native_lock/tools/native_lock_identity.py",
+        "validator_sha256": "494427f2a991c89c25eafd3ce69b3053d5ea2cb635e70a03fc318702899a242e"
+      },
+      "dll_sha256": {
+        "PhysXDevice64.dll": "5c4343255f24df885cfdb2845f3fee4a4ad5d94031f397997098444897784b54",
+        "PhysXGpu_64.dll": "f70b3179e71a40853bcc9c5b0e6d500d2c31b1b62cdd24b5888535b58b162ab1",
+        "pysapien.cp310-win_amd64.pyd": "65892ac20b08d7b8e5464a1e11c1b90782af3168033e76c3956653b5f26addf5",
+        "sapien.dll": "8733bf9a4d78450c12b3c91e783f3f535446bb5530472afd8d183b947078dc77",
+        "simsense.dll": "0b4d8291267df648b59cbb364bdae5c4474b78eee68ec25254391d411ffbb13f",
+        "svulkan2.dll": "3dd0b442955b716f32b6c6e0cb6fc5c602c660c95f8a20037c0272303d19f596"
+      },
+      "source_receipt_sha256": "047d28862ce032e08195c17ed7a3bf339b5ab5d992d7a7eb858988a31fd99d9a"
+    },
+    "points": {
+      "version": "3.0.3+dexarena.gpu1.wininterop7",
+      "artifact_sha256": "d6dc0cebfb1a2f7adef54909de8cd37c054281a94d09902092d225c89be083d0",
+      "indexed_gpu_apply_patch_version": 1,
+      "binaries_unchanged": true,
+      "python_source_unchanged": true,
+      "launcher": {
+        "file": "run_task_check.py",
+        "sha256": "e30fa2382d142ad6a16763235a0527d844ab31fed01d13a77675a9c5eb3bf848",
+        "checker": "tools/variation/position_profiles/check_cuda.py",
+        "checker_sha256": "c9fbdf12497f478154b2d9aaa584c1eaf70ddc16ee1bb025aff0a3b1fbc3415f",
+        "validator": "tools/variation/sapien_sdk/native_lock/tools/native_lock_identity.py",
+        "validator_sha256": "494427f2a991c89c25eafd3ce69b3053d5ea2cb635e70a03fc318702899a242e"
+      },
+      "dll_sha256": {
+        "PhysXDevice64.dll": "5c4343255f24df885cfdb2845f3fee4a4ad5d94031f397997098444897784b54",
+        "PhysXGpu_64.dll": "f70b3179e71a40853bcc9c5b0e6d500d2c31b1b62cdd24b5888535b58b162ab1",
+        "pysapien.cp310-win_amd64.pyd": "65892ac20b08d7b8e5464a1e11c1b90782af3168033e76c3956653b5f26addf5",
+        "sapien.dll": "8733bf9a4d78450c12b3c91e783f3f535446bb5530472afd8d183b947078dc77",
+        "simsense.dll": "0b4d8291267df648b59cbb364bdae5c4474b78eee68ec25254391d411ffbb13f",
+        "svulkan2.dll": "3dd0b442955b716f32b6c6e0cb6fc5c602c660c95f8a20037c0272303d19f596"
+      },
+      "source_receipt_sha256": "047d28862ce032e08195c17ed7a3bf339b5ab5d992d7a7eb858988a31fd99d9a"
+    }
+  },
+  "assets": "SHA-256 of available robot and object files in the tested export. No independent asset bundle version.",
+  "tests": {
+    "test-combined": 89,
+    "test45": 35
+  },
+  "paired_directions": 6,
+  "replays": 22,
+  "sampling": 6,
+  "ik_count": 8,
+  "ik_within_10mm": 8,
+  "ik_over": [],
+  "points": {
+    "all": 36,
+    "valid": 28,
+    "invalid": 8,
+    "held": 8,
+    "errors": {
+      "xy": 1.1920928910669204e-08,
+      "yaw": 1.69535177576563e-05,
+      "between": 5.551115123125783e-17
+    },
+    "largest_shift": [
+      4.05023,
+      4.889,
+      "bolt",
+      "N1",
+      "CPU"
+    ],
+    "max_rot": [
+      3.52073,
+      4.9026,
+      "bolt",
+      "far-bolt",
+      "CPU"
+    ]
+  },
+  "solo_and_integrated_cpu_sha256": "0afba81d41e19b5adf42739ff975b9f888ac929eafba7a7c2cd2f18520e31989",
+  "sheet_sha256": "dbb27b6beb8e9acbe91b1d3388b492d7560381d5f4909b3b59e63cb077a0f877",
+  "evidence_sha256": {
+    "cpu.json": "0afba81d41e19b5adf42739ff975b9f888ac929eafba7a7c2cd2f18520e31989",
+    "cuda.json": "8a68e5c758a2de0245c7c6c86290d813849ac62c31507f8f9af3c144555b35fc",
+    "pairs.json": "b82861dc62fd00d80b4235fbacb1207df1245dde2341f4fcc4472b810109f40d",
+    "replay.json": "97705b33d7a6a1e03a847884304afa2e3a9c861f047eb202be9612f04ad46c94",
+    "sampling.json": "62289ea4897fb2347b3235ebc9ddfaf45950227380625abe2633797ce8b25a82",
+    "approach.json": "e2a5585c3999e6aa9865c48195fa99efe861327d01892d2276f5304fe55ae563",
+    "main.json": "6954d31a37d0ceace42692c3ac62305a332c8a222b05fbcb4ac3f7e8719925af",
+    "native.json": "5bd026ebf513d98355f230c6dd3b2e60521797032ffa9a05de63aa88c579bd1f",
+    "counter.json": "fa48c193303499f6ea1871487152a60f4487e483dfd61249f0f36441cf3d368a",
+    "native_check.py": "f72de5ff942cff40d2738514305c672c78eb77fa6cd00e65193163a09d441437",
+    "tests.json": "b056fd89eecc4af4f98b40b2c5138b0711c59f69e39b2a844df829c9af33d126"
+  },
+  "run_files_git_blobs": {
+    "docs/variation/position_profiles/nut_bolt/operator_points.csv": "cae6b70c0e5800669875e6d946a1b2f93c706954",
+    "tools/variation/position_profiles/__init__.py": "015ffa5f05668c2f8ffb9135f7c693f0ceacdff3",
+    "tools/variation/position_profiles/__main__.py": "81e22ae1204908bce303c7912ae7911b23e3fa15",
+    "tools/variation/position_profiles/check_cuda.py": "64313893bb903f11a078344a4830d402a4ea3002",
+    "tools/variation/position_profiles/checkpoint.py": "6c525892a9c5f57f9c0a50c268fb1377a231e857",
+    "tools/variation/position_profiles/compare_steps.py": "a0767e478175e84e01c3c4f9a09f0aea6b2e0a54",
+    "tools/variation/position_profiles/geometry.py": "86891e8efc2d1eb26de0c52eaee4e5743b930483",
+    "tools/variation/position_profiles/handoff.py": "2a67b58459b7466a34679fa400285945b6bb3833",
+    "tools/variation/position_profiles/measure_reference.py": "6cfd7a43b5517e1356e1e2fc247056b20fcba21a",
+    "tools/variation/position_profiles/nut_bolt.py": "e7ede7d90ff11e771f83822b75218293d22fd073",
+    "tools/variation/position_profiles/nut_bound.py": "6eb9c0cc01b17f308357cb50c95f9684f06edbf7",
+    "tools/variation/position_profiles/nut_boundary.py": "db4f2ad61e8533ef3923ba4b57c72a9af13ef395",
+    "tools/variation/position_profiles/nut_geometry.py": "cfb30d92e580c25452d929cbb8701b8fd7125f81",
+    "tools/variation/position_profiles/nut_review.py": "376b7c3b66f1e045e77c421e66d37af45e6b1ca7",
+    "tools/variation/position_profiles/nut_review_figures.py": "3bb95d5a52753734ccb89fd57e35fa44101e71b3",
+    "tools/variation/position_profiles/nut_screen.py": "f90aa09d3afb9c892379a0586eab55d88cce7670",
+    "tools/variation/position_profiles/operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+    "tools/variation/position_profiles/plot_boundaries.py": "c2e9193bbfaad103f3fa9c0634419d99db950699",
+    "tools/variation/position_profiles/preview.py": "fe23c9aedf2136c3888cc2742563bfb968e30708",
+    "tools/variation/position_profiles/receiving_probe.py": "f997a0590b6c81c0425c12f8a1df8f96315cf74a",
+    "tools/variation/position_profiles/reference.py": "825b17bc9eee955dcddd33501eb085b49bf4a574",
+    "tools/variation/position_profiles/reference_nut_bolt.py": "03398e2f9a9f467c29ddd1fe4781ac6ca71d5815",
+    "tools/variation/position_profiles/replay.py": "8e072f496087b04c078e82c9ad40efecd9fd7908",
+    "tools/variation/position_profiles/review.py": "224ce16ca5f5a740585f8391f14b51bae607d992",
+    "tools/variation/position_profiles/review_approach.py": "ac67905b218fa6813a48792fbd7cec0dcb2dc936",
+    "tools/variation/position_profiles/review_points.py": "5044298be5ef5d79790f4ef0c2fc905286b11f88",
+    "tools/variation/position_profiles/runtime.py": "afa3b92e0de3edc97003055e1a1b6d91195f1c45",
+    "tools/variation/position_profiles/verify.py": "ccfbf7fb5981add35bdf0da66fd97cff68cc49d9",
+    "tools/variation/position_profiles/verify_boundaries.py": "8e468c01d17184ab2999152ae6b3ccca0fb3f485",
+    "tools/variation/position_profiles/verify_checkpoint_inputs.py": "683d295a236671121be00970363122f14d17e8be",
+    "tools/variation/position_profiles/verify_checkpoint_transfer.py": "6ac4580ede2e47099111c9056f45ddd5780dfd58",
+    "tools/variation/position_profiles/verify_faults.py": "bbc06fe6e58de2700950483b4ddbdb8451af98cb",
+    "tools/variation/position_profiles/verify_flat_state.py": "b91a8d7312b97ac6eb8cea8beb11b4c3dbeb7fc4",
+    "tools/variation/position_profiles/verify_nut_restore.py": "3f7ce9dde4ca6915779e7d90c4217b2c7259d5be",
+    "tools/variation/position_profiles/verify_placement.py": "045ef5e502fce468d5ef53966d009c265eff8648",
+    "tools/variation/position_profiles/verify_restore_rows.py": "38f51557af714730e6c62ef35d308136025da6d1",
+    "tools/variation/position_profiles/verify_sampling.py": "a37404dd2af39ab02de2131dfff1c34dc18dd6a8",
+    "tools/variation/position_profiles/verify_seated_transfer.py": "e4e639773ef33476ba47097e592a3620742f0b72",
+    "tools/variation/position_profiles/verify_support.py": "908682580d814e616ad79e5fbfd3663d9fabeda7"
+  }
+}
