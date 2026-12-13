@@ -1,4 +1,4 @@
-"""Physical handoff between consecutive single-scene CPU short tasks."""
+"""Physical handoff between consecutive single-scene short tasks on the same physical backend."""
 from copy import deepcopy
 
 import numpy as np
@@ -12,11 +12,13 @@ def transfer(source, target):
             or source.profile != target.profile or source.overview or target.overview):
         raise ValueError("Both stages must belong to the same family and profile")
     spec = source.family_spec
-    stages = list(spec.STAGES)
+    stages = [stage for stage in spec.STAGES if stage != "Long"]
+    if source.profile_stage not in stages or target.profile_stage not in stages:
+        raise ValueError("Short-task handoff requires two consecutive short stages")
     if not hasattr(spec, "transfer_channels") or stages.index(target.stage) != stages.index(source.stage) + 1:
         raise ValueError("These stages have no physical handoff")
-    if source.num_envs != 1 or target.num_envs != 1 or source.gpu_sim_enabled or target.gpu_sim_enabled:
-        raise ValueError("Physical transfer supports single-scene CPU tasks")
+    if source.num_envs != 1 or target.num_envs != 1 or source.device != target.device:
+        raise ValueError("Physical transfer requires one scene per stage on the same physics device")
     if int(target.elapsed_steps.item()) != 0 or 0 not in target.profile_records:
         raise ValueError("Reset the receiver before transferring a scene")
     if 0 not in source.profile_records:

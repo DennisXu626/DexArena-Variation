@@ -4,7 +4,7 @@ from importlib.util import find_spec
 
 
 _FAMILIES = ("furniture", "office", "pipette", "nut_bolt")
-PROFILES = ("wide", "rectangular")
+PROFILES = ("rectangular",)
 
 
 def families():
@@ -31,8 +31,9 @@ def register(family, profile, stage):
     suffix = ("Overview" if overview else "") + profile.title()
     uid = native_id.replace("-Sharpa-v1", f"{suffix}-Sharpa-v1")
     if uid not in REGISTERED_ENVS:
-        cls = type(uid.split("-")[0], (PositionProfile, spec.ApplyLayout, original.cls), {
-            "profile": profile, "stage": stage, "overview": overview,
+        mixin = getattr(spec, "LONG_LAYOUT", spec.ApplyLayout) if stage == "Long" else spec.ApplyLayout
+        cls = type(uid.split("-")[0], (PositionProfile, mixin, original.cls), {
+            "profile": profile, "profile_stage": stage, "stage": stage, "overview": overview,
             "family_spec": spec, "__module__": spec.__name__,
         })
         register_env(uid, max_episode_steps=original.max_episode_steps,

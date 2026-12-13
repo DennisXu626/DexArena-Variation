@@ -1,0 +1,260 @@
+{
+ "scope": "Local CPU smoke test on the exported task and profile sources. No actions, hardware, or paired votes.",
+ "parent": "980c62f7939e8024b94821d8eaebb63f6b58bb19",
+ "tested_tree": "5f5b3dccb52dbb3599bcafa772a1ec3712fbbf0d",
+ "runtime_git_blobs": {
+  "tools/variation/display_camera.py": "1ad0138462a0b1ecd3b245576d734c3bd17e28d1",
+  "tools/variation/position_profiles/__init__.py": "471597d34fbf444f64390c24af3f13718665b58f",
+  "tools/variation/position_profiles/handoff.py": "e1857132fa2fb3d330fef40460fd72e219e184a3",
+  "tools/variation/position_profiles/nut_approved.json": "c81d51dc6b02741e74edf5553b195e90abb435f3",
+  "tools/variation/position_profiles/nut_bolt.py": "df5ea55f488ec1418840d39dae72fb789ddad495",
+  "tools/variation/position_profiles/nut_bound.py": "6eb9c0cc01b17f308357cb50c95f9684f06edbf7",
+  "tools/variation/position_profiles/nut_boundary.py": "db4f2ad61e8533ef3923ba4b57c72a9af13ef395",
+  "tools/variation/position_profiles/nut_geometry.py": "cfb30d92e580c25452d929cbb8701b8fd7125f81",
+  "tools/variation/position_profiles/nut_review.py": "376b7c3b66f1e045e77c421e66d37af45e6b1ca7",
+  "tools/variation/position_profiles/nut_review_bounds.json": "02a16ae6e15284fc790ce84cfcd500774648827f",
+  "tools/variation/position_profiles/nut_review_figures.py": "3bb95d5a52753734ccb89fd57e35fa44101e71b3",
+  "tools/variation/position_profiles/nut_screen.py": "f90aa09d3afb9c892379a0586eab55d88cce7670",
+  "tools/variation/position_profiles/reference_nut_bolt.py": "03398e2f9a9f467c29ddd1fe4781ac6ca71d5815",
+  "tools/variation/position_profiles/runtime.py": "ceecfa4ccf45b2c23df9e7126b54595af12ca63c",
+  "tools/variation/rectangular_audit.py": "8c7fb06c8c201a5488f883d7bbe17602c63121d0",
+  "tools/variation/rectangular_coverage.py": "0a4fdc5e3ea588ab6ce67978d255b1520bd47267",
+  "tools/variation/rectangular_extension.py": "732acf0571dcc2a50a6e5e4417fb926be8c16a54",
+  "tools/variation/rectangular_long.py": "16e5d3875ee880b8d89cf5001c2bca2f09d93e0d",
+  "tools/variation/rectangular_release.py": "789069b817cf238ffffe988a0eba21fa4fdcb981",
+  "tools/variation/rectangular_short.py": "3ad71e3d3a24fb063ba497252ba39ae20dc46d1e"
+ },
+ "launcher_git_blobs": {
+  "__main__.py": "bd448b8966bbf9e662dfdbdd2c21ffafa4475669",
+  "operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+  "review.py": "b94fbf348d42b5fd362ae864f0f0d01522c1f154"
+ },
+ "command": "python -Bu -m tools.variation.position_profiles nut_bolt rectangular Long --seed 717 --count 2 --headless",
+ "environment": {
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.22",
+  "packages": {
+   "sapien": "3.0.3",
+   "mani_skill": "3.0.0b22",
+   "gymnasium": "0.29.1",
+   "torch": "2.6.0+cu124",
+   "numpy": "2.2.6"
+  },
+  "assets": "Native local task assets. No independent asset bundle revision recorded.",
+  "sim_backend": "physx_cpu",
+  "render_backend": "none",
+  "num_envs": 1,
+  "reconfiguration_freq": 0,
+  "render_mode": "rgb_array"
+ },
+ "reset_calls": [
+  {
+   "seed": 717,
+   "options": {}
+  },
+  {
+   "seed": null,
+   "options": {}
+  }
+ ],
+ "rows": [
+  {
+   "attempts": 1,
+   "bounds_m": {
+    "bolt": [
+     [
+      -0.372,
+      -0.06
+     ],
+     [
+      0.06,
+      0.75
+     ]
+    ],
+    "nut": [
+     [
+      -0.394,
+      -0.8
+     ],
+     [
+      0.025,
+      -0.146
+     ]
+    ]
+   },
+   "coordinates": {
+    "bolt_uv": [
+     0.5380539523708804,
+     0.4351712896952177
+    ],
+    "bolt_yaw_deg": -1.867196327826079,
+    "component": "table",
+    "nut_uv": [
+     0.13319411577090268,
+     0.011461332601051977
+    ],
+    "nut_yaw_deg": -1.8848791072090414
+   },
+   "draw_index": 0,
+   "layout": {
+    "bolt_spawn_xy_m": [
+     -0.1395606925757797,
+     0.29248874465312635
+    ],
+    "bolt_spawn_yaw_deg": -1.867196327826079,
+    "free_nut_yaw_deg": -1.8848791072090414,
+    "table_nut_xy_m": [
+     -0.3381916654919918,
+     -0.7925042884789121
+    ]
+   },
+   "mode": "random",
+   "native_reset_seed": 717,
+   "poses_xyz_wxyz": {
+    "bolt": [
+     -0.13956069946289062,
+     0.2924887537956238,
+     0.02178460918366909,
+     0.6859039664268494,
+     0.19411717355251312,
+     0.6799400448799133,
+     0.17185963690280914
+    ],
+    "nut": [
+     -0.3381916582584381,
+     -0.7925043106079102,
+     0.008999999612569809,
+     0.9998646974563599,
+     0.0,
+     0.0,
+     -0.01644793152809143
+    ],
+    "platform": [
+     0.0,
+     0.0,
+     -0.20000000298023224,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "threaded_nut": [
+     0.0,
+     0.0,
+     5.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "profile": "rectangular",
+   "request": {},
+   "seed": 717,
+   "stage": "Long"
+  },
+  {
+   "attempts": 1,
+   "bounds_m": {
+    "bolt": [
+     [
+      -0.372,
+      -0.06
+     ],
+     [
+      0.06,
+      0.75
+     ]
+    ],
+    "nut": [
+     [
+      -0.394,
+      -0.8
+     ],
+     [
+      0.025,
+      -0.146
+     ]
+    ]
+   },
+   "coordinates": {
+    "bolt_uv": [
+     0.8870858385129935,
+     0.14309845105933217
+    ],
+    "bolt_yaw_deg": 1.8397384657657732,
+    "component": "table",
+    "nut_uv": [
+     0.2810115501150404,
+     0.6994135326858953
+    ],
+    "nut_yaw_deg": 26.94072769860889
+   },
+   "draw_index": 1,
+   "layout": {
+    "bolt_spawn_xy_m": [
+     0.0112210822376132,
+     0.055909745358059065
+    ],
+    "bolt_spawn_yaw_deg": 1.8397384657657732,
+    "free_nut_yaw_deg": 26.94072769860889,
+    "table_nut_xy_m": [
+     -0.2762561605017981,
+     -0.34258354962342447
+    ]
+   },
+   "mode": "random",
+   "native_reset_seed": 3786972691,
+   "poses_xyz_wxyz": {
+    "bolt": [
+     0.01122108194977045,
+     0.05590974539518356,
+     0.02178460918366909,
+     0.6799865365028381,
+     0.1720239818096161,
+     0.6858627200126648,
+     0.1939542293548584
+    ],
+    "nut": [
+     -0.27625617384910583,
+     -0.3425835371017456,
+     0.008999999612569809,
+     0.9724905490875244,
+     0.0,
+     0.0,
+     0.2329423874616623
+    ],
+    "platform": [
+     0.0,
+     0.0,
+     -0.20000000298023224,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "threaded_nut": [
+     0.0,
+     0.0,
+     5.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "profile": "rectangular",
+   "request": {},
+   "seed": 717,
+   "stage": "Long"
+  }
+ ],
+ "tests": {
+  "command": "python -Bu -m unittest discover -s tests -p \"test_*.py\"",
+  "exported_tests": {
+   "tests/test_nut_review.py": "b214c592bdf526301fd4ff6f4ddf70259bbbc9b4"
+  },
+  "passed": 3,
+  "result": "Ran 3 tests in 0.012s\n\nOK"
+ }
+}
