@@ -48,7 +48,7 @@ class OperatorStage(unittest.TestCase):
         self.assertEqual(used,{"LayFlatPanel","InsertRail","FastenScrew"})
 
     def test_real_single_scene_receipts(self):
-        report=json.loads((ROOT/"stage/physx_cpu.json").read_bytes())
+        report=json.loads((ROOT.parent/"final/stage.json").read_bytes())
         self.assertEqual(report["stage"],operator_rectangles())
         self.assertEqual(set(report["resets"]),set(furniture.STAGES))
         self.assertEqual((report["backend"],report["num_envs"],report["controls"]),("physx_cpu",1,0))

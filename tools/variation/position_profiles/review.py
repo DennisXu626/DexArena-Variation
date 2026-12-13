@@ -12,6 +12,9 @@ def select_point(args, parser):
     if args.case is not None:
         if args.point is not None:
             parser.error("Choose one of --case and --point")
+        # Keep the historical alias replayable without counting the same pose twice.
+        if args.family == "furniture" and args.stage == "InsertRail" and args.case == "furniture-insert-far-717":
+            args.case = "stage-rail"
         with (evidence_directory(args.family) / "operator_points.csv").open(encoding="utf-8", newline="") as f:
             row = next((r for r in csv.DictReader(f) if r["case"] == args.case and r["stage"] == args.stage
                         and args.profile in r["profiles"].split()), None)

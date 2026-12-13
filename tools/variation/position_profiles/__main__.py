@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("family", choices=families())
     parser.add_argument("profile", choices=PROFILES)
-    parser.add_argument("stage", help="Native short stage name or overview")
+    parser.add_argument("stage", help="Native short stage name, Long or overview")
     parser.add_argument("--backend", choices=("physx_cpu", "physx_cuda"), default="physx_cpu")
     parser.add_argument("--case", help="Named point from the family operator sheet")
     parser.add_argument("--seed", type=int)

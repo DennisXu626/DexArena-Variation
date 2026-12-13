@@ -12,13 +12,15 @@ def transfer(source, target):
             or source.profile != target.profile or source.overview or target.overview):
         raise ValueError("Both stages must belong to the same family and profile")
     spec = source.family_spec
-    stages = [stage for stage in spec.STAGES if stage != "Long"]
+    stages = [s for s in getattr(spec, "HANDOFF_STAGES", spec.STAGES) if s != "Long"]
     if source.profile_stage not in stages or target.profile_stage not in stages:
         raise ValueError("Short-task handoff requires two consecutive short stages")
-    if not hasattr(spec, "transfer_channels") or stages.index(target.stage) != stages.index(source.stage) + 1:
+    if not hasattr(spec, "transfer_channels") or stages.index(target.profile_stage) != stages.index(source.profile_stage) + 1:
         raise ValueError("These stages have no physical handoff")
     if source.num_envs != 1 or target.num_envs != 1 or source.device != target.device:
         raise ValueError("Physical transfer requires one scene per stage on the same physics device")
+    if source.gpu_sim_enabled and not getattr(spec, "CUDA_HANDOFF", False):
+        raise ValueError("This family supports physical transfer on CPU only")
     if int(target.elapsed_steps.item()) != 0 or 0 not in target.profile_records:
         raise ValueError("Reset the receiver before transferring a scene")
     if 0 not in source.profile_records:

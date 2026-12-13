@@ -23,6 +23,7 @@ from .furniture_reserved_zone import corners, native_zone_mm, pose_gap_mm
 from .furniture_receiving import verify_panel, verify_pair
 from .geometry import UnavailableLayout, rotation
 
+CUDA_HANDOFF = True
 STAGES = {s: f"FurnitureAssembly{s}-Sharpa-v1" for s in ("LayFlatPanel", "InsertRail", "FastenScrew", "Long")}
 OVERVIEW = "LayFlatPanel"
 SLOT = {"panel_slot_along_m": .012, "panel_slot_cross_m": .001, "panel_slot_lean_deg": 1.5}
