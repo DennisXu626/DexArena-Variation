@@ -84,6 +84,25 @@ def pose_errors(pose, xy, reference, stage, yaw):
                 orientation < 2e-5 and (yaw_error is None or yaw_error < .002))
 
 
+def reference_point(stage, rows):
+    # A reference is an operator control, not necessarily a rectangle midpoint.
+    case = {"LayFlatPanel": "stage-panel", "InsertRail": "stage-rail", "FastenScrew": "stage-screw",
+            "AspirateLiquid": "anchor", "DispenseLiquid": "anchor"}.get(stage, "center")
+    matches = [row for row in rows if row["case"] == case]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one {stage}/{case} reference, got {len(matches)}")
+    return json.loads(matches[0]["point_json"])
+
+
+def without_location(point, role):
+    move = deepcopy(point)
+    if sum(role + suffix in move for suffix in ("_uv", "_xy_m")) != 1:
+        raise ValueError(f"Expected one location for {role}")
+    move.pop(role + "_uv", None)
+    move.pop(role + "_xy_m", None)
+    return move
+
+
 def check_pairs(env, point):
     base = env.unwrapped
     if not base.gpu_sim_enabled:
@@ -95,8 +114,7 @@ def check_pairs(env, point):
     results = []
     for selected in (0, 1):
         held = 1 - selected
-        move = deepcopy(point)
-        move.pop(role + "_uv")
+        move = without_location(point, role)
         xy = lo + (hi - lo) * np.array([.7 if selected else .3, .55])
         move[role + "_xy_m"] = xy.tolist()
         angle = role + "_yaw_deg"
@@ -114,7 +132,8 @@ def check_pairs(env, point):
         action[:, group.action_mapping["arm"][0]] += action.new_tensor([.055, -.055])
         obs, _, _, _, _ = env.step(action)
         before = [snapshot(base, obs, i) for i in (0, 1)]
-        before_pose = actor_pose(base, selected, actor).copy()
+        poses_before = [actor_pose(base, i, actor).tolist() for i in (0, 1)]
+        before_pose = np.asarray(poses_before[selected])
         held_record = deepcopy(base.profile_records[held])
         streams = dict(base._profile_streams)
         obs, info = env.reset(options={"env_idx": [selected], "profile_layout": {str(selected): move}})
@@ -136,6 +155,8 @@ def check_pairs(env, point):
                 marker.append(dict(key=key.name, slot=slot, expected_xyz_m=target.tolist(),
                                    measured_xyz_m=measured, error_m=float(np.linalg.norm(target - measured))))
         row = dict(selected=selected, held=held, request=move, active_actor=actor, before=before_pose.tolist(),
+                   initial=initial, seed=17, local_seed=None, poses_before=poses_before,
+                   poses_after=[actor_pose(base, i, actor).tolist() for i in (0, 1)],
                    full_reset_reference=reference.tolist(), actual=actual.tolist(), pose_errors=errors,
                    displaced_by_10mm=wrong_pose, selected_changes=changed[selected], held_changes=changed[held],
                    held_channels=len(before[held]), held_hashes_before=before[held], held_hashes_after=after[held],
@@ -148,8 +169,7 @@ def check_pairs(env, point):
                          row["held_record_preserved"] and row["streams_preserved"])
         row["passed"] = bool(row["passed"])
         # Interleave a partially fixed draw on the selected row and retain the other stream.
-        partial = deepcopy(point)
-        partial.pop(role + "_uv")
+        partial = without_location(point, role)
         initial_streams = dict(base._profile_streams)
         partial_draws = []
         for _ in range(3):
@@ -193,15 +213,19 @@ def check_resets(env, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("family", choices=families())
-    parser.add_argument("--paired", action="store_true", help="Requires the original PR's matching Linux GPU SAPIEN build")
+    parser.add_argument("--paired", action="store_true", help="Short tasks only, two PhysX CUDA scenes with RGB")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     with (evidence_directory(args.family) / "operator_points.csv").open(encoding="utf-8", newline="") as f:
         points = list(csv.DictReader(f))
     all_rows = []
     for stage in dict.fromkeys(r["stage"] for r in points):
+        if args.paired and stage == "Long":
+            print("Long uses the separate episode checks. --paired covers short tasks only.")
+            continue
         for profile in PROFILES:
             rows = [r for r in points if r["stage"] == stage and profile in r["profiles"].split()]
+            point = reference_point(stage, rows) if args.paired else None
             kw = {"show_guidance_markers": True} if stage == "TypeKeys" else {}
             if args.paired and args.family == "office":
                 kw["sim_config"] = {"gpu_memory_config": {"max_rigid_contact_count": 2**17, "max_rigid_patch_count": 2**16,
@@ -210,7 +234,7 @@ def main():
             with closing(gym.make(uid, num_envs=2 if args.paired else 1, control_mode="pd_joint_pos", reconfiguration_freq=0,
                                   sim_backend="physx_cuda" if args.paired else "physx_cpu", render_backend="gpu" if args.paired else "none",
                                   obs_mode="rgb" if args.paired else "state", **kw)) as env:
-                checks = (check_pairs(env, json.loads(next(r for r in rows if r["case"] == "center")["point_json"]))
+                checks = (check_pairs(env, point)
                           if args.paired else check_resets(env, rows))
             all_rows.extend({"stage": stage, "profile": profile, **r} for r in checks)
             print(uid, sum(r["passed"] for r in checks), "/", len(checks), flush=True)

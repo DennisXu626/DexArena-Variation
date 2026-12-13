@@ -49,8 +49,11 @@ class TestPipetteStage(unittest.TestCase):
         self.assertEqual(set(records), {"AspirateLiquid","DispenseLiquid","Long"})
         with (FAMILY / "operator_points.csv").open(newline="") as source:
             rows = list(csv.DictReader(source))
-        self.assertEqual(len(rows), 6)
-        for row in rows:
+        self.assertEqual(len(rows), 10)
+        self.assertEqual({r["case"] for r in rows}, {"anchor", "outer", "P1", "P2", "P3", "P4"})
+        historical = [r for r in rows if r["case"] in ("anchor", "outer")]
+        self.assertEqual(len(historical), 6)
+        for row in historical:
             case = records[row["stage"]]["accepted"][row["case"]]
             self.assertEqual(case["request"], json.loads(row["point_json"]))
             self.assertEqual(case["seed"], int(row["seed"]))

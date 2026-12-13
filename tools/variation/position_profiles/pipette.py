@@ -150,12 +150,6 @@ class ApplyLayout:
         self._fixed_finger_qpos=kwargs.pop("fixed_finger_qpos",None)
         super().__init__(*args,**kwargs)
 
-    def step(self, action):
-        result = super().step(action)
-        if self.num_envs == 1 and self.gpu_sim_enabled and self.stage == "AspirateLiquid":
-            self._successful_step = int(self.elapsed_steps.item()) if result[4]["success"].item() else None
-        return result
-
     def _load_scene(self, options):
         super()._load_scene(options)
         if self.num_envs > 1:

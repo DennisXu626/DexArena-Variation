@@ -13,7 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("family", choices=families())
     parser.add_argument("profile", choices=PROFILES)
-    parser.add_argument("stage", help="Native short stage name or overview")
+    parser.add_argument("stage", help="Native short stage name, Long or overview")
+    parser.add_argument("--backend", choices=("physx_cpu", "physx_cuda"), default="physx_cpu")
     parser.add_argument("--case", help="Named point from the family operator sheet")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--point", type=json.loads, help="Single-row JSON with *_uv or *_xy_m and yaw angles")
@@ -25,7 +26,7 @@ def main():
         parser.error("--count must be positive")
     uid = register(args.family, args.profile, args.stage)
     options = {} if args.point is None else {"profile_layout": {"0": args.point}}
-    with closing(gym.make(uid, sim_backend="physx_cpu", reconfiguration_freq=0,
+    with closing(gym.make(uid, sim_backend=args.backend, reconfiguration_freq=0,
                           render_backend="none" if args.headless else "sapien_cuda",
                           render_mode="human" if not args.headless else "rgb_array")) as env:
         fixed = False
