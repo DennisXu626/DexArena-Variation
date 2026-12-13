@@ -1,34 +1,32 @@
-# Furniture assembly position profiles
+# 家具装配 · 阶段位置范围
 
-Current state and handoff verification ran at `3db74feaafb2`. 60/60 three-scene restores passed and 66/66 reset/hold snapshots matched the previous reviewed behaviour. [Current engineering review](verification/restore/README.md)
+[范围图与主相机首帧](rectangular/index.html) · [单环境 CPU 读回](rectangular/stage/physx_cpu.json) · [复核与恢复](RESUME.md)
 
-Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused. The rail can transfer near the edge when its entire footprint fits. On the same supported web, turning the wing 90° produced 12.035 mm of overhang at the table and 11.999 mm of overlap beside the panel. The three-stage tape covers its named request. [Boundary and action evidence](verification/final/README.md) · [Interactive review](../../evidence/furniture_workspace/boundary-review/index.html) · [Method](../REVIEW_METHOD.md)
+`rectangular` 是显式启用的位置变化。直接使用原生任务 ID 仍进入原生任务。此阶段用于场景检查与遥操准备，尚未完成最终验收。
 
-The left hand takes the panel from the rack and lays it flat. The right hand inserts the loose cross-slot rail, then turns the wing screw in the fastening stage. The overview places the rack and upright panel, a loose wing rail, a separate cross-slot rail and a seated panel with its wing rail on one table. The additional parts in the overview illustrate different stages.
+## 预览与复位
 
-| Object or frame | Rectangular centre domain in world mm | Wide addition or condition |
-| --- | --- | --- |
-| Rack and upright panel | X −195 to 35, Y 225 to 670, yaw −30 to 30 degrees | Original screened rack cells at their own headings. The panel moves with the rack. |
-| Loose rail | X −270 to −25, Y −695 to −300, yaw −30 to 30 degrees | In the insert cells, `rail_local_uv` samples the rail offset in the panel frame with its cell heading. |
-| Flat receiving panel | Centre (−130, −60), half extents (24.84, 17.55), yaw −7 to 7 degrees | At zero yaw the half extents are (35, 40). At other headings subtract the rotated 380 × 190 mm panel footprint from the 450 × 270 mm painted zone. Empty intersections reject. |
-| Fastener | Inherits the rail frame | The insert model carries a cross-slot head. The fastening model carries a wing head with its native joint and resistance. |
-
-`component=table` selects the shared table boxes. `wide` can also draw `component=native_cell` with a stage-specific `cell` index. The laying task uses the native flat, released and static panel result. Physical handoff checks the signed heading and centre against the receiver separately. Use `assembly_uv`, `assembly_yaw_deg`, `insert_rail_uv` and `insert_rail_yaw_deg` to fix the additional overview roles. Overlapping display rails are rejected.
-
-The original wide cell catalogues contain 261 rack, 5,459 insert and 79 fasten cells. Their candidate projections in mm span X [−200, −56], Y [178, 274] for the rack and X [−84, 84], Y [−297, −129] for the loose rail in the panel frame. Each insert cell couples its rail to a specific panel position and heading. Check the resolved cell bounds and the resulting world poses in the reset receipt.
-
-For physical transfer, call `lay.unwrapped.transfer_to(insert)` and `insert.unwrapped.transfer_to(fasten)` after native success on a single CPU scene, before stepping the receiver. The transfer carries the measured rack, panel and rail frames and the common free-rail root velocity on leaving the lay stage. The receiver starts with its own arm, screw mechanism and joint. `handoff.channels_max_abs_error` measures the applied channels. The `far` replay case starts directly at rail XY (−130, −354) mm, then plays a Linux-retargeted grasp and insertion. The original Windows and Linux control attempts remain in the boundary evidence and machine report.
-
-On the measured Linux independent far replay, grasp, lift, seating and native success first occurred at steps 126, 180, 460 and 465. The original far commands grasped and lifted at the same steps on the original Linux entry but finished without seating. The Windows source reports success at step 511. For hardware review, watch the last axial push and release separately.
+在仓库根目录、已配置任务与资产的 Python 环境中运行。用空格切换布局。加入 `--headless` 可仅获取复位读数。
 
 ```bash
-python -m tools.variation.position_profiles furniture wide overview
-python -m tools.variation.position_profiles furniture rectangular InsertRail --case far --headless
-python -m tools.variation.position_profiles.replay furniture rectangular --case far
+python -m tools.variation.position_profiles furniture rectangular Long --seed 717
+python -m tools.variation.position_profiles furniture rectangular Long --headless --seed 717 --case rack-far-lean
+python -m tools.variation.position_profiles furniture rectangular Long --headless --seed 717 --point '{"rack_xy_m":[0,0.49],"rack_yaw_deg":15,"rail_xy_m":[-0.13,-0.354],"rail_yaw_deg":-15,"panel_slot_along_m":0,"panel_slot_cross_m":0,"panel_slot_lean_deg":0}'
 ```
 
-[Previous PR boundary and action receipts](../../evidence/furniture_workspace/boundary-review/README.md) · [Usage and operator commands](../../../../tools/variation/position_profiles/README.md) · [Initial profile campaign](machine.json) · [Human review points](operator_points.csv)
+位置用世界坐标米，偏航用度。可将 `rack_xy_m`、`rail_xy_m` 分别替换为 `rack_uv`、`rail_uv`，范围为 [0,1]。缺省参数按种子采样。每次查看 `info["profile_layout"]["0"]` 的 `request`、`layout` 与 `poses_xyz_wxyz`。复现历史布局请保留世界坐标。
 
-![Centre domains and original PR catalogue](ranges.png)
+- 铺板和双臂任务可设槽内沿板偏移 ±12 mm、横向偏移 ±1 mm 和倾斜 ±1.5°。横向偏移和倾斜还须满足原生槽壁约束。远端首帧的横向偏移为 −1 mm。
+- 插轨可独立设置 `panel_xy_m` 和 `panel_yaw_deg`。平板全部投影必须留在原生铺板区。拧紧时轨已入座，不能另外指定散轨。
+- 同设备、单场景的真实交接可在原生成功后调用 `lay.unwrapped.transfer_to(insert)`、`insert.unwrapped.transfer_to(fasten)`，接收端先完成同布局复位，交接后不再复位。独立入口用于检查起姿。
 
-![Rendered wide and rectangular tables](overview.png)
+## 短任务遥操
+
+在已安装 MANUS 操作端和 VR 镜像的 SoftHandGrasping 环境中，把环境变量 `teleop_root` 指向该项目根目录。以下两条命令分别在镜像端和操作端运行。两端使用同一阶段和用例。插轨改用 `InsertRail --case stage-rail`，拧紧改用 `FastenScrew --case stage-screw`。省略 `--case` 后可逐次随机复位。
+
+```bash
+python -m tools.variation.position_profiles.operator furniture rectangular LayFlatPanel --case stage-panel --teleop-root "$teleop_root" --mirror -- --wrist-pose-source controller --listen-port 31878 --ctrl-port 31876
+python -m tools.variation.position_profiles.operator furniture rectangular LayFlatPanel --case stage-panel --teleop-root "$teleop_root" -- --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos --reset-on-place
+```
+
+在[记录表](operator_points.csv)填写首个困难动作、实际抓持与原生结果。当前硬件操作和双端完整动作仍未验收。

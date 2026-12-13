@@ -1023,7 +1023,8 @@ class FurnitureAssemblyLayFlatPanelEnv(FurnitureWorkspaceMixin, DeclarativeTaskS
             # The small lean makes it settle against one wall instead of balancing ambiguously.
             lean = rand(np.deg2rad(1.5))
             if position_rows is not None:
-                lean.zero_()
+                slot = lean.new_tensor([row.get("slot", (0., 0., 0.)) for row in position_rows])
+                lean = slot[:, 2]
             q_panel = quat_mul(
                 yaw_to_quat_wxyz(rack_yaw),
                 axis_to_quat_wxyz(torch.full_like(lean, np.pi / 2.0) + lean, axis=0),
@@ -1033,8 +1034,7 @@ class FurnitureAssemblyLayFlatPanelEnv(FurnitureWorkspaceMixin, DeclarativeTaskS
             # In-slot jitter in rack-local coordinates, rotated into world.
             dx, dy = rand(0.012), rand(0.0010)
             if position_rows is not None:
-                dx.zero_()
-                dy.zero_()
+                dx, dy = slot[:, 0], slot[:, 1]
             cy, sy = torch.cos(rack_yaw), torch.sin(rack_yaw)
             panel_pos[:, 0] += cy * dx - sy * dy
             panel_pos[:, 1] += sy * dx + cy * dy
