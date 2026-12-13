@@ -1,5 +1,9 @@
 # Office Desk · 遥操作阶段
 
+**[最终候选矩形与实测](final/README.md)** · [操作表](operator_points.csv) · [逐点读回](final/points.csv)
+
+键盘、笔记本、鼠标按机器人视角从左至右排列。右手开盖、左手打字、右手点击。O3 与 edge 的左键接近点均差 19.48 mm，先单试鼠标再联合。O1 查远端开盖支撑，O2 查完整 P-A-I-R-ENTER 序列。记录双臂是否相碰。
+
 [范围与实景](../../evidence/office_workspace/boundary-review/index.html) · [重置读回](../../evidence/office_workspace/boundary-review/preview/review.json) · [阶段恢复说明](PREVIEW-RECOVERY.md)
 
 四个任务均可使用 `rectangular`。从机械臂视角看，左手操作左侧键盘，右手操作中间的笔记本和右侧鼠标。三件设备在同一桌面独立采样。每件设备以自身根为基准，XY 是世界坐标，偏航绕 +Z 相对原模型连续取 −30° 至 +30°。鼠标的世界偏航另含原始 180°。本次仅提供遥操阶段估计，尚未完成任务成功率和双臂交接验收。

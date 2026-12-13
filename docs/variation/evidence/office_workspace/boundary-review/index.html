@@ -18,7 +18,8 @@ footer{margin-top:24px;border-top:1px solid #cfdae2;padding-top:16px;display:fle
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:8px}.grid,.photos{grid-template-columns:1fr}main{padding-top:16px}td,th{padding:9px 12px}}
 </style></head>
 <body><main>
-<header><div><div class="label">OFFICE DESK · PR 43</div><h1>三设备遥操作范围</h1></div><strong>阶段估计 · 尚未最终验收</strong></header>
+<header><div><div class="label">OFFICE DESK · PR 43</div><h1>三设备遥操作范围</h1></div><strong>最终候选矩形 · 待遥操审核</strong></header>
+<p><strong>CPU + CUDA</strong> · 49 / 49 每端复位检查　<a href="../../../position_profiles/office/final/README.md">审核说明</a>　<a href="../../../position_profiles/office/operator_points.csv">操作表</a>　<a href="../../../position_profiles/office/final/points.csv">逐点读回</a></p>
 <p>机械臂视角从左至右为键盘、笔记本和鼠标。三者独立采样世界 XY 中心与相对偏航角，均允许 −30° 至 +30°。左手打字，右手开盖和点击。</p>
 <h2>从几何粗筛到本次遥操</h2>
 <div class="grid">
@@ -40,7 +41,7 @@ footer{margin-top:24px;border-top:1px solid #cfdae2;padding-top:16px;display:fle
 <figure><a href="preview/random.png"><img width="1024" height="1024" src="preview/random.png" alt="随机重置后的键盘、笔记本与鼠标"></a><figcaption>随机布局 · 种子 31217</figcaption></figure>
 <figure><a href="preview/edge.png"><img width="1024" height="1024" src="preview/edge.png" alt="在矩形边角分别设置位置和偏航后的初始画面"></a><figcaption>指定角点 · 从左到右 −30°、+15°、−30°</figcaption></figure>
 </div>
-<p>点击查看 1024 × 1024 原帧。均为 Long 注册环境在 CPU 上重置后的第 0 步，共用 position_still 展示相机，保留任务原传感器。原生及注册入口的四项任务均通过 CPU 重置核验。本版未测 CUDA、动作成功率或连续交接。</p>
+<p>点击查看 1024 × 1024 原帧。均为 Long 注册环境在 CPU 上重置后的第 0 步，共用 position_still 展示相机，保留任务原传感器。原生及注册入口的四项任务均通过 CPU 重置核验。已补 CUDA 初态、双向隔离及标记复验，动作成功率和连续交接待人工检查。</p>
 <h2>遥操作起步</h2>
 <p>使用 <code>register("office", "rectangular", "Long")</code> 创建环境，先按中点布局确认手位，再用 <code>env.reset(seed=31217)</code> 采样。指定布局时向 <code>options.profile_layout["0"]</code> 传入三设备的 <code>*_xy_m</code>（米）和 <code>*_yaw_deg</code>（度）。右手开盖后留出键盘上方空间，左手依次输入 P、A、I、R 和回车，最后右手点击。</p>
 <footer><a href="../../../position_profiles/office/README.md">启动与复现</a><a href="preview/resets.json">三图请求和实际姿态</a><a href="preview/review.json">范围及误差</a><a href="preview/entry-cpu.zip">八份 CPU 原件</a><a href="preview/coarse-maximum.json">三维净距与粗筛边界</a><a href="../../../position_profiles/office/PREVIEW-RECOVERY.md">后续恢复说明</a></footer>

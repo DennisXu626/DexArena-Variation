@@ -1,5 +1,7 @@
 # Office Desk 恢复说明
 
+> 归档说明对应首次阶段提交。当前 CPU／CUDA、双向隔离和人工审核入口见[2026-12-13 review](final/README.md).
+
 ## 版本与证据范围
 
 PR #43 以 main `00cc8e0469207afa03e49981fa65aa5cb2d144fe` 为基线，原 PR 头为 `f9600757056320c1709cf8728107c96c1fc0aaef`。以下提交号用于检索本地完整实验分支 `codex/rectangular-pr43`。发布分支只需携带运行源码、重置回执和原帧。重排提交后，可用[核验摘要](../../evidence/office_workspace/boundary-review/preview/review.json)比对输入字节。
