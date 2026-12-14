@@ -1,0 +1,85 @@
+{
+  "status": "user_confirmed_range_definition",
+  "source_pr": 60,
+  "source_sha": "4225eac9a0e310d0f6ac991e0bfd16f5af2a1a1b",
+  "unit": "cm",
+  "fridge_world_corners": [
+    [
+      -4,
+      12
+    ],
+    [
+      28.5,
+      12
+    ],
+    [
+      28.5,
+      38
+    ],
+    [
+      -4,
+      38
+    ]
+  ],
+  "blender_world_corners": [
+    [
+      -32,
+      -32
+    ],
+    [
+      2,
+      -32
+    ],
+    [
+      2,
+      -16
+    ],
+    [
+      -32,
+      -16
+    ]
+  ],
+  "lid_world_corners": [
+    [
+      -35,
+      -85.7
+    ],
+    [
+      -7,
+      -85.7
+    ],
+    [
+      -7,
+      -53
+    ],
+    [
+      -35,
+      -53
+    ]
+  ],
+  "apple_fridge_local_corners": [
+    [
+      -12,
+      -3.5
+    ],
+    [
+      -1,
+      -3.5
+    ],
+    [
+      -1,
+      3.5
+    ],
+    [
+      -12,
+      3.5
+    ]
+  ],
+  "lid_area_cm2": 915.6,
+  "assumptions": [
+    "Fridge extension magnitude retained at 12.5 cm; operator corrected direction to +X and confirmed coordinates.",
+    "Lid maximum rectangle is axis-aligned within recorded quadrilateral.",
+    "No new simulation or VR tests; previous results not relabeled."
+  ],
+  "validation_note": "Coordinate correction and geometric extraction confirmed by user; no additional VR tests. Blender corrected C1/C2 await retest. Lid rectangle includes derived corners."
+}
