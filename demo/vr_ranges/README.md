@@ -46,7 +46,19 @@ python demo/vr_ranges/meeting.py --start --gpu 0 --minutes 60
 
 这是 Long 场景的固定初态展示，没有执行控制策略或修改生产任务成功判据。Blender 两个修正角点的复测状态及盖子派生角保留在源文件，不在展示页反复提示。
 
-## 复现与检查
+## 单文件离线版
+
+`DexArena_VR_Ranges_Offline.html` 双击即可在浏览器中打开，不需要 Python、SSH、网络或服务器。内置 51 个固定布局、6 个预渲染视角，以及范围线显示和开门/开盒盖状态；右侧范围图与当前坐标随布局切换。拖动画面切换已导出的视角，也可以使用视角菜单。
+
+在在线演示运行时导出：
+
+```powershell
+python demo/vr_ranges/export_offline.py
+```
+
+输出为 `outputs/vr-range-demo/offline/DexArena_VR_Ranges_Offline.html`。导出过程保存逐帧缓存，可在中断后重新执行；最终 HTML 内嵌所有图片、样式、脚本和数据，没有外部资源请求。
+
+## 在线复现与检查
 
 ```powershell
 python demo/vr_ranges/build_manifest.py
