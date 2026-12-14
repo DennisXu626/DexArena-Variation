@@ -87,3 +87,22 @@ tools/variation/table_vr_pb/run.sh teleop --stage pick --point N0 --record
 真实镜像与遥操分别写入 `outputs/table_vr_trials/<stage>/<point_id>/<role>_<时间>_<唯一后缀>/`。每个目录有米制请求 `request.json` 及历次 `reset_*.json`，包括 PR、点位、seed、机器人、世界 XYZ 和四元数 wxyz、初态误差、原生计数。Dump 还保存三块碎屑的簸箕局部 XYZ。录制器将实际保存的回合放在遥操目录的 `session_*/episode_*/` 下。
 
 遥操目录中有 `ATTEMPTS.csv`。每次尝试加一行，填写任务、点位、尝试序号、对应 reset、原生 success、人工观察、失败阶段、接近方向、是否高抛或滑出、回合或录像位置。失败尝试也保留。中断或跟踪异常可记 `aborted`，没有原生结果时该列留空。软件自检独立存入 `outputs/table_vr_trials/_checks/`。计划与回传按 `stage + point_id` 对齐。[回传表头](ATTEMPTS_TEMPLATE.csv) · [Package Opening 的点位回传做法](https://github.com/DennisXu626/DexArena-Variation/pull/58)
+
+## VR 反馈与快速调点
+
+2026-12-11 的首轮及后续 Pick/Dump VR 反馈记录在 [VR_FEEDBACK_20261211.md](VR_FEEDBACK_20261211.md)，历史点位状态见 [VR_FEEDBACK_MAP.png](VR_FEEDBACK_MAP.png)。2026-12-14 提出的正式范围四角和综合长程点见 [FEASIBLE_RANGES_20261214.md](FEASIBLE_RANGES_20261214.md) 与 [VR_FEASIBLE_RANGES_20261214.png](VR_FEASIBLE_RANGES_20261214.png)。`long/feasible_boundary_long` 已由操作者确认通过，本轮整体范围记录为综合 Long 边界测试通过。范围图使用 `python3 tools/variation/table_vr_pb/plot_feasible_ranges.py` 重新生成。后续临时坐标写入 `TUNING_POINTS.csv`，单位为厘米，使用绝对世界 XY。原始 `TASK_SCHEDULE.csv` 继续保留为 PR 点位基线。
+
+候选方向使用机器人视角映射：机器人从世界 X 负侧朝 +X 工作，因此视野上方/远离机器人是 +X，下方/靠近机器人是 −X，右方是 −Y。候选点已按此映射生成。反馈中提到的物体自身尺寸没有实测时，候选位移按 5 cm 小步先行验证，可在 CSV 中直接微调。
+
+每行提供 `stage`、唯一 `point_id`、对应任务的 `base_point_id`，以及簸箕、桶和桌面碎屑坐标。点位载入时会从基础点复制该任务的定义，再覆盖 CSV 中填写的坐标。Dump 的碎屑坐标列留空，任务仍按原生逻辑将三块碎屑预装在簸箕里。保存 CSV 后，直接使用相同入口启动：
+
+```bash
+tools/variation/table_vr_pb/run.sh show --stage pick --point pan_c2_down
+tools/variation/table_vr_pb/run.sh check --stage pick --point pan_c2_down
+tools/variation/table_vr_pb/run.sh mirror --stage pick --point pan_c2_down
+tools/variation/table_vr_pb/run.sh teleop --stage pick --point pan_c2_down --record
+```
+
+`show` 会显示米制实际请求，`check` 会做一次模拟器初态回读，`mirror` 和 `teleop` 可直接使用编辑后的点位。`--all` 也会包括 `TUNING_POINTS.csv` 中的条目。新的坐标值和表格文件散列会写入每次尝试的 `request.json`、`reset_*.json` 和运行指纹。
+
+可以直接编辑某行坐标后重复运行同一 `point_id`。如果要并列保留两个不同坐标版本，请复制一行并使用新的 `point_id`。不要求每次改坐标都新增点位 ID。碎屑之间仍必须至少间隔 3.5 cm，seed 字段和朝向偏移字段也保留在表中。

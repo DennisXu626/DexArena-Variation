@@ -14,7 +14,7 @@ from itertools import combinations
 from math import dist
 from pathlib import Path
 
-from plan import DEBRIS, ROOT, SCHEDULE, SOURCE, TASKS
+from plan import DEBRIS, ROOT, SCHEDULE, SOURCE, TASKS, TUNING
 
 
 COLLECTION = Path(os.environ.get("PB_COLLECTION", "/home/pair/SoftHandGrasping"))
@@ -131,7 +131,7 @@ def register_trial(requested, output, calibrated):
     stage = requested["stage"]
     trial_id = f"TableClean{dict(pick='PickDebris', dump='DumpDustpan', long='')[stage]}PB_{requested['point_id']}-v1"
     spec = gym.spec(TASKS[stage])
-    files = [SCHEDULE, SOURCE / "VR_RECTANGLES.json", Path(__file__), Path(__file__).with_name("plan.py"),
+    files = [SCHEDULE, TUNING, SOURCE / "VR_RECTANGLES.json", Path(__file__), Path(__file__).with_name("plan.py"),
              Path(__file__).with_name("trial.py"), ROOT / "tools/variation/table_xy_layout.py",
              *sorted((ROOT / "tasks/table_cleaning").glob("*.py"))]
     asset_root = PRIVATE / "assets/task_object_meshes/TableClean"

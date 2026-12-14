@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "docs/variation/evidence/table_vr_rectangle_v2"
 SCHEDULE = ROOT / "docs/variation/evidence/table_vr_pb/TASK_SCHEDULE.csv"
+TUNING = ROOT / "docs/variation/evidence/table_vr_pb/TUNING_POINTS.csv"
 PR_HEAD = "414e7eb1aaaebdd1a3557bbc031b1f40eb210342"
 SEED = 7
 TASKS = {
@@ -106,8 +107,76 @@ def schedule():
     return rows
 
 
+def tuning_rows():
+    """Read explicit, editable absolute XY coordinates for follow-up trials."""
+    with TUNING.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    required = {"stage", "point_id", "base_point_id", "pan_x_cm", "pan_y_cm",
+                "bin_x_cm", "bin_y_cm", *(f"{name}_{axis}_cm" for name in DEBRIS for axis in ("x", "y")),
+                "seed", "initial_yaw_offset_deg", "notes"}
+    if not rows:
+        raise ValueError(f"{TUNING} must contain at least one editable point")
+    if set(rows[0]) != required:
+        raise ValueError(f"Unexpected columns in {TUNING}")
+    known = {(row["stage"], row["point_id"]) for row in schedule()}
+    output = []
+    for source in rows:
+        stage, point_id = source["stage"], source["point_id"]
+        if stage not in TASKS or not point_id or (stage, point_id) in known:
+            raise ValueError(f"Invalid or duplicate tuning point {stage}/{point_id}")
+        if not source["base_point_id"]:
+            raise ValueError(f"{stage}/{point_id} needs a base_point_id")
+        base = next((row for row in schedule()
+                     if (row["stage"], row["point_id"]) == (stage, source["base_point_id"])), None)
+        if base is None:
+            raise ValueError(f"Unknown base point {stage}/{source['base_point_id']}")
+        row = dict(base)
+        yaw = float(source["initial_yaw_offset_deg"])
+        if not isfinite(yaw) or yaw != 0:
+            raise ValueError(f"Only zero yaw offset is supported for {stage}/{point_id}")
+        row.update(point_id=point_id, phase="tuning", seed=int(source["seed"]),
+                   initial_yaw_offset_deg=yaw, base_point_id=source["base_point_id"],
+                   notes=source["notes"])
+        for name in ("pan", "bin", *DEBRIS):
+            for axis in ("x", "y"):
+                key = f"{name}_{axis}_cm"
+                value = source[key].strip()
+                if value:
+                    row[key] = float(value)
+                    if not isfinite(row[key]):
+                        raise ValueError(f"{key} must be finite in {stage}/{point_id}")
+                elif stage != "dump" or name not in DEBRIS:
+                    raise ValueError(f"Missing {key} in {stage}/{point_id}")
+        for name in DEBRIS:
+            row[f"{name}_to_pan_cm"] = (round(dist((row[f"{name}_x_cm"], row[f"{name}_y_cm"]),
+                                                    (row["pan_x_cm"], row["pan_y_cm"])), 4)
+                                          if stage != "dump" else "")
+        if stage == "dump":
+            row.update(debris_mode="native_pan_local", min_debris_gap_cm="", max_debris_gap_cm="")
+        else:
+            gaps = [dist((row[f"{a}_x_cm"], row[f"{a}_y_cm"]),
+                         (row[f"{b}_x_cm"], row[f"{b}_y_cm"])) for a, b in combinations(DEBRIS, 2)]
+            if min(gaps) < 3.5:
+                raise ValueError(f"{stage}/{point_id} has debris centres closer than 3.5 cm")
+            row.update(debris_mode="table_world_xy", min_debris_gap_cm=round(min(gaps), 4),
+                       max_debris_gap_cm=round(max(gaps), 4))
+        row["pan_to_bin_cm"] = round(dist((row["pan_x_cm"], row["pan_y_cm"]),
+                                          (row["bin_x_cm"], row["bin_y_cm"])), 4)
+        row["vr_status"] = "not_tested"
+        output.append(row)
+        known.add((stage, point_id))
+    return output
+
+
+def all_points():
+    rows = [*schedule(), *tuning_rows()]
+    for index, row in enumerate(rows, 1):
+        row["order"] = index
+    return rows
+
+
 def selected(stage, point_id):
-    for row in schedule():
+    for row in all_points():
         if (row["stage"], row["point_id"]) == (stage, point_id):
             return row
     raise ValueError(f"{stage}/{point_id} is outside the planned schedule")
@@ -117,12 +186,15 @@ def request(row):
     def metres(obj):
         return [row[f"{obj}_{axis}_cm"] / 100 for axis in ("x", "y")]
 
-    return dict(pr_head=PR_HEAD, operator="pb", github_login="jaychou6266-wq",
-                stage=row["stage"], task_id=row["task_id"], point_id=row["point_id"],
-                seed=row["seed"], frame="world_actor_root", units="m", height="native",
-                initial_yaw_offset_deg=0, debris_mode=row["debris_mode"],
-                pan_xy=metres("pan"), bin_xy=metres("bin"),
-                debris_xy=None if row["stage"] == "dump" else [metres(obj) for obj in DEBRIS])
+    result = dict(pr_head=PR_HEAD, operator="pb", github_login="jaychou6266-wq",
+                  stage=row["stage"], task_id=row["task_id"], point_id=row["point_id"],
+                  seed=row["seed"], frame="world_actor_root", units="m", height="native",
+                  initial_yaw_offset_deg=row["initial_yaw_offset_deg"], debris_mode=row["debris_mode"],
+                  pan_xy=metres("pan"), bin_xy=metres("bin"),
+                  debris_xy=None if row["stage"] == "dump" else [metres(obj) for obj in DEBRIS])
+    if "base_point_id" in row:
+        result.update(base_point_id=row["base_point_id"], notes=row["notes"])
+    return result
 
 
 def csv_text(rows):
@@ -139,11 +211,16 @@ if __name__ == "__main__":
     parser.add_argument("--point", help="Show the requested reset in metres for one scheduled task")
     parser.add_argument("--check", action="store_true", help="Verify the saved schedule")
     args = parser.parse_args()
-    rows = schedule()
+    rows = all_points()
     if args.check:
-        if SCHEDULE.read_text() != csv_text(rows):
+        scheduled = schedule()
+        if SCHEDULE.read_text() != csv_text(scheduled):
             parser.error("Saved TASK_SCHEDULE.csv differs from the source plan")
-        print(f"{len(rows)} task/point entries, {len(set(row['point_id'] for row in rows))} layouts")
+        try:
+            tuning = tuning_rows()
+        except (ValueError, KeyError) as error:
+            parser.error(str(error))
+        print(f"{len(scheduled)} scheduled and {len(tuning)} editable task/point entries")
     elif args.point:
         if not args.stage:
             parser.error("--point requires --stage")

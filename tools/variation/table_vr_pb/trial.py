@@ -11,7 +11,7 @@ import sys
 import time
 from uuid import uuid4
 
-from plan import ROOT, SCHEDULE, TASKS, request, schedule, selected
+from plan import ROOT, SCHEDULE, TASKS, all_points, request, selected
 from runtime import MODULES, ROBOT, configure, register_trial, write_json
 
 
@@ -96,7 +96,7 @@ def launch(args, requested, directory, calibrated):
             env.close()
 
     # Different point IDs also use different stream ports to keep replica and operator paired.
-    ordinal = next(r["order"] for r in schedule()
+    ordinal = next(r["order"] for r in all_points()
                    if (r["stage"], r["point_id"]) == (stage, requested["point_id"]))
     scene_port = 41000 + 2 * ordinal
     wrist_port = scene_port + 1
@@ -154,10 +154,10 @@ def main():
     if args.all:
         if args.role != "check" or args.stage or args.point:
             parser.error("--all is a check of the complete schedule")
-        rows = schedule()
+        rows = all_points()
     else:
         if not args.stage or not args.point:
-            parser.error("Select a --stage and --point from TASK_SCHEDULE.csv")
+            parser.error("Select a --stage and --point from TASK_SCHEDULE.csv or TUNING_POINTS.csv")
         try:
             rows = [selected(args.stage, args.point)]
         except ValueError as exc:
