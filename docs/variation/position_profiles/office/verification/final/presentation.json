@@ -1,0 +1,33 @@
+{
+  "pr": 43,
+  "name": "Office desk",
+  "lead": "Three devices share the desk. The active hand opens the laptop, types a key sequence or clicks the mouse in its own short task.",
+  "alt": "Simulated office desktop with laptop, keyboard and mouse boundaries.",
+  "stages": [
+    [
+      "OpenLaptop",
+      "Right hand",
+      "The laptop root can translate and turn. The opening sweep must clear the keyboard and mouse."
+    ],
+    [
+      "TypeKeys",
+      "Left hand",
+      "The keyboard carries the target key and marker. The other environment keeps its scene, camera and controller targets."
+    ],
+    [
+      "ClickMouse",
+      "Right hand",
+      "The moving mouse uses the model's reversed world heading. The keyboard and laptop stay present."
+    ]
+  ],
+  "wide": "A conditional laptop strip reaches X = 180 mm in OpenLaptop with the fixed regular neighbours and headings \u221230\u00b0 or +30\u00b0.",
+  "rect": "The three devices have separate world XY rectangles and \u00b130\u00b0 relative yaw. Each accepted combination clears the table and the other device envelopes.",
+  "control_title": "Opening at the outer edge",
+  "control_intro": "Each heading uses its own frozen 300-step tape at X = 180 mm, seed 17. Removing the last 12 commands challenges each previously successful point independently.",
+  "limit": "Four of ten outer-edge tapes reached terminal native success. Six sampled placements remain open action cases. These ten trials measure these commands at one seed.",
+  "examples": [
+    "outer",
+    "zero at 180 mm",
+    "keyboard-corner"
+  ]
+}

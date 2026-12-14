@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Desk · 遥操作位置范围</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#162d40;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:32px 4vw 48px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(27px,3.6vw,43px);letter-spacing:-.02em}h2{font-size:22px;margin:30px 0 10px}
+.label{color:#10685c;font-weight:700;letter-spacing:.12em;font-size:14px}strong{display:inline-block;color:#893e12;background:#ffe8ca;padding:6px 14px;border-radius:20px;font-size:15px}
+p,figcaption{color:#42596a}a{color:#125685;text-underline-offset:4px}p{margin:8px 0}code{font:95% Consolas,monospace;overflow-wrap:anywhere}
+.grid,.photos{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure,.box{background:white;border:1px solid #dce4e9;border-radius:14px;overflow:hidden}.grid figure{padding:16px 14px 8px}
+figcaption{padding:8px 14px 12px;font-size:15px}.grid figcaption{font-size:19px;color:#163549;font-weight:650;padding:0 5px 10px}
+img{width:100%;height:auto;display:block}.key{font-size:15px}.box{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{text-align:left;padding:12px 16px;border-bottom:1px solid #e3eaef;white-space:nowrap}th{background:#eaf1f5}td:last-child{background:#e8f5f0;font-weight:600}tr:last-child td{border:0}
+footer{margin-top:24px;border-top:1px solid #cfdae2;padding-top:16px;display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:8px}.grid,.photos{grid-template-columns:1fr}main{padding-top:16px}td,th{padding:9px 12px}}
+</style></head>
+<body><main>
+<header><div><div class="label">OFFICE DESK · PR 43</div><h1>三设备遥操作范围</h1></div><strong>最终矩形</strong></header>
+<p><strong>CPU</strong> · 49 / 49 复位检查　<a href="../../../position_profiles/office/final/README.md">审核说明</a>　<a href="../../../position_profiles/office/operator_points.csv">操作表</a>　<a href="../../../position_profiles/office/final/points.csv">历史读回</a></p>
+<p>机械臂视角从左至右为键盘、笔记本和鼠标。三者独立采样世界 XY 中心与相对偏航角，均允许 −30° 至 +30°。左手打字，右手开盖和点击。</p>
+<h2>从几何粗筛到本次遥操</h2>
+<div class="grid">
+<figure><figcaption>粗筛范围</figcaption><a href="preview/original.svg"><img src="preview/original.svg" alt="粗筛中心矩形、设备碰撞体扫掠外轮廓和手臂伸距上限"></a></figure>
+<figure><figcaption>当前 rectangular 范围</figcaption><a href="../../../position_profiles/office/final/rectangles.svg"><img src="../../../position_profiles/office/final/rectangles.svg" alt="最终矩形与碰撞体扫掠范围"></a></figure>
+</div>
+<p class="key">单位为毫米，+X 朝远方，+Y 朝左。实色为中心可选区，浅色轮廓为设备碰撞体扫掠包络，虚线为手臂静态伸距上限。两种曲线按角度采样绘制，点击可放大。三维净距由原粗筛独立校核，保守下界 29.69 mm，满足 20 mm 要求。</p>
+<div class="box"><table>
+<thead><tr><th>设备</th><th>粗筛 · X / Y（mm）</th><th>已批准调整</th><th>当前遥操 · X / Y（mm）</th></tr></thead>
+<tbody>
+<tr><td>键盘</td><td>[−242, −43] / [499, 760]</td><td>Y 上界 2 次，至 750</td><td>[−242, −102] / [499, 639]</td></tr>
+<tr><td>笔记本</td><td>[−201, 219] / [−223, −22]</td><td>X 上界 3 次，至 204</td><td>[−201, 79] / [−223, −22]</td></tr>
+<tr><td>鼠标</td><td>[−338, 5] / [−845, −601]</td><td>X 上界 5 次，至 −20</td><td>[−338, −80] / [−795, −601]</td></tr>
+</tbody></table></div>
+<h2>原候选范围的任务初帧</h2>
+<div class="photos">
+<figure><a href="preview/centre.png"><img width="1024" height="1024" src="preview/centre.png" alt="三设备矩形中点、零偏航的双臂初始姿势"></a><figcaption>中点 · 三设备相对偏航均为 0°</figcaption></figure>
+<figure><a href="preview/random.png"><img width="1024" height="1024" src="preview/random.png" alt="随机重置后的键盘、笔记本与鼠标"></a><figcaption>随机布局 · 种子 31217</figcaption></figure>
+<figure><a href="preview/edge.png"><img width="1024" height="1024" src="preview/edge.png" alt="在矩形边角分别设置位置和偏航后的初始画面"></a><figcaption>指定角点 · 从左到右 −30°、+15°、−30°</figcaption></figure>
+</div>
+<p>点击查看 1024 × 1024 原帧。均为 Long 注册环境在 CPU 上重置后的第 0 步，共用 position_still 展示相机，保留任务原传感器。原生及注册入口的四项任务均通过 CPU 重置核验。已补 CUDA 初态、双向隔离及标记复验，动作成功率和连续交接待人工检查。</p>
+<h2>遥操作起步</h2>
+<p>使用 <code>register("office", "rectangular", "Long")</code> 创建环境，先按中点布局确认手位，再用 <code>env.reset(seed=31217)</code> 采样。指定布局时向 <code>options.profile_layout["0"]</code> 传入三设备的 <code>*_xy_m</code>（米）和 <code>*_yaw_deg</code>（度）。右手开盖后留出键盘上方空间，左手依次输入 P、A、I、R 和回车，最后右手点击。</p>
+<footer><a href="../../../position_profiles/office/README.md">启动与复现</a><a href="preview/resets.json">三图请求和实际姿态</a><a href="preview/review.json">范围及误差</a><a href="preview/entry-cpu.zip">八份 CPU 原件</a><a href="preview/coarse-maximum.json">三维净距与粗筛边界</a><a href="../../../position_profiles/office/PREVIEW-RECOVERY.md">后续恢复说明</a></footer>
+</main></body></html>

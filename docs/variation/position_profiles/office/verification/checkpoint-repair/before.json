@@ -1,0 +1,20 @@
+{
+  "reviewed_commit": "7b0ffd0ed0ac052cc2d3b2fde17b3b9ba7af93d1",
+  "backend": "Windows physx_cpu, single scene",
+  "observations": {
+    "shape-office.log": {
+      "sha256": "1ae6a5691c05b12b425769a2f2eac32d60dd2a868ef61185afda04b876042dd8",
+      "stdout": [
+        "RuntimeError shape mismatch: value tensor of shape [2] cannot be broadcast to indexing result of shape [1, 123]",
+        "saved-xy [-0.018666988238692284, -0.16110363602638245] before-xy [-0.08465483039617538, -0.1737065315246582] after-xy [-0.018666988238692284, -0.16110363602638245] state-preserved False clock before/after 1 0 record before/after True False"
+      ]
+    },
+    "value-office.log": {
+      "sha256": "d927ba8e965b78ba8af3609cf9d40c6d6338033731a3ffff582cc1b7f524068f",
+      "stdout": [
+        "accepted True shape (1, 123) unique 1 obs-physical max 104.32189178466797",
+        "saved-xy [-0.018666988238692284, -0.16110363602638245] before-xy [-0.08465483039617538, -0.1737065315246582] after-xy [-0.018666988238692284, -0.16110363602638245] state-preserved False clock before/after 1 0 record before/after True True"
+      ]
+    }
+  }
+}

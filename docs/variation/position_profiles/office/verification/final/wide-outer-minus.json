@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "family": "office",
+  "profile": "wide",
+  "case": "outer-minus",
+  "trials": 1,
+  "rows": [
+    {
+      "stage": "OpenLaptop",
+      "env_id": "OfficeDeskOpenLaptopWide-Sharpa-v1",
+      "reset": {
+        "profile": "wide",
+        "stage": "OpenLaptop",
+        "mode": "fixed",
+        "seed": 17,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "component": "outer",
+          "laptop_uv": [
+            1,
+            0.5
+          ],
+          "laptop_yaw_deg": -30
+        },
+        "coordinates": {
+          "component": "outer",
+          "laptop_yaw_deg": -30.0,
+          "laptop_uv": [
+            1.0,
+            0.5
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              0.145,
+              -0.246
+            ],
+            [
+              0.18,
+              -0.135
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            0.18,
+            -0.1905,
+            -30.0
+          ],
+          "keyboard": [
+            -0.142,
+            0.395,
+            0.0
+          ],
+          "mouse": [
+            -0.22,
+            -0.622,
+            0.0
+          ]
+        },
+        "native_reset_seed": 17,
+        "poses_xyz_wxyz": {
+          "laptop": [
+            0.18000000715255737,
+            -0.19050000607967377,
+            0.01322800014168024,
+            0.965925931930542,
+            0.0,
+            0.0,
+            -0.2588190734386444
+          ],
+          "keyboard": [
+            -0.1420000046491623,
+            0.39500001072883606,
+            0.014531663618981838,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mouse": [
+            -0.2199999988079071,
+            -0.621999979019165,
+            0.015476783737540245,
+            6.123234262925839e-17,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "reset_success": false,
+      "first_step": {
+        "maintained": 291,
+        "target_reached_now": 294,
+        "success": 297
+      },
+      "duration": 300,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": null,
+      "passed": true
+    }
+  ],
+  "actions_sha256": "1cba4f86c89f35b4843f93f62595f1f6f41c858eb4b8a072449a72f5ba5e9024",
+  "sapien": "3.0.3",
+  "torch": "2.12.0.dev20260407+cu128",
+  "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c"
+}

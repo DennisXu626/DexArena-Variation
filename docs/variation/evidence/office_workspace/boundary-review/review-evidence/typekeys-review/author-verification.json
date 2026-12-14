@@ -1,0 +1,155 @@
+{
+  "pr_head": "449eb497f4d4f8710e4310e522b89967e64c57ec",
+  "target_main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "tested_merge_commit": "2dcdb33e536254525fd0726e2d5aad3c622178f4",
+  "tested_tree": "441d5befab7748bc2a87bef824c51755c43d1df3",
+  "platform": "Windows native CUDA",
+  "tasks": {
+    "OpenLaptop": {
+      "input": "OpenLaptop\\output\\OpenLaptop\\input.json",
+      "source_sha256": {
+        "tools/variation/check_office_r2.py": "c9ef598473d011abdc03be97edbe7380735bda0b3937b7c17e0c6ae6407518f2",
+        "tasks/office_desk/office_desk_type_keys.py": "53b8cd4e480b4e58806cae9196f352f2e35673f514b06b4840eb1c468b39d28f"
+      },
+      "png_count": 30,
+      "directions": [
+        {
+          "selected": 1,
+          "held": 0,
+          "held_changed_pixels": {
+            "base_camera": 0,
+            "wrist_camera": 0,
+            "human": 0
+          },
+          "actual_schemes": {
+            "office_devices_appearance": [
+              "original",
+              "variant_1"
+            ],
+            "office_keyboard_appearance": [
+              "original",
+              "variant_2"
+            ]
+          },
+          "raw": "OpenLaptop\\output\\OpenLaptop\\environment_1.json"
+        },
+        {
+          "selected": 0,
+          "held": 1,
+          "held_changed_pixels": {
+            "base_camera": 0,
+            "wrist_camera": 0,
+            "human": 0
+          },
+          "actual_schemes": {
+            "office_devices_appearance": [
+              "variant_1",
+              "variant_1"
+            ],
+            "office_keyboard_appearance": [
+              "variant_2",
+              "variant_2"
+            ]
+          },
+          "raw": "OpenLaptop\\output\\OpenLaptop\\environment_0.json"
+        }
+      ]
+    },
+    "TypeKeys": {
+      "input": "TypeKeys\\output\\TypeKeys\\input.json",
+      "source_sha256": {
+        "tools/variation/check_office_r2.py": "c9ef598473d011abdc03be97edbe7380735bda0b3937b7c17e0c6ae6407518f2",
+        "tasks/office_desk/office_desk_type_keys.py": "53b8cd4e480b4e58806cae9196f352f2e35673f514b06b4840eb1c468b39d28f"
+      },
+      "png_count": 40,
+      "directions": [
+        {
+          "selected": 1,
+          "held": 0,
+          "held_changed_pixels": {
+            "base_camera": 0,
+            "external_camera": 0,
+            "wrist_camera": 0,
+            "human": 0
+          },
+          "actual_schemes": {
+            "office_devices_appearance": [
+              "original",
+              "variant_1"
+            ],
+            "office_keyboard_appearance": [
+              "original",
+              "variant_2"
+            ]
+          },
+          "raw": "TypeKeys\\output\\TypeKeys\\environment_1.json"
+        },
+        {
+          "selected": 0,
+          "held": 1,
+          "held_changed_pixels": {
+            "base_camera": 0,
+            "external_camera": 0,
+            "wrist_camera": 0,
+            "human": 0
+          },
+          "actual_schemes": {
+            "office_devices_appearance": [
+              "variant_1",
+              "variant_1"
+            ],
+            "office_keyboard_appearance": [
+              "variant_2",
+              "variant_2"
+            ]
+          },
+          "raw": "TypeKeys\\output\\TypeKeys\\environment_0.json"
+        }
+      ],
+      "max_marker_component_error_m": 5.960464477539063e-08
+    },
+    "ClickMouse": {
+      "input": "ClickMouse\\output\\ClickMouse\\input.json",
+      "source_sha256": {
+        "tools/variation/check_office_r2.py": "c9ef598473d011abdc03be97edbe7380735bda0b3937b7c17e0c6ae6407518f2",
+        "tasks/office_desk/office_desk_type_keys.py": "53b8cd4e480b4e58806cae9196f352f2e35673f514b06b4840eb1c468b39d28f"
+      },
+      "png_count": 30,
+      "directions": [
+        {
+          "selected": 1,
+          "held": 0,
+          "held_changed_pixels": {
+            "base_camera": 0,
+            "wrist_camera": 0,
+            "human": 0
+          },
+          "actual_schemes": {
+            "mouse_appearance": [
+              "original",
+              "ivory_matte"
+            ]
+          },
+          "raw": "ClickMouse\\output\\ClickMouse\\environment_1.json"
+        },
+        {
+          "selected": 0,
+          "held": 1,
+          "held_changed_pixels": {
+            "base_camera": 0,
+            "wrist_camera": 0,
+            "human": 0
+          },
+          "actual_schemes": {
+            "mouse_appearance": [
+              "ivory_matte",
+              "ivory_matte"
+            ]
+          },
+          "raw": "ClickMouse\\output\\ClickMouse\\environment_0.json"
+        }
+      ]
+    }
+  },
+  "office_unit_tests": 28
+}

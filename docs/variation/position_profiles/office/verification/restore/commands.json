@@ -1,0 +1,564 @@
+{
+  "source": "f74607eff449af0b24632a83f731bef762250301",
+  "tree": "588026a8dfca22168ce134e9e66120c39f3736ac",
+  "combined_source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+  "combined_tree": "0e7e9e2f6a675548d7d2d5dc3f96ba4fe3d80451",
+  "runtime_by_campaign": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "integration": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "combined-gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "runs": [
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state office ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 16.97,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Flat state controls 18/18"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs office ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 29.48,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Checkpoint inputs and native receipts 6/6"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps office ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 24.81,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "office 66 snapshots 7515 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries office ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 21.01,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Matched acceptance and readback 536 / 536"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults office ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 15.78,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "OpenLaptop/wide/joint/-/zero at 180 mm Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 12.45,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseWide-Sharpa-v1 first native success 47 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "wide-outer-plus",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case outer-plus --output ./measurements/wide-outer-plus.json",
+      "exit_code": 0,
+      "elapsed_s": 6.82,
+      "output": [
+        "OfficeDeskOpenLaptopWide-Sharpa-v1 first native success 296 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "wide-outer-minus",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case outer-minus --output ./measurements/wide-outer-minus.json",
+      "exit_code": 0,
+      "elapsed_s": 6.65,
+      "output": [
+        "OfficeDeskOpenLaptopWide-Sharpa-v1 first native success 297 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay office rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 13.35,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseRectangular-Sharpa-v1 first native success 47 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling office ./measurements/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 12.87,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Partial request / fixed replay / rejection controls 7 / 7"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify office --output ./measurements/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 12.6,
+      "output": [
+        "OfficeDeskClickMouseWide-Sharpa-v1 7 / 7",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseRectangular-Sharpa-v1 7 / 7",
+        "Passed 40 / 40"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles office wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 4.13,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "keyboard",
+        "laptop",
+        "mouse"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles office rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 4.27,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "keyboard",
+        "laptop",
+        "mouse"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "outer-grid",
+      "command": "python -m tools.variation.position_profiles.verify_outer_edge ./measurements/outer-grid.json",
+      "exit_code": 0,
+      "elapsed_s": 41.48,
+      "output": [
+        "Frozen terminal successes 4 / 10",
+        "Protected points 4 / 4 truncated hold controls 4 / 4"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "neighbours",
+      "command": "python -m tools.variation.position_profiles.verify_office_neighbours ./measurements/neighbours.json",
+      "exit_code": 0,
+      "elapsed_s": 14.12,
+      "output": [
+        "ClickMouse rectangular -15 85.19999917246793 85.19999917246793 0.0",
+        "ClickMouse wide 15 99.69999986055839 99.69999986055839 0.0",
+        "ClickMouse rectangular 15 99.69999986055839 99.69999986055839 0.0",
+        "Native hinge and roots 12 / 12"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "elapsed_s": 0.19,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 89, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "test_office_devices_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_devices_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.0,
+      "output": [
+        "test_later_explicit_and_random_errors_do_not_enter_native_reset (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 22 tests in 0.076s",
+        "OK"
+      ],
+      "tests": 22,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "test_office_linux_checks.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_linux_checks.py",
+      "exit_code": 0,
+      "elapsed_s": 0.1,
+      "output": [
+        "test_windows_keeps_original_dll_setup (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.003s",
+        "OK"
+      ],
+      "tests": 3,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "test_office_position_workspace.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_position_workspace.py",
+      "exit_code": 0,
+      "elapsed_s": 0.07,
+      "output": [
+        "test_retained_rectangles_and_presets (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.010s",
+        "OK"
+      ],
+      "tests": 3,
+      "skipped": 0
+    },
+    {
+      "campaign": "gpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows office ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 68.65,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 1] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 2] left stroke=0.0008000, right stroke=0.0008000",
+        "Three-scene CUDA restores: 60 / 60"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify office --paired --output ./measurements/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 25.01,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 1] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseRectangular-Sharpa-v1 2 / 2",
+        "Passed 12 / 12"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "r2-original",
+      "command": "python -m tools.variation.position_profiles.verify_office_r2 original ./measurements/r2",
+      "exit_code": 0,
+      "elapsed_s": 19.43,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[keyboard 1] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "Passed 2 / 2"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "r2-wide",
+      "command": "python -m tools.variation.position_profiles.verify_office_r2 wide ./measurements/r2",
+      "exit_code": 0,
+      "elapsed_s": 18.46,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[keyboard 1] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "Passed 2 / 2"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "r2-rectangular",
+      "command": "python -m tools.variation.position_profiles.verify_office_r2 rectangular ./measurements/r2",
+      "exit_code": 0,
+      "elapsed_s": 18.2,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[keyboard 1] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "Passed 2 / 2"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state office ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 6.81,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Flat state controls 18/18"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs office ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 10.94,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Checkpoint inputs and native receipts 6/6"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps office ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 9.25,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "office 66 snapshots 7515 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries office ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 12.04,
+      "output": [
+        "[keyboard 0] model=13106, active_keys=77, sequence=P-A-I-R-ENTER, indices=[38, 23, 40, 44, 34]",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "Matched acceptance and readback 536 / 536"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults office ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 6.88,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "OpenLaptop/wide/joint/-/zero at 180 mm Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay office wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 9.16,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseWide-Sharpa-v1 first native success 47 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay office rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 9.21,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "OfficeDeskClickMouseRectangular-Sharpa-v1 first native success 47 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_office_devices_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_devices_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 0.86,
+      "output": [
+        "test_later_explicit_and_random_errors_do_not_enter_native_reset (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 22 tests in 0.066s",
+        "OK"
+      ],
+      "tests": 22,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_office_linux_checks.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_linux_checks.py",
+      "exit_code": 0,
+      "elapsed_s": 0.1,
+      "output": [
+        "test_windows_keeps_original_dll_setup (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.003s",
+        "OK"
+      ],
+      "tests": 3,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_office_position_workspace.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_position_workspace.py",
+      "exit_code": 0,
+      "elapsed_s": 0.08,
+      "output": [
+        "test_retained_rectangles_and_presets (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.010s",
+        "OK"
+      ],
+      "tests": 3,
+      "skipped": 0
+    },
+    {
+      "campaign": "combined-gpu",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows office ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 53.36,
+      "output": [
+        "[mouse 0] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 1] left stroke=0.0008000, right stroke=0.0008000",
+        "[mouse 2] left stroke=0.0008000, right stroke=0.0008000",
+        "Three-scene CUDA restores: 60 / 60"
+      ]
+    },
+    {
+      "campaign": "visual",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "charts",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries ./render-review",
+      "elapsed_s": 5.43,
+      "exit_code": 0
+    },
+    {
+      "campaign": "visual",
+      "source": "f74607eff449af0b24632a83f731bef762250301",
+      "tag": "render",
+      "command": "python docs/variation/position_profiles/office/verification/final/reproduce/capture_actions.py office rectangular docs/variation/position_profiles/office/verification/final/rectangular-representative.json ./render-review/action-frames",
+      "elapsed_s": 15.8,
+      "exit_code": 0
+    }
+  ]
+}

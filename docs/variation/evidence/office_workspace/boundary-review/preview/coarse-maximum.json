@@ -1,0 +1,481 @@
+{
+  "scope": "joint coarse screening, world XY, integer 1 mm endpoints",
+  "camera_rays": "order-rays-final.json",
+  "camera_faces": "native-order-faces.json",
+  "centre_order_mm": {
+    "keyboard_to_laptop": 521,
+    "laptop_to_mouse": 378
+  },
+  "runtime_registry": "office_rectangles.json",
+  "area_product_mm6": 366963507282960,
+  "search_nodes": 1075,
+  "feasible_witness": "coarse-feasible.json",
+  "upper_bound": "coarse-global-proof.json",
+  "feasible": true,
+  "geometry": {
+    "objects": {
+      "laptop": {
+        "support_mm": 5.678886094956981,
+        "arm_margin_mm": -0.11556441192261957,
+        "clip_margin_mm": 844.1069611819732,
+        "frame_margin_px": 54.58909389764298,
+        "original_side": true,
+        "refined_continuous_yaw": {
+          "support": 0.781082127273463,
+          "clip": 844.3343610906525,
+          "frame": 49536.990962736265,
+          "reach": 0.01789042900386088,
+          "frame_pixel_lower": 38.92703795574437,
+          "original_side": true
+        }
+      },
+      "keyboard": {
+        "support_mm": 5.628444067285132,
+        "arm_margin_mm": -0.1003061666258187,
+        "clip_margin_mm": 988.9461450813113,
+        "frame_margin_px": 18.87721133322178,
+        "original_side": true,
+        "refined_continuous_yaw": {
+          "support": 0.705831966818721,
+          "clip": 989.04535334457,
+          "frame": 19354.975665144986,
+          "reach": 0.0006067213796541182,
+          "frame_pixel_lower": 16.34942736080904,
+          "original_side": true
+        }
+      },
+      "mouse": {
+        "support_mm": 5.320833948282311,
+        "arm_margin_mm": 0.4750343688071368,
+        "clip_margin_mm": 974.2971039176414,
+        "frame_margin_px": 0.004525680112180908,
+        "original_side": true
+      }
+    },
+    "pairs": {
+      "laptop/keyboard": {
+        "sweep_xy_lower_mm": 17.88339345147155,
+        "surface_lower_mm": 29.696638255037676,
+        "camera_gaps_px": {
+          "FAMILY_CAMERA_RIGS/office/base_camera/initial": 7.548066421058447,
+          "FAMILY_CAMERA_RIGS/office/base_camera/opened": 0.0
+        },
+        "refined_camera": {
+          "opened": {
+            "lower_px": 0.00572705721898515,
+            "comparisons": 216
+          }
+        }
+      },
+      "laptop/mouse": {
+        "sweep_xy_lower_mm": 86.87068120487751,
+        "surface_lower_mm": 86.87068120487751,
+        "camera_gaps_px": {
+          "FAMILY_CAMERA_RIGS/office/base_camera/initial": 9.688349450044003,
+          "FAMILY_CAMERA_RIGS/office/base_camera/opened": 0.0
+        },
+        "refined_camera": {
+          "opened": {
+            "lower_px": 0.011779442116651453,
+            "comparisons": 61,
+            "plane_normal": [
+              0.030817844137511586,
+              1.0,
+              -0.5848485748712129
+            ],
+            "level_mm": -543.6702711978944,
+            "image_line": [
+              -0.0078125,
+              0.001336489619597957,
+              1.3890475615061522
+            ],
+            "sides": {
+              "mouse": {
+                "plane_margin_mm": 0.06175882592784748,
+                "depth_upper_mm": 1170.0490308105252,
+                "hinge_error_mm": 0.0,
+                "pixel_lower": 0.006659495048811571
+              },
+              "laptop": {
+                "plane_margin_mm": 0.051641328330937666,
+                "depth_upper_mm": 1272.5599882285987,
+                "hinge_error_mm": 0.00012898700486733787,
+                "pixel_lower": 0.005119947067839883
+              }
+            }
+          }
+        }
+      },
+      "keyboard/mouse": {
+        "sweep_xy_lower_mm": 816.0211422359704,
+        "surface_lower_mm": 816.0211422359704,
+        "camera_gaps_px": {
+          "FAMILY_CAMERA_RIGS/office/base_camera/initial": 91.85976501343099,
+          "FAMILY_CAMERA_RIGS/office/base_camera/opened": 91.85976501343099
+        }
+      }
+    },
+    "ordered_centres": true,
+    "interval_width_deg": 10.0
+  },
+  "outward_1mm": [
+    {
+      "role": "laptop",
+      "edge": "xmin",
+      "candidate_mm": [
+        -202,
+        -223,
+        219,
+        -22
+      ],
+      "proposed_area_product_mm6": 367837229919348,
+      "counterexample": {
+        "kind": "support",
+        "root_xy_mm": [
+          -202,
+          -223
+        ],
+        "measured_plane_margin": -0.21878755491971447,
+        "units": "mm"
+      }
+    },
+    {
+      "role": "laptop",
+      "edge": "ymin",
+      "candidate_mm": [
+        -201,
+        -224,
+        219,
+        -22
+      ],
+      "proposed_area_product_mm6": 368789196373920,
+      "counterexample": {
+        "kind": "camera overlap",
+        "roles": [
+          "laptop",
+          "mouse"
+        ],
+        "ray_indices": [
+          104,
+          34
+        ],
+        "root_positions_mm": [
+          [
+            -200.00959931069121,
+            -223.5950953795797
+          ],
+          [
+            3.8159702475407946,
+            -601.4840658156451
+          ]
+        ],
+        "ground_ray_mm": [
+          -26.435197476041207,
+          -543.4393410678056
+        ],
+        "pixel": [
+          200.2851760155352,
+          131.06576886326982
+        ],
+        "min_overlap_mm": 0.9702157537603853
+      }
+    },
+    {
+      "role": "laptop",
+      "edge": "xmax",
+      "candidate_mm": [
+        -201,
+        -223,
+        220,
+        -22
+      ],
+      "proposed_area_product_mm6": 367837229919348,
+      "counterexample": {
+        "kind": "assigned arm distance",
+        "root_xy_mm": [
+          220,
+          -22
+        ],
+        "yaw_deg": -16.83866705621289,
+        "operating_point_mm": [
+          280.80832274654426,
+          -10.954081885572474,
+          222.70028283607905
+        ],
+        "arm_base_mm": [
+          -870.0000643730164,
+          -220.00005841255188,
+          333.0000638961792
+        ],
+        "radius_mm": 1173.868770283163,
+        "measured_mm": 1174.8302881134573
+      }
+    },
+    {
+      "role": "laptop",
+      "edge": "ymax",
+      "candidate_mm": [
+        -201,
+        -223,
+        219,
+        -21
+      ],
+      "proposed_area_product_mm6": 368789196373920,
+      "counterexample": {
+        "kind": "assigned arm distance",
+        "root_xy_mm": [
+          219,
+          -21
+        ],
+        "yaw_deg": -16.77849401967989,
+        "operating_point_mm": [
+          279.7966885964915,
+          -9.890226017610777,
+          222.70028283607905
+        ],
+        "arm_base_mm": [
+          -870.0000643730164,
+          -220.00005841255188,
+          333.0000638961792
+        ],
+        "radius_mm": 1173.868770283163,
+        "measured_mm": 1174.0292826459483
+      }
+    },
+    {
+      "role": "keyboard",
+      "edge": "xmin",
+      "candidate_mm": [
+        -243,
+        499,
+        -43,
+        760
+      ],
+      "proposed_area_product_mm6": 368807545008000,
+      "counterexample": {
+        "kind": "support",
+        "root_xy_mm": [
+          -243,
+          499
+        ],
+        "measured_plane_margin": -0.29416803318127904,
+        "units": "mm"
+      }
+    },
+    {
+      "role": "keyboard",
+      "edge": "ymin",
+      "candidate_mm": [
+        -242,
+        498,
+        -43,
+        760
+      ],
+      "proposed_area_product_mm6": 368369497732320,
+      "counterexample": {
+        "kind": "camera overlap",
+        "roles": [
+          "keyboard",
+          "laptop"
+        ],
+        "ray_indices": [
+          102,
+          6
+        ],
+        "root_positions_mm": [
+          [
+            -48.5375017925342,
+            498.37303108984486
+          ],
+          [
+            -196.27893633208313,
+            -22.318032136376825
+          ]
+        ],
+        "ground_ray_mm": [
+          -47.754055642060436,
+          275.76712345373437
+        ],
+        "pixel": [
+          108.12681377427361,
+          133.35057407486096
+        ],
+        "min_overlap_mm": 0.7479243072980921
+      }
+    },
+    {
+      "role": "keyboard",
+      "edge": "xmax",
+      "candidate_mm": [
+        -242,
+        499,
+        -42,
+        760
+      ],
+      "proposed_area_product_mm6": 368807545008000,
+      "counterexample": {
+        "kind": "assigned arm distance",
+        "root_xy_mm": [
+          -42,
+          760
+        ],
+        "yaw_deg": -29.999999999999996,
+        "operating_point_mm": [
+          6.977378349921921,
+          897.2939245303637,
+          15.479018235888145
+        ],
+        "arm_base_mm": [
+          -870.0001239776611,
+          220.00005841255188,
+          333.0000638961792
+        ],
+        "radius_mm": 1151.9047607646264,
+        "measured_mm": 1152.6647973746499
+      }
+    },
+    {
+      "role": "keyboard",
+      "edge": "ymax",
+      "candidate_mm": [
+        -242,
+        499,
+        -43,
+        761
+      ],
+      "proposed_area_product_mm6": 368369497732320,
+      "counterexample": {
+        "kind": "assigned arm distance",
+        "root_xy_mm": [
+          -43,
+          761
+        ],
+        "yaw_deg": -29.999999999999996,
+        "operating_point_mm": [
+          5.977378349921921,
+          898.2939245303637,
+          15.479018235888145
+        ],
+        "arm_base_mm": [
+          -870.0001239776611,
+          220.00005841255188,
+          333.0000638961792
+        ],
+        "radius_mm": 1151.9047607646264,
+        "measured_mm": 1152.4924155213878
+      }
+    },
+    {
+      "role": "mouse",
+      "edge": "xmin",
+      "candidate_mm": [
+        -339,
+        -845,
+        5,
+        -601
+      ],
+      "proposed_area_product_mm6": 368033371735680,
+      "counterexample": {
+        "kind": "support",
+        "root_xy_mm": [
+          -339,
+          -845
+        ],
+        "measured_plane_margin": -0.6532133324477627,
+        "units": "mm"
+      }
+    },
+    {
+      "role": "mouse",
+      "edge": "ymin",
+      "candidate_mm": [
+        -338,
+        -846,
+        5,
+        -601
+      ],
+      "proposed_area_product_mm6": 368467456083300,
+      "counterexample": {
+        "kind": "frame",
+        "root_xy_mm": [
+          -338,
+          -846
+        ],
+        "measured_plane_margin": -115.42870376979408,
+        "units": "pixel times optical depth in mm"
+      }
+    },
+    {
+      "role": "mouse",
+      "edge": "xmax",
+      "candidate_mm": [
+        -338,
+        -845,
+        6,
+        -601
+      ],
+      "proposed_area_product_mm6": 368033371735680,
+      "counterexample": {
+        "kind": "assigned arm distance",
+        "root_xy_mm": [
+          6,
+          -845
+        ],
+        "yaw_deg": -29.999999999999996,
+        "operating_point_mm": [
+          47.05163795054869,
+          -848.4559423864243,
+          32.196179032325745
+        ],
+        "arm_base_mm": [
+          -870.0000643730164,
+          -220.0000435113907,
+          333.000123500824
+        ],
+        "radius_mm": 1151.4062471134853,
+        "measured_mm": 1151.7046733313111
+      }
+    },
+    {
+      "role": "mouse",
+      "edge": "ymax",
+      "candidate_mm": [
+        -338,
+        -845,
+        5,
+        -600
+      ],
+      "proposed_area_product_mm6": 368467456083300,
+      "counterexample": {
+        "kind": "camera overlap",
+        "roles": [
+          "mouse",
+          "laptop"
+        ],
+        "ray_indices": [
+          34,
+          9
+        ],
+        "root_positions_mm": [
+          [
+            4.5273491478218295,
+            -600.405226251599
+          ],
+          [
+            -200.60392566047088,
+            -222.6604264665509
+          ]
+        ],
+        "ground_ray_mm": [
+          -25.722287171658774,
+          -542.3581790574056
+        ],
+        "pixel": [
+          200.14827636924315,
+          130.9898693490607
+        ],
+        "min_overlap_mm": 0.8121971856544405
+      }
+    }
+  ]
+}

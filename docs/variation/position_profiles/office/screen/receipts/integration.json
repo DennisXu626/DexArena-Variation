@@ -1,0 +1,182 @@
+{
+  "head": "57f3f9a3e6e33563493e220823f855e892a7df8b",
+  "branch": "office-desk-position",
+  "base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "target": "main",
+  "merge_preview": "902b71513f67aa86f1d028ab5a02b471a1f97c45",
+  "tested_preview_tree": "fc5fea3078ecc8a6fe0bf2ebda6b2f8b3db4154c",
+  "preview_commands_passed": 11,
+  "preview_commands_total": 11,
+  "geometry_mesh_hashes_checked": 867,
+  "robot_asset_hashes_checked": 76,
+  "cold_long_on_preview": {
+    "outer-lid": {
+      "step": 1026,
+      "max_joint_error_rad": 0.0,
+      "frames": 514
+    },
+    "far-keyboard": {
+      "step": 1116,
+      "max_joint_error_rad": 0.0,
+      "frames": 559
+    },
+    "far-mouse": {
+      "step": 1006,
+      "max_joint_error_rad": 0.0,
+      "frames": 504
+    },
+    "minimum-gap": {
+      "step": 1003,
+      "max_joint_error_rad": 0.0,
+      "frames": 503
+    }
+  },
+  "archived_gpu_job": 165649,
+  "source_files_changed_since_archived_gpu": [
+    "docs/variation/position_profiles/office/operator_points.csv",
+    "tools/variation/position_profiles/__main__.py",
+    "tools/variation/position_profiles/verify_office_evidence.py"
+  ],
+  "commands": [
+    {
+      "name": "archive",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.verify_office_evidence",
+        "--archive-dir",
+        "TEAM_ARCHIVE_DIR"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "long",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_long_replay",
+        "--output",
+        "replay/long"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "sampling",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.verify_sampling",
+        "office",
+        "replay/sampling.json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "restore",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.verify_flat_state",
+        "office",
+        "replay/restore.json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "unit",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_office*.py"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "near-ClickMouse",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_replay",
+        "--manifest",
+        "docs/variation/position_profiles/office/screen/near/short-actions.json",
+        "--case",
+        "ClickMouse-near-381b8be59a9b",
+        "--output",
+        "replay/near"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "near-OpenLaptop",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_replay",
+        "--manifest",
+        "docs/variation/position_profiles/office/screen/near/short-actions.json",
+        "--case",
+        "OpenLaptop-near-474d18a397ab",
+        "--output",
+        "replay/near"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "near-TypeKeys",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_replay",
+        "--manifest",
+        "docs/variation/position_profiles/office/screen/near/short-actions.json",
+        "--case",
+        "TypeKeys-near-147c57d417b8",
+        "--output",
+        "replay/near"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "regular-ClickMouse",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_replay",
+        "--manifest",
+        "docs/variation/position_profiles/office/screen/regular/short-actions.json",
+        "--case",
+        "ClickMouse-0333cba1de87",
+        "--output",
+        "replay/regular"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "regular-OpenLaptop",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_replay",
+        "--manifest",
+        "docs/variation/position_profiles/office/screen/regular/short-actions.json",
+        "--case",
+        "OpenLaptop-5e8c8224f551",
+        "--output",
+        "replay/regular"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "regular-TypeKeys",
+      "args": [
+        "-m",
+        "tools.variation.position_profiles.office_replay",
+        "--manifest",
+        "docs/variation/position_profiles/office/screen/regular/short-actions.json",
+        "--case",
+        "TypeKeys-f0a7bba7b0b2",
+        "--output",
+        "replay/regular"
+      ],
+      "exit": 0
+    }
+  ],
+  "asset_setup": "Installed the external office object mesh pack in tasks/assets/task_object_meshes/office before simulation.",
+  "scope": "One selected case for each stage and neighbour condition, four complete native Long episodes, complete archive audit, sampling, state restoration and the existing family unit suite.",
+  "following_changes": "The receipt and its reproduction notes were added after testing the recorded tree."
+}
