@@ -1,122 +1,69 @@
-"""Plot the operator-reported Juice VR boundary samples from 2026-12-14."""
-
+"""Plot the user-confirmed PR60 coordinate corrections; no new VR tests."""
+import json
 from pathlib import Path
-
 import matplotlib
-
-matplotlib.use("Agg")
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle
 
+OUT = Path(__file__).resolve().parents[2] / 'docs/variation/evidence/juice_vr_rectangle_v2'
+from matplotlib import font_manager
+fonts = {f.name for f in font_manager.fontManager.ttflist}
+plt.rcParams['font.family'] = next((f for f in ['Microsoft YaHei', 'Noto Sans CJK SC', 'SimHei'] if f in fonts), 'DejaVu Sans')
+plt.rcParams['axes.unicode_minus'] = False
+OLD, NEW, HULL = '#9b5565', '#087e8b', '#d59132'
+fig, axes = plt.subplots(2, 2, figsize=(14, 11), layout='constrained')
 
-ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "docs/variation/evidence/juice_vr_rectangle_v2/VR_FEEDBACK_20261214.png"
-OLD = "#718096"
-PASSED = "#16856b"
-PROPOSED = "#d97706"
-FAILED = "#c2413b"
+def poly(ax, points, color, label, style='-'):
+    ax.add_patch(Polygon(points, closed=True, fill=False, edgecolor=color,
+                         linewidth=2, linestyle=style, label=label))
+    ax.scatter(*zip(*points), color=color, s=28)
 
+def rectangle(ax, bounds, label):
+    x0,x1,y0,y1=bounds
+    ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,facecolor=NEW,
+                          alpha=.13,edgecolor='none'))
+    pts=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+    poly(ax,pts,NEW,label)
+    for i,p in enumerate(pts,1):
+        ax.annotate(f'C{i} ({p[0]:g}, {p[1]:g})',p,xytext=(5,7),
+                    textcoords='offset points',fontsize=9,color=NEW)
+    return pts
 
-def plot():
-    figure, axes = plt.subplots(2, 2, figsize=(13, 10), layout="constrained")
+def style(ax,title,limits,local=False):
+    ax.set_title(title,loc='left',fontsize=13,pad=14)
+    ax.set_xlabel('冰箱局部 X / cm' if local else '世界 X / cm')
+    ax.set_ylabel('冰箱局部 Y / cm' if local else '世界 Y / cm')
+    ax.set_xlim(*limits[0]); ax.set_ylim(*limits[1])
+    ax.set_aspect('equal',adjustable='box'); ax.grid(alpha=.18)
+    ax.legend(loc='lower center',bbox_to_anchor=(.5,-.27),fontsize=9,frameon=False)
+    if not local:
+        ax.text(.01,1.01,'机器人在图左侧；朝 +X →',transform=ax.transAxes,
+                fontsize=9,color='#535c69')
 
-    fridge_old = [(-4, 12), (16, 12), (16, 38), (-4, 38)]
-    fridge_new = [(-4, 12), (16, -0.5), (16, 50.5), (-4, 38)]
-    fridge_axis = axes[0, 0]
-    fridge_axis.add_patch(Polygon(fridge_old, closed=True, fill=False,
-                                  edgecolor=OLD, linestyle=":", linewidth=1.8,
-                                  label="PR 60 candidate"))
-    fridge_axis.add_patch(Polygon(fridge_new, closed=True, fill=False,
-                                  edgecolor=PASSED, linewidth=2,
-                                  label="Operator reported boundary samples"))
-    for number, (old, new) in enumerate(zip(fridge_old, fridge_new), 1):
-        fridge_axis.scatter(*old, color=OLD, s=28)
-        fridge_axis.annotate(f"C{number} old", old, xytext=(4, -12),
-                             textcoords="offset points", color=OLD, fontsize=8)
-        fridge_axis.scatter(*new, color=PASSED, s=34)
-        fridge_axis.annotate(f"C{number} updated", new, xytext=(4, 5),
-                             textcoords="offset points", color=PASSED, fontsize=8)
-    fridge_axis.set_title("Fridge · reported outward shift at C2/C3")
+ax=axes[0,0]
+poly(ax,[(-4,12),(16,-.5),(16,50.5),(-4,38)],OLD,'PR60 原记录（方向误读）','--')
+fridge=rectangle(ax,[-4,28.5,12,38],'修正：C2 / C3 各沿 +X 外扩 12.5 cm')
+for y in (12,38):
+    ax.annotate('',xy=(28.5,y),xytext=(16,y),arrowprops=dict(arrowstyle='->',color=HULL,lw=2))
+style(ax,'冰箱 · OpenFridge｜将远离机器人改为 +X',((-12,45),(-6,57)))
 
-    blender_axis = axes[0, 1]
-    blender = [(-32, -37), (2, -37), (2, -16), (-32, -16)]
-    blender_axis.add_patch(Polygon(blender, closed=True, fill=False,
-                                   edgecolor=OLD, linestyle=":", linewidth=1.8,
-                                   label="PR 60 candidate bounds"))
-    for number, point in enumerate(blender, 1):
-        if number == 1:
-            blender_axis.scatter(*point, marker="x", color=FAILED, s=90,
-                                 linewidth=2, label="C1 interpenetration reported")
-            shifted = (-32, -32)
-            blender_axis.annotate("", xy=shifted, xytext=point,
-                                  arrowprops={"arrowstyle": "->", "color": PROPOSED, "lw": 2})
-            blender_axis.scatter(*shifted, marker="o", facecolors="none",
-                                 edgecolors=PROPOSED, s=85, linewidth=2,
-                                 label="C1 moved left 5 cm, retest pending")
-            blender_axis.annotate("proposed C1", shifted, xytext=(5, 5),
-                                  textcoords="offset points", color=PROPOSED, fontsize=8)
-        else:
-            blender_axis.scatter(*point, color=PASSED, s=40,
-                                 label="Other reported pass points" if number == 2 else None)
-        blender_axis.annotate(f"C{number}", point, xytext=(4, -12),
-                              textcoords="offset points", fontsize=8)
-    blender_axis.set_title("Blender · C1 adjustment awaits retest")
+ax=axes[0,1]
+poly(ax,[(-32,-37),(2,-37),(2,-16),(-32,-16)],OLD,'原候选 Y 下界 −37','--')
+blender=rectangle(ax,[-32,2,-32,-16],'修正：C1 / C2 的 Y 均为 −32')
+style(ax,'搅拌机 · AppleToBlender｜两下角同步调整',((-41,14),(-41,-8)))
 
-    lid_old = [(-35, -80), (-7, -80), (-7, -53), (-35, -53)]
-    lid_new = [(-35, -85.7), (-7, -85.7), (-1.3, -53), (-35, -53)]
-    lid_axis = axes[1, 0]
-    lid_axis.add_patch(Polygon(lid_old, closed=True, fill=False, edgecolor=OLD,
-                               linestyle=":", linewidth=1.8, label="PR 60 candidate"))
-    lid_axis.add_patch(Polygon(lid_new, closed=True, fill=False,
-                               edgecolor=PASSED, linewidth=2,
-                               label="Feedback boundary samples"))
-    for number, (old, new) in enumerate(zip(lid_old, lid_new), 1):
-        lid_axis.scatter(*old, color=OLD, s=25)
-        lid_axis.annotate(f"C{number} old", old, xytext=(4, -12),
-                          textcoords="offset points", color=OLD, fontsize=8)
-        lid_axis.scatter(*new, color=PASSED, s=32)
-        lid_axis.annotate(f"C{number} updated", new, xytext=(4, 5),
-                          textcoords="offset points", color=PASSED, fontsize=8)
-    lid_axis.set_title("Loose lid · half-width extensions reported usable")
+ax=axes[1,0]
+lidpoly=[(-35,-85.7),(-7,-85.7),(-1.3,-53),(-35,-53)]
+poly(ax,lidpoly,HULL,'PR60 四点构成的外层多边形','--')
+lid=rectangle(ax,[-35,-7,-85.7,-53],'最大面积轴对齐内接矩形：28 × 32.7 cm')
+style(ax,'独立盖子 · PlaceLid｜面积 915.6 cm²',((-44,12),(-91,-44)))
 
-    apple_axis = axes[1, 1]
-    apple_axis.add_patch(Rectangle((-12, -10.5), 18, 21, fill=False,
-                                   edgecolor=OLD, linestyle=":", linewidth=1.8,
-                                   label="PR 60 candidate"))
-    apple_axis.add_patch(Rectangle((-12, -3.5), 11, 7, fill=True,
-                                   facecolor=PASSED, alpha=.12,
-                                   edgecolor=PASSED, linewidth=2,
-                                   label="Updated local envelope from four reported corners"))
-    apple_old = [(-12, -10.5), (6, -10.5), (6, 10.5), (-12, 10.5)]
-    apple_new = [(-12, -3.5), (-1, -3.5), (-1, 3.5), (-12, 3.5)]
-    for number, (old, new) in enumerate(zip(apple_old, apple_new), 1):
-        apple_axis.scatter(*old, color=OLD, s=24)
-        apple_axis.annotate(f"C{number} old", old, xytext=(4, -12),
-                            textcoords="offset points", color=OLD, fontsize=8)
-        apple_axis.scatter(*new, color=PASSED, s=32)
-        apple_axis.annotate(f"C{number} updated", new, xytext=(4, 5),
-                            textcoords="offset points", color=PASSED, fontsize=8)
-    apple_axis.set_title("Apple · fridge-local range after 7 cm corner trims")
+ax=axes[1,1]
+apple=rectangle(ax,[-12,-1,-3.5,3.5],'沿用 PR60 苹果局部范围，本次未改')
+style(ax,'苹果 · AppleToBlender｜相对冰箱根坐标',((-16,5),(-8,9)),local=True)
 
-    for axis in axes.flat:
-        axis.set_xlabel("X (cm)")
-        axis.set_ylabel("Y (cm)")
-        axis.grid(alpha=.2)
-        axis.set_aspect("equal", adjustable="box")
-        axis.legend(fontsize=8, loc="best")
-    apple_axis.set_xlabel("Fridge-local X (cm)")
-    apple_axis.set_ylabel("Fridge-local Y (cm)")
-    figure.suptitle(
-        "Juice Preparation · 2026-12-14 operator feedback\n"
-        "Single-task boundary samples; blender C1 corrected point awaits retest",
-        fontsize=14,
-        fontweight="bold",
-    )
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(OUTPUT, dpi=160)
-    plt.close(figure)
-    print(OUTPUT)
-
-
-if __name__ == "__main__":
-    plot()
+fig.suptitle('Juice Preparation · PR60 已确认修正范围\n'
+             'XY 根位置域，单位 cm；冰箱外扩量沿用约 12.5 cm；非新增实测结果',fontsize=17)
+fig.savefig(OUT/'VR_FEEDBACK_20261214.png',dpi=170,bbox_inches='tight')
+fig.savefig(OUT/'VR_FEEDBACK_20261214.svg',bbox_inches='tight')

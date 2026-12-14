@@ -1,7 +1,7 @@
 point_id,task,object,frame,old_x_cm,old_y_cm,updated_x_cm,updated_y_cm,status,operator_feedback
 fridge_corner_1,OpenFridge,fridge,world,-4,12,-4,12,operator_reported_pass,Other fridge extreme reported usable
-fridge_corner_2,OpenFridge,fridge,world,16,12,16,-0.5,operator_reported_pass,Move outward along fridge body's longer Y direction by about one third of 37.4 cm
-fridge_corner_3,OpenFridge,fridge,world,16,38,16,50.5,operator_reported_pass,Move outward along fridge body's longer Y direction by about one third of 37.4 cm
+fridge_corner_2,OpenFridge,fridge,world,16,12,28.5,12,operator_reported_pass,"Operator corrected outward direction to world +X; retain the approximately 12.5 cm extension distance. User confirmed C2=(28.5,12)."
+fridge_corner_3,OpenFridge,fridge,world,16,38,28.5,38,operator_reported_pass,"Operator corrected outward direction to world +X; retain the approximately 12.5 cm extension distance. User confirmed C3=(28.5,38)."
 fridge_corner_4,OpenFridge,fridge,world,-4,38,-4,38,operator_reported_pass,Other fridge extreme reported usable
 blender_corner_1,AppleToBlender,blender,world,-32,-37,-32,-37,interpenetration_reported,Robot hand penetrates the blender on its operator-view right side; proposed 5 cm left shift is recorded below and awaits retest
 blender_corner_1_left_5cm,AppleToBlender,blender,world,-32,-37,-32,-32,proposed_retest,"Move blender 5 cm left in operator view, equivalent to +5 cm world Y; awaiting retest"
@@ -17,3 +17,4 @@ apple_local_corner_1_trim,AppleToBlender,apple_local,fridge_root_local,-12,-10.5
 apple_local_corner_2_trim,AppleToBlender,apple_local,fridge_root_local,6,-10.5,-1,-3.5,operator_reported_pass,Move left and down by one 7 cm apple length on each axis
 apple_local_corner_3_trim,AppleToBlender,apple_local,fridge_root_local,6,10.5,-1,3.5,operator_reported_pass,Move right and down by one 7 cm apple length on each axis
 apple_local_corner_4_trim,AppleToBlender,apple_local,fridge_root_local,-12,10.5,-12,3.5,operator_reported_pass,Move right by one 7 cm apple length
+blender_corner_2_left_5cm,AppleToBlender,blender,world,2,-37,2,-32,proposed_retest,User confirmed C2 shares corrected C1 Y=-32 cm; this new coordinate has no separate retest report.
