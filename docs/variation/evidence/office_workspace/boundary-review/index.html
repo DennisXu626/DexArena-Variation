@@ -18,24 +18,23 @@ footer{margin-top:24px;border-top:1px solid #cfdae2;padding-top:16px;display:fle
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:8px}.grid,.photos{grid-template-columns:1fr}main{padding-top:16px}td,th{padding:9px 12px}}
 </style></head>
 <body><main>
-<header><div><div class="label">OFFICE DESK · PR 43</div><h1>三设备遥操作范围</h1></div><strong>最终候选矩形 · 待遥操审核</strong></header>
-<p><strong>CPU + CUDA</strong> · 49 / 49 每端复位检查　<a href="../../../position_profiles/office/final/README.md">审核说明</a>　<a href="../../../position_profiles/office/operator_points.csv">操作表</a>　<a href="../../../position_profiles/office/final/points.csv">逐点读回</a></p>
+<header><div><div class="label">OFFICE DESK · PR 43</div><h1>三设备遥操作范围</h1></div><strong>最终矩形</strong></header>
+<p><strong>CPU</strong> · 49 / 49 复位检查　<a href="../../../position_profiles/office/final/README.md">审核说明</a>　<a href="../../../position_profiles/office/operator_points.csv">操作表</a>　<a href="../../../position_profiles/office/final/points.csv">历史读回</a></p>
 <p>机械臂视角从左至右为键盘、笔记本和鼠标。三者独立采样世界 XY 中心与相对偏航角，均允许 −30° 至 +30°。左手打字，右手开盖和点击。</p>
 <h2>从几何粗筛到本次遥操</h2>
 <div class="grid">
 <figure><figcaption>粗筛范围</figcaption><a href="preview/original.svg"><img src="preview/original.svg" alt="粗筛中心矩形、设备碰撞体扫掠外轮廓和手臂伸距上限"></a></figure>
-<figure><figcaption>当前 rectangular 范围</figcaption><a href="preview/preview.svg"><img src="preview/preview.svg" alt="阶段估计缩短键盘左侧、笔记本远侧和鼠标远侧范围"></a></figure>
+<figure><figcaption>当前 rectangular 范围</figcaption><a href="../../../position_profiles/office/final/rectangles.svg"><img src="../../../position_profiles/office/final/rectangles.svg" alt="最终矩形与碰撞体扫掠范围"></a></figure>
 </div>
 <p class="key">单位为毫米，+X 朝远方，+Y 朝左。实色为中心可选区，浅色轮廓为设备碰撞体扫掠包络，虚线为手臂静态伸距上限。两种曲线按角度采样绘制，点击可放大。三维净距由原粗筛独立校核，保守下界 29.69 mm，满足 20 mm 要求。</p>
 <div class="box"><table>
 <thead><tr><th>设备</th><th>粗筛 · X / Y（mm）</th><th>已批准调整</th><th>当前遥操 · X / Y（mm）</th></tr></thead>
 <tbody>
-<tr><td>键盘</td><td>[−242, −43] / [499, 760]</td><td>Y 上界 2 次，至 750</td><td>[−242, −43] / [499, 690]</td></tr>
-<tr><td>笔记本</td><td>[−201, 219] / [−223, −22]</td><td>X 上界 3 次，至 204</td><td>[−201, 129] / [−223, −22]</td></tr>
-<tr><td>鼠标</td><td>[−338, 5] / [−845, −601]</td><td>X 上界 5 次，至 −20</td><td>[−338, −30] / [−845, −601]</td></tr>
+<tr><td>键盘</td><td>[−242, −43] / [499, 760]</td><td>Y 上界 2 次，至 750</td><td>[−242, −102] / [499, 639]</td></tr>
+<tr><td>笔记本</td><td>[−201, 219] / [−223, −22]</td><td>X 上界 3 次，至 204</td><td>[−201, 79] / [−223, −22]</td></tr>
+<tr><td>鼠标</td><td>[−338, 5] / [−845, −601]</td><td>X 上界 5 次，至 −20</td><td>[−338, −80] / [−795, −601]</td></tr>
 </tbody></table></div>
-<p>最后一列根据手指触点、开盖约束和既有实测按 5 mm 估计，未增加批准次数。难点仍是左远角 A 键、远端开盖时的持续支撑，以及鼠标斜放时避开后壳并按稳左键。</p>
-<h2>同一主机位的任务初帧</h2>
+<h2>原候选范围的任务初帧</h2>
 <div class="photos">
 <figure><a href="preview/centre.png"><img width="1024" height="1024" src="preview/centre.png" alt="三设备矩形中点、零偏航的双臂初始姿势"></a><figcaption>中点 · 三设备相对偏航均为 0°</figcaption></figure>
 <figure><a href="preview/random.png"><img width="1024" height="1024" src="preview/random.png" alt="随机重置后的键盘、笔记本与鼠标"></a><figcaption>随机布局 · 种子 31217</figcaption></figure>

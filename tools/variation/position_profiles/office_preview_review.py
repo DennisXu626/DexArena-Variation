@@ -16,6 +16,7 @@ from ..rectangular_release import candidate_rectangles
 
 VIEW = BASE / "docs/variation/evidence/office_workspace/boundary-review/preview"
 GEOMETRY = HERE.parent / "native-geometry.json"
+PREVIEW = LIVE.with_name("office_preview.json")
 HISTORY = LIVE.with_name("office_approved.json")
 STILLS = ("centre", "random", "edge")
 TASKS = {"keyboard": "TypeKeys", "laptop": "OpenLaptop", "mouse": "ClickMouse"}
@@ -37,7 +38,7 @@ def verify(view=VIEW):
     workspace = module_from_spec(spec)
     spec.loader.exec_module(workspace)
     history = read(HISTORY)
-    runtime = workspace.validate_preview(read(LIVE), HISTORY.read_bytes())
+    runtime = workspace.validate_preview(read(PREVIEW), HISTORY.read_bytes())
     rects = runtime["rectangles_mm"]
     archive = view / "entry-cpu.zip"
     checks = []
@@ -52,13 +53,13 @@ def verify(view=VIEW):
                 require(receipt["route"] == route and receipt["returncode"] == 0
                         and receipt["sha256"] == sha256(payload).hexdigest(), "CPU receipt differs")
                 record = json.loads(payload)
-                checks.append(verify_receipt(record, "physx_cpu", route, stage, LIVE))
+                checks.append(verify_receipt(record, "physx_cpu", route, stage, PREVIEW))
                 probes = record["probes"]
                 yaw = "keyboard_yaw_deg" if route == "registered" else "keyboard_yaw_offset_deg"
                 require([p["field"] for p in probes[-3:]] == ["mouse_xy_m", yaw, "mouse_xy_m"]
                         and probes[-2]["value"] == 30.25, "Negative checks differ")
     raw = read(view / "resets.json")
-    require(raw["registry_sha256"] == digest(LIVE) and raw["actions"] == 0 and raw["seed"] == SEED
+    require(raw["registry_sha256"] == digest(PREVIEW) and raw["actions"] == 0 and raw["seed"] == SEED
             and raw["driver_sha256"] == digest(LIVE.with_name("office_preview_stills.py"))
             and raw["config"]["sim_backend"] == "physx_cpu" and set(raw["frames"]) == set(STILLS),
             "Preview camera input differs")
@@ -84,7 +85,7 @@ def verify(view=VIEW):
                 original_mm=history["original_mm"], approved_counts=history["counts"],
                 reviewed_mm=candidate_rectangles(history["original_mm"], history["approved"],
                                                   expected_counts=history["counts"]),
-                preview_mm=rects, coarse_clearances_mm=pairs, registry_sha256=digest(LIVE),
+                preview_mm=rects, coarse_clearances_mm=pairs, registry_sha256=digest(PREVIEW),
                 driver_sha256=digest(LIVE.with_name("office_entrypoints.py")), entry_archive_sha256=digest(archive),
                 geometry_git_lf_sha256=sha256(GEOMETRY.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                 coarse_sha256=digest(view / "coarse-maximum.json"),

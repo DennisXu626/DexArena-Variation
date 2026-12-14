@@ -1,4 +1,4 @@
-"""Sample the provisional shared-desk rectangles or replay an explicit layout."""
+"""Sample the shared-desk rectangles or replay an explicit layout."""
 
 from hashlib import sha256
 import json
@@ -21,7 +21,25 @@ def shared_desk_bounds():
 def rectangular_workspace():
     path = Path(__file__).resolve().parents[2] / "tools/variation/position_profiles/office_rectangles.json"
     raw = path.with_name("office_approved.json").read_bytes()
-    return validate_preview(json.loads(path.read_bytes()), raw)
+    preview = validate_preview(json.loads(path.with_name("office_preview.json").read_bytes()), raw)
+    return validate_final(json.loads(path.read_bytes()), preview)
+
+
+def validate_final(data, preview):
+    """Manual endpoints use whole millimetres inside the historical 5 mm preview."""
+    bounds = data.get("rectangles_mm")
+    if (data.get("purpose") != "teleoperation-final"
+            or any(data.get(k) != preview[k] for k in ("frame", "units", "order", "approved_history_sha256"))
+            or not isinstance(bounds, dict) or bounds.keys() != preview["rectangles_mm"].keys()):
+        raise ValueError("Unrecognized final Office range or parent")
+    for device, (a, b, c, d) in preview["rectangles_mm"].items():
+        rect = bounds[device]
+        if not isinstance(rect, list) or len(rect) != 4 or not all(type(n) is int for n in rect):
+            raise ValueError("Expected four integer millimetre coordinates")
+        x, y, u, v = rect
+        if not (a <= x < u <= c and b <= y < v <= d):
+            raise ValueError("Final Office rectangle must stay within its preview")
+    return data
 
 
 def validate_preview(data, history_bytes):

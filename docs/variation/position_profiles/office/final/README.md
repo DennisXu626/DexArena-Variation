@@ -1,24 +1,20 @@
-# 办公桌 · 待遥操审核的最终候选矩形
+# 办公桌最终位置范围
 
-[场景、粗筛和包络](../../../evidence/office_workspace/boundary-review/index.html) · [运行参数](../../../../../tools/variation/position_profiles/office_rectangles.json) · [操作与反馈表](../operator_points.csv) · [逐点实测](points.csv) · [版本](run.json) · [原始读回](readbacks.zip)
+[运行参数](../../../../../tools/variation/position_profiles/office_rectangles.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
-2026-12-13。世界 XY 单位为 mm，接口使用 m，偏航用度。适用 `OpenLaptop`、`TypeKeys`、`ClickMouse` 及 Long 的复位。范围冻结供人工试用。操作者负责确认可达性、抓持、碰撞和连续交接。维护者保留原自动筛选记录，人工反馈独立保存。
+| 设备 | X（mm） | Y（mm） | 尺寸（mm） |
+|---|---:|---:|---:|
+| 键盘 | [-242, -102] | [499, 639] | 140 × 140 |
+| 笔记本 | [-201, 79] | [-223, -22] | 280 × 201 |
+| 鼠标 | [-338, -80] | [-795, -601] | 258 × 194 |
 
-| 物体及单独范围图 | X | Y |
-|---|---:|---:|
-| [laptop](laptop.png) | [-201, 129] | [-223, -22] |
-| [keyboard](keyboard.png) | [-242, -43] | [499, 690] |
-| [mouse](mouse.png) | [-338, -30] | [-845, -601] |
+三件设备的相对偏航范围均为 −30° 至 +30°。 坐标为设备根的世界 XY，接口使用米。鼠标世界偏航另含 180° 基准。
 
-键盘、笔记本、鼠标按机器人视角从左至右排列。右手开盖、左手打字、右手点击。O3 与 edge 的左键接近点均差 19.48 mm，先单试鼠标再联合。O1 查远端开盖支撑，O2 查完整 P-A-I-R-ENTER 序列。记录双臂是否相碰。
-
-[上轮 R2 反例](https://github.com/DennisXu626/DexArena-Variation/pull/43#pullrequestreview-6085314815)的标记曾在未选行沿两轴各移动约 20 mm。[按行修复](https://github.com/DennisXu626/DexArena-Variation/commit/50e5b81f17a2a1f03107a21c1a7c11bd01f92e8e)后，此轮在新矩形复验。TypeKeys 使用型号 13106、噪声 0、seed 717、两行 near/original，随后只换 env1 至 far 与外壳 variant_1、键帽 variant_2，局部重置省略 seed，再只换 env0。新 near/far 的世界 XY 为 (−242,594.5) 和 (−43,594.5) mm。原生 nominal 对照保留历史语义，矩形入口反向使用当前中心。
-
-原审查器对三个短任务共 6 个方向通过。另一个标记检查器对原生和矩形入口各 2 个方向通过。10 条记录含重复对照，未选行 36 对原帧逐像素一致，evaluate/get_obs 回调中的活动控制目标差值为 0。选中外观以实景及材质绑定核对。见 [方向和姿态](r2/held.json)、[原始 JSON 与回调](r2/records.zip)、[帧名映射](r2/files.json) 及 [去重原帧](r2/frames)。每个映射值均为原 PNG 文件摘要。独立审阅结论由维护方记录。
+![三设备最终矩形与扫掠包络](rectangles.svg)
 
 ## 操作步骤
 
-从仓库根目录运行。首行复现候选对照，第二行复现困难点，第三行打开双臂预览。省略位置变化时使用原生 Gym ID。
+从仓库根目录运行。首行复现中点布局，第二行复现困难点，第三行打开双臂预览。省略位置变化时使用原生 Gym ID。
 
 ```bash
 python -m tools.variation.position_profiles office rectangular ClickMouse --case center --headless
@@ -47,9 +43,15 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
     print(info["profile_layout"]["0"])
 ```
 
-表中所有人工结果从 pending 开始。记录第一个受阻动作、接近侧、实际抓法、接触／滑落、交接、成功标志及视频帧号。遇阻先回到同阶段对照点，保持邻物不变。独立短任务复位和连续 Long 分开判断。
+## 历史验证记录
 
-## 提交者复验
+下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)对应[调整前的候选范围](../../../../../tools/variation/position_profiles/office_preview.json)。
+
+[上轮 R2 反例](https://github.com/DennisXu626/DexArena-Variation/pull/43#pullrequestreview-6085314815)的标记曾在未选行沿两轴各移动约 20 mm。[按行修复](https://github.com/DennisXu626/DexArena-Variation/commit/50e5b81f17a2a1f03107a21c1a7c11bd01f92e8e)后，在原候选范围复验。TypeKeys 使用型号 13106、噪声 0、seed 717、两行 near/original，随后只换 env1 至 far 与外壳 variant_1、键帽 variant_2，局部重置省略 seed，再只换 env0。新 near/far 的世界 XY 为 (−242,594.5) 和 (−43,594.5) mm。原生 nominal 对照保留历史语义，矩形入口反向使用当前中心。
+
+原审查器对三个短任务共 6 个方向通过。另一个标记检查器对原生和矩形入口各 2 个方向通过。10 条记录含重复对照，未选行 36 对原帧逐像素一致，evaluate/get_obs 回调中的活动控制目标差值为 0。选中外观以实景及材质绑定核对。见 [方向和姿态](r2/held.json)、[原始 JSON 与回调](r2/records.zip)、[帧名映射](r2/files.json) 及 [去重原帧](r2/frames)。每个映射值均为原 PNG 文件摘要。独立审阅结论由维护方记录。
+
+### 原候选范围的提交者复验
 
 | 项目 | 实测和限制 | 原件 |
 |---|---|---|
@@ -78,6 +80,6 @@ python -m tools.variation.position_profiles.review_approach office --output appr
 
 Windows CUDA 使用仓库的 `tools/variation/sapien_sdk/run_task_check.py`，指定已安装的私有 SDK、PhysX 目录、artifact 和独立输出目录，以 `tools/variation/position_profiles/check_cuda.py` 为 checker，分别传入 `points office` 和 `pairs office`。在具备匹配 CUDA 环境的主机可用 `review_points office --backend physx_cuda --output cuda.json` 和 `verify office --paired --output pairs.json` 两个模块入口。原生对照脚本收录在原件包中，在原生与受测仓库分别运行 `python -m native_check office_desk output.json`，将解压脚本目录与仓库根加入 Python 路径。
 
-[历史范围和恢复说明](../PREVIEW-RECOVERY.md)按各自受测版本保存。历史双模式脚本只用于复核旧提交。当前对外入口为 `rectangular`。硬件、完整短任务成功率和四个困难双臂回合均待后续验证。本次没有重新计票或变更范围。
+[历史范围和恢复说明](../PREVIEW-RECOVERY.md)按各自受测版本保存。历史双模式脚本只用于复核旧提交。当前对外入口为 `rectangular`。硬件、完整短任务成功率和四个困难双臂回合均待后续验证。
 
 标记回归给 CUDA 检查器分别传入 `original office` 与 `rectangular office`。三任务历史检查器在原件包中以 `office_check.py` 保存，复现时放到 `tools/variation/check_office_r2.py`，同一启动器传入 `--task TypeKeys`、`--task ClickMouse` 或 `--task OpenLaptop`。

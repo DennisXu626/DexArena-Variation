@@ -15,8 +15,8 @@ spec.loader.exec_module(workspace)
 
 class OfficeWorkspaceTests(unittest.TestCase):
     def test_teleoperation_rectangles_and_presets(self):
-        expected = {"mouse": [-338,-845,-30,-601], "keyboard": [-242,499,-43,690],
-                    "laptop": [-201,-223,129,-22]}
+        expected = {"mouse": [-338,-795,-80,-601], "keyboard": [-242,499,-102,639],
+                    "laptop": [-201,-223,79,-22]}
         for device in ("mouse", "laptop", "keyboard"):
             api = workspace.OfficeWorkspace(device, 2)
             self.assertEqual(api.table["rect_mm"], expected[device])
