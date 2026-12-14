@@ -1,5 +1,7 @@
 # DexArena Variation
 
+**会议演示** · [七场景 Demo 使用说明](demo/pairpc_overview/README.md) 提供已有作业连接方式、Linux 部署步骤和场景操作说明。
+
 这是基于 [官方 DexArena](https://github.com/SIPAIR-Elastic/DexArena) 的团队开发仓库。我们为灵巧操作任务增加物体外观、任务物体初始位姿（位置和朝向）配置，以及相邻子任务的区域对应。物体外观与位姿优先，场景背景扩展后置；最终目标是覆盖全部正式任务，已有限定验收的入口包括Cabinet两短任务、Charger两短任务、Mouse仅ClickMouse一短任务、Meal三短任务及一长任务入口；各家族的任务覆盖和验收边界见[能力清单](docs/variation/STATUS.md)。
 
 外观变化保持视觉／碰撞几何及物理参数不变；位姿只控制明确授权的任务物体，不自动随机化机器人。底层环境由ManiSkill管理，物理和渲染由SAPIEN提供，原对象素材仍按官方授权渠道取得。运行试点不需要AutoDemo算法工程、PPO、教师／学生模型、Dexonomy或任何训练检查点。
