@@ -1,0 +1,146 @@
+{
+  "actions_sha256": "9a256fb02692fa02a67f8aeeaffc91d810471caed71f3e498a9f76f85e643302",
+  "cases": {
+    "representative": [
+      {
+        "stage": "LayFlatPanel",
+        "seed": 74,
+        "point": {
+          "rack_xy_m": [
+            -0.14643462002277374,
+            0.225
+          ],
+          "rack_yaw_deg": 5.214758413036433,
+          "rail_xy_m": [
+            -0.13,
+            -0.354
+          ],
+          "rail_yaw_deg": 0
+        },
+        "transfer": false,
+        "tape": "connected-0-LayFlatPanel",
+        "source_before_retargeting": {
+          "file": "source_6fabc1c2bb07701/episode.npz",
+          "sha256": "6fabc1c2bb07701d8fa4fd72acecafb80eaea6737f522b29e5cc17334b604d45"
+        },
+        "command_shape": [
+          239,
+          29
+        ],
+        "milestones": [
+          "success",
+          "is_grasped",
+          "is_flat_on_table"
+        ]
+      },
+      {
+        "stage": "InsertRail",
+        "seed": 23,
+        "point": {
+          "panel_xy_m": [
+            -0.13,
+            -0.06
+          ],
+          "rail_xy_m": [
+            -0.13,
+            -0.354
+          ],
+          "panel_yaw_deg": 0,
+          "rail_yaw_deg": 0,
+          "rack_xy_m": [
+            0,
+            0.49
+          ],
+          "rack_yaw_deg": 0
+        },
+        "transfer": true,
+        "tape": "connected-0-InsertRail",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/furniture_workspace/boundary-review/followup/reference-grip173-0-seat-center.npy",
+          "sha256": "01f1f2e7f6b6e4dc088150a2803d6d2b70493e119a79937e966356e2c18a0866"
+        },
+        "command_shape": [
+          571,
+          29
+        ],
+        "milestones": [
+          "success",
+          "is_grasped",
+          "is_lifted",
+          "is_seated",
+          "is_static"
+        ]
+      },
+      {
+        "stage": "FastenScrew",
+        "seed": 717,
+        "point": {
+          "panel_xy_m": [
+            -0.13,
+            -0.06
+          ],
+          "panel_yaw_deg": 0,
+          "rack_xy_m": [
+            0,
+            0.49
+          ],
+          "rack_yaw_deg": 0
+        },
+        "transfer": true,
+        "tape": "connected-0-FastenScrew",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/furniture_workspace/boundary-review/final-review/fasten-native-reference-actions.npy",
+          "sha256": "af54f4066e5d722013f39cadf28f3919c78502d0f70fe9243cdd4aafbc4ceb8c"
+        },
+        "command_shape": [
+          197,
+          29
+        ],
+        "milestones": [
+          "success",
+          "touched_once"
+        ]
+      }
+    ],
+    "far": [
+      {
+        "stage": "InsertRail",
+        "seed": 23,
+        "point": {
+          "rack_xy_m": [
+            0,
+            0.49
+          ],
+          "rack_yaw_deg": 0,
+          "panel_xy_m": [
+            -0.13,
+            -0.06
+          ],
+          "panel_yaw_deg": 0,
+          "rail_xy_m": [
+            -0.13,
+            -0.354
+          ],
+          "rail_yaw_deg": 0
+        },
+        "transfer": false,
+        "tape": "InsertRail-reference",
+        "source_before_retargeting": {
+          "file": "docs/variation/evidence/furniture_workspace/boundary-review/followup/reference-grip173-0-seat-center.npy",
+          "sha256": "01f1f2e7f6b6e4dc088150a2803d6d2b70493e119a79937e966356e2c18a0866"
+        },
+        "command_shape": [
+          571,
+          29
+        ],
+        "milestones": [
+          "success",
+          "is_grasped",
+          "is_lifted",
+          "is_seated",
+          "is_static"
+        ]
+      }
+    ]
+  }
+}

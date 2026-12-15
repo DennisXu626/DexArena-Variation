@@ -1,0 +1,138 @@
+[
+  {
+    "profile": "wide",
+    "case": "verified",
+    "initial_success_step": 5,
+    "initial_transfer": {
+      "accepted": true
+    },
+    "record_matched": true,
+    "immediately": {
+      "accepted": false,
+      "reason": "The donor must reach native success through its task entry point",
+      "receiver_preserved": true
+    },
+    "success_next_step": true,
+    "next_step": {
+      "accepted": true
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "raw",
+    "initial_success_step": 5,
+    "initial_transfer": {
+      "accepted": true
+    },
+    "record_matched": false,
+    "immediately": {
+      "accepted": false,
+      "reason": "Donor has no verified position record; use get_profile_checkpoint() for a resumable snapshot",
+      "receiver_preserved": true
+    },
+    "success_next_step": true,
+    "next_step": {
+      "accepted": false,
+      "reason": "Donor has no verified position record; use get_profile_checkpoint() for a resumable snapshot",
+      "receiver_preserved": true
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "wrong-state",
+    "reason": "Profile checkpoint state, position record or stream differs for env 0",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "wrong-record",
+    "reason": "Profile checkpoint state, position record or stream differs for env 0",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "wrong-stream",
+    "reason": "Profile checkpoint state, position record or stream differs for env 0",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "wrong-profile",
+    "reason": "Profile checkpoint family, stage, profile or version differs",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "verified",
+    "initial_success_step": 5,
+    "initial_transfer": {
+      "accepted": true
+    },
+    "record_matched": true,
+    "immediately": {
+      "accepted": false,
+      "reason": "The donor must reach native success through its task entry point",
+      "receiver_preserved": true
+    },
+    "success_next_step": true,
+    "next_step": {
+      "accepted": true
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "raw",
+    "initial_success_step": 5,
+    "initial_transfer": {
+      "accepted": true
+    },
+    "record_matched": false,
+    "immediately": {
+      "accepted": false,
+      "reason": "Donor has no verified position record; use get_profile_checkpoint() for a resumable snapshot",
+      "receiver_preserved": true
+    },
+    "success_next_step": true,
+    "next_step": {
+      "accepted": false,
+      "reason": "Donor has no verified position record; use get_profile_checkpoint() for a resumable snapshot",
+      "receiver_preserved": true
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "wrong-state",
+    "reason": "Profile checkpoint state, position record or stream differs for env 0",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "wrong-record",
+    "reason": "Profile checkpoint state, position record or stream differs for env 0",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "wrong-stream",
+    "reason": "Profile checkpoint state, position record or stream differs for env 0",
+    "scene_preserved": true,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "wrong-profile",
+    "reason": "Profile checkpoint family, stage, profile or version differs",
+    "scene_preserved": true,
+    "passed": true
+  }
+]

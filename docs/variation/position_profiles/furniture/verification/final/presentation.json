@@ -1,0 +1,33 @@
+{
+  "pr": 42,
+  "name": "Furniture assembly",
+  "lead": "A panel leaves its rack, a loose rail enters the groove, and a wing screw fastens the assembly.",
+  "alt": "Simulated furniture table showing the panel rack, rail and work areas.",
+  "stages": [
+    [
+      "LayFlatPanel",
+      "Left hand",
+      "Lift the panel from its rack and release it flat in the marked zone. The loose rail stays in the scene."
+    ],
+    [
+      "InsertRail",
+      "Right hand",
+      "Take the cross-slot rail from its supported start, align it with the panel and seat it."
+    ],
+    [
+      "FastenScrew",
+      "Right hand",
+      "The seated rail supplies the work frame. Turn the native wing screw with the receiving arm."
+    ]
+  ],
+  "wide": "The shared table boxes can be combined with native cells at their recorded headings. In insert cells the rail offset is measured in the panel frame.",
+  "rect": "Rack and loose rail centres vary in world XY. The receiving panel has an independent centre rectangle valid through \u00b17\u00b0 yaw.",
+  "control_title": "Receiving the rail",
+  "control_intro": "Transfer checks the actual loose rail before insertion and the seated rail before fastening. The source can meet its native condition while the receiving pose is refused.",
+  "limit": "The rail can transfer near the edge when its entire footprint fits. On the same supported web, turning the wing 90\u00b0 produced 12.035 mm of overhang at the table and 11.999 mm of overlap beside the panel. The three-stage tape covers its named request.",
+  "examples": [
+    "rack at receiving-zone edge",
+    "panel-local rail at minus seven degrees",
+    "far"
+  ]
+}

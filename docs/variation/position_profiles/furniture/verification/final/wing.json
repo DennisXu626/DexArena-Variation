@@ -1,0 +1,330 @@
+[
+  {
+    "profile": "wide",
+    "case": "table edge, wing at 0 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.3500058948993683,
+        1.1890372037887573,
+        0.005999991670250893,
+        1.0,
+        -2.1189428878187755e-07,
+        3.395165393271782e-08,
+        7.085764991643373e-06
+      ],
+      "joint_deg": [
+        2.1181687589879804e-07
+      ],
+      "signed_gap_m": 0.007960685729980543,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "table edge, wing at 90 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.3500058948993683,
+        1.1890358924865723,
+        0.005999998189508915,
+        1.0,
+        1.444767292468896e-07,
+        1.0120565718807484e-07,
+        6.474263500422239e-06
+      ],
+      "joint_deg": [
+        90.00000250447816
+      ],
+      "signed_gap_m": -0.012034526824951097,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail footprint extends beyond the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "beside panel, wing at 0 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.020001964643597603,
+        0.05500134825706482,
+        0.006000006105750799,
+        1.0,
+        -6.638297378458446e-08,
+        -1.7524729445383969e-09,
+        1.5281892729035462e-06
+      ],
+      "joint_deg": [
+        4.808510145173765e-07
+      ],
+      "signed_gap_m": 0.00800090670585632,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "beside panel, wing at 90 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.020002050325274467,
+        0.05500142276287079,
+        0.006000006105750799,
+        1.0,
+        -3.260713583586039e-07,
+        7.538123014683151e-09,
+        1.2834119615945383e-06
+      ],
+      "joint_deg": [
+        90.00000250447816
+      ],
+      "signed_gap_m": -0.011998858153820041,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail clearance: rail and panel lack 0 m of projected clearance",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "table edge, wing at 0 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.3500058948993683,
+        1.1890372037887573,
+        0.005999991670250893,
+        1.0,
+        -2.1189428878187755e-07,
+        3.395165393271782e-08,
+        7.085764991643373e-06
+      ],
+      "joint_deg": [
+        2.1181687589879804e-07
+      ],
+      "signed_gap_m": 0.007960685729980543,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "table edge, wing at 90 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        0.3500058948993683,
+        1.1890358924865723,
+        0.005999998189508915,
+        1.0,
+        1.444767292468896e-07,
+        1.0120565718807484e-07,
+        6.474263500422239e-06
+      ],
+      "joint_deg": [
+        90.00000250447816
+      ],
+      "signed_gap_m": -0.012034526824951097,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail footprint extends beyond the tabletop",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "beside panel, wing at 0 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.020001964643597603,
+        0.05500134825706482,
+        0.006000006105750799,
+        1.0,
+        -6.638297378458446e-08,
+        -1.7524729445383969e-09,
+        1.5281892729035462e-06
+      ],
+      "joint_deg": [
+        4.808510145173765e-07
+      ],
+      "signed_gap_m": 0.00800090670585632,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/profile_rack": 0.0,
+      "actors/drawer_panel": 0.0,
+      "articulations/slider_rail": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "beside panel, wing at 90 degrees",
+    "native_success": true,
+    "donor_step": 5,
+    "observed": {
+      "xyz_wxyz": [
+        -0.020002050325274467,
+        0.05500142276287079,
+        0.006000006105750799,
+        1.0,
+        -3.260713583586039e-07,
+        7.538123014683151e-09,
+        1.2834119615945383e-06
+      ],
+      "joint_deg": [
+        90.00000250447816
+      ],
+      "signed_gap_m": -0.011998858153820041,
+      "collision_shapes": {
+        "rail_body": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ],
+        "screw_head": [
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeBox"
+        ]
+      }
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Loose rail clearance: rail and panel lack 0 m of projected clearance",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  }
+]

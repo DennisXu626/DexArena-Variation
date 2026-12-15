@@ -1,0 +1,1389 @@
+{
+  "sha": "6c8c6803f4dbc1fc18a499b60ffd3f991c98e27d",
+  "teleop_source": "SoftHandGrasping_variation",
+  "teleop_checkout": "de6581d4850f219d2704a8310e3c4952035a3fec",
+  "source_hashes": {
+    "data_gen/teleop/manus_teleop.py": "f999d00a10c6ec4310e36ecff6240ed1dd3b2081b3d613ca3dac3a0f0927094c",
+    "data_gen/teleop/vr_native/mirror.py": "288db5d36010a1e485e1c0b2789bc8de1d9ae88ccb8eb3b5d6ad0921490bc99f"
+  },
+  "rows": [
+    {
+      "stage": "LayFlatPanel",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-LayFlatPanel-operator",
+        "command": "python -m tools.variation.position_profiles.operator furniture wide LayFlatPanel --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 3.973,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.11050000041723251,
+              0.7071067690849304,
+              0.7071067690849304,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "LayFlatPanel"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-LayFlatPanel-mirror",
+        "command": "python -m tools.variation.position_profiles.operator furniture wide LayFlatPanel --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.921,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.11050000041723251,
+              0.7071067690849304,
+              0.7071067690849304,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "LayFlatPanel"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "LayFlatPanel",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-LayFlatPanel-operator",
+        "command": "python -m tools.variation.position_profiles.operator furniture rectangular LayFlatPanel --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 3.52,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.11050000041723251,
+              0.7071067690849304,
+              0.7071067690849304,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "LayFlatPanel"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-LayFlatPanel-mirror",
+        "command": "python -m tools.variation.position_profiles.operator furniture rectangular LayFlatPanel --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.12,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.11050000041723251,
+              0.7071067690849304,
+              0.7071067690849304,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "LayFlatPanel"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "InsertRail",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-InsertRail-operator",
+        "command": "python -m tools.variation.position_profiles.operator furniture wide InsertRail --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 3.019,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.165,
+                -0.1
+              ],
+              [
+                -0.095,
+                -0.01999999999999999
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "InsertRail"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-InsertRail-mirror",
+        "command": "python -m tools.variation.position_profiles.operator furniture wide InsertRail --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.069,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.165,
+                -0.1
+              ],
+              [
+                -0.095,
+                -0.01999999999999999
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "InsertRail"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "InsertRail",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-InsertRail-operator",
+        "command": "python -m tools.variation.position_profiles.operator furniture rectangular InsertRail --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.969,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.15483864356465982,
+                -0.0775529403470964
+              ],
+              [
+                -0.10516135643534019,
+                -0.0424470596529036
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "InsertRail"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-InsertRail-mirror",
+        "command": "python -m tools.variation.position_profiles.operator furniture rectangular InsertRail --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.17,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.15483864356465982,
+                -0.0775529403470964
+              ],
+              [
+                -0.10516135643534019,
+                -0.0424470596529036
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ],
+            "rail": [
+              [
+                -0.27,
+                -0.695
+              ],
+              [
+                -0.025,
+                -0.3
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ],
+            "rail": [
+              -0.14750000000000002,
+              -0.49749999999999994,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.14749999344348907,
+              -0.4975000023841858,
+              0.006000000052154064,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0,
+            "rail_uv": [
+              0.5,
+              0.5
+            ],
+            "rail_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "InsertRail"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "FastenScrew",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-FastenScrew-operator",
+        "command": "python -m tools.variation.position_profiles.operator furniture wide FastenScrew --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.969,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.165,
+                -0.1
+              ],
+              [
+                -0.095,
+                -0.01999999999999999
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.10499999672174454,
+              -0.05999999865889549,
+              0.01599999889731407,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "FastenScrew"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-FastenScrew-mirror",
+        "command": "python -m tools.variation.position_profiles.operator furniture wide FastenScrew --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.02,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.165,
+                -0.1
+              ],
+              [
+                -0.095,
+                -0.01999999999999999
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.10499999672174454,
+              -0.05999999865889549,
+              0.01599999889731407,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "FastenScrew"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "FastenScrew",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-FastenScrew-operator",
+        "command": "python -m tools.variation.position_profiles.operator furniture rectangular FastenScrew --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.869,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.15483864356465982,
+                -0.0775529403470964
+              ],
+              [
+                -0.10516135643534019,
+                -0.0424470596529036
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.10499999672174454,
+              -0.05999999865889549,
+              0.01599999889731407,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "FastenScrew"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-FastenScrew-mirror",
+        "command": "python -m tools.variation.position_profiles.operator furniture rectangular FastenScrew --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.019,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "panel": [
+              [
+                -0.15483864356465982,
+                -0.0775529403470964
+              ],
+              [
+                -0.10516135643534019,
+                -0.0424470596529036
+              ]
+            ],
+            "rack": [
+              [
+                -0.195,
+                0.225
+              ],
+              [
+                0.035,
+                0.67
+              ]
+            ]
+          },
+          "coordinates": {
+            "component": "table",
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0.0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "panel": [
+              -0.13,
+              -0.06,
+              0.0
+            ],
+            "rack": [
+              -0.08,
+              0.4475,
+              0.0
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "panel": [
+              -0.12999999523162842,
+              -0.05999999865889549,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rack": [
+              -0.07999999821186066,
+              0.44749999046325684,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rail": [
+              -0.10499999672174454,
+              -0.05999999865889549,
+              0.01599999889731407,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "panel_uv": [
+              0.5,
+              0.5
+            ],
+            "panel_yaw_deg": 0,
+            "rack_uv": [
+              0.5,
+              0.5
+            ],
+            "rack_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "FastenScrew"
+        }
+      },
+      "passed": true
+    }
+  ]
+}

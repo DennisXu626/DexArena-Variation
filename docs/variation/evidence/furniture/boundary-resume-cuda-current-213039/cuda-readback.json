@@ -1,0 +1,582 @@
+{
+  "rs020": {
+    "job": "156958",
+    "card": 0,
+    "key": "rs020",
+    "rack": [
+      -0.0225,
+      0.22,
+      0.0
+    ],
+    "rail": [
+      -0.025,
+      -0.705,
+      -30.0
+    ],
+    "accounting": {
+      "source": null,
+      "State": "UNAVAILABLE",
+      "ExitCode": null
+    },
+    "paired_input": {
+      "panel": "edf7ffaf0560d206072c61299abfac359e8cfedad30ed6e2846dc35a76c6aed8",
+      "rail": "c42d3a730aaa90a5d121857c09c322e2d6edc2bb1e2b5be256ebeccdaa355bf3",
+      "screw": "71af8f1a582e99618df13e38682d2f0b45467bab6d86e43c2c917353ada05918"
+    },
+    "input_manifest_sha256": "4b04939d03e35001370fc26251e41aac719277a82409828d42c5b2b6ec3b2610",
+    "stages": {
+      "LayFlatPanel": {
+        "eligible": [
+          true,
+          true
+        ],
+        "native_first": [
+          102,
+          null
+        ],
+        "passed_rows": [
+          true,
+          false
+        ],
+        "handoff_steps": {
+          "0": 109
+        }
+      },
+      "InsertRail": {
+        "eligible": [
+          true,
+          false
+        ],
+        "native_first": [
+          null,
+          null
+        ],
+        "passed_rows": [
+          false,
+          false
+        ],
+        "handoff_steps": {},
+        "min_axial_stop_error_after_align_event_mm": [
+          0.145,
+          null
+        ]
+      }
+    },
+    "artifacts": {
+      "boundarydown-156958/rs020/cold-robot.json": [
+        "cluster-evidence/boundarydown-156958/rs020/cold-robot.json",
+        "c461ebfba76c80799e6ed84a6b81a0b9a21c6be6a26a7cd3e492ecc640ed1a10"
+      ],
+      "boundarydown-156958/rs020/InsertRail_trace.json": [
+        "cluster-evidence/boundarydown-156958/rs020/InsertRail_trace.json",
+        "e466e6bd8d56461462b6f3a02e67826ae14bc4f375d4cfe05d6933ad1c199a97"
+      ],
+      "boundarydown-156958/rs020/LayFlatPanel_trace.json": [
+        "cluster-evidence/boundarydown-156958/rs020/LayFlatPanel_trace.json",
+        "39fbe9bc49c3f3e19c2b15119551ab0f4e670e2aed87bbcbd0de51e53c937573"
+      ],
+      "boundarydown-156958/rs020/receipt.json": [
+        "cluster-evidence/boundarydown-156958/rs020/receipt.json",
+        "f34d9ef53d932949e78112703f9a3948391d43f08d899d009986780ad177ae04"
+      ],
+      "boundarydown-156958/rs020/sdk.json": [
+        "cluster-evidence/boundarydown-156958/rs020/sdk.json",
+        "303fb5009ecd2734f4e90d88c7aea626476dde279f894ebbaa1fc54751688194"
+      ],
+      "boundarydown-156958/rs020/sdk.start.json": [
+        "cluster-evidence/boundarydown-156958/rs020/sdk.start.json",
+        "bed05aad58cc6ed09f336d7cc52872995d25248c17fd7db3741859dd63ad542a"
+      ],
+      "boundary-probe-down-v1/rs020-resume-156958.json": [
+        "cluster-evidence/boundary-probe-down-v1/rs020-resume-156958.json",
+        "e417a80ad9bf7b86772835262d08a0cfd40ef26d02e57cfdb9799acb4332e5f9"
+      ],
+      "log-156958.txt": [
+        "cluster-evidence/log-156958.txt",
+        "dab4f7c7d7c3cb3a40b6b400f2c57b7eaa3b16c4cfee8cbccbcae1fe4eaa7208"
+      ]
+    },
+    "real_seams": [
+      [
+        {},
+        {
+          "ok": true,
+          "full_state_ok": true,
+          "exact": false,
+          "fixed_root": "panel",
+          "raw_fixed_velocity_exposed": false,
+          "fixed_delta_xyz": {
+            "panel_lin": [
+              -6.731023631800781e-07,
+              -1.1713568710547406e-06,
+              2.2259003173985548e-07
+            ],
+            "panel_ang": [
+              -1.5148066268011462e-06,
+              -4.4218123207429016e-07,
+              5.990112867948483e-07
+            ]
+          },
+          "fixed_delta_norm": {
+            "panel_lin": 1.3691932051086535e-06,
+            "panel_ang": 1.687891548739736e-06
+          },
+          "xyz": 0.0,
+          "rotation": 0.0,
+          "wing": 0.0,
+          "free_velocity": 0.0,
+          "fixed_residual": {
+            "panel_lin": 1.3691932051086535e-06,
+            "panel_ang": 1.687891548739736e-06
+          }
+        }
+      ],
+      [
+        {}
+      ]
+    ]
+  },
+  "rn020": {
+    "job": "156959",
+    "card": 2,
+    "key": "rn020",
+    "rack": [
+      -0.0225,
+      0.22,
+      0.0
+    ],
+    "rail": [
+      -0.025,
+      -0.3,
+      -30.0
+    ],
+    "accounting": {
+      "source": null,
+      "State": "UNAVAILABLE",
+      "ExitCode": null
+    },
+    "paired_input": {
+      "panel": "edf7ffaf0560d206072c61299abfac359e8cfedad30ed6e2846dc35a76c6aed8",
+      "rail": "fc9c8cf2688c3bbfecaf4817612face942d4c34f19b213e48ca9ca7a0a9c31be",
+      "screw": "71af8f1a582e99618df13e38682d2f0b45467bab6d86e43c2c917353ada05918"
+    },
+    "input_manifest_sha256": "00197b40fb1c4745855a3bdd1082fd51a212a43ff09f739f01d2e0de11935bf2",
+    "stages": {
+      "LayFlatPanel": {
+        "eligible": [
+          true,
+          true
+        ],
+        "native_first": [
+          102,
+          null
+        ],
+        "passed_rows": [
+          true,
+          false
+        ],
+        "handoff_steps": {
+          "0": 109
+        }
+      },
+      "InsertRail": {
+        "eligible": [
+          true,
+          false
+        ],
+        "native_first": [
+          null,
+          null
+        ],
+        "passed_rows": [
+          false,
+          false
+        ],
+        "handoff_steps": {},
+        "min_axial_stop_error_after_align_event_mm": [
+          0.043,
+          null
+        ]
+      }
+    },
+    "artifacts": {
+      "boundarydown-156959/rn020/cold-robot.json": [
+        "cluster-evidence/boundarydown-156959/rn020/cold-robot.json",
+        "c731fe1ebd74042f7f5b0fc8798bb5400e0c070bbd72c66736b7d9aaf702461d"
+      ],
+      "boundarydown-156959/rn020/InsertRail_trace.json": [
+        "cluster-evidence/boundarydown-156959/rn020/InsertRail_trace.json",
+        "179dac2c7589a6a92d26203dbc311d87e8bacd15cf4eedcb9edcde76c10aa240"
+      ],
+      "boundarydown-156959/rn020/LayFlatPanel_trace.json": [
+        "cluster-evidence/boundarydown-156959/rn020/LayFlatPanel_trace.json",
+        "534c3cf932135c560d49f7b443722234699e43543d2ad0786f0ec6c3cf1746bb"
+      ],
+      "boundarydown-156959/rn020/receipt.json": [
+        "cluster-evidence/boundarydown-156959/rn020/receipt.json",
+        "f6790f9563e6e74f8f35fe3643c7c32f950ab2d0c5c3d58c86dd1fc95dcef1ad"
+      ],
+      "boundarydown-156959/rn020/sdk.json": [
+        "cluster-evidence/boundarydown-156959/rn020/sdk.json",
+        "385d3ca736e62de6328b3819549967096bac7099a19d6f4b5bda6ad2f5c734ff"
+      ],
+      "boundarydown-156959/rn020/sdk.start.json": [
+        "cluster-evidence/boundarydown-156959/rn020/sdk.start.json",
+        "e0c1c3daf15c0a2d687128f5254fcf5790174c9b10181a57fd8090a7862c98af"
+      ],
+      "boundary-probe-down-v1/rn020-resume-156959.json": [
+        "cluster-evidence/boundary-probe-down-v1/rn020-resume-156959.json",
+        "1387e266871dd18ece577c72bab7882c10a3985f058f45af87ee9c5bcdf722da"
+      ],
+      "log-156959.txt": [
+        "cluster-evidence/log-156959.txt",
+        "bd2eb772c0fa90b095fe85b1e057ca81faae5e1696bff89ff3541becb9b390fe"
+      ]
+    },
+    "real_seams": [
+      [
+        {},
+        {
+          "ok": true,
+          "full_state_ok": true,
+          "exact": false,
+          "fixed_root": "panel",
+          "raw_fixed_velocity_exposed": false,
+          "fixed_delta_xyz": {
+            "panel_lin": [
+              -6.731023631800781e-07,
+              -1.1713568710547406e-06,
+              2.2259003173985548e-07
+            ],
+            "panel_ang": [
+              -1.5148066268011462e-06,
+              -4.4218123207429016e-07,
+              5.990112867948483e-07
+            ]
+          },
+          "fixed_delta_norm": {
+            "panel_lin": 1.3691932051086535e-06,
+            "panel_ang": 1.687891548739736e-06
+          },
+          "xyz": 0.0,
+          "rotation": 0.0,
+          "wing": 0.0,
+          "free_velocity": 0.0,
+          "fixed_residual": {
+            "panel_lin": 1.3691932051086535e-06,
+            "panel_ang": 1.687891548739736e-06
+          }
+        }
+      ],
+      [
+        {}
+      ]
+    ]
+  },
+  "rn023": {
+    "job": "156960",
+    "card": 3,
+    "key": "rn023",
+    "rack": [
+      -0.195,
+      0.22,
+      0.0
+    ],
+    "rail": [
+      -0.27,
+      -0.3,
+      0.0
+    ],
+    "accounting": {
+      "source": null,
+      "State": "UNAVAILABLE",
+      "ExitCode": null
+    },
+    "paired_input": {
+      "panel": "103343860e56fb5393b872a38239462fe465ea0103d667c9392479bbbac57ab5",
+      "rail": "a7fdadf04cf1af729b8b72eebab5056e9eeea3e27411e8ef060c9a74133d4a68",
+      "screw": "71af8f1a582e99618df13e38682d2f0b45467bab6d86e43c2c917353ada05918"
+    },
+    "input_manifest_sha256": "a41f9146438c45b0a4099385f7515f15b3b82678c52781fe0689cee9d45750d1",
+    "stages": {
+      "LayFlatPanel": {
+        "eligible": [
+          true,
+          true
+        ],
+        "native_first": [
+          101,
+          101
+        ],
+        "passed_rows": [
+          true,
+          true
+        ],
+        "handoff_steps": {
+          "0": 108,
+          "1": 108
+        }
+      },
+      "InsertRail": {
+        "eligible": [
+          true,
+          true
+        ],
+        "native_first": [
+          null,
+          null
+        ],
+        "passed_rows": [
+          false,
+          false
+        ],
+        "handoff_steps": {},
+        "min_axial_stop_error_after_align_event_mm": [
+          0.277,
+          0.762
+        ]
+      }
+    },
+    "artifacts": {
+      "boundarydown-156960/rn023/cold-robot.json": [
+        "cluster-evidence/boundarydown-156960/rn023/cold-robot.json",
+        "0459c69edfc5e69126250a8e3de79f266120801dfb1bcf879b954b5d4a5eeb4b"
+      ],
+      "boundarydown-156960/rn023/InsertRail_trace.json": [
+        "cluster-evidence/boundarydown-156960/rn023/InsertRail_trace.json",
+        "4c04919a4a03ba7c3fbc546560559c787da524662208fdb6097f6739d86dddeb"
+      ],
+      "boundarydown-156960/rn023/LayFlatPanel_trace.json": [
+        "cluster-evidence/boundarydown-156960/rn023/LayFlatPanel_trace.json",
+        "d34b1e24741c860135a60011bb58ee199f367e91ad7c6f3a6ff97a3d3aab06fe"
+      ],
+      "boundarydown-156960/rn023/receipt.json": [
+        "cluster-evidence/boundarydown-156960/rn023/receipt.json",
+        "2e2a98b875a7a08f060025f1771ca708c7f0d9b4c1e5a4bb3e053eff8c4c5a01"
+      ],
+      "boundarydown-156960/rn023/sdk.json": [
+        "cluster-evidence/boundarydown-156960/rn023/sdk.json",
+        "f33945e0ff340fc5e71eda1e37905b9cd700e31a2a9c3db2852fcc023a53c815"
+      ],
+      "boundarydown-156960/rn023/sdk.start.json": [
+        "cluster-evidence/boundarydown-156960/rn023/sdk.start.json",
+        "bb888abb7469675a38fadd7fcd07e3782a2e02f21df67cd5ec6fa42fc2554d8e"
+      ],
+      "boundary-probe-down-v1/rn023-resume-156960.json": [
+        "cluster-evidence/boundary-probe-down-v1/rn023-resume-156960.json",
+        "724f441c3a3a130d938e679f446b45a2026df62486aff7648194b5da7d85d6a8"
+      ],
+      "log-156960.txt": [
+        "cluster-evidence/log-156960.txt",
+        "6d3d6b4542e9387625cb6283d6cf2124607dcc849a44eeef9956245d7e19e815"
+      ]
+    },
+    "real_seams": [
+      [
+        {},
+        {
+          "ok": true,
+          "full_state_ok": true,
+          "exact": false,
+          "fixed_root": "panel",
+          "raw_fixed_velocity_exposed": false,
+          "fixed_delta_xyz": {
+            "panel_lin": [
+              8.82526535406214e-07,
+              4.275097580830334e-06,
+              2.8864747037005145e-07
+            ],
+            "panel_ang": [
+              -3.7023448840045603e-06,
+              -2.8386213557496376e-07,
+              -3.90832292396226e-06
+            ]
+          },
+          "fixed_delta_norm": {
+            "panel_lin": 4.374771968167998e-06,
+            "panel_ang": 5.391003935270018e-06
+          },
+          "xyz": 0.0,
+          "rotation": 0.0,
+          "wing": 0.0,
+          "free_velocity": 0.0,
+          "fixed_residual": {
+            "panel_lin": 4.374771968167998e-06,
+            "panel_ang": 5.391003935270018e-06
+          }
+        }
+      ],
+      [
+        {},
+        {
+          "ok": true,
+          "full_state_ok": true,
+          "exact": false,
+          "fixed_root": "panel",
+          "raw_fixed_velocity_exposed": false,
+          "fixed_delta_xyz": {
+            "panel_lin": [
+              1.3488833019437152e-06,
+              6.731977919116616e-06,
+              3.3751058481357177e-07
+            ],
+            "panel_ang": [
+              -4.126284238736844e-06,
+              -2.2401246724257362e-07,
+              -6.146987288957462e-06
+            ]
+          },
+          "fixed_delta_norm": {
+            "panel_lin": 6.874076393276224e-06,
+            "panel_ang": 7.406878960461876e-06
+          },
+          "xyz": 0.0,
+          "rotation": 7.275957604949229e-12,
+          "wing": 0.0,
+          "free_velocity": 0.0,
+          "fixed_residual": {
+            "panel_lin": 6.874076393276224e-06,
+            "panel_ang": 7.406878960461876e-06
+          }
+        }
+      ]
+    ]
+  },
+  "rs034": {
+    "job": "156961",
+    "card": 4,
+    "key": "rs034",
+    "rack": [
+      -0.0225,
+      0.22,
+      0.0
+    ],
+    "rail": [
+      -0.025,
+      -0.705,
+      0.0
+    ],
+    "accounting": {
+      "source": null,
+      "State": "UNAVAILABLE",
+      "ExitCode": null
+    },
+    "paired_input": {
+      "panel": "edf7ffaf0560d206072c61299abfac359e8cfedad30ed6e2846dc35a76c6aed8",
+      "rail": "6688250dafcf23eb33efb3e0b1d3231634a46ec8ba5af3fb4a3cd9591325f975",
+      "screw": "71af8f1a582e99618df13e38682d2f0b45467bab6d86e43c2c917353ada05918"
+    },
+    "input_manifest_sha256": "18eba548426571d7459c6180732313a2fb855259f597d28a6e97a04c3bbc52e1",
+    "stages": {
+      "LayFlatPanel": {
+        "eligible": [
+          true,
+          true
+        ],
+        "native_first": [
+          102,
+          null
+        ],
+        "passed_rows": [
+          true,
+          false
+        ],
+        "handoff_steps": {
+          "0": 109
+        }
+      },
+      "InsertRail": {
+        "eligible": [
+          true,
+          false
+        ],
+        "native_first": [
+          null,
+          null
+        ],
+        "passed_rows": [
+          false,
+          false
+        ],
+        "handoff_steps": {},
+        "min_axial_stop_error_after_align_event_mm": [
+          null,
+          null
+        ]
+      }
+    },
+    "artifacts": {
+      "boundarydown-156961/rs034/cold-robot.json": [
+        "cluster-evidence/boundarydown-156961/rs034/cold-robot.json",
+        "2aa1758e2820f1b5597a8c629ce26cfc16b504f639b4898a057b2c9a52f8d8b4"
+      ],
+      "boundarydown-156961/rs034/InsertRail_trace.json": [
+        "cluster-evidence/boundarydown-156961/rs034/InsertRail_trace.json",
+        "eff6f3c6127269b23389476c5aad5dac124d1976099ce2f2e20074c02e000796"
+      ],
+      "boundarydown-156961/rs034/LayFlatPanel_trace.json": [
+        "cluster-evidence/boundarydown-156961/rs034/LayFlatPanel_trace.json",
+        "f78afd1a2b726d196bfa8318a3549e9742e988ab6ee038a9aa5d95a045d8f5df"
+      ],
+      "boundarydown-156961/rs034/receipt.json": [
+        "cluster-evidence/boundarydown-156961/rs034/receipt.json",
+        "938d40ae2604d4a149b6f4178182607b712e6aca0d217772050c2e444d70e1f9"
+      ],
+      "boundarydown-156961/rs034/sdk.json": [
+        "cluster-evidence/boundarydown-156961/rs034/sdk.json",
+        "b72dcf792e99cbca5243d1456cb3b9bce471627371e1362836488239b77c034f"
+      ],
+      "boundarydown-156961/rs034/sdk.start.json": [
+        "cluster-evidence/boundarydown-156961/rs034/sdk.start.json",
+        "b95ba10f0b9dfc5f7fc7eb8116b8b7ff98c00327da6205d1a26e978d48b96772"
+      ],
+      "boundary-probe-down-v1/rs034-resume-156961.json": [
+        "cluster-evidence/boundary-probe-down-v1/rs034-resume-156961.json",
+        "cbe24abe492274f4d51eb2e319e2a9f543e605e96a0e1db429b54c80d5876eb7"
+      ],
+      "log-156961.txt": [
+        "cluster-evidence/log-156961.txt",
+        "b24580d94256471df997ccbec646fca3fd410797b40c09b0c4de8275c729073f"
+      ]
+    },
+    "real_seams": [
+      [
+        {},
+        {
+          "ok": true,
+          "full_state_ok": true,
+          "exact": false,
+          "fixed_root": "panel",
+          "raw_fixed_velocity_exposed": false,
+          "fixed_delta_xyz": {
+            "panel_lin": [
+              -6.731023631800781e-07,
+              -1.1713568710547406e-06,
+              2.2259003173985548e-07
+            ],
+            "panel_ang": [
+              -1.5148066268011462e-06,
+              -4.4218123207429016e-07,
+              5.990112867948483e-07
+            ]
+          },
+          "fixed_delta_norm": {
+            "panel_lin": 1.3691932051086535e-06,
+            "panel_ang": 1.687891548739736e-06
+          },
+          "xyz": 0.0,
+          "rotation": 0.0,
+          "wing": 0.0,
+          "free_velocity": 0.0,
+          "fixed_residual": {
+            "panel_lin": 1.3691932051086535e-06,
+            "panel_ang": 1.687891548739736e-06
+          }
+        }
+      ],
+      [
+        {}
+      ]
+    ]
+  }
+}

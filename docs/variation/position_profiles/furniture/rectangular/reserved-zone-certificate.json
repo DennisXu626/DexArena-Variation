@@ -1,0 +1,417 @@
+{
+  "scope": "Reserved native painted area, integer-mm edges, original work sides, all legal slot poses.",
+  "work_side_source": "tasks/furniture_assembly/furniture_assembly_long.py:167 (+Y left/rack, -Y right/rail)",
+  "coordinate_precision_mm": 1,
+  "grips": {
+    "rack": {
+      "local_mm": [
+        -189.95,
+        94.95,
+        9.0
+      ],
+      "angular_error_mm": 0.0019351662404829162,
+      "root_mm": [
+        -870.0000047683716,
+        220.0000286102295,
+        333.0000638961792
+      ],
+      "radius_mm": 1029.558777809143,
+      "corner_mm": [
+        125,
+        720
+      ],
+      "target_world_mm": [
+        -31.864927944914598,
+        804.2019748737769,
+        205.65305595843256
+      ],
+      "max_distance_upper_mm": 1029.5550330930425,
+      "margin_mm": 0.0037447161004451725
+    },
+    "rail": {
+      "local_mm": [
+        -144.98,
+        12.0,
+        5.98
+      ],
+      "angular_error_mm": 0.0013848245053017843,
+      "root_mm": [
+        -870.0000047683716,
+        -220.00008821487427,
+        333.0000638961792
+      ],
+      "radius_mm": 1029.558777809143,
+      "corner_mm": [
+        47,
+        -741
+      ],
+      "target_world_mm": [
+        -84.55636304066792,
+        -803.0976951545867,
+        11.98
+      ],
+      "max_distance_upper_mm": 1029.5539162541568,
+      "margin_mm": 0.004861554986283901
+    }
+  },
+  "best": {
+    "panel_xy_mm": [
+      -130.0,
+      -45.0
+    ],
+    "rack": [
+      -196,
+      265,
+      125,
+      720
+    ],
+    "rail": [
+      -274,
+      -741,
+      47,
+      -298
+    ],
+    "area_product_mm4": 20769459165,
+    "minimum_rack_y_mm": 264.9519045865343,
+    "maximum_rail_y_mm": -297.89230284958415
+  },
+  "global_lower_mm4": 20769459165,
+  "global_upper_mm4": 20769459165,
+  "zone_xyxy_mm": [
+    -355.0,
+    -195.0,
+    95.0,
+    75.0
+  ],
+  "required_gap_mm": 20.0,
+  "materials": {
+    "empty-rack": {
+      "half_mm": [
+        209.99999344348907,
+        75.00000298023224
+      ],
+      "shapes": 5,
+      "solid": "rack base",
+      "nearest": {
+        "centre_mm": [
+          -35.5,
+          265
+        ],
+        "yaw_deg": 30,
+        "local_corner_mm": [
+          -209.99999344348907,
+          -75.00000298023224
+        ],
+        "solid_point_mm": [
+          -179.86532762651098,
+          95.04809541346575
+        ],
+        "zone_point_mm": [
+          -179.86532762651098,
+          75.0
+        ],
+        "distance_mm": 20.048095413465745,
+        "over_required_mm": 0.048095413465745196,
+        "continuous_y_support_mm": 169.95190458653425
+      }
+    },
+    "loaded-rack": {
+      "half_mm": [
+        209.99999344348907,
+        75.00000298023224
+      ],
+      "shapes": 5,
+      "solid": "rack base",
+      "panel_shapes": 6,
+      "panel_max_abs_mm": [
+        202.00000692903996,
+        12.486810136273691
+      ],
+      "nearest": {
+        "centre_mm": [
+          -35.5,
+          265
+        ],
+        "yaw_deg": 30,
+        "local_corner_mm": [
+          -209.99999344348907,
+          -75.00000298023224
+        ],
+        "solid_point_mm": [
+          -179.86532762651098,
+          95.04809541346575
+        ],
+        "zone_point_mm": [
+          -179.86532762651098,
+          75.0
+        ],
+        "distance_mm": 20.048095413465745,
+        "over_required_mm": 0.048095413465745196,
+        "continuous_y_support_mm": 169.95190458653425
+      }
+    },
+    "wing-rail": {
+      "half_mm": [
+        144.99999582767487,
+        12.000000104308128
+      ],
+      "shapes": 6,
+      "solid": "rail web",
+      "nearest": {
+        "centre_mm": [
+          -113.5,
+          -298
+        ],
+        "yaw_deg": 30,
+        "local_corner_mm": [
+          144.99999582767487,
+          12.000000104308128
+        ],
+        "solid_point_mm": [
+          6.073679883249994,
+          -215.10769715041585
+        ],
+        "zone_point_mm": [
+          6.073679883249994,
+          -195.0
+        ],
+        "distance_mm": 20.107697150415845,
+        "over_required_mm": 0.10769715041584504,
+        "continuous_y_support_mm": 82.89230284958417
+      }
+    },
+    "cross-rail": {
+      "half_mm": [
+        144.99999582767487,
+        12.000000104308128
+      ],
+      "shapes": 20,
+      "solid": "rail web",
+      "nearest": {
+        "centre_mm": [
+          -113.5,
+          -298
+        ],
+        "yaw_deg": 30,
+        "local_corner_mm": [
+          144.99999582767487,
+          12.000000104308128
+        ],
+        "solid_point_mm": [
+          6.073679883249994,
+          -215.10769715041585
+        ],
+        "zone_point_mm": [
+          6.073679883249994,
+          -195.0
+        ],
+        "distance_mm": 20.107697150415845,
+        "over_required_mm": 0.10769715041584504,
+        "continuous_y_support_mm": 82.89230284958417
+      }
+    }
+  },
+  "independent_upper": {
+    "rack": {
+      "integer_x_mm": [
+        -196,
+        305
+      ],
+      "support_cutoff_mm": 264.9519045865343,
+      "covered_x_mm": [
+        -196,
+        245
+      ],
+      "max_excluded_corner_distance_mm": 19.864024557905058,
+      "main": [
+        146055,
+        [
+          -196,
+          265,
+          125,
+          720
+        ]
+      ],
+      "residual": [
+        {
+          "x_mm": [
+            246,
+            305
+          ],
+          "upper": [
+            10584,
+            [
+              246,
+              73,
+              282,
+              367
+            ]
+          ]
+        }
+      ],
+      "upper": [
+        146055,
+        [
+          -196,
+          265,
+          125,
+          720
+        ]
+      ]
+    },
+    "rail": {
+      "integer_x_mm": [
+        -274,
+        237
+      ],
+      "support_cutoff_mm": -297.89230284958415,
+      "covered_x_mm": [
+        -274,
+        220
+      ],
+      "max_excluded_corner_distance_mm": 19.863258554463204,
+      "main": [
+        142203,
+        [
+          -274,
+          -741,
+          47,
+          -298
+        ]
+      ],
+      "residual": [
+        {
+          "x_mm": [
+            221,
+            237
+          ],
+          "upper": [
+            1368,
+            [
+              221,
+              -296,
+              230,
+              -144
+            ]
+          ]
+        }
+      ],
+      "upper": [
+        142203,
+        [
+          -274,
+          -741,
+          47,
+          -298
+        ]
+      ]
+    }
+  },
+  "upper_over_lower": 1.0,
+  "closed": true,
+  "checks": {
+    "roles": {
+      "loaded-rack": {
+        "min_table_edge_mm": 5.49946813349311,
+        "min_frame_edge_px": 15.252105036689116,
+        "camera_depth_mm": [
+          818.9383289504034,
+          1267.453597227897
+        ]
+      },
+      "empty-rack": {
+        "min_table_edge_mm": 5.507643455784773,
+        "min_frame_edge_px": 26.19469306458086,
+        "camera_depth_mm": [
+          923.3407584166815,
+          1267.4431188129265
+        ]
+      },
+      "loose-rail": {
+        "min_table_edge_mm": 5.004085134679485,
+        "min_frame_edge_px": 8.034171008543552,
+        "camera_depth_mm": [
+          969.9362773847964,
+          1214.2595092231013
+        ]
+      },
+      "flat-panel": {
+        "min_table_edge_mm": 104.49999094009411,
+        "min_frame_edge_px": 90.65235002333154,
+        "camera_depth_mm": [
+          1022.0598155811654,
+          1168.9419380794059
+        ]
+      },
+      "seated-assembly": {
+        "min_table_edge_mm": 104.49999094009411,
+        "min_frame_edge_px": 90.65235002333154,
+        "camera_depth_mm": [
+          1018.258972228374,
+          1168.9419380794059
+        ]
+      }
+    },
+    "pairs": {
+      "racked/loaded-rack/loose-rail": {
+        "surface_gap_lower_mm": 310.1441093118993,
+        "projected_outline_gap_lower_px": 32.92703045975711
+      },
+      "laid/empty-rack/flat-panel": {
+        "surface_gap_lower_mm": 45.04597389170809,
+        "projected_outline_gap_lower_px": 4.925435513188572
+      },
+      "laid/flat-panel/loose-rail": {
+        "surface_gap_lower_mm": 75.10631312666865,
+        "projected_outline_gap_lower_px": 7.723029031755916
+      },
+      "laid/empty-rack/loose-rail": {
+        "surface_gap_lower_mm": 310.15228463419095,
+        "projected_outline_gap_lower_px": 32.92791422725197
+      },
+      "seated/empty-rack/seated-assembly": {
+        "surface_gap_lower_mm": 45.04597389170809,
+        "projected_outline_gap_lower_px": 4.925435513188572
+      }
+    },
+    "other_targets": {
+      "left/placed-upper-edge": {
+        "point_mm": [
+          -310.0,
+          40.0,
+          9
+        ],
+        "distance_mm": 671.547509149567,
+        "margin_mm": 358.0112686595761
+      },
+      "right/groove-mouth": {
+        "point_mm": [
+          -320.0,
+          -45.0,
+          10
+        ],
+        "distance_mm": 661.4031126305337,
+        "margin_mm": 368.1556651786094
+      },
+      "right/groove-stop": {
+        "point_mm": [
+          40.0,
+          -45.0,
+          10
+        ],
+        "distance_mm": 981.3531886281238,
+        "margin_mm": 48.20558918101926
+      },
+      "right/screw-axis": {
+        "point_mm": [
+          -215.0,
+          -45.0,
+          48.5
+        ],
+        "distance_mm": 735.248477372589,
+        "margin_mm": 294.31030043655403
+      }
+    },
+    "extraction": "Vertical slot withdrawal leaves rack/rail XY gap unchanged; airborne transfer needs trajectory evidence."
+  }
+}

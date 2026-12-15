@@ -1,0 +1,220 @@
+{
+  "source": "5b0e2dd2c71c6215819f2229bb3938d91dcd7c23",
+  "tree": "6ca1f10a648aa92bfcc0d53880cc527929364dc4",
+  "backend": "cpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries furniture docs/variation/position_profiles/furniture/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 25.01,
+      "output": [
+        "Matched acceptance and readback 415 / 415"
+      ]
+    },
+    {
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults furniture docs/variation/position_profiles/furniture/verification/final/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 26.91,
+      "output": [
+        "LayFlatPanel/rectangular/joint/-/rack at receiving-zone edge Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "tag": "figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/furniture/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 4.106,
+      "output": [
+        "Boundary sheets 28"
+      ]
+    },
+    {
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling furniture docs/variation/position_profiles/furniture/verification/final/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 13.792,
+      "output": [
+        "Partial request / fixed replay / rejection controls 12 / 12"
+      ]
+    },
+    {
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify furniture --output docs/variation/position_profiles/furniture/verification/final/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 12.538,
+      "output": [
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 5 / 5",
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 5 / 5",
+        "Passed 30 / 30"
+      ]
+    },
+    {
+      "tag": "handoff",
+      "command": "python -m tools.variation.position_profiles.verify_furniture_handoff docs/variation/position_profiles/furniture/verification/final/handoff.json",
+      "exit_code": 0,
+      "elapsed_s": 12.495,
+      "output": [
+        "Handoff controls 2 / 2"
+      ]
+    },
+    {
+      "tag": "support",
+      "command": "python -m tools.variation.position_profiles.verify_support furniture docs/variation/position_profiles/furniture/verification/final/support.json",
+      "exit_code": 0,
+      "elapsed_s": 8.97,
+      "output": [
+        "Transfer controls 18/18"
+      ]
+    },
+    {
+      "tag": "wing",
+      "command": "python -m tools.variation.position_profiles.verify_wing_clearance docs/variation/position_profiles/furniture/verification/final/wing.json",
+      "exit_code": 0,
+      "elapsed_s": 8.411,
+      "output": [
+        "Transfer controls 8/8"
+      ]
+    },
+    {
+      "tag": "second-transfer",
+      "command": "python -m tools.variation.position_profiles.verify_seated_transfer furniture docs/variation/position_profiles/furniture/verification/final/second-transfer.json",
+      "exit_code": 0,
+      "elapsed_s": 28.38,
+      "output": [
+        "Transfer controls 4/4"
+      ]
+    },
+    {
+      "tag": "placement",
+      "command": "python -m tools.variation.position_profiles.verify_placement furniture docs/variation/position_profiles/furniture/verification/final/placement.json",
+      "exit_code": 0,
+      "elapsed_s": 24.922,
+      "output": [
+        "outside-native wide False None None",
+        "outside-native rectangular False None None",
+        "Placement fixtures 9 / 9"
+      ]
+    },
+    {
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles furniture wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.851,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "assembly_panel",
+        "assembly_rail_body",
+        "assembly_screw_head",
+        "insert_rail",
+        "insert_screw",
+        "panel",
+        "rack",
+        "rail"
+      ]
+    },
+    {
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles furniture rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.829,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "assembly_panel",
+        "assembly_rail_body",
+        "assembly_screw_head",
+        "insert_rail",
+        "insert_screw",
+        "panel",
+        "rack",
+        "rail"
+      ]
+    },
+    {
+      "tag": "test_furniture_reset_scope",
+      "command": "python -m unittest discover -s tests -p test_furniture_reset_scope.py",
+      "exit_code": 0,
+      "elapsed_s": 0.883,
+      "output": [
+        "----------------------------------------------------------------------",
+        "Ran 16 tests in 0.089s",
+        "OK"
+      ]
+    },
+    {
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "elapsed_s": 0.182,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 94, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ]
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture wide --case representative --output docs/variation/position_profiles/furniture/verification/final/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 16.279,
+      "output": [
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "wide-far",
+      "command": "python -m tools.variation.position_profiles.replay furniture wide --case far --output docs/variation/position_profiles/furniture/verification/final/wide-far.json",
+      "exit_code": 0,
+      "elapsed_s": 10.019,
+      "output": [
+        "FurnitureAssemblyInsertRailWide-Sharpa-v1 first native success 465 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture rectangular --case representative --output docs/variation/position_profiles/furniture/verification/final/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 16.719,
+      "output": [
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "rectangular-far",
+      "command": "python -m tools.variation.position_profiles.replay furniture rectangular --case far --output docs/variation/position_profiles/furniture/verification/final/rectangular-far.json",
+      "exit_code": 0,
+      "elapsed_s": 10.063,
+      "output": [
+        "FurnitureAssemblyInsertRailRectangular-Sharpa-v1 first native success 465 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    }
+  ]
+}

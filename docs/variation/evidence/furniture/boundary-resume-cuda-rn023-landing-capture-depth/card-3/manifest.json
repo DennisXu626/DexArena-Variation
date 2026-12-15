@@ -1,0 +1,49 @@
+[
+  {
+    "uid": "rn023",
+    "key": "rn023",
+    "card": 3,
+    "rack": [
+      -0.195,
+      0.22,
+      0.0
+    ],
+    "rail": [
+      -0.27,
+      -0.3,
+      0.0
+    ],
+    "files": {
+      "panel": "panel-retargeted.npz",
+      "rail": "rail-retargeted.npz",
+      "screw": "screw-retargeted.npz"
+    },
+    "sha256": {
+      "panel": "103343860e56fb5393b872a38239462fe465ea0103d667c9392479bbbac57ab5",
+      "rail": "1407eec134555bc4aac87e2f804092e198c86c805fe214f7615a467b92bc6273",
+      "screw": "71af8f1a582e99618df13e38682d2f0b45467bab6d86e43c2c917353ada05918"
+    },
+    "seeds": [
+      717,
+      1917
+    ],
+    "backend": "physx_cuda",
+    "rail_action_source": {
+      "path": "boundary-rn023-local-cpu-20261204/capture-depth/candidate.npz",
+      "sha256": "1407eec134555bc4aac87e2f804092e198c86c805fe214f7615a467b92bc6273"
+    },
+    "rail_cpu_receipt": {
+      "path": "boundary-rn023-local-cpu-20261204/capture-depth/result/receipt.json",
+      "sha256": "24df43000bc2c3d4ebd676d166b3f7e9cd1d45f1d2d378ef457b37b1c5b389de"
+    },
+    "rail_cpu_trace": {
+      "path": "boundary-rn023-local-cpu-20261204/capture-depth/result/InsertRail_trace.json",
+      "sha256": "870620cf1b4309364d980ee0e9331bf60758a68cd4b0a4794ab3f05c742ba34f"
+    },
+    "rail_independent_cpu_trace": {
+      "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-717-repeat/InsertRail_trace.json",
+      "sha256": "870620cf1b4309364d980ee0e9331bf60758a68cd4b0a4794ab3f05c742ba34f"
+    },
+    "paired_cuda_frontend": "Each slot plays the CUDA panel input and uses its own actual result for InsertRail."
+  }
+]

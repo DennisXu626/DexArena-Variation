@@ -1,0 +1,5780 @@
+{
+  "point": "rn023",
+  "layout": {
+    "stage": "FastenScrew",
+    "role": "rail",
+    "xy_mm": [
+      -270.0,
+      -300.0
+    ],
+    "angle": 0,
+    "fixed_neighbor": [
+      -0.195,
+      0.22,
+      0.0
+    ],
+    "groups": [
+      "167",
+      "260"
+    ],
+    "point_ids": [
+      "rn023"
+    ],
+    "source_receipts": [],
+    "earlier_stage_point_votes": [
+      "P",
+      "P"
+    ],
+    "next_action": "collect_actual_upstream_handoff_at_same_layout",
+    "priority": 1.0
+  },
+  "ruling": "tightening pending until real quiet rail handoff",
+  "groups": [
+    {
+      "id": "167",
+      "stage": "FastenScrew",
+      "role": "rail",
+      "edge": "west",
+      "angle": 0,
+      "fixed_neighbor": [
+        -0.195,
+        0.22,
+        0.0
+      ],
+      "N": 3,
+      "T": 2,
+      "P": 0,
+      "F": 0,
+      "U": 3,
+      "status": "pending",
+      "points": [
+        {
+          "xy_mm": [
+            -270.0,
+            -705.0
+          ],
+          "status": "U"
+        },
+        {
+          "xy_mm": [
+            -270.0,
+            -502.5
+          ],
+          "status": "U"
+        },
+        {
+          "xy_mm": [
+            -270.0,
+            -300.0
+          ],
+          "status": "U"
+        }
+      ]
+    },
+    {
+      "id": "260",
+      "stage": "FastenScrew",
+      "role": "rail",
+      "edge": "north",
+      "angle": 0,
+      "fixed_neighbor": [
+        -0.195,
+        0.22,
+        0.0
+      ],
+      "N": 1,
+      "T": 1,
+      "P": 0,
+      "F": 0,
+      "U": 1,
+      "status": "pending",
+      "points": [
+        {
+          "xy_mm": [
+            -270.0,
+            -300.0
+          ],
+          "status": "U"
+        }
+      ]
+    }
+  ],
+  "edge_history": {
+    "rail_north_mm": [
+      -295,
+      -300
+    ],
+    "rail_west_mm": [
+      -270
+    ]
+  },
+  "ledger": {
+    "path": "boundary-schedule.json",
+    "sha256": "d75f297f47f4b7f2ec72c64fa505666256763315422d40d2598b6e24e528702f"
+  },
+  "actual_panel_predecessor": {
+    "path": "cluster-evidence/boundary-155597/rn023/rows/rn023.json",
+    "sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426"
+  },
+  "actual_panel_trace": {
+    "path": "cluster-evidence/boundary-155597/rn023/rows/rn023.npz",
+    "sha256": "486a131ccdbb8203971371b09b54e5bae453194a4df043362dc4b6310aa24aba"
+  },
+  "prior_paired_cuda": {
+    "path": "boundary-resume-cuda-current-213039/cuda-readback.json",
+    "sha256": "7d6dac568b97f4af2952b5e17c58f2ef306a5999b175c0d90e288ed44be8e4c5"
+  },
+  "cuda_resume_commands": [
+    "python -B furniture/dispatch_cuda_rn023_landing.py --resume furniture/boundary-resume-cuda-rn023-landing-214154",
+    "python -B furniture/dispatch_cuda_rn023_landing.py --resume furniture/boundary-resume-cuda-rn023-landing-capture-depth"
+  ],
+  "inputs_waiting_for_cuda": [
+    {
+      "path": "boundary-resume-cuda-rn023-landing-214154/card-0/manifest.json",
+      "sha256": "d98fd6be76881846acf332aaee6b443688e00575558a5de5cd75ba46b87e9de3"
+    },
+    {
+      "path": "boundary-resume-cuda-rn023-landing-214154/card-3/manifest.json",
+      "sha256": "9de4f30020eaa9ae2e0a3f2dce7acd295f4199634c84d187d660ce850c4a8880"
+    },
+    {
+      "path": "boundary-resume-cuda-rn023-landing-capture-depth/card-3/manifest.json",
+      "sha256": "4d8c4e4f20c280d9cfce9cd79edc6263adecf7640b8ee118f9b144cbd05ffc7a"
+    }
+  ],
+  "runs": {
+    "155818": {
+      "platform": "Pair Linux",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "b3071d39d0ea9491c4bfbdbdc63a36ccae00269e6f27cc0bc7676b80521a77c9",
+        "furniture_assembly_insert_rail.py": "75c59438e4d1de924d788713e85572200dfe654337ab8ef58e107b060252ae84",
+        "furniture_assembly_fasten_screw.py": "553509d9b86632fe892c1fb3e3b4418e571ac4594fb25ae0d9fe11dfbb6d8716"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "cluster-evidence/boundarydown-155818/rn023servo/receipt.json",
+        "sha256": "59238c0f10d91416b20ae6f9914778e34f77e6ffac130d70593d7d156b1bd18a"
+      },
+      "trace": {
+        "path": "cluster-evidence/boundarydown-155818/rn023servo/InsertRail_trace.json",
+        "sha256": "3569b254e9f6eeb98c0e9d4642262c481d08a5eadb672b223cff0b6f3e2e3b01"
+      },
+      "independent_robot_start": {
+        "path": "cluster-evidence/boundarydown-155818/rn023servo/cold-robot.json",
+        "sha256": "7d27c6d10840e5a7f431029c3f3f34029639b0b5730f247a293ee19c1f47264c"
+      },
+      "frozen_controls": {
+        "path": "cluster-evidence/boundarydown-155818/rn023servo/generation/actions.npz",
+        "sha256": "220a171a9599959d2677735e393292ae9e412f0bd8b5ebb2f627270e21d31ad5"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 54,
+          "released": false
+        },
+        {
+          "step": 552,
+          "released": true
+        },
+        {
+          "step": 557,
+          "released": false
+        },
+        {
+          "step": 565,
+          "released": true
+        }
+      ],
+      "first_native_seat": 569,
+      "first_native_eight": 576,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 557,
+        "distance_m": 3.5390257835388184e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 587,
+        "root_linear_m_s": 1.4187580245072186e-05,
+        "root_angular_rad_s": 0.00012520489538248256
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          242
+        ],
+        "continuous_mm": 178.212,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          242
+        ],
+        "segments": [
+          {
+            "entry_step": 242,
+            "last_continuous_step": 369,
+            "distance_mm": 178.212,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "155875": {
+      "platform": "Pair Linux",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "b3071d39d0ea9491c4bfbdbdc63a36ccae00269e6f27cc0bc7676b80521a77c9",
+        "furniture_assembly_insert_rail.py": "75c59438e4d1de924d788713e85572200dfe654337ab8ef58e107b060252ae84",
+        "furniture_assembly_fasten_screw.py": "553509d9b86632fe892c1fb3e3b4418e571ac4594fb25ae0d9fe11dfbb6d8716"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "cluster-evidence/boundarydown-155875/rn023/receipt.json",
+        "sha256": "c3d108970ebabf87aab1c40558a7b14fbcc85e6036a76b2f235869e3a7bd7e49"
+      },
+      "trace": {
+        "path": "cluster-evidence/boundarydown-155875/rn023/InsertRail_trace.json",
+        "sha256": "e88b01d1d39469a0b5072fe78fb1a94974cf0d4c47635c8b451834d16f9d1d44"
+      },
+      "independent_robot_start": {
+        "path": "cluster-evidence/boundarydown-155875/rn023/cold-robot.json",
+        "sha256": "af34e8fa3a1606da0abda2e60556420bdf82ee088fe4185707dd8cf95585ef6c"
+      },
+      "frozen_controls": {
+        "path": "boundary-quiet-seat-lateral/rn023/seat.npz",
+        "sha256": "376dfaa477d8046589174968bd78535e6ec4b8795ea5bb34241861648e8a5bcd"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 54,
+          "released": false
+        },
+        {
+          "step": 543,
+          "released": true
+        },
+        {
+          "step": 548,
+          "released": false
+        },
+        {
+          "step": 549,
+          "released": true
+        },
+        {
+          "step": 551,
+          "released": false
+        },
+        {
+          "step": 552,
+          "released": true
+        },
+        {
+          "step": 553,
+          "released": false
+        },
+        {
+          "step": 558,
+          "released": true
+        }
+      ],
+      "first_native_seat": 562,
+      "first_native_eight": 569,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 551,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 597,
+        "root_linear_m_s": 1.9068086539011767e-05,
+        "root_angular_rad_s": 0.0002898615499980846
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          242
+        ],
+        "continuous_mm": 178.212,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          242
+        ],
+        "segments": [
+          {
+            "entry_step": 242,
+            "last_continuous_step": 369,
+            "distance_mm": 178.212,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "control-155875": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/control-155875/receipt.json",
+        "sha256": "84c5b0bec68abd00ce05fb8bfce4afb2b7b874af13459cb33ded7b65e059c960"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/control-155875/InsertRail_trace.json",
+        "sha256": "0638a5587e3fd8c00d224765e4881e9c56d75b8e7a4a39596c4445f5eeff4049"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/control-155875/cold-robot.json",
+        "sha256": "f9ea4acd09af5368de0043f44616bbdbcf7cf84fbb18bd63c340de8eb270e084"
+      },
+      "frozen_controls": {
+        "path": "boundary-quiet-seat-lateral/rn023/seat.npz",
+        "sha256": "376dfaa477d8046589174968bd78535e6ec4b8795ea5bb34241861648e8a5bcd"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 554,
+          "released": true
+        },
+        {
+          "step": 556,
+          "released": false
+        },
+        {
+          "step": 562,
+          "released": true
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 562,
+        "distance_m": 0.056779079139232635
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "advance": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/advance/result/receipt.json",
+        "sha256": "5e78641b792d76a801fd4be172ab7123b5e5baf101f255bfa416489ba9fce441"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/advance/result/InsertRail_trace.json",
+        "sha256": "8f647b81c68b6d876ea2242b20fb995e12456785a331dbecb4a51b652c3f0829"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/advance/result/cold-robot.json",
+        "sha256": "e8e4cb739a9a1cb23b3785f49b0e22197c88547ef5238c98c4d6dff02c5ff76e"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/advance/candidate.npz",
+        "sha256": "b9805c922ce9167030aae93ff733324a7b047cfbd06a39dd3e723b976e644215"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 537,
+          "released": true
+        },
+        {
+          "step": 546,
+          "released": false
+        },
+        {
+          "step": 549,
+          "released": true
+        },
+        {
+          "step": 551,
+          "released": false
+        },
+        {
+          "step": 556,
+          "released": true
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 536,
+        "distance_m": 4.189088940620422e-06
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "align": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/align/result/receipt.json",
+        "sha256": "c00e9ecc0d1e457bbd28c231e61aa65243abec3b4f268fc9bb31067ab69ea9c0"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/align/result/InsertRail_trace.json",
+        "sha256": "a89880e67d5e52d7b956232b319c195deb1c19648013376a47c1caf03d255bd5"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/align/result/cold-robot.json",
+        "sha256": "1094cf04276a2482c9f9fb8b2cd513f5450637625fee4860cd37b519af73e309"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/align/candidate.npz",
+        "sha256": "241cecc25fc1929aab5b876e2fa63ffe52e9d2c169c2f5f87f364290ba67b7d5"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 547,
+          "released": true
+        },
+        {
+          "step": 548,
+          "released": false
+        },
+        {
+          "step": 552,
+          "released": true
+        },
+        {
+          "step": 554,
+          "released": false
+        },
+        {
+          "step": 556,
+          "released": true
+        },
+        {
+          "step": 557,
+          "released": false
+        },
+        {
+          "step": 563,
+          "released": true
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 567,
+        "distance_m": 0.02440708316862583
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "capture-depth": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/result/receipt.json",
+        "sha256": "24df43000bc2c3d4ebd676d166b3f7e9cd1d45f1d2d378ef457b37b1c5b389de"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/result/InsertRail_trace.json",
+        "sha256": "870620cf1b4309364d980ee0e9331bf60758a68cd4b0a4794ab3f05c742ba34f"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/result/cold-robot.json",
+        "sha256": "365926e6453d9f582f7cc0c953f615af2f2a476c61f9afcf72ba260704fb4ace"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/candidate.npz",
+        "sha256": "1407eec134555bc4aac87e2f804092e198c86c805fe214f7615a467b92bc6273"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 532,
+          "released": true
+        },
+        {
+          "step": 533,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 541,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 538,
+        "distance_m": 5.587935447692871e-09
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 597,
+        "root_linear_m_s": 1.4452096578079628e-05,
+        "root_angular_rad_s": 0.00015342980036864884
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 360.0,
+        "to_stop": true,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 700,
+            "distance_mm": 360.0,
+            "terminal_reasons": [
+              "episode ended while front remained engaged"
+            ]
+          }
+        ]
+      },
+      "same_seed_independent_replay": {
+        "platform": "Windows",
+        "backend": "physx_cpu",
+        "seed": 717,
+        "simulator_steps": 700,
+        "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+        "task_module_sha256": {
+          "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+          "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+          "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+        },
+        "initial_state": {
+          "rack": [
+            [
+              -0.19499999284744263,
+              0.2199999988079071,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "panel": [
+            [
+              -0.12047465145587921,
+              -0.04112313315272331,
+              0.00900000799447298,
+              0.9992565512657166,
+              -1.6538251657038927e-08,
+              1.1641532182693481e-10,
+              -0.0385553203523159
+            ]
+          ],
+          "rail": [
+            [
+              -0.27026841044425964,
+              -0.30022454261779785,
+              0.006000007502734661,
+              1.0,
+              -2.687494031761162e-07,
+              2.7701201332774872e-08,
+              3.235368785681203e-05
+            ]
+          ],
+          "rail_q": [
+            [
+              2.2265115973141292e-08
+            ]
+          ],
+          "rail_qvel": [
+            [
+              0.0002991961082443595
+            ]
+          ],
+          "rail_lin": [
+            [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ]
+          ],
+          "rail_ang": [
+            [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ]
+          ]
+        },
+        "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+        "original_receiver_components": {
+          "rigid_pose": {
+            "rack": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            },
+            "panel": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            },
+            "rail": {
+              "xyz_m": 0.0,
+              "rotation_rad": 0.0
+            }
+          },
+          "wing_coordinates": {
+            "rail_q": 0.0,
+            "rail_qvel": 0.0
+          },
+          "rail_base": {
+            "rail_lin": {
+              "prior": [
+                -9.239323844667524e-05,
+                -0.00011090039333794266,
+                -3.904062032233924e-05
+              ],
+              "following": [
+                -9.239323844667524e-05,
+                -0.00011090039333794266,
+                -3.904062032233924e-05
+              ],
+              "component_delta": 0.0
+            },
+            "rail_ang": {
+              "prior": [
+                0.000898129481356591,
+                0.00016567966667935252,
+                0.0003854858223348856
+              ],
+              "following": [
+                0.000898129481356591,
+                0.00016567966667935252,
+                0.0003854858223348856
+              ],
+              "component_delta": 0.0
+            }
+          },
+          "native_fixed_reference": "panel",
+          "outgoing_root_speed_before_fixed_fixture": {
+            "panel_lin": 3.1467004297303872e-06,
+            "panel_ang": 2.8043749489589997e-06
+          },
+          "all_transferable_components_within_tolerance": true,
+          "fixed_root_velocity_components": {
+            "panel_lin": {
+              "source_xyz": [
+                -3.803470463026315e-07,
+                -3.1205618142848834e-06,
+                -1.3839682821981114e-07
+              ],
+              "receiver_raw_xyz": null,
+              "receiver_effective_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "delta_xyz": [
+                3.803470463026315e-07,
+                3.1205618142848834e-06,
+                1.3839682821981114e-07
+              ],
+              "max_abs_component": 3.1205618142848834e-06,
+              "delta_norm": 3.1467004297303872e-06,
+              "tolerance_norm": 1e-05,
+              "below_tolerance": true,
+              "exactly_equal_to_effective": false
+            },
+            "panel_ang": {
+              "source_xyz": [
+                1.122336243497557e-06,
+                -1.3579114011008642e-07,
+                -2.5664062377472874e-06
+              ],
+              "receiver_raw_xyz": null,
+              "receiver_effective_xyz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "delta_xyz": [
+                -1.122336243497557e-06,
+                1.3579114011008642e-07,
+                2.5664062377472874e-06
+              ],
+              "max_abs_component": 2.5664062377472874e-06,
+              "delta_norm": 2.8043749489589997e-06,
+              "tolerance_norm": 1e-05,
+              "below_tolerance": true,
+              "exactly_equal_to_effective": false
+            }
+          },
+          "all_assembly_state_within_tolerance": true,
+          "shared_raw_components_exact": true,
+          "all_measured_and_effective_components_exact": false,
+          "receiving_velocity_exposed": false
+        },
+        "receipt": {
+          "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-717-repeat/receipt.json",
+          "sha256": "24df43000bc2c3d4ebd676d166b3f7e9cd1d45f1d2d378ef457b37b1c5b389de"
+        },
+        "trace": {
+          "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-717-repeat/InsertRail_trace.json",
+          "sha256": "870620cf1b4309364d980ee0e9331bf60758a68cd4b0a4794ab3f05c742ba34f"
+        },
+        "independent_robot_start": {
+          "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-717-repeat/cold-robot.json",
+          "sha256": "365926e6453d9f582f7cc0c953f615af2f2a476c61f9afcf72ba260704fb4ace"
+        },
+        "frozen_controls": {
+          "path": "boundary-rn023-local-cpu-20261204/capture-depth/candidate.npz",
+          "sha256": "1407eec134555bc4aac87e2f804092e198c86c805fe214f7615a467b92bc6273"
+        },
+        "related_contacts_N": {
+          "rack_rail": [
+            0.0
+          ],
+          "rack_screw": [
+            0.0
+          ]
+        },
+        "release_transitions": [
+          {
+            "step": 38,
+            "released": false
+          },
+          {
+            "step": 43,
+            "released": true
+          },
+          {
+            "step": 55,
+            "released": false
+          },
+          {
+            "step": 529,
+            "released": true
+          },
+          {
+            "step": 530,
+            "released": false
+          },
+          {
+            "step": 532,
+            "released": true
+          },
+          {
+            "step": 533,
+            "released": false
+          },
+          {
+            "step": 535,
+            "released": true
+          },
+          {
+            "step": 537,
+            "released": false
+          },
+          {
+            "step": 541,
+            "released": true
+          }
+        ],
+        "first_native_seat": 546,
+        "first_native_eight": 553,
+        "first_quiet_handoff": null,
+        "closest_stop": {
+          "step": 538,
+          "distance_m": 5.587935447692871e-09
+        },
+        "lowest_handoff_velocity_after_eight": {
+          "step": 597,
+          "root_linear_m_s": 1.4452096578079628e-05,
+          "root_angular_rad_s": 0.00015342980036864884
+        },
+        "continuous_steel_in_groove": {
+          "mouth_entries": [
+            241
+          ],
+          "continuous_mm": 360.0,
+          "to_stop": true,
+          "no_capture_reason": null,
+          "raw_forward_crossings": [
+            241
+          ],
+          "segments": [
+            {
+              "entry_step": 241,
+              "last_continuous_step": 700,
+              "distance_mm": 360.0,
+              "terminal_reasons": [
+                "episode ended while front remained engaged"
+              ]
+            }
+          ]
+        },
+        "earlier_replay_trace": {
+          "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-717/InsertRail_trace.json",
+          "sha256": "870620cf1b4309364d980ee0e9331bf60758a68cd4b0a4794ab3f05c742ba34f"
+        }
+      }
+    },
+    "capture-pitch": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-pitch/result/receipt.json",
+        "sha256": "2ed83a4c90bd504a9d6928b157b43034cc8a22a2bd67e6812a9e08ca264901e5"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-pitch/result/InsertRail_trace.json",
+        "sha256": "78b616efd4691e1aa6fda6f106fefa1d2226a29d6f28d2fa25c3c9a62d233ee0"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-pitch/result/cold-robot.json",
+        "sha256": "07f5face348e5385c1f3bff5234c8c1b8aac3c2902a405e01457ce2bc29bfe75"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-pitch/candidate.npz",
+        "sha256": "e348076781994af3b72ab70a5dfd9bf12d95ecbaefc8920714178b5287278847"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 528,
+          "released": true
+        },
+        {
+          "step": 529,
+          "released": false
+        },
+        {
+          "step": 533,
+          "released": true
+        },
+        {
+          "step": 535,
+          "released": false
+        },
+        {
+          "step": 536,
+          "released": true
+        },
+        {
+          "step": 538,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 535,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 602,
+        "root_linear_m_s": 1.779788080218691e-05,
+        "root_angular_rad_s": 5.362096529699467e-05
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 193.414,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 193.414,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "guide": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/guide/result/receipt.json",
+        "sha256": "1bc8653a87c305f2b7b0c3924808f5f11be4ecc163a8a111af2bb474b2185747"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/guide/result/InsertRail_trace.json",
+        "sha256": "f56748d1b1d6bc89b94bbcecd6deec32d2fdcb9ebe71b8c3db51744570f895a5"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/guide/result/cold-robot.json",
+        "sha256": "b98f2d01524937ba26d06487a38cddf9a5841c57c0392f3e1d38ee3b0031a942"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/guide/candidate.npz",
+        "sha256": "a705ee22564f7b9646fbfba7d9361db96adc22c204bb1136392569d23b15a708"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        },
+        {
+          "step": 549,
+          "released": false
+        },
+        {
+          "step": 553,
+          "released": true
+        },
+        {
+          "step": 554,
+          "released": false
+        },
+        {
+          "step": 556,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 567,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 555,
+        "distance_m": 9.313225746154785e-09
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 675,
+        "root_linear_m_s": 3.932585119637867e-06,
+        "root_angular_rad_s": 9.650785485832794e-05
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-away": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/result/receipt.json",
+        "sha256": "24c314a75769bc02e90013e7060f296ca0a992dbd545b7ad6368aa3a716fd832"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/result/InsertRail_trace.json",
+        "sha256": "d9502756dded1e4717c3cbb63bec2459abe890e4ffc29ad3409321942c52b0c7"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/result/cold-robot.json",
+        "sha256": "47e9b16e5d84517bd02f23536f0e1d3ca7afd538f09f7be8358b87d3fa5bf758"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/candidate.npz",
+        "sha256": "1c0c4fc6bc2d55307c6d0a8bff4924fd000ff692668050c7bd213232a9725328"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 540,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 569,
+        "root_linear_m_s": 2.424343374270266e-06,
+        "root_angular_rad_s": 1.3117758552087734e-05
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-away-early": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-early/result/receipt.json",
+        "sha256": "25822f3e2de8722718568f23acb63b51e22fa44d856eb5b96f1c0f9f0ae48c45"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-early/result/InsertRail_trace.json",
+        "sha256": "8f07c3d60e1ef611b2b35bbec6d19ce7c9dfd42c20e9910a3f95687f9d116932"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-early/result/cold-robot.json",
+        "sha256": "417fea758889f6945fe75dc39114e4a45d128ec74c0365f791c44635cb68b88d"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-early/candidate.npz",
+        "sha256": "651794680746d7016502dec84c6b573a09c87051becf80198a174df24883e785"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 625,
+        "distance_m": 5.587935447692871e-09
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 613,
+        "root_linear_m_s": 4.6833709997703205e-05,
+        "root_angular_rad_s": 0.00021330171934382078
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-away-lift": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-lift/result/receipt.json",
+        "sha256": "f4d8c655c6f711446f6ab17c1dbbce4dc9fd867e31928177cfd2788627b23be1"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-lift/result/InsertRail_trace.json",
+        "sha256": "cd01e417bebfce49cc262252a12e28858777e03ab78f57748717cb40a4fe440c"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-lift/result/cold-robot.json",
+        "sha256": "e954e420d3780b9352073f2e7d6da61363a033f61dced1ef39f637f9184377fb"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-lift/candidate.npz",
+        "sha256": "a8cf2e12e09040b66304bdccebb948a59ed9bbc6bc67ff562149edc7242cb6b2"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 540,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 694,
+        "root_linear_m_s": 1.7426704946518635e-05,
+        "root_angular_rad_s": 0.0002078467135685241
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-away-side": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-side/result/receipt.json",
+        "sha256": "34385bbcf59c6b09d3c0d460cfa770a5f390343778c809c9ab52551c2724f6a8"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-side/result/InsertRail_trace.json",
+        "sha256": "063ee5b83f6700534f0a155afc5278c9993070be4eecf952c83d5c1bbfa9f3c0"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-side/result/cold-robot.json",
+        "sha256": "e588d1562db06ebfeb319d84fc8a4e56f984f6aba131e43a30f800da790e4dbd"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-side/candidate.npz",
+        "sha256": "3e5c59242cdd507631f199db77d68bee2f4aad25e8a03ad2d2dec8d494ab28ca"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 540,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 591,
+        "root_linear_m_s": 1.2587021888228956e-05,
+        "root_angular_rad_s": 0.00011291480874558404
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-away-slow": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-slow/result/receipt.json",
+        "sha256": "419a0fbc38878f3cc43078d01b62437f92cb0f624601a997c2c2702171d244ec"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-slow/result/InsertRail_trace.json",
+        "sha256": "d53c6f457efacfb1cc001c57135d53c041589e80db8596283dbdeae6fa0be80e"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-slow/result/cold-robot.json",
+        "sha256": "87f30089cd28b67216cf6a801797cbcc32387cd534ebe6319ab0107a8dc8916a"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away-slow/candidate.npz",
+        "sha256": "ce85dadf3ab564ab60d20d0a4a6d613afad68e1b12f2a6753593e03bccde0781"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 540,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 665,
+        "root_linear_m_s": 7.5911067298104845e-06,
+        "root_angular_rad_s": 5.908130273209393e-05
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-side": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-side/result/receipt.json",
+        "sha256": "2c6e94f0a12212094f29556670817d9c4812c0294824cbdaa14dc9d85815a496"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-side/result/InsertRail_trace.json",
+        "sha256": "57dd425fae9fec86a2add2a5244597c6c311f2526359a50d6e0b3a0da788188f"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-side/result/cold-robot.json",
+        "sha256": "949bb057b11d51c31244dc4d4b8e65715c3d4582106df55879ff550dc4b9b4de"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-side/candidate.npz",
+        "sha256": "8a06229f1ce89654ffdb8758c7a0ed133bcb9144ed0b6983a2caa5ab6f23b1fd"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 540,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 695,
+        "root_linear_m_s": 1.9768902195295198e-05,
+        "root_angular_rad_s": 0.00021124170807992285
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "release-up": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 717,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.12047465145587921,
+            -0.04112313315272331,
+            0.00900000799447298,
+            0.9992565512657166,
+            -1.6538251657038927e-08,
+            1.1641532182693481e-10,
+            -0.0385553203523159
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "41e40b88b32be94457e5458ab170935dbb7f9789d52083af95834fc842680426",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 3.1467004297303872e-06,
+          "panel_ang": 2.8043749489589997e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -3.803470463026315e-07,
+              -3.1205618142848834e-06,
+              -1.3839682821981114e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              3.803470463026315e-07,
+              3.1205618142848834e-06,
+              1.3839682821981114e-07
+            ],
+            "max_abs_component": 3.1205618142848834e-06,
+            "delta_norm": 3.1467004297303872e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.122336243497557e-06,
+              -1.3579114011008642e-07,
+              -2.5664062377472874e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.122336243497557e-06,
+              1.3579114011008642e-07,
+              2.5664062377472874e-06
+            ],
+            "max_abs_component": 2.5664062377472874e-06,
+            "delta_norm": 2.8043749489589997e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-up/result/receipt.json",
+        "sha256": "c4582e494249a9f9dd19d57efd3a876f494e173f16216ee05a165c7561ccf4a5"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-up/result/InsertRail_trace.json",
+        "sha256": "1b02d0c41cd9d6834d101b0aa8f760c617f44ebf1a8a04849d21b41f3b57affb"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-up/result/cold-robot.json",
+        "sha256": "21b38898fa4b51a8b1ff68e4ccd917d843f2a1556abf9aeb708269610bede909"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-up/candidate.npz",
+        "sha256": "4896944350fe94c46ada86d625f9a9904de153c08e5bb7680c561693f7bd5424"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 43,
+          "released": true
+        },
+        {
+          "step": 55,
+          "released": false
+        },
+        {
+          "step": 529,
+          "released": true
+        },
+        {
+          "step": 530,
+          "released": false
+        },
+        {
+          "step": 535,
+          "released": true
+        },
+        {
+          "step": 537,
+          "released": false
+        },
+        {
+          "step": 538,
+          "released": true
+        },
+        {
+          "step": 539,
+          "released": false
+        },
+        {
+          "step": 540,
+          "released": true
+        }
+      ],
+      "first_native_seat": 546,
+      "first_native_eight": 553,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 540,
+        "distance_m": 1.6763806343078613e-08
+      },
+      "lowest_handoff_velocity_after_eight": {
+        "step": 564,
+        "root_linear_m_s": 7.394682401971435e-06,
+        "root_angular_rad_s": 6.554005752504717e-05
+      },
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          241
+        ],
+        "continuous_mm": 191.307,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          241
+        ],
+        "segments": [
+          {
+            "entry_step": 241,
+            "last_continuous_step": 368,
+            "distance_mm": 191.307,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cpu_independent_1917": {
+    "actual_panel_predecessor": {
+      "path": "cluster-evidence/boundary-155598/rn023/rows/rn023.json",
+      "sha256": "e51dad0d0a3d76430eeb7743f1f8176bb3f53c6f8ac2f98c1f13a99b7d3d9775"
+    },
+    "actual_panel_trace": {
+      "path": "cluster-evidence/boundary-155598/rn023/rows/rn023.npz",
+      "sha256": "e6ac81848b0ae694d8ef31de6ca875bb79086c3a0f50b5728425afe51a80bd96"
+    },
+    "release_away_same_controls": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 1917,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.11336934566497803,
+            -0.055814921855926514,
+            0.009000004269182682,
+            0.9999158382415771,
+            3.5797711461782455e-09,
+            3.259629011154175e-09,
+            0.012976018711924553
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "e51dad0d0a3d76430eeb7743f1f8176bb3f53c6f8ac2f98c1f13a99b7d3d9775",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 4.348829628686245e-06,
+          "panel_ang": 3.941044171358848e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -7.716971595073119e-07,
+              -4.275689207133837e-06,
+              -1.878415218925511e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              7.716971595073119e-07,
+              4.275689207133837e-06,
+              1.878415218925511e-07
+            ],
+            "max_abs_component": 4.275689207133837e-06,
+            "delta_norm": 4.348829628686245e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.9463859644019976e-06,
+              -7.740455743032726e-08,
+              -3.4259917356394e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.9463859644019976e-06,
+              7.740455743032726e-08,
+              3.4259917356394e-06
+            ],
+            "max_abs_component": 3.4259917356394e-06,
+            "delta_norm": 3.941044171358848e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/independent-1917/receipt.json",
+        "sha256": "51a3a7dade4451709f8035609b20dba27536945743e223b17c24a4fb199d1863"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/independent-1917/InsertRail_trace.json",
+        "sha256": "6b0ec45ef0f096169e5439bc0fbb56795f92dbe770770610d6f11484ee4bd3f3"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/independent-1917/cold-robot.json",
+        "sha256": "0cd0dba8dae4775393349a1323dcf70f551624beff201c4bfebe93cf938087e8"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/release-away/candidate.npz",
+        "sha256": "1c0c4fc6bc2d55307c6d0a8bff4924fd000ff692668050c7bd213232a9725328"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 44,
+          "released": true
+        },
+        {
+          "step": 57,
+          "released": false
+        },
+        {
+          "step": 548,
+          "released": true
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 511,
+        "distance_m": 0.00033979304134845734
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [],
+        "continuous_mm": 0,
+        "to_stop": false,
+        "no_capture_reason": "front crossed entrance plane without steel capture on both adjacent frames",
+        "raw_forward_crossings": [
+          243
+        ],
+        "segments": []
+      }
+    },
+    "capture_depth_same_controls": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 1917,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.11336934566497803,
+            -0.055814921855926514,
+            0.009000004269182682,
+            0.9999158382415771,
+            3.5797711461782455e-09,
+            3.259629011154175e-09,
+            0.012976018711924553
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "e51dad0d0a3d76430eeb7743f1f8176bb3f53c6f8ac2f98c1f13a99b7d3d9775",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 4.348829628686245e-06,
+          "panel_ang": 3.941044171358848e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -7.716971595073119e-07,
+              -4.275689207133837e-06,
+              -1.878415218925511e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              7.716971595073119e-07,
+              4.275689207133837e-06,
+              1.878415218925511e-07
+            ],
+            "max_abs_component": 4.275689207133837e-06,
+            "delta_norm": 4.348829628686245e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.9463859644019976e-06,
+              -7.740455743032726e-08,
+              -3.4259917356394e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.9463859644019976e-06,
+              7.740455743032726e-08,
+              3.4259917356394e-06
+            ],
+            "max_abs_component": 3.4259917356394e-06,
+            "delta_norm": 3.941044171358848e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-1917/receipt.json",
+        "sha256": "dd41d3b116f96ff49d611528904b10d0b01d668dfe0afa3315bfbd1a791c67c2"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-1917/InsertRail_trace.json",
+        "sha256": "aa353e663219563567ac401e2e8de1b125758e3eaabea9dfa9453cea1b6bc6dd"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/independent-1917/cold-robot.json",
+        "sha256": "d18c37030028d17da4337813f136b2d9b1ac5f0a2e7f2dbcc3b4755760908c3b"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/capture-depth/candidate.npz",
+        "sha256": "1407eec134555bc4aac87e2f804092e198c86c805fe214f7615a467b92bc6273"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 44,
+          "released": true
+        },
+        {
+          "step": 57,
+          "released": false
+        },
+        {
+          "step": 548,
+          "released": true
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 499,
+        "distance_m": 1.7995014786720276e-05
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [],
+        "continuous_mm": 0,
+        "to_stop": false,
+        "no_capture_reason": "front crossed entrance plane without steel capture on both adjacent frames",
+        "raw_forward_crossings": [
+          243
+        ],
+        "segments": []
+      }
+    },
+    "aligned_to_actual_panel": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 1917,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.11336934566497803,
+            -0.055814921855926514,
+            0.009000004269182682,
+            0.9999158382415771,
+            3.5797711461782455e-09,
+            3.259629011154175e-09,
+            0.012976018711924553
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "e51dad0d0a3d76430eeb7743f1f8176bb3f53c6f8ac2f98c1f13a99b7d3d9775",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 4.348829628686245e-06,
+          "panel_ang": 3.941044171358848e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -7.716971595073119e-07,
+              -4.275689207133837e-06,
+              -1.878415218925511e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              7.716971595073119e-07,
+              4.275689207133837e-06,
+              1.878415218925511e-07
+            ],
+            "max_abs_component": 4.275689207133837e-06,
+            "delta_norm": 4.348829628686245e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.9463859644019976e-06,
+              -7.740455743032726e-08,
+              -3.4259917356394e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.9463859644019976e-06,
+              7.740455743032726e-08,
+              3.4259917356394e-06
+            ],
+            "max_abs_component": 3.4259917356394e-06,
+            "delta_norm": 3.941044171358848e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/aligned-to-1917-panel/result/receipt.json",
+        "sha256": "ccdf4deb6d734f724005aaf9ed6dcab04146f6053777de0675e3a72008afaed4"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/aligned-to-1917-panel/result/InsertRail_trace.json",
+        "sha256": "1a8c81b9911d8a0732b8fcad7a087a5ce1d47773985ce4a623994149d3aed75a"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/aligned-to-1917-panel/result/cold-robot.json",
+        "sha256": "c3533a9a81e7fecc95f96a420cd54b49feeff0b29c29e7dd4250738affe16635"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/aligned-to-1917-panel/candidate.npz",
+        "sha256": "040c083655922db298c3fc6f097708b1a5194b89189fe1c2cac92ce0874001e5"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 44,
+          "released": true
+        },
+        {
+          "step": 57,
+          "released": false
+        },
+        {
+          "step": 549,
+          "released": true
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 511,
+        "distance_m": 9.75634902715683e-05
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          244
+        ],
+        "continuous_mm": 109.201,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          244
+        ],
+        "segments": [
+          {
+            "entry_step": 244,
+            "last_continuous_step": 311,
+            "distance_mm": 109.201,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "1917-capture-centered": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 1917,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.11336934566497803,
+            -0.055814921855926514,
+            0.009000004269182682,
+            0.9999158382415771,
+            3.5797711461782455e-09,
+            3.259629011154175e-09,
+            0.012976018711924553
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "e51dad0d0a3d76430eeb7743f1f8176bb3f53c6f8ac2f98c1f13a99b7d3d9775",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 4.348829628686245e-06,
+          "panel_ang": 3.941044171358848e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -7.716971595073119e-07,
+              -4.275689207133837e-06,
+              -1.878415218925511e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              7.716971595073119e-07,
+              4.275689207133837e-06,
+              1.878415218925511e-07
+            ],
+            "max_abs_component": 4.275689207133837e-06,
+            "delta_norm": 4.348829628686245e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.9463859644019976e-06,
+              -7.740455743032726e-08,
+              -3.4259917356394e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.9463859644019976e-06,
+              7.740455743032726e-08,
+              3.4259917356394e-06
+            ],
+            "max_abs_component": 3.4259917356394e-06,
+            "delta_norm": 3.941044171358848e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-centered/result/receipt.json",
+        "sha256": "7933145cbeb1a82045162fcfd9879da8027daf09aa5cb539c4ca2a0710445dd6"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-centered/result/InsertRail_trace.json",
+        "sha256": "517c3f7fe66e42301dd05fa132addf9151207478f2cba4d0fc3eaed599afa325"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-centered/result/cold-robot.json",
+        "sha256": "23e0dd496c14c78659ec592353a4979aea134198a5161c6c8097c9b0b6575937"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-centered/candidate.npz",
+        "sha256": "ce502ad0d1a6a3f2a6eb8217032e0e5cde2b15dc03a07fcafa2ee4f6fee92863"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 44,
+          "released": true
+        },
+        {
+          "step": 57,
+          "released": false
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 555,
+        "distance_m": 0.07370271533727646
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          244
+        ],
+        "continuous_mm": 119.177,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          244
+        ],
+        "segments": [
+          {
+            "entry_step": 244,
+            "last_continuous_step": 316,
+            "distance_mm": 119.177,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    },
+    "1917-capture-shallow": {
+      "platform": "Windows",
+      "backend": "physx_cpu",
+      "seed": 1917,
+      "simulator_steps": 700,
+      "adapter_sha256": "d1bd8db530bd969f7d1eee22216f91043f7031f23f7994635a1171c4e6bd9dc4",
+      "task_module_sha256": {
+        "furniture_assembly_lay_flat_panel.py": "adc01b83b7881f4d858d0ec4673cde04feb51cd4f77f9e9f08fce22fa5325192",
+        "furniture_assembly_insert_rail.py": "ba0752549878e9bbaa6539f6aa4a1f52e698fc75ad43d92ba174cce76a25f2b0",
+        "furniture_assembly_fasten_screw.py": "dddca495c209934b64375cf8e954eff9352ae4d9ac05e6ce68f288cfd170d193"
+      },
+      "initial_state": {
+        "rack": [
+          [
+            -0.19499999284744263,
+            0.2199999988079071,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "panel": [
+          [
+            -0.11336934566497803,
+            -0.055814921855926514,
+            0.009000004269182682,
+            0.9999158382415771,
+            3.5797711461782455e-09,
+            3.259629011154175e-09,
+            0.012976018711924553
+          ]
+        ],
+        "rail": [
+          [
+            -0.27026841044425964,
+            -0.30022454261779785,
+            0.006000007502734661,
+            1.0,
+            -2.687494031761162e-07,
+            2.7701201332774872e-08,
+            3.235368785681203e-05
+          ]
+        ],
+        "rail_q": [
+          [
+            2.2265115973141292e-08
+          ]
+        ],
+        "rail_qvel": [
+          [
+            0.0002991961082443595
+          ]
+        ],
+        "rail_lin": [
+          [
+            -9.239323844667524e-05,
+            -0.00011090039333794266,
+            -3.904062032233924e-05
+          ]
+        ],
+        "rail_ang": [
+          [
+            0.000898129481356591,
+            0.00016567966667935252,
+            0.0003854858223348856
+          ]
+        ]
+      },
+      "predecessor_sha256": "e51dad0d0a3d76430eeb7743f1f8176bb3f53c6f8ac2f98c1f13a99b7d3d9775",
+      "original_receiver_components": {
+        "rigid_pose": {
+          "rack": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "panel": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          },
+          "rail": {
+            "xyz_m": 0.0,
+            "rotation_rad": 0.0
+          }
+        },
+        "wing_coordinates": {
+          "rail_q": 0.0,
+          "rail_qvel": 0.0
+        },
+        "rail_base": {
+          "rail_lin": {
+            "prior": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "following": [
+              -9.239323844667524e-05,
+              -0.00011090039333794266,
+              -3.904062032233924e-05
+            ],
+            "component_delta": 0.0
+          },
+          "rail_ang": {
+            "prior": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "following": [
+              0.000898129481356591,
+              0.00016567966667935252,
+              0.0003854858223348856
+            ],
+            "component_delta": 0.0
+          }
+        },
+        "native_fixed_reference": "panel",
+        "outgoing_root_speed_before_fixed_fixture": {
+          "panel_lin": 4.348829628686245e-06,
+          "panel_ang": 3.941044171358848e-06
+        },
+        "all_transferable_components_within_tolerance": true,
+        "fixed_root_velocity_components": {
+          "panel_lin": {
+            "source_xyz": [
+              -7.716971595073119e-07,
+              -4.275689207133837e-06,
+              -1.878415218925511e-07
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              7.716971595073119e-07,
+              4.275689207133837e-06,
+              1.878415218925511e-07
+            ],
+            "max_abs_component": 4.275689207133837e-06,
+            "delta_norm": 4.348829628686245e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          },
+          "panel_ang": {
+            "source_xyz": [
+              1.9463859644019976e-06,
+              -7.740455743032726e-08,
+              -3.4259917356394e-06
+            ],
+            "receiver_raw_xyz": null,
+            "receiver_effective_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "delta_xyz": [
+              -1.9463859644019976e-06,
+              7.740455743032726e-08,
+              3.4259917356394e-06
+            ],
+            "max_abs_component": 3.4259917356394e-06,
+            "delta_norm": 3.941044171358848e-06,
+            "tolerance_norm": 1e-05,
+            "below_tolerance": true,
+            "exactly_equal_to_effective": false
+          }
+        },
+        "all_assembly_state_within_tolerance": true,
+        "shared_raw_components_exact": true,
+        "all_measured_and_effective_components_exact": false,
+        "receiving_velocity_exposed": false
+      },
+      "receipt": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-shallow/result/receipt.json",
+        "sha256": "63f673f5ff4096abe2d72c235c9cdc905901c26452d73d9eadbc5c0754be85d6"
+      },
+      "trace": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-shallow/result/InsertRail_trace.json",
+        "sha256": "67e4207ddaee10eda5f622d8bddf78c4a5c4cf7478be082caed32daeb2e9c7ee"
+      },
+      "independent_robot_start": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-shallow/result/cold-robot.json",
+        "sha256": "ada14523757ee7a8146cbf7a2a2ce45bf674a14bcf158a40c99c2c14d3ae113f"
+      },
+      "frozen_controls": {
+        "path": "boundary-rn023-local-cpu-20261204/1917-capture-shallow/candidate.npz",
+        "sha256": "23b74abd77cb982551e47de07a903ec18a31f4078671f47d962a6bea8bdb79d1"
+      },
+      "related_contacts_N": {
+        "rack_rail": [
+          0.0
+        ],
+        "rack_screw": [
+          0.0
+        ]
+      },
+      "release_transitions": [
+        {
+          "step": 38,
+          "released": false
+        },
+        {
+          "step": 44,
+          "released": true
+        },
+        {
+          "step": 57,
+          "released": false
+        },
+        {
+          "step": 552,
+          "released": true
+        },
+        {
+          "step": 553,
+          "released": false
+        }
+      ],
+      "first_native_seat": null,
+      "first_native_eight": null,
+      "first_quiet_handoff": null,
+      "closest_stop": {
+        "step": 660,
+        "distance_m": 0.0717545822262764
+      },
+      "lowest_handoff_velocity_after_eight": null,
+      "continuous_steel_in_groove": {
+        "mouth_entries": [
+          244
+        ],
+        "continuous_mm": 117.706,
+        "to_stop": false,
+        "no_capture_reason": null,
+        "raw_forward_crossings": [
+          244
+        ],
+        "segments": [
+          {
+            "entry_step": 244,
+            "last_continuous_step": 316,
+            "distance_mm": 117.706,
+            "terminal_reasons": [
+              "less than 20 mm2 steel at groove depth between sidewalls"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

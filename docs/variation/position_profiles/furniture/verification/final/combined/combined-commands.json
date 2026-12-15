@@ -1,0 +1,58 @@
+{
+  "source": "70449be93252ac6e331f7e8f35f0a38f079addf9",
+  "tree": "0c489f4304bef45545d8f90a2f6590fe45b44c39",
+  "backend": "combined",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries furniture docs/variation/position_profiles/furniture/verification/final/combined",
+      "exit_code": 0,
+      "elapsed_s": 25.422,
+      "output": [
+        "Matched acceptance and readback 415 / 415"
+      ]
+    },
+    {
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults furniture docs/variation/position_profiles/furniture/verification/final/combined/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 27.083,
+      "output": [
+        "LayFlatPanel/rectangular/joint/-/rack at receiving-zone edge Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture wide --case representative --output docs/variation/position_profiles/furniture/verification/final/combined/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 18.714,
+      "output": [
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture rectangular --case representative --output docs/variation/position_profiles/furniture/verification/final/combined/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 17.597,
+      "output": [
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    }
+  ]
+}

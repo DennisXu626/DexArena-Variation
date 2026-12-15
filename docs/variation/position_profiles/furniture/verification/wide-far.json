@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "family": "furniture",
+  "profile": "wide",
+  "case": "far",
+  "trials": 1,
+  "rows": [
+    {
+      "stage": "InsertRail",
+      "env_id": "FurnitureAssemblyInsertRailWide-Sharpa-v1",
+      "reset": {
+        "profile": "wide",
+        "stage": "InsertRail",
+        "mode": "fixed",
+        "seed": 23,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "rack_xy_m": [
+            0,
+            0.49
+          ],
+          "rack_yaw_deg": 0,
+          "panel_xy_m": [
+            -0.13,
+            -0.06
+          ],
+          "panel_yaw_deg": 0,
+          "rail_xy_m": [
+            -0.13,
+            -0.354
+          ],
+          "rail_yaw_deg": 0
+        },
+        "coordinates": {
+          "component": "table",
+          "rack_yaw_deg": 0.0,
+          "rack_uv": [
+            0.8478260869565217,
+            0.595505617977528
+          ],
+          "panel_yaw_deg": 0.0,
+          "panel_uv": [
+            0.5,
+            0.5
+          ],
+          "rail_yaw_deg": 0.0,
+          "rail_uv": [
+            0.5714285714285714,
+            0.8632911392405064
+          ]
+        },
+        "bounds_m": {
+          "rack": [
+            [
+              -0.195,
+              0.225
+            ],
+            [
+              0.035,
+              0.67
+            ]
+          ],
+          "panel": [
+            [
+              -0.165,
+              -0.1
+            ],
+            [
+              -0.095,
+              -0.01999999999999999
+            ]
+          ],
+          "rail": [
+            [
+              -0.27,
+              -0.695
+            ],
+            [
+              -0.025,
+              -0.3
+            ]
+          ]
+        },
+        "layout": {
+          "rack": [
+            0.0,
+            0.49,
+            0.0
+          ],
+          "panel": [
+            -0.13,
+            -0.06,
+            0.0
+          ],
+          "rail": [
+            -0.13,
+            -0.354,
+            0.0
+          ]
+        },
+        "native_reset_seed": 23,
+        "poses_xyz_wxyz": {
+          "rack": [
+            0.0,
+            0.49000000953674316,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "panel": [
+            -0.12999999523162842,
+            -0.05999999865889549,
+            0.008999999612569809,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rail": [
+            -0.12999999523162842,
+            -0.3540000021457672,
+            0.006000000052154064,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "reset_success": false,
+      "first_step": {
+        "is_static": 1,
+        "is_grasped": 126,
+        "is_lifted": 180,
+        "is_seated": 460,
+        "success": 465
+      },
+      "duration": 571,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": null,
+      "passed": true
+    }
+  ],
+  "actions_sha256": "9a256fb02692fa02a67f8aeeaffc91d810471caed71f3e498a9f76f85e643302",
+  "sapien": "3.0.3",
+  "torch": "2.12.0.dev20260407+cu128",
+  "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c"
+}

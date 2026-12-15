@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家具装配 · 最终位置范围</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafbf8;color:#1a3038;font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1050px;margin:auto;padding:32px 28px 72px}header,section{border-bottom:1px solid #ccd9d6;padding:24px 0}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.035em;line-height:1.25}h2{font-size:24px}nav{display:flex;flex-wrap:wrap;gap:20px;font-size:14px}a{color:#07665d;text-underline-offset:4px}small,figcaption,footer{color:#486166;font-size:14px}strong{color:#075d53}.tag{background:#fae8ca;color:#764610;border-radius:3px;padding:4px 9px;font-size:14px;display:inline-block;margin-bottom:14px}.grid,.shots{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(4,minmax(0,1fr))}figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid #d8e1dd;border-radius:6px}figcaption{margin:7px 0 2px}.scroll{overflow:auto;margin:16px 0}table{width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:left}td,th{padding:9px 14px;border-bottom:1px solid #d8e1dd}th{background:#e8efed}pre{white-space:pre;overflow:auto;background:#132e35;color:#eff7f4;padding:15px;border-radius:6px;font-size:14px}code{font: .92em/1.5 ui-monospace,Consolas,monospace}footer{margin-top:20px}summary{cursor:pointer;color:#07665d}ol{padding-left:22px}@media(max-width:780px){.shots{grid-template-columns:1fr 1fr}}@media(max-width:570px){main{padding:14px}.grid{grid-template-columns:1fr}.shots{gap:9px}td,th{padding:8px}body{font-size:15px}}
+</style>
+</head>
+<body><main>
+<nav><a href="#ranges">工作范围</a><a href="#long">场景首帧</a><a href="#operator">遥操</a><a href="#checks">验证与限制</a></nav>
+<header><span class="tag">VR 遥操审核后的最终范围</span><h1>家具装配位置变化</h1>
+<p>在原任务工作侧独立设置板架和散轨的初始位置与偏航。选择 <code>rectangular</code> 进入位置变化，铺板、插轨和拧紧沿用原生任务判据。</p></header>
+<p><strong>PhysX CPU</strong> · 38 / 38 复位检查　<a href="../final/README.md">审核说明</a>　<a href="../operator_points.csv">操作表</a>　<a href="../final/points.csv">历史逐点读回</a></p>
+<section id="ranges"><h2>板架与散轨的中心范围</h2>
+<p>下表为物体根的世界坐标。近角保持不变。板架远角沿 X、Y 各内收 30 mm，散轨远角沿 X、Y 各内收 20 mm。初始偏航相对原始朝向绕世界 +Z 轴旋转。</p>
+<div class="scroll"><table><thead><tr><th>对象</th><th>X（mm）</th><th>Y（mm）</th><th>尺寸（mm）</th><th>偏航</th></tr></thead><tbody>
+<tr><td>板架</td><td>−196 ～ 95</td><td>265 ～ 670</td><td>291 × 405</td><td>±30°</td></tr>
+<tr><td>散轨</td><td>−274 ～ 27</td><td>−701 ～ −298</td><td>301 × 403</td><td>±30°</td></tr>
+</tbody></table></div>
+<figure><a href="../final/rectangles.svg"><img src="../final/rectangles.svg" alt="板架与散轨的最终矩形、全偏航扫掠包络和铺板区"></a></figure>
+<p><small>单位为毫米，+X 向前，+Y 向左。实色为中心可选区，浅色为全偏航扫掠包络，虚线为按粗筛远角抓取姿态估算的中心伸距上限。橙色点线标出铺板区外扩 20 mm 的边界。</small></p>
+<p><a href="../../../../../tools/variation/position_profiles/furniture_rectangles.json">运行参数</a> · <a href="stage/coarse.png">历史粗筛图</a> · <a href="stage/operator.png">调整前候选图</a></p>
+<p>初始带板架、空板架和待取散轨均需与整块铺板区保持至少 20 mm 的平面净距。两种钉头均计入。平板可合法压边。取走散轨后允许进入装配区。无关实体之间仍需保持至少 20 mm 净距。</p>
+</section>
+<section id="long"><h2>双臂场景首帧（历史）</h2>
+<p>原任务实景，统一展示主相机，1024 × 1024。点开查看原图。四张 CPU 首帧使用调整前的范围。远端立板和外侧散轨两张图中的旧位置已超出当前范围。</p>
+<div class="shots"><figure><a href="receipts/framing/rack-turn-final/step-0000.png"><img src="receipts/framing/rack-turn-final/step-0000.png" alt="远端立板 CPU 主相机首帧" loading="lazy"></a><figcaption>远端立板<br>架 30° · 轨 0°</figcaption></figure>
+<figure><a href="receipts/framing/near-turn-final/step-0000.png"><img src="receipts/framing/near-turn-final/step-0000.png" alt="近边铺板 CPU 主相机首帧" loading="lazy"></a><figcaption>近边铺板<br>架 0° · 轨 0°</figcaption></figure>
+<figure><a href="receipts/framing/outer-turn-final/step-0000.png"><img src="receipts/framing/outer-turn-final/step-0000.png" alt="外侧散轨 CPU 主相机首帧" loading="lazy"></a><figcaption>外侧散轨<br>架 0° · 轨 30°</figcaption></figure>
+<figure><a href="receipts/framing/reverse-turn-final/step-0000.png"><img src="receipts/framing/reverse-turn-final/step-0000.png" alt="反向接近 CPU 主相机首帧" loading="lazy"></a><figcaption>反向接近<br>架 -10° · 轨 -30°</figcaption></figure></div>
+<p><small><a href="stage/stills.json">原图哈希与输入</a> · 拍摄时归一化坐标基于旧范围。复现时使用<a href="../RESUME.md">历史版本</a>和原请求中的世界坐标。</small></p>
+</section>
+<section id="operator"><h2>场景预览与遥操</h2>
+<p>在仓库根目录运行以下命令。窗口内按空格换布局。加 <code>--headless</code> 可只读回复位结果。</p>
+<pre>python -m tools.variation.position_profiles furniture rectangular Long --seed 717</pre>
+<p>指定坐标时，<code>--point</code> 使用米和度。也可用各对象的 <code>_uv</code> 输入 0 ～ 1 的归一化位置，同一对象只选一种坐标。</p>
+<pre>python -m tools.variation.position_profiles furniture rectangular Long --headless --seed 717 --point '{"rack_xy_m":[0,0.49],"rack_yaw_deg":15,"rail_xy_m":[-0.13,-0.354],"rail_yaw_deg":-15,"panel_slot_along_m":0,"panel_slot_cross_m":0,"panel_slot_lean_deg":0}'</pre>
+<p>遥操请在已配置 MANUS 的环境运行。左手铺板用 <code>LayFlatPanel / stage-panel</code>，右手插轨用 <code>InsertRail / stage-rail</code>，右手拧紧用 <code>FastenScrew / stage-screw</code>。镜像与操作端使用同一阶段和用例。<a href="../README.md">双进程命令</a> · <a href="../operator_points.csv">操作记录表</a></p>
+</section>
+<section id="checks"><h2>验证与限制</h2>
+<p>当前范围已通过单环境 PhysX CPU 四阶段复位检查，22 组非法输入均被拒绝。F1 和 F2 的远角偏航两端经人工确认可操作。F1 在 −30° 时、F2 在两个偏航端点均未触发完整任务成功。Long 仅检查复位。</p>
+<p>远角抓板时手腕可能接近关节限位。插轨要留意手指触桌、提起后滚转与滑脱。F3 将板架从 (125, 492.5) mm 调到 (95, 492.5) mm，保留 −30°。本轮铺板成功，未观察到散轨额外移动。实际交接需另查落板、支撑及碰撞。</p>
+<nav><a href="stage/physx_cpu.json">历史逐次读回</a><a href="reserved-zone-certificate.json">粗筛证书</a><a href="fine/short-edges/approved.json">原审批记录</a><a href="../RESUME.md">恢复与复核</a></nav>
+</section>
+<footer>Furniture Assembly · Position variation · PR #42</footer></main></body></html>
