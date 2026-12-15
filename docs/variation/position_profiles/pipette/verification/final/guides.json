@@ -1,0 +1,382 @@
+[
+  {
+    "profile": "wide",
+    "case": "guided",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.3499907851219177,
+        0.5030113458633423,
+        4.887580871582031e-06,
+        0.9995446801185608,
+        -0.010762547142803669,
+        -0.010296878404915333,
+        0.02624191902577877
+      ],
+      "guide_at_transfer": [
+        true,
+        true
+      ],
+      "native_terminal": true,
+      "first_guide_failure": null,
+      "all_frames_guided": true,
+      "frames": 602
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "upright offset 2.35 mm",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.3476499915122986,
+        0.503000020980835,
+        0.003000000026077032,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guide_at_transfer": [
+        true,
+        true
+      ],
+      "offset_m": 0.00235,
+      "measurement_scope": "controlled pose after terminal native success"
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "upright offset 2.75 mm",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.34724998474121094,
+        0.503000020980835,
+        0.003000000026077032,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guide_at_transfer": [
+        true,
+        false
+      ],
+      "offset_m": 0.00275,
+      "measurement_scope": "controlled pose after terminal native success"
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Test tube must clear both guide grids at transfer (axis=True, wall=False)",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "exit-and-return",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.3499909043312073,
+        0.5030115842819214,
+        4.887580871582031e-06,
+        0.9995436668395996,
+        -0.010761842131614685,
+        -0.010295553132891655,
+        0.02628399059176445
+      ],
+      "guide_at_transfer": [
+        true,
+        true
+      ],
+      "native_terminal": true,
+      "first_guide_failure": 100,
+      "all_frames_guided": false,
+      "frames": 602
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "wide",
+    "case": "exit-at-transfer",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.30006104707717896,
+        0.502419114112854,
+        6.810575723648071e-05,
+        0.9951409101486206,
+        -0.01054761279374361,
+        0.0008441308164037764,
+        0.09789112955331802
+      ],
+      "guide_at_transfer": [
+        false,
+        false
+      ],
+      "native_terminal": true,
+      "first_guide_failure": 602,
+      "all_frames_guided": false,
+      "frames": 602
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Test tube must clear both guide grids at transfer (axis=False, wall=False)",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "guided",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.3499907851219177,
+        0.5030113458633423,
+        4.887580871582031e-06,
+        0.9995446801185608,
+        -0.010762547142803669,
+        -0.010296878404915333,
+        0.02624191902577877
+      ],
+      "guide_at_transfer": [
+        true,
+        true
+      ],
+      "native_terminal": true,
+      "first_guide_failure": null,
+      "all_frames_guided": true,
+      "frames": 602
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "upright offset 2.35 mm",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.3476499915122986,
+        0.503000020980835,
+        0.003000000026077032,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guide_at_transfer": [
+        true,
+        true
+      ],
+      "offset_m": 0.00235,
+      "measurement_scope": "controlled pose after terminal native success"
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "upright offset 2.75 mm",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.34724998474121094,
+        0.503000020980835,
+        0.003000000026077032,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guide_at_transfer": [
+        true,
+        false
+      ],
+      "offset_m": 0.00275,
+      "measurement_scope": "controlled pose after terminal native success"
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Test tube must clear both guide grids at transfer (axis=True, wall=False)",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "exit-and-return",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.3499909043312073,
+        0.5030115842819214,
+        4.887580871582031e-06,
+        0.9995436668395996,
+        -0.010761842131614685,
+        -0.010295553132891655,
+        0.02628399059176445
+      ],
+      "guide_at_transfer": [
+        true,
+        true
+      ],
+      "native_terminal": true,
+      "first_guide_failure": 100,
+      "all_frames_guided": false,
+      "frames": 602
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "exit-at-transfer",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "xyz_wxyz": [
+        -0.30006104707717896,
+        0.502419114112854,
+        6.810575723648071e-05,
+        0.9951409101486206,
+        -0.01054761279374361,
+        0.0008441308164037764,
+        0.09789112955331802
+      ],
+      "guide_at_transfer": [
+        false,
+        false
+      ],
+      "native_terminal": true,
+      "first_guide_failure": 602,
+      "all_frames_guided": false,
+      "frames": 602
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Test tube must clear both guide grids at transfer (axis=False, wall=False)",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true
+  }
+]

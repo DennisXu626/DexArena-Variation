@@ -1,0 +1,155 @@
+{
+  "rect_mm": {
+    "stand": [
+      -341,
+      -313,
+      -149,
+      -189
+    ],
+    "cup": [
+      -361,
+      -31,
+      -67,
+      50
+    ],
+    "rack": [
+      -350,
+      189,
+      -29,
+      503
+    ]
+  },
+  "source_geometry_sha256": "4eb1ce385996bd6dda7e30f207998827ac77188335d6b45888c0e18140fc2516",
+  "tool_circle_radius_m": 0.01200000010430814,
+  "tool_local_z_m": [
+    -0.2200000062584877,
+    0.12900001928210258
+  ],
+  "grasp_on_native_cylinder": {
+    "z_m": -0.01,
+    "radius_m": 0.012000000104308128
+  },
+  "native_guide_bore_radius_m": 0.015999999673232703,
+  "tool_guide_side_gap_m": 0.003999999568924563,
+  "tube_collision_bore_radius_m": 0.007499999599531293,
+  "tip_tube_radial_gap_m": 0.003999999491497874,
+  "stationary_top_z_m": {
+    "cup": 0.030000000959262252,
+    "rack": 0.11500000348314643,
+    "tube": 0.1829999997280538,
+    "stand": 0.2019999949261545
+  },
+  "clearance_height_m": 0.2269999949261545,
+  "cruise_root_z_m": 0.4470000011846422,
+  "analytic_scope": "One upright path family and its reverse. Includes the transported tool. Station boxes vary independently. Physical full robots, grip, release, unintended contacts and actual parked orientations are checked by native dynamics.",
+  "tasks": {
+    "aspirate": {
+      "passive_station": "rack",
+      "design_root_z_m": [
+        0.23899999260902405,
+        0.4470000011846422,
+        0.4470000011846422,
+        0.245,
+        0.4470000011846422,
+        0.4470000011846422,
+        0.23899999260902405
+      ],
+      "sequence": [
+        "stand at rest",
+        "extract vertically",
+        "horizontal transfer",
+        "vertical dip",
+        "withdraw vertically",
+        "horizontal return",
+        "re-park vertically"
+      ],
+      "columns_clearance_to_other_stations_m": {
+        "stand": {
+          "cup": 0.087725907685736,
+          "rack": 0.29749999891221524
+        },
+        "cup": {
+          "stand": 0.06653537774107703,
+          "rack": 0.05849999891221522
+        }
+      },
+      "bridge_clearance": {
+        "stand": {
+          "xy_hulls_overlap": true,
+          "vertical_gap_m": 0.024999999999999994
+        },
+        "cup": {
+          "xy_hulls_overlap": true,
+          "vertical_gap_m": 0.19699999396689225
+        },
+        "rack": {
+          "xy_hulls_overlap": false,
+          "vertical_gap_m": 0.04399999519810069
+        }
+      },
+      "grasp_surface_reach_m": {
+        "stand": 0.7224975702658821,
+        "cup": 0.8416275125882743
+      },
+      "centerline_reference_reach_m": {
+        "stand": 0.7343746297285166,
+        "cup": 0.8535368310048806
+      },
+      "all_station_independentXY": true
+    },
+    "dispense": {
+      "passive_station": "cup",
+      "design_root_z_m": [
+        0.23899999260902405,
+        0.4470000011846422,
+        0.4470000011846422,
+        0.325,
+        0.4470000011846422,
+        0.4470000011846422,
+        0.23899999260902405
+      ],
+      "sequence": [
+        "stand at rest",
+        "extract vertically",
+        "horizontal transfer",
+        "vertical dip",
+        "withdraw vertically",
+        "horizontal return",
+        "re-park vertically"
+      ],
+      "columns_clearance_to_other_stations_m": {
+        "stand": {
+          "cup": 0.087725907685736,
+          "rack": 0.29749999891221524
+        },
+        "rack": {
+          "stand": 0.28653537774107707,
+          "cup": 0.06872590768573598
+        }
+      },
+      "bridge_clearance": {
+        "stand": {
+          "xy_hulls_overlap": true,
+          "vertical_gap_m": 0.024999999999999994
+        },
+        "cup": {
+          "xy_hulls_overlap": true,
+          "vertical_gap_m": 0.19699999396689225
+        },
+        "rack": {
+          "xy_hulls_overlap": true,
+          "vertical_gap_m": 0.04399999519810069
+        }
+      },
+      "grasp_surface_reach_m": {
+        "stand": 0.8907138779502344,
+        "rack": 0.8814952923898741
+      },
+      "centerline_reference_reach_m": {
+        "stand": 0.9026328868739396,
+        "rack": 0.8934126041607042
+      },
+      "all_station_independentXY": true
+    }
+  }
+}

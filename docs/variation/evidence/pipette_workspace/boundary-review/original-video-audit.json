@@ -1,0 +1,91 @@
+{
+  "checked_at": "2026-12-04T23:19:05+08:00",
+  "pr": "https://github.com/DennisXu626/DexArena-Variation/pull/44",
+  "reviewed_head": "88ab7b333eb44ea9482e7d3fc568c2e2f97acd60",
+  "boundary_review_path": "docs/variation/evidence/pipette_workspace/boundary-review",
+  "range_image": {
+    "file": "range.jpg",
+    "source_index": "range-source.json",
+    "git_blob": "dc890fb9269547ff1b995d1ffa64e34b1d7401a6",
+    "sha256": "841b08cc6a82a6f585b313df4b210e2c0c014ae7de4209d34df19098659bbe17",
+    "bytes": 147945
+  },
+  "measured_run": {
+    "case": "rack-x-minus5",
+    "host": "lyg0318",
+    "job_id": 149788,
+    "accounting_state": "COMPLETED",
+    "accounting_exit_code": "0:0",
+    "platform": "Pair Linux",
+    "physics_backend": "cpu",
+    "seed": 1917,
+    "source_directory": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/single-five-v1/runs/rack-x-minus5/actual125/cpu1",
+    "files_sha256": {
+      "physical.npz": "91bfb0ae783bc6ebe9502ccabc0aabb90455643c9d0f9d9c5e7863ea2863b9be",
+      "receipt.json": "6c490b55b0b9a34e7c077662ce3c37ead2b27302e1515bb5a88e0bf6910e4d3e",
+      "true-right-end.npz": "3fed36e81ff7df83293bd32e54a7c93ad981e0bf4480fd48b6c4d1be0981dd9a"
+    },
+    "receipt_camera_entries": 0,
+    "physical_trace_steps": 1307,
+    "events": {
+      "right_native_return": 312,
+      "physical_handoff": 352,
+      "left_native_final": 1239,
+      "left_after_withdrawal": 1307
+    }
+  },
+  "missing_original_camera_streams": [
+    {"phase": "right_hand_aspiration", "first_step": 0, "last_step": 352},
+    {"phase": "left_hand_dispensing_return_and_withdrawal", "first_step": 352, "last_step": 1307}
+  ],
+  "original_duration_seconds": null,
+  "original_playback_verification": "no_source_media_located",
+  "reconstructed_material": {
+    "published_frame_index": "camera/frames.json",
+    "published_movie_provenance": "camera/replay.json",
+    "snapshot_renderer_relative_to_campaign": "pipette/five_camera.py",
+    "snapshot_source": "Registered camera rendered after restoring archived actor poses, robot qpos and plunger state",
+    "snapshot_steps": {
+      "right_initial": 0,
+      "right_native_return": 312,
+      "right_before_handoff": 352,
+      "left_true_handoff": 352,
+      "left_native_final": 1239,
+      "left_after_withdrawal": 1307
+    },
+    "movie_renderer_relative_to_campaign": "review/pipette-showcase-media.py",
+    "movie_relative_to_campaign": "review/pipette-showcase-media/pipette-main-camera.mp4",
+    "archive_member": "pipette-main-camera.mp4",
+    "movie_sha256": "62d22047de4c4a1fd5cbc442294e12d19c4a7d67f69401d8e5c26771db53bfa5",
+    "movie_frame_count": 1309,
+    "movie_frames_per_second": 20,
+    "movie_duration_seconds": 65.45,
+    "additional_rendered_frames_steps": [150, 168, 658, 667]
+  },
+  "archives_checked": {
+    "local_campaign": {
+      "root": "D:/DexArena/experiments/three-family-position-20261203",
+      "archive_globs": ["pipette/**/*.zip", "pipette/**/*.tgz", "review/pipette*.tgz", "review/pipette-showcase-media/*.zip"],
+      "archive_count": 19,
+      "member_count": 18802,
+      "video_members": ["review/pipette-showcase-media/pipette-showcase-evidence.zip!/pipette-main-camera.mp4"]
+    },
+    "remote_evidence": {
+      "root": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette",
+      "archive_count": 164,
+      "member_count": 21792,
+      "skipped_archives": 0,
+      "video_members": ["deliveries/position-boundary-20261204/showcase-v2/pipette-showcase-evidence.zip!/pipette-main-camera.mp4"],
+      "loose_video_files": 0
+    },
+    "additional_paths_checked": [
+      {"path": "D:/DexArena-Position-Lab", "matching_original_media": 0},
+      {"path": "D:/DexArena/experiments and .coordination", "search_terms": ["pipett", "aspirat", "dispens"], "matching_original_media": 0},
+      {"path": "/data/home/lyt/three-family-position-20261203/pipette", "loose_video_files": 0},
+      {"path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/review-pipette-original", "loose_video_files": 0, "archive_files": 0},
+      {"path": "/mnt/ceph2/lyt/three-family-position-20261203/teleop-all-pr42-45-20261126/pipette", "loose_video_files": 0, "archive_files": 0},
+      {"path": "experiments/teleop-all-pr42-45", "matching_original_media": 0},
+      {"path": "PR #44 reviewed head and local boundary-review Git history", "video_blobs": 0}
+    ]
+  }
+}

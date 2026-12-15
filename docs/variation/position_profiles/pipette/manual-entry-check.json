@@ -1,0 +1,356 @@
+{
+ "scope": "Local CPU smoke test on the exported task and profile sources. No actions, hardware, or paired votes.",
+ "parent": "064199f378afa4f97a843fe87024a2784fde7c42",
+ "tested_tree": "58ce770575866b2f0c2f6ef1f168444039822552",
+ "runtime_git_blobs": {
+  "tasks/pipette_transfer/rectangular_bounds.json": "83b9ddd8edce6f809c5995796f6a877dba08f9e2",
+  "tasks/pipette_transfer/rectangular_changes.json": "c5d814c729e4de91b5446d5a6e72327aac9e6d45",
+  "tasks/pipette_transfer/rectangular_layout.py": "3e4cf57f8b4058e2ba3f4c2d3831a40036e7013b",
+  "tools/variation/display_camera.py": "1ad0138462a0b1ecd3b245576d734c3bd17e28d1",
+  "tools/variation/pipette_stage_page.py": "375fa3f9ffe40538bf4931153f2aad4f2a263b14",
+  "tools/variation/pipette_stage_snapshot.py": "fa4c101e329091ec82f78df3ff7f5e3c7de7c10e",
+  "tools/variation/position_profiles/__init__.py": "0474ed90ae6dfd4c773549b7cb03c0b00c5eb9d4",
+  "tools/variation/position_profiles/handoff.py": "fa51b6ec406ceadb0b1201958564cb6ab946c186",
+  "tools/variation/position_profiles/pipette.py": "0ac41cb6fede728f720174cfd8be7a6f8c5f381d",
+  "tools/variation/position_profiles/pipette_campaign.py": "5d3b2bcfd545a691185c92045176f8761b622391",
+  "tools/variation/position_profiles/pipette_candidate.py": "6457c45f7a77778bfdf649ddf423bf181e886890",
+  "tools/variation/position_profiles/pipette_guide.py": "65181bd71807123629e7f32316a6ea1b1a520986",
+  "tools/variation/position_profiles/pipette_hand_start.py": "073ed26714d745f47d44239940aa1b651a6e6e88",
+  "tools/variation/position_profiles/pipette_lanes.py": "fcb16013b960f065576940f6e6ab1d57974293c5",
+  "tools/variation/position_profiles/pipette_park.py": "398666fbe8a8a8d5fa088c06329a5d2539849532",
+  "tools/variation/position_profiles/pipette_screen.py": "4691c4315fec1be898fdbfe58f7ad685599bb222",
+  "tools/variation/position_profiles/pipette_trace.py": "d7e094b37e8ee0717b2f344d611a396f16ea2a5f",
+  "tools/variation/position_profiles/reference_pipette.py": "c53466e4d44687319ce4e4bf086370be594b32db",
+  "tools/variation/position_profiles/runtime.py": "990156dd70bb1856f6228f8192f2da3b88dd9e10",
+  "tools/variation/rectangular_audit.py": "8c7fb06c8c201a5488f883d7bbe17602c63121d0",
+  "tools/variation/rectangular_coverage.py": "0a4fdc5e3ea588ab6ce67978d255b1520bd47267",
+  "tools/variation/rectangular_extension.py": "732acf0571dcc2a50a6e5e4417fb926be8c16a54",
+  "tools/variation/rectangular_long.py": "16e5d3875ee880b8d89cf5001c2bca2f09d93e0d",
+  "tools/variation/rectangular_release.py": "789069b817cf238ffffe988a0eba21fa4fdcb981",
+  "tools/variation/rectangular_short.py": "3ad71e3d3a24fb063ba497252ba39ae20dc46d1e"
+ },
+ "launcher_git_blobs": {
+  "__main__.py": "bd448b8966bbf9e662dfdbdd2c21ffafa4475669",
+  "operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+  "review.py": "b94fbf348d42b5fd362ae864f0f0d01522c1f154"
+ },
+ "command": "python -Bu -m tools.variation.position_profiles pipette rectangular Long --seed 717 --count 2 --headless",
+ "environment": {
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.22",
+  "packages": {
+   "sapien": "3.0.3",
+   "mani_skill": "3.0.0b22",
+   "gymnasium": "0.29.1",
+   "torch": "2.6.0+cu124",
+   "numpy": "2.2.6"
+  },
+  "assets": "Native local task assets. No independent asset bundle revision recorded.",
+  "sim_backend": "physx_cpu",
+  "render_backend": "none",
+  "num_envs": 1,
+  "reconfiguration_freq": 0,
+  "render_mode": "rgb_array"
+ },
+ "reset_calls": [
+  {
+   "seed": 717,
+   "options": {}
+  },
+  {
+   "seed": null,
+   "options": {}
+  }
+ ],
+ "rows": [
+  {
+   "attempts": 1,
+   "bounds_m": {
+    "cup": [
+     [
+      -0.361,
+      -0.622
+     ],
+     [
+      -0.124,
+      -0.165
+     ]
+    ],
+    "rack": [
+     [
+      -0.325,
+      0.36
+     ],
+     [
+      -0.151,
+      0.65
+     ]
+    ],
+    "stand": [
+     [
+      -0.34,
+      0.008
+     ],
+     [
+      -0.081,
+      0.165
+     ]
+    ]
+   },
+   "coordinates": {
+    "component": "table",
+    "cup_uv": [
+     0.4688800612028987,
+     0.13319411577090268
+    ],
+    "pipette_tilt_xy_deg": [
+     -3.0473342764218145,
+     -4.7249286224848674
+    ],
+    "pipette_tip_offset_xy_m": [
+     0.011016974728611158,
+     0.011405883565411237
+    ],
+    "rack_uv": [
+     0.011461332601051977,
+     0.46858534821318265
+    ],
+    "rack_yaw_deg": 27.393137329466988,
+    "stand_uv": [
+     0.5380539523708804,
+     0.4351712896952177
+    ],
+    "stand_yaw_deg": 93.68312585089157,
+    "tube_hole": 3
+   },
+   "draw_index": 0,
+   "layout": {
+    "cup_xy_m": [
+     -0.24987542549491298,
+     -0.5611302890926975
+    ],
+    "pipette_tilt_xy_deg": [
+     -3.0473342764218145,
+     -4.7249286224848674
+    ],
+    "pipette_tip_offset_xy_m": [
+     0.011016974728611158,
+     0.011405883565411237
+    ],
+    "rack_xy_m": [
+     -0.32300572812741696,
+     0.495889750981823
+    ],
+    "rack_yaw_deg": 27.393137329466988,
+    "stand_xy_m": [
+     -0.200644026335942,
+     0.07632189248214918
+    ],
+    "stand_yaw_deg": 93.68312585089157,
+    "tube_hole": 3
+   },
+   "mode": "random",
+   "native_reset_seed": 717,
+   "poses_xyz_wxyz": {
+    "pipette": [
+     -0.19392627477645874,
+     0.07611420005559921,
+     0.23794442415237427,
+     0.9987998604774475,
+     0.02382226660847664,
+     0.042796339839696884,
+     0.0
+    ],
+    "pipette_stand": [
+     -0.20064403116703033,
+     0.07632189244031906,
+     0.0,
+     0.6840181350708008,
+     0.0,
+     0.0,
+     0.7294650077819824
+    ],
+    "sample_cup": [
+     -0.24987542629241943,
+     -0.5611302852630615,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "test_tube": [
+     -0.3540811836719513,
+     0.4797864854335785,
+     0.003000000026077032,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tube_rack": [
+     -0.323005735874176,
+     0.4958897531032562,
+     0.0,
+     0.9715632796287537,
+     0.0,
+     0.0,
+     0.23677995800971985
+    ]
+   },
+   "profile": "rectangular",
+   "request": {},
+   "seed": 717,
+   "stage": "Long"
+  },
+  {
+   "attempts": 1,
+   "bounds_m": {
+    "cup": [
+     [
+      -0.361,
+      -0.622
+     ],
+     [
+      -0.124,
+      -0.165
+     ]
+    ],
+    "rack": [
+     [
+      -0.325,
+      0.36
+     ],
+     [
+      -0.151,
+      0.65
+     ]
+    ],
+    "stand": [
+     [
+      -0.34,
+      0.008
+     ],
+     [
+      -0.081,
+      0.165
+     ]
+    ]
+   },
+   "coordinates": {
+    "component": "table",
+    "cup_uv": [
+     0.5306623077627629,
+     0.2810115501150404
+    ],
+    "pipette_tilt_xy_deg": [
+     3.5371142875437207,
+     5.880533277578018
+    ],
+    "pipette_tip_offset_xy_m": [
+     -0.007164411419820321,
+     -0.013328737406175413
+    ],
+    "rack_uv": [
+     0.6994135326858953,
+     0.9490121283101481
+    ],
+    "rack_yaw_deg": 21.34997778092424,
+    "stand_uv": [
+     0.8870858385129935,
+     0.14309845105933217
+    ],
+    "stand_yaw_deg": 108.41518685486682,
+    "tube_hole": 2
+   },
+   "draw_index": 1,
+   "layout": {
+    "cup_xy_m": [
+     -0.2352330330602252,
+     -0.4935777215974265
+    ],
+    "pipette_tilt_xy_deg": [
+     3.5371142875437207,
+     5.880533277578018
+    ],
+    "pipette_tip_offset_xy_m": [
+     -0.007164411419820321,
+     -0.013328737406175413
+    ],
+    "rack_xy_m": [
+     -0.20330204531265422,
+     0.6352135172099429
+    ],
+    "rack_yaw_deg": 21.34997778092424,
+    "stand_xy_m": [
+     -0.1102447678251347,
+     0.03046645681631515
+    ],
+    "stand_yaw_deg": 108.41518685486682,
+    "tube_hole": 2
+   },
+   "mode": "random",
+   "native_reset_seed": 3786972691,
+   "poses_xyz_wxyz": {
+    "pipette": [
+     -0.1209460124373436,
+     0.033582866191864014,
+     0.23742976784706116,
+     0.998214066028595,
+     -0.012985444627702236,
+     -0.05831024423241615,
+     0.0
+    ],
+    "pipette_stand": [
+     -0.1102447658777237,
+     0.030466455966234207,
+     0.0,
+     0.5848501920700073,
+     0.0,
+     0.0,
+     0.8111413717269897
+    ],
+    "sample_cup": [
+     -0.23523303866386414,
+     -0.4935777187347412,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "test_tube": [
+     -0.15796172618865967,
+     0.6153576374053955,
+     0.003000000026077032,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tube_rack": [
+     -0.2033020406961441,
+     0.6352134943008423,
+     0.0,
+     0.9826937317848206,
+     0.0,
+     0.0,
+     0.18523766100406647
+    ]
+   },
+   "profile": "rectangular",
+   "request": {},
+   "seed": 717,
+   "stage": "Long"
+  }
+ ],
+ "tests": {
+  "command": "python -Bu -m unittest discover -s tests -p \"test_*.py\"",
+  "exported_tests": {
+   "tests/test_pipette_rectangular.py": "535236fd6006c69f3bf75cd4d89a8bd596537374",
+   "tests/test_pipette_stage.py": "ace4cd0499d9a06fb0ccb3de139be81657691460"
+  },
+  "passed": 6,
+  "result": "Ran 6 tests in 0.029s\n\nOK"
+ }
+}

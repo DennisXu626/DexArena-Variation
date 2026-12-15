@@ -1,0 +1,55 @@
+{
+  "seed": 1917,
+  "layout": {
+    "stand_xy_m": [
+      -0.341,
+      -0.189
+    ],
+    "cup_xy_m": [
+      -0.35000000000000003,
+      0.05
+    ],
+    "rack_xy_m": [
+      -0.35000000000000003,
+      0.503
+    ],
+    "stand_yaw_deg": 105
+  },
+  "robot_noises": [
+    0.0,
+    null
+  ],
+  "sapien": "3.0.3",
+  "torch": "2.6.0+cu124",
+  "loaded_sapien_sha256": "8de191d412af8efb5aa921e0dd714ca314e9df4f70cee0301dabb1d6fe34a68a",
+  "actions_sha256": "a4ced6416f12ca7dc49cae292c0843d5d44885cb205cea631adeeddcfc8e0609",
+  "results": [
+    {
+      "stage": "AspirateLiquid",
+      "first": 415,
+      "first_second_press": null,
+      "duration": 573,
+      "handoff_readback": {}
+    },
+    {
+      "stage": "DispenseLiquid",
+      "first": 725,
+      "first_second_press": 300,
+      "duration": 1067,
+      "handoff_readback": {
+        "table-workspace": 0.0,
+        "sample_cup_0": 0.0,
+        "tube_rack_0": 0.0,
+        "test_tube_0": 0.0,
+        "pipette_stand_0": 0.0,
+        "sample_cup": 0.0,
+        "test_tube": 0.0,
+        "tube_rack": 0.0,
+        "pipette_stand": 0.0,
+        "pipette_0": 1.1920928955078125e-07,
+        "pipette": 1.1920928955078125e-07,
+        "pipette_task_state": 0.0
+      }
+    }
+  ]
+}

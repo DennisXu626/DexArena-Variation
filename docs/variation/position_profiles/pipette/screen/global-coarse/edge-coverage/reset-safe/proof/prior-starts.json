@@ -1,0 +1,2314 @@
+{
+  "panel": "7fe22544f54da7878e5f1ed0338b4221ee241f225ac630f1d6a5a8fe060fb21f",
+  "source_sha256": "2f8b8c19ba8542e92e7747a05a38fe9140b583faddcbf11b6a4f22288b39bde2",
+  "diagnostic_only": true,
+  "cases": {
+    "DispenseLiquid-8d106ee66e3813/physx_cpu": {
+      "case": "DispenseLiquid-8d106ee66e3813",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 60.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-60-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "5c90bf3e2e5fc31846bbf06cc0737f0adfd69a1a4bbe1950f3f568525f37ff94",
+      "receipt_sha256": "e3fcc9a7dabb0816e92a73e672227e93d1a1d1c73558384fb67db8d4142400e5",
+      "vote": "F",
+      "trace_sha256": "a940f23649344176e5166e6101d8c63349c32c6a11707f31d5a01a758d58e4b8",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.48123106360435486
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.2884504497051239
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.36814382672309875
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10700000077486038,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3405643520876051,
+            -0.11867849625936919,
+            0.30731372390254114
+          ],
+          "witness_radius_mm": 0.31338221101830044,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3465222361207036,
+            -0.11548131902743304,
+            0.29755738887931565
+          ],
+          "witness_radius_mm": 1.879330473824174,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33208943182993855,
+            -0.11273305770788754,
+            0.3101640764737258
+          ],
+          "witness_radius_mm": 1.4044349375027725,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33980214673818965,
+            -0.10415285480461661,
+            0.3024249567417488
+          ],
+          "witness_radius_mm": 8.911137799715268,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-8d106ee66e3813/physx_cuda": {
+      "case": "DispenseLiquid-8d106ee66e3813",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 60.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-60-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "3b4182f95e6defc516b142a4416bf3a0cece87c748e0f9c0399b9ebaa6402015",
+      "receipt_sha256": "1f49f0925132c1b103f7d55d30242aca740ab983bd08cde46ca419c06ca9c23a",
+      "vote": "F",
+      "trace_sha256": "35f05af896eb87ea11d323ffe5f49b8234448ff394c86091614494bb2737d380",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.49044644832611084
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.40183955430984497
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.3510035276412964
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3410000801086426,
+        -0.10699987411499023,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-67168e65925527/physx_cpu": {
+      "case": "DispenseLiquid-67168e65925527",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-90-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "89e4f6b79c4ed760daf50244de451f34e4b2f2d3d8b2a60fe3050b90d63cd0fb",
+      "receipt_sha256": "e04f636bad5905ac920409a6081ed1fce7d0e6a137fbefc879e1d0cfbc4db801",
+      "vote": "F",
+      "trace_sha256": "012b76e30c889fcefe91cb13cde405a04fc5f6c9f20a2e69bba4783c0d5290a6",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.48123106360435486
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.2884504497051239
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.36814382672309875
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10700000077486038,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3405643520876051,
+            -0.11867849625936919,
+            0.30731372390254114
+          ],
+          "witness_radius_mm": 0.31338221101830044,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3465222361207036,
+            -0.11548131902743304,
+            0.29755738887931565
+          ],
+          "witness_radius_mm": 1.879330473824174,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33208943182993855,
+            -0.11273305770788754,
+            0.3101640764737258
+          ],
+          "witness_radius_mm": 1.4044349375027725,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33980214673818965,
+            -0.10415285480461661,
+            0.3024249567417488
+          ],
+          "witness_radius_mm": 8.911137799715268,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-67168e65925527/physx_cuda": {
+      "case": "DispenseLiquid-67168e65925527",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-90-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "d70b48b63976fe59642868c23f7d2504794f1c3953f3b9e17536d4852c4ed9e9",
+      "receipt_sha256": "a518dce81a14811bc3ca526483c2b37e7aafc00ba1f4301982c009f8376e05b4",
+      "vote": "F",
+      "trace_sha256": "821677ee3e0d890c2104297b33ea504854233e4b8ef4004b1580cb8f65e0338d",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.49045369029045105
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.4018263816833496
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.35100245475769043
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3410000801086426,
+        -0.10700000077486038,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-4b1765f1ab5caa/physx_cpu": {
+      "case": "DispenseLiquid-4b1765f1ab5caa",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 120.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-120-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "8e2b412ecf816bcccca7ae2606b87f21b47570f7c60052e511a45c9029928368",
+      "receipt_sha256": "07b34e2e4046da182fb4d2876311663fec9d7329400af8937c28c53b1ae5f4c2",
+      "vote": "F",
+      "trace_sha256": "7e7c5eb116f689253dc59aa8bfd5b9c22721c96d50e638738184c67464b8f52a",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.48123106360435486
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.36814382672309875
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.2884504497051239
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10700000077486038,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3405643520876051,
+            -0.11867849625936919,
+            0.30731372390254114
+          ],
+          "witness_radius_mm": 0.31338221101830044,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3465222361207036,
+            -0.11548131902743304,
+            0.29755738887931565
+          ],
+          "witness_radius_mm": 1.879330473824174,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33208943182993855,
+            -0.11273305770788754,
+            0.3101640764737258
+          ],
+          "witness_radius_mm": 1.4044349375027725,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33980214673818965,
+            -0.10415285480461661,
+            0.3024249567417488
+          ],
+          "witness_radius_mm": 8.911137799715268,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-4b1765f1ab5caa/physx_cuda": {
+      "case": "DispenseLiquid-4b1765f1ab5caa",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 120.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-120-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "876410f49445c2833d5de521d68122cf1b119349f217ae134a9d2704733f7b12",
+      "receipt_sha256": "662c7df563e92cdacb5dc07ad858e75e170e7be9e9504b1ac57eb08a31bfa3f9",
+      "vote": "F",
+      "trace_sha256": "a45edbcf57f9ea7e1abdca9e1f02ebc8653deff6a84f3c6691afe384708d4fb1",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.4904368817806244
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.4018120765686035
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.3509906828403473
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10699987411499023,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-d63d4c9dd7c84f/physx_cpu": {
+      "case": "DispenseLiquid-d63d4c9dd7c84f",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 75.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-75-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "35eb3aa783c3303787acb36048291186e284422871fd1bd061a35baf1996c915",
+      "receipt_sha256": "edaa1d9a55ba1b31589f5c4aeba6280e45ca207137aa90a103fc069a23286938",
+      "vote": "F",
+      "trace_sha256": "2fe4e85495ed66fed262fcaafbf6d1d26a68241ab0686caf212bb46991c2d19a",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.48123106360435486
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.36814382672309875
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.2884504497051239
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10700000077486038,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3405643520876051,
+            -0.11867849625936919,
+            0.30731372390254114
+          ],
+          "witness_radius_mm": 0.31338221101830044,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3465222361207036,
+            -0.11548131902743304,
+            0.29755738887931565
+          ],
+          "witness_radius_mm": 1.879330473824174,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33208943182993855,
+            -0.11273305770788754,
+            0.3101640764737258
+          ],
+          "witness_radius_mm": 1.4044349375027725,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33980214673818965,
+            -0.10415285480461661,
+            0.3024249567417488
+          ],
+          "witness_radius_mm": 8.911137799715268,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-d63d4c9dd7c84f/physx_cuda": {
+      "case": "DispenseLiquid-d63d4c9dd7c84f",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 75.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-75-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "a0639adcb0f20e1546c3bb5568281ef9bab1c68c45c8e931333187e8cb9780e5",
+      "receipt_sha256": "08ff65d8e5770f313d15143b623432f682a807d4315c9376c6471f1c751e8828",
+      "vote": "F",
+      "trace_sha256": "fbaf3dd557b56d300424af2d12bd33d7c0cd81c07db8c5fa00b96b36e2a80577",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.4904368817806244
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.4018120765686035
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.3509906828403473
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10699987411499023,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-7033e6ef224c6f/physx_cpu": {
+      "case": "DispenseLiquid-7033e6ef224c6f",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 105.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-105-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "59378b93b0a736d53dd9a16b69c4b6cf5dc90eb601f2dc235d74e6a724ee70e1",
+      "receipt_sha256": "8249b41199febd63ddbe22cb532d626e473241b1e67a1fead2e4097b1a828be5",
+      "vote": "F",
+      "trace_sha256": "97fcb4967813924418c1f86590d68de9f72071d678c26d0269582db407a4d6b0",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.36814382672309875
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.2884504497051239
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.48123106360435486
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3409999907016754,
+        -0.10700000077486038,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3405643520876051,
+            -0.11867849625936919,
+            0.30731372390254114
+          ],
+          "witness_radius_mm": 0.31338221101830044,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3465222361207036,
+            -0.11548131902743304,
+            0.29755738887931565
+          ],
+          "witness_radius_mm": 1.879330473824174,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33208943182993855,
+            -0.11273305770788754,
+            0.3101640764737258
+          ],
+          "witness_radius_mm": 1.4044349375027725,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.33980214673818965,
+            -0.10415285480461661,
+            0.3024249567417488
+          ],
+          "witness_radius_mm": 8.911137799715268,
+          "raw_cylinder_axis": [
+            0.0,
+            0.0,
+            -0.9999999999999998
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-7033e6ef224c6f/physx_cuda": {
+      "case": "DispenseLiquid-7033e6ef224c6f",
+      "start": "native_reset",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 105.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-105-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "6766c519fefb1db526c3f38b5d85ea449663a2cb303a1f2bce77fa4bd4b21d0a",
+      "receipt_sha256": "3f5a789d558e8cbce2c86d5c24484745a4879d4f672e9f45ae4092dd7d3ec977",
+      "vote": "F",
+      "trace_sha256": "4ff907ed0f5c48a35d042e3fa9e99f935b124c7be141dc15c4604ab768112694",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.49044644832611084
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.40183955430984497
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.3510035276412964
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3410000801086426,
+        -0.10699987411499023,
+        0.23899999260902405,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-8d106ee66e3813-after-aspiration/physx_cpu": {
+      "case": "DispenseLiquid-8d106ee66e3813-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 60.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-60-04/comparison-physx_cpu.tgz",
+      "archive_sha256": "423f0e595ebdaf52425939371073b5499456a732ddfe5dee634c77d04f9ac14a",
+      "receipt_sha256": "71a89818800119105f590954a4d0c4003762344493c21b25728bafdaf1054e3f",
+      "vote": "F",
+      "donor_key": "6b781a3362158160989e1d1a7b2ca8cbd49119daa85fa9518c563abd5759ae6c",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "d4639141585316fb2e5eb560e9f25cc78a9f09d7da5da4800707f003df783a05",
+      "trace_sha256": "47d2e8f1618c75859aafdcf3bd7390d9dcf3c01b4bbca3833ee37313d8155cc1",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.9167138338088989
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_MCP_VL"
+            ],
+            "impulse_Ns": 1.79960036277771
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MCP_VL"
+            ],
+            "impulse_Ns": 1.002647876739502
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.6445057392120361
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.7986791133880615
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.052097998559474945
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3548211455345154,
+        -0.10420268774032593,
+        0.22924509644508362,
+        0.9525973796844482,
+        0.012713178060948849,
+        -0.08650629967451096,
+        -0.2913990318775177
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MCP_VL",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3776346002541854,
+            -0.10073880632563516,
+            0.3054067659000649
+          ],
+          "witness_radius_mm": 2.5453448830571155,
+          "raw_cylinder_axis": [
+            0.17222054224747688,
+            -0.026194620374440716,
+            -0.9847100724027472
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3688582952811878,
+            -0.10704446674626868,
+            0.2996677854395792
+          ],
+          "witness_radius_mm": 6.9837339755776515,
+          "raw_cylinder_axis": [
+            0.17222054224747688,
+            -0.026194620374440716,
+            -0.9847100724027472
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 1,
+          "world_xyz_m": [
+            -0.37501654772925286,
+            -0.10851307635695448,
+            0.3092026328151738
+          ],
+          "witness_radius_mm": 0.10014328653771187,
+          "raw_cylinder_axis": [
+            0.17222054224747688,
+            -0.026194620374440716,
+            -0.9847100724027472
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MCP_VL",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3672429402237769,
+            -0.09158081343432847,
+            0.30805302083606056
+          ],
+          "witness_radius_mm": 1.3869386193613256,
+          "raw_cylinder_axis": [
+            0.17222054224747688,
+            -0.026194620374440716,
+            -0.9847100724027472
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3616484757476043,
+            -0.09670531901077781,
+            0.30357580598253053
+          ],
+          "witness_radius_mm": 3.7701761777987723,
+          "raw_cylinder_axis": [
+            0.17222054224747688,
+            -0.026194620374440716,
+            -0.9847100724027472
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 1,
+          "world_xyz_m": [
+            -0.36305656323794927,
+            -0.09536656874927962,
+            0.31088888882077065
+          ],
+          "witness_radius_mm": 0.045229321594788985,
+          "raw_cylinder_axis": [
+            0.17222054224747688,
+            -0.026194620374440716,
+            -0.9847100724027472
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-8d106ee66e3813-after-aspiration/physx_cuda": {
+      "case": "DispenseLiquid-8d106ee66e3813-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 60.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-60-04/comparison-physx_cuda.tgz",
+      "archive_sha256": "5510da73db1adb2465bdad18f6789279c26c9c1da4abf593104e193e552989ef",
+      "receipt_sha256": "a722c3fdf93ffb39e3b7626f8b73838549c0d802c75285c9358fe1a052fe9d84",
+      "vote": "U",
+      "donor_key": "ff2f4b672ede95fa857af65ad4a443c7b0b502ba302343bc396a39d3a2653a4f",
+      "donor_qualified": false,
+      "restored": true,
+      "donor_sha256": "6b8cf0fc61b2523eb11e78490a047572942ff01dba7e7cd539c2ae192f4884f3",
+      "trace_sha256": "4bd10d5b2d843018deb1d507758331e568ba1d10a24b8ed1e1df509b082d5bff",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MCP_VL"
+            ],
+            "impulse_Ns": 0.8676104545593262
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_MCP_VL"
+            ],
+            "impulse_Ns": 0.21242734789848328
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 1.4301340579986572
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_PP"
+            ],
+            "impulse_Ns": 1.9101454019546509
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3492774963378906,
+        -0.09534454345703125,
+        0.2291807383298874,
+        0.9931984543800354,
+        -0.06817914545536041,
+        -0.05620473250746727,
+        -0.07582474499940872
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-67168e65925527-after-aspiration/physx_cpu": {
+      "case": "DispenseLiquid-67168e65925527-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-90-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "89e4f6b79c4ed760daf50244de451f34e4b2f2d3d8b2a60fe3050b90d63cd0fb",
+      "receipt_sha256": "ca80024e208b3fc18058f65c6d3476088ccee74b2dcb8dbbdeb4b4e2f60ab24c",
+      "vote": "F",
+      "donor_key": "98e43f5f25b5b5eccbf0169db7fc653f1ef997a2efe05b9cbcc36e49b3a6150e",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "d67bc5ff3c0e2a70c1d85d2e5af8f67550ec1951c5abbb3bd327db399de244b4",
+      "trace_sha256": "31605c5789aad52dcf61b5e648e581ba737d8b05470caf2526c5c20cfb5a28d2",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MCP_VL"
+            ],
+            "impulse_Ns": 0.5369800329208374
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.9205985069274902
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_MCP_VL"
+            ],
+            "impulse_Ns": 0.08808162808418274
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_PP"
+            ],
+            "impulse_Ns": 0.3573158085346222
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MCP_VL"
+            ],
+            "impulse_Ns": 0.5636339783668518
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.06697997450828552
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_PP"
+            ],
+            "impulse_Ns": 0.513012170791626
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3487476110458374,
+        -0.09546763449907303,
+        0.22940528392791748,
+        0.9213301539421082,
+        -0.04446707293391228,
+        -0.07258443534374237,
+        -0.3793482482433319
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_middle_MCP_VL",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3651635658183144,
+            -0.08566728424038961,
+            0.30670616925743954
+          ],
+          "witness_radius_mm": 3.4073851568648195,
+          "raw_cylinder_axis": [
+            0.10001142884844405,
+            -0.13700724423989202,
+            -0.9855083607587929
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MCP_VL",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 1,
+          "world_xyz_m": [
+            -0.365163266484438,
+            -0.08256053494696716,
+            0.3097895664305295
+          ],
+          "witness_radius_mm": 0.6294995116065696,
+          "raw_cylinder_axis": [
+            0.10001142884844405,
+            -0.13700724423989202,
+            -0.9855083607587929
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3557209748351183,
+            -0.09112785923066537,
+            0.29995714418169
+          ],
+          "witness_radius_mm": 6.582493004416506,
+          "raw_cylinder_axis": [
+            0.10001142884844405,
+            -0.13700724423989202,
+            -0.9855083607587929
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 1,
+          "world_xyz_m": [
+            -0.3596315838403383,
+            -0.0879265712143008,
+            0.31098248767805536
+          ],
+          "witness_radius_mm": 0.5167160481174982,
+          "raw_cylinder_axis": [
+            0.10001142884844405,
+            -0.13700724423989202,
+            -0.9855083607587929
+          ]
+        },
+        {
+          "hand": "robot/left_ring_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.35225253752617564,
+            -0.07805699183329431,
+            0.30554300579046956
+          ],
+          "witness_radius_mm": 3.9905379073019027,
+          "raw_cylinder_axis": [
+            0.10001142884844405,
+            -0.13700724423989202,
+            -0.9855083607587929
+          ]
+        },
+        {
+          "hand": "robot/left_ring_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 1,
+          "world_xyz_m": [
+            -0.3541417615192893,
+            -0.07623882027411716,
+            0.30993837756867293
+          ],
+          "witness_radius_mm": 0.539998378994202,
+          "raw_cylinder_axis": [
+            0.10001142884844405,
+            -0.13700724423989202,
+            -0.9855083607587929
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-67168e65925527-after-aspiration/physx_cuda": {
+      "case": "DispenseLiquid-67168e65925527-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-90-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "d70b48b63976fe59642868c23f7d2504794f1c3953f3b9e17536d4852c4ed9e9",
+      "receipt_sha256": "a71e711678057fb30b10330d33f2ee178aea2cbef24dea276d39a089e8c25ac0",
+      "vote": "F",
+      "donor_key": "4605200e0afd1e97c4ffb4614dce38c3c7ac1173e97221c710d66506acd39aa9",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "ad35ca5bad5f494abddbdc2c0d489203d9dda4d6a27880f1fb56554e5d3feccb",
+      "trace_sha256": "526cadc605ba84922bb62dfaee00ff7986e204c682f888df38b648621ecfd0a0",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.7108322381973267
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_PP"
+            ],
+            "impulse_Ns": 0.6573845744132996
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.34092092514038086,
+        -0.09365729242563248,
+        0.22972674667835236,
+        0.950128436088562,
+        -0.07793045789003372,
+        0.01909494586288929,
+        0.3013605773448944
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-4b1765f1ab5caa-after-aspiration/physx_cpu": {
+      "case": "DispenseLiquid-4b1765f1ab5caa-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 120.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-120-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "8e2b412ecf816bcccca7ae2606b87f21b47570f7c60052e511a45c9029928368",
+      "receipt_sha256": "e00eecaf9be1e7ead7274c347d4cbf25c02e39d58e68bb46b6dce92249778561",
+      "vote": "F",
+      "donor_key": "d0b0c462ee76e2d174ec90d0592df92383f0b85956197b9d8476d4d5cac78bc0",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "edada18aa5e7bd62ed0ace1e43d4df9922879dd76eee99a10b4774a12f69983b",
+      "trace_sha256": "2ace4b856f243b9edf415fc449a770c3ee58040415cb1e03ef83e801f125d2c7",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.3390350341796875
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_MCP_VL"
+            ],
+            "impulse_Ns": 0.7106874585151672
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.8841831684112549
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.9505308270454407
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3545610308647156,
+        -0.10838975757360458,
+        0.22957414388656616,
+        0.9959700703620911,
+        0.0037964950315654278,
+        -0.08251471072435379,
+        0.03493883088231087
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MCP_VL",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3772138799149515,
+            -0.10446627932174724,
+            0.30639496404326205
+          ],
+          "witness_radius_mm": 1.0609427935104563,
+          "raw_cylinder_axis": [
+            0.16409904249054702,
+            0.013328323310728942,
+            -0.9863538209240181
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3654788211833114,
+            -0.11175862108179854,
+            0.30049433710604795
+          ],
+          "witness_radius_mm": 9.080436764348587,
+          "raw_cylinder_axis": [
+            0.16409904249054702,
+            0.013328323310728942,
+            -0.9863538209240181
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 1,
+          "world_xyz_m": [
+            -0.37560764026392374,
+            -0.11045821741299366,
+            0.30922204051317015
+          ],
+          "witness_radius_mm": 0.042302452812833735,
+          "raw_cylinder_axis": [
+            0.16409904249054702,
+            0.013328323310728942,
+            -0.9863538209240181
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.360777050397797,
+            -0.10026253367120747,
+            0.30272349599652765
+          ],
+          "witness_radius_mm": 1.1678095129383088,
+          "raw_cylinder_axis": [
+            0.16409904249054702,
+            0.013328323310728942,
+            -0.9863538209240181
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-4b1765f1ab5caa-after-aspiration/physx_cuda": {
+      "case": "DispenseLiquid-4b1765f1ab5caa-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 120.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-120-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "876410f49445c2833d5de521d68122cf1b119349f217ae134a9d2704733f7b12",
+      "receipt_sha256": "eb8799dfc3e589b5d4f43e816df356daa88a3470d7c03f92052691b25cdaf995",
+      "vote": "F",
+      "donor_key": "b6df9f1eccf4f632b55ea16fbd7b64dc396a0a7c154d57e219d6a8a8a345ad1d",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "15e6ada776254320dd8f4612f52399dafab73d870ab9a9a665ba7b9c712d6802",
+      "trace_sha256": "08ab14f69e7ff37e0a3806afcc1685e684fb25b14baa8032ffc456262ab76e60",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.1403125822544098
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3521438539028168,
+        -0.11547136306762695,
+        0.2293609380722046,
+        0.9567509293556213,
+        0.06860227137804031,
+        -0.05148637667298317,
+        -0.27797582745552063
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-d63d4c9dd7c84f-after-aspiration/physx_cpu": {
+      "case": "DispenseLiquid-d63d4c9dd7c84f-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 75.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-75-05/comparison-physx_cpu.tgz",
+      "archive_sha256": "1ca329d13e3963e9318015a5bcab63f95996812922f1c50da3f47f692e544366",
+      "receipt_sha256": "b609df3290e9ae94f93277070779f751101cc883e5e8a2bd96bb5b0f09f8bb00",
+      "vote": "F",
+      "donor_key": "b847ca0254d93345e3b538204bf730f2fd3498d91ec215536a99fc3e584d03bb",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "282ef6ecd16906ba24137b11b6804f8cbfd5b9767b138409178bba1ec7751911",
+      "trace_sha256": "f9fb21f440fed455c0e3dbf0f06b1edbffed53ff0bee9648d1885f582e52479d",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.8623229265213013
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MCP_VL"
+            ],
+            "impulse_Ns": 0.7934262156486511
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.2849179208278656
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3521038889884949,
+        -0.10288815945386887,
+        0.23045402765274048,
+        0.9141241908073425,
+        0.012004456482827663,
+        -0.06660312414169312,
+        -0.3997460603713989
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.36579147225603326,
+            -0.10652932452330735,
+            0.30355833159287476
+          ],
+          "witness_radius_mm": 4.840467879199094,
+          "raw_cylinder_axis": [
+            0.13136451807459423,
+            -0.03130154382576017,
+            -0.9908398340524837
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MCP_VL",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3672542963177193,
+            -0.09126280395617346,
+            0.30785047247657693
+          ],
+          "witness_radius_mm": 1.6405031374247923,
+          "raw_cylinder_axis": [
+            0.13136451807459423,
+            -0.03130154382576017,
+            -0.9908398340524837
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3585386812659864,
+            -0.09576841076168002,
+            0.3034526610055564
+          ],
+          "witness_radius_mm": 6.202209787388141,
+          "raw_cylinder_axis": [
+            0.13136451807459423,
+            -0.03130154382576017,
+            -0.9908398340524837
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-d63d4c9dd7c84f-after-aspiration/physx_cuda": {
+      "case": "DispenseLiquid-d63d4c9dd7c84f-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 75.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-75-05/comparison-physx_cuda.tgz",
+      "archive_sha256": "99c50f6af276ccb906f1d5d3a02b98ffc58841598f2907175e4349aaaecf1c24",
+      "receipt_sha256": "b2c0c4949d36ae3d8c99e20f3fda3df354a67d731597c21f4eae5248b8734d4e",
+      "vote": "F",
+      "donor_key": "a8b7d110067443a73b090bbb4a2904bdcffe2a110818c933fe56df03b4b6f09a",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "39816df146e9cc9e7ed2cc7cb9ae5c3fb343a99466b4139a9aaaf804f4807380",
+      "trace_sha256": "a365cab9ead3caac7651747122381b6dae41545e6ddd0202eb91fba1ddfb033c",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MCP_VL"
+            ],
+            "impulse_Ns": 0.8464156985282898
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.6791181564331055
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 2.00858473777771
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3530069589614868,
+        -0.09944009780883789,
+        0.22922809422016144,
+        0.968904435634613,
+        -0.030219586566090584,
+        -0.0822925865650177,
+        -0.23138459026813507
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    },
+    "DispenseLiquid-7033e6ef224c6f-after-aspiration/physx_cpu": {
+      "case": "DispenseLiquid-7033e6ef224c6f-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 105.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cpu",
+      "archive": "../../paired-stand-family-105-01/comparison-physx_cpu.tgz",
+      "archive_sha256": "59378b93b0a736d53dd9a16b69c4b6cf5dc90eb601f2dc235d74e6a724ee70e1",
+      "receipt_sha256": "6be4cc4ee06fe062e670a4abf2dc664bd0c85759c4c1f4435925169f7737d1b2",
+      "vote": "F",
+      "donor_key": "c6bd234aab66662645ed5fcc393a41a4b828b5b993bf256be71d8cecee401837",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "3670eed4e081032ad0190c428b16d40a1814b968f92a21382e88c507b7939c78",
+      "trace_sha256": "8552073f3ab61f3ece599d9d36369bd88ad1122eec95665c18812ca3eb7d9c8f",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_MP"
+            ],
+            "impulse_Ns": 0.058957431465387344
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.22841861844062805
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_index_PP"
+            ],
+            "impulse_Ns": 0.25847184658050537
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.19941221177577972
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.34001749753952026,
+        -0.11430087685585022,
+        0.23182956874370575,
+        0.9966645836830139,
+        0.028988614678382874,
+        -0.0002393598115304485,
+        -0.07628519088029861
+      ],
+      "t0_positive_volume": [
+        {
+          "hand": "robot/left_index_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3380262755828777,
+            -0.12545982909391057,
+            0.3048252235037218
+          ],
+          "witness_radius_mm": 4.686688906039002,
+          "raw_cylinder_axis": [
+            0.004899926315049558,
+            0.0577473250245934,
+            -0.9983192060531595
+          ]
+        },
+        {
+          "hand": "robot/left_index_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3434825044699892,
+            -0.12300264680585347,
+            0.30100347215781087
+          ],
+          "witness_radius_mm": 6.362575088572331,
+          "raw_cylinder_axis": [
+            0.004899926315049558,
+            0.0577473250245934,
+            -0.9983192060531595
+          ]
+        },
+        {
+          "hand": "robot/left_middle_MP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3315798510749036,
+            -0.11629893852923405,
+            0.30707804663053295
+          ],
+          "witness_radius_mm": 2.885441127493891,
+          "raw_cylinder_axis": [
+            0.004899926315049558,
+            0.0577473250245934,
+            -0.9983192060531595
+          ]
+        },
+        {
+          "hand": "robot/left_middle_PP",
+          "mesh": 0,
+          "cylinder": "pipette/base",
+          "index": 0,
+          "world_xyz_m": [
+            -0.3362806570075866,
+            -0.11171091407423384,
+            0.3006617812252399
+          ],
+          "witness_radius_mm": 4.278051889270604,
+          "raw_cylinder_axis": [
+            0.004899926315049558,
+            0.0577473250245934,
+            -0.9983192060531595
+          ]
+        }
+      ],
+      "initial_channels_match": true
+    },
+    "DispenseLiquid-7033e6ef224c6f-after-aspiration/physx_cuda": {
+      "case": "DispenseLiquid-7033e6ef224c6f-after-aspiration",
+      "start": "actual_aspiration",
+      "point": {
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 105.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.341,
+          -0.107
+        ]
+      },
+      "backend": "physx_cuda",
+      "archive": "../../paired-stand-family-105-01/comparison-physx_cuda.tgz",
+      "archive_sha256": "6766c519fefb1db526c3f38b5d85ea449663a2cb303a1f2bce77fa4bd4b21d0a",
+      "receipt_sha256": "52fc4b37f57a9d8436815f6527b1f7af270ac1689cd3fb55f3025bcc356f969c",
+      "vote": "F",
+      "donor_key": "11495688f7582daf3f13f611d8fb44c79a4b52d29f93970be02fcebfb17907ea",
+      "donor_qualified": true,
+      "restored": true,
+      "donor_sha256": "4f9507265c98a821f9549dbb457e80042f75898908d79500801b46bbf086fc7f",
+      "trace_sha256": "914fb0cd2f0fa480b4f98b548c76617823b68f5d83f661983fe514d08c828a24",
+      "first_tool_contact": {
+        "physics_sample": 1,
+        "control_interval": 1,
+        "seconds": 0.0025,
+        "impulses": [
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_PP"
+            ],
+            "impulse_Ns": 0.5371174812316895
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_PP"
+            ],
+            "impulse_Ns": 0.04274258390069008
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_middle_MP"
+            ],
+            "impulse_Ns": 0.38496941328048706
+          },
+          {
+            "pair": [
+              "pipette/base",
+              "robot/left_ring_MP"
+            ],
+            "impulse_Ns": 0.3257489800453186
+          }
+        ]
+      },
+      "t0_actual_pipette_pose": [
+        -0.3340888023376465,
+        -0.10623884201049805,
+        0.23191703855991364,
+        0.9957277178764343,
+        -0.005314451176673174,
+        0.023157816380262375,
+        -0.08922892063856125
+      ],
+      "geometry": "GPU hand link meshes at t0 not present in archive. No CPU substitution."
+    }
+  }
+}

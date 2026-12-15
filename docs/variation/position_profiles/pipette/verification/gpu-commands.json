@@ -1,0 +1,25 @@
+{
+  "sha": "a675bb7efbb492143723cbd0a313f38ea91fc299",
+  "tree": "aca91197d8bd25021b54f5d011f015dc9eaf7d02",
+  "main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "backend": "physx_cuda",
+  "runtime": {
+    "python": "3.10.20",
+    "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.39",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sapien": "3.0.3+dexarena.gpu1.linux1",
+    "mani_skill": "3.0.0b22",
+    "sdk_extension": "pysapien.cpython-310-x86_64-linux-gnu.so",
+    "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+    "indexed": 1,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify pipette --paired --output docs/variation/position_profiles/pipette/verification/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 10.882
+    }
+  ]
+}
