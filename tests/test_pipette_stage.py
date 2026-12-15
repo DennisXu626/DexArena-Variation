@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import unittest
+from xml.etree import ElementTree
 
 from PIL import Image
 
@@ -80,6 +81,25 @@ class TestPipetteStage(unittest.TestCase):
                 tube = complex(*measured["poses_xyz_wxyz"]["test_tube"][:2])
                 self.assertLess(abs(tube-target), .00001)
 
+    def test_final_ranges_match_the_runtime_and_robot_view(self):
+        guides = [(FAMILY / name).read_text(encoding="utf-8") for name in ("README.md", "final/README.md")]
+        figure = ElementTree.parse(FAMILY / "final/rectangles.svg")
+        boxes = figure.findall("{*}rect[@x]")
+        self.assertEqual(len(boxes), 3)
+        self.assertEqual(len(figure.findall("{*}polygon")), 3)
+        self.assertEqual(len(figure.findall("{*}polyline")), 3)
+        roles = (("rack", "试管架"), ("stand", "枪架"), ("cup", "样品杯"))
+        bounds = current()["rect_mm"]
+        for (role, label), box in zip(roles, boxes):
+            x, y, xmax, ymax = bounds[role]
+            row = f"| {label} | [{x}, {xmax}] | [{y}, {ymax}] | {xmax-x} × {ymax-y} |"
+            for text in guides:
+                self.assertIn(row, text)
+            # Office Desk scale: world +X is up and +Y is left.
+            expected = (605 - .49*ymax, 298 - .49*xmax, .49*(ymax-y), .49*(xmax-x))
+            for attr, value in zip(("x", "y", "width", "height"), expected):
+                self.assertAlmostEqual(float(box.get(attr)), value, delta=.005)
+
     def test_raw_main_frames_and_relative_links(self):
         cases = read(STAGE / "frames.json")["stages"]["Long"]["accepted"]
         self.assertEqual(set(cases), {"anchor","outer"})
@@ -103,5 +123,6 @@ class TestPipetteStage(unittest.TestCase):
         links = set()
         Links().feed((PAGE / "index.html").read_text(encoding="utf-8"))
         self.assertTrue({"stage/coarse.png","stage/rectangles.png","stage/anchor.png","stage/outer.png"} <= links)
+        self.assertIn("../../../position_profiles/pipette/final/rectangles.svg", links)
         for item in links:
             self.assertTrue((PAGE / item).is_file(), item)

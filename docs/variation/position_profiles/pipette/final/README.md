@@ -1,22 +1,22 @@
-# 移液 · 待遥操审核的最终候选矩形
+# 移液最终位置范围
 
-[场景、粗筛和包络](../../../evidence/pipette_workspace/boundary-review/index.html) · [运行参数](../../../../../tasks/pipette_transfer/rectangular_bounds.json) · [操作与反馈表](../operator_points.csv) · [逐点实测](points.csv) · [版本](run.json) · [原始读回](readbacks.zip)
+[运行参数](../../../../../tasks/pipette_transfer/rectangular_bounds.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
-2026-12-13。世界 XY 单位为 mm，接口使用 m，偏航用度。适用 `AspirateLiquid`、`DispenseLiquid` 及 Long 的复位。范围冻结供人工试用。操作者负责确认可达性、抓持、碰撞和连续交接。维护者保留原自动筛选记录，人工反馈独立保存。
+| 物体 | X（mm） | Y（mm） | 尺寸（mm） |
+|---|---:|---:|---:|
+| 试管架 | [-325, -151] | [360, 650] | 174 × 290 |
+| 枪架 | [-340, -81] | [8, 165] | 259 × 157 |
+| 样品杯 | [-361, -124] | [-622, -165] | 237 × 457 |
 
-| 物体及单独范围图 | X | Y |
-|---|---:|---:|
-| [stand](stand.png) | [-340, -81] | [8, 165] |
-| [cup](cup.png) | [-361, -124] | [-622, -165] |
-| [rack](rack.png) | [-325, -151] | [360, 650] |
+枪架世界偏航为 60° 至 120°，试管架偏航为 −30° 至 +30°，样品杯偏航固定。坐标为物体根的世界 XY，接口使用米。试管架可选 0–8 号孔，管口位置随架体旋转。
 
-P1 检查右手取枪、导向和归架。P2 检查入杯。P3、P4 分别检查 +30° 孔 0 和 −15° 孔 8。管口随架角旋转，九孔均可指定。右手归枪、停稳、释放后再由左手取枪。
+![试管架、枪架和样品杯的最终矩形与扫掠包络](rectangles.svg)
 
-保留枪架避开左手初姿后的粗筛边界。枪架 60°–120°，试管架 −30°–30°。枪尖偏移和倾斜仍须满足两层导向及支撑。P3 与 P4 的试管实测 XY 分别约为 (−337.811,602.189) 和 (−108.134,384.749) mm。外孔遇阻时固定架位，先换中心孔 4，再单独调整角度。独立排液起点不能证明归枪成功。
+从操作者视角俯视，+X 向前，+Y 向左。实色矩形为根位置范围，外轮廓为碰撞体扫掠包络，虚线为 900 mm 伸距粗筛上限。枪架同时受两臂限制。
 
 ## 操作步骤
 
-从仓库根目录运行。首行复现候选对照，第二行复现困难点，第三行打开双臂预览。省略位置变化时使用原生 Gym ID。
+从仓库根目录运行。首行复现固定对照位，第二行复现困难点，第三行打开双臂预览。省略位置变化时使用原生 Gym ID。
 
 ```bash
 python -m tools.variation.position_profiles pipette rectangular AspirateLiquid --case anchor --headless
@@ -45,9 +45,25 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
     print(info["profile_layout"]["0"])
 ```
 
-表中所有人工结果从 pending 开始。记录第一个受阻动作、接近侧、实际抓法、接触／滑落、交接、成功标志及视频帧号。遇阻先回到同阶段对照点，保持邻物不变。独立短任务复位和连续 Long 分开判断。
+## VR 遥操审核
 
-## 提交者复验
+在 [19b06abc63](https://github.com/DennisXu626/DexArena-Variation/commit/19b06abc633d798faf344749f08b66daad918dd7) 上按单件可达性审核，保留原矩形和偏航。以下坐标均为世界 XY，单位为 mm。操作点表保留为复现模板。
+
+| 物体 | 人工确认可达的点位 | 原生短任务成功 |
+|---|---|---|
+| 试管架（左手） | P3、P4 以及 (−151, 650) 的 8 号孔，补测偏航 −14.118°，实测孔位约 (−108.52, 675.41) | 0 次 |
+| 枪架（右手） | P1 及 (−81, 165) 的 60° 和 120° | P1 和远角 60° 各 1 次 |
+| 样品杯（右手） | (−124, −622)，该点也是右上角。未测 P2 | 0 次 |
+
+枪架左手最远角 (−81, 8) 仅做离线估算。固定初始手型，偏移和倾角归零，在 60°、90°、120° 分别检查同一组接近姿势。采样中未见手臂或手碰到支架或桌面。张手侧向接近时，手部参考点距握柄轴线 35 mm。保持手型继续靠到 27 mm 时，食指与握柄模型重叠，对照位也出现相同现象。实际抓持、提起和归架仍需人工确认。
+
+7 轮人工试用均未录影，部分试次出现手臂跟随受阻提示。原生任务成功共 2 次。单件可达性审核未覆盖连续双臂交接、完整长任务或全范围成功率。
+
+## 历史验证记录
+
+下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)对应审核前的候选范围。最终范围沿用相同数值。[原始场景及粗筛](../../../evidence/pipette_workspace/boundary-review/index.html)保留复位时的相机画面和碰撞包络。
+
+### 原候选范围的提交者复验
 
 | 项目 | 实测和限制 | 原件 |
 |---|---|---|
@@ -76,4 +92,4 @@ python -m tools.variation.position_profiles.review_approach pipette --output app
 
 Windows CUDA 使用仓库的 `tools/variation/sapien_sdk/run_task_check.py`，指定已安装的私有 SDK、PhysX 目录、artifact 和独立输出目录，以 `tools/variation/position_profiles/check_cuda.py` 为 checker，分别传入 `points pipette` 和 `pairs pipette`。在具备匹配 CUDA 环境的主机可用 `review_points pipette --backend physx_cuda --output cuda.json` 和 `verify pipette --paired --output pairs.json` 两个模块入口。原生对照脚本收录在原件包中，在原生与受测仓库分别运行 `python -m native_check pipette_transfer output.json`，将解压脚本目录与仓库根加入 Python 路径。
 
-[历史范围和恢复说明](../RECOVERY.md)按各自受测版本保存。历史双模式脚本只用于复核旧提交。当前对外入口为 `rectangular`。硬件、完整短任务成功率和四个困难双臂回合均待后续验证。本次没有重新计票或变更范围。
+[历史范围和恢复说明](../RECOVERY.md)按各自受测版本保存。历史双模式脚本只用于复核旧提交。当前对外入口为 `rectangular`。硬件、完整短任务成功率和四个困难双臂回合均待后续验证。

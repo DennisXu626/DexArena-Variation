@@ -1,6 +1,6 @@
 # Pipette Transfer · resume from the stage release
 
-> This archive describes the earlier stage. Current CPU and CUDA checks, isolation and operator instructions are in the [2026-12-13 review](final/README.md).
+> This archive describes the earlier stage. The [final ranges and review](final/README.md) retain the original rectangles and distinguish the manual trials from the offline left-arm estimate. The original CPU and CUDA checks are archived there.
 
 ## Preserved state
 

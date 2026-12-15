@@ -5,9 +5,12 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import brentq
 from shapely.geometry import MultiPoint
 from .position_profiles.pipette_candidate import current, BOUNDS, HISTORY
-from .position_profiles.pipette_screen import Geometry, SOURCE, ROLES
+from .position_profiles.pipette_screen import (
+    Geometry, GRIP_AXIS_RADIUS, GRIP_HEIGHT, ROLES, SOURCE, limits_for_rack,
+)
 from .rectangular_audit import GAP_MM, SUPPORT_MM
 
 DOC = SOURCE.parents[3]
@@ -84,6 +87,56 @@ def charts(bounds, geometry):
         plt.close(fig)
 
 
+def reach_x(role, y, roots):
+    """Project the same 900 mm reach limit used in Geometry.station onto world X."""
+    if role == "rack":
+        root = roots["left"]
+        return brentq(lambda x: limits_for_rack((x, y), root) - 900, root[0], root[0]+900)
+
+    def limit(root, z, extra):
+        radius = np.sqrt(900**2 - (z-root[2])**2) - extra
+        return root[0] + np.sqrt(radius**2 - (y-root[1])**2)
+
+    if role == "cup":
+        return limit(roots["right"], 30, 0)
+    # Both arms must reach the shared stand.
+    return min(limit(roots[side], GRIP_HEIGHT, GRIP_AXIS_RADIUS) for side in ("left", "right"))
+
+
+def final_svg(spec, geometry):
+    """World XY in the same first-person view and scale as Office Desk."""
+    def screen(x, y):
+        return 605-.49*y, 298-.49*x
+
+    def line(points):
+        return " ".join("%.2f,%.2f" % screen(*point) for point in points)
+
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 549" font-family="sans-serif" font-size="19">',
+           '<title>移液器支架、样品杯和试管架的根位置矩形、碰撞体扫掠包络与粗筛伸距上限，世界坐标毫米</title>',
+           '<rect width="1210" height="549" rx="14" fill="#f7f9fb"/>']
+    for y in range(-1000, 1001, 200):
+        u = screen(0, y)[0]
+        svg.append(f'<path d="M{u} 25V509" stroke="#dbe3e9"/><text x="{u}" y="535" text-anchor="middle" fill="#526476">{y}</text>')
+    for x in range(-400, 501, 100):
+        v = screen(x, 0)[1]
+        svg.append(f'<path d="M70 {v}H1160" stroke="#dbe3e9"/><text x="57" y="{v+6}" text-anchor="end" fill="#526476">{x}</text>')
+    svg.append('<text x="20" y="29">+X</text><text x="25" y="535">+Y</text>')
+    for role, label, ink in (("rack", "试管架", "#10685c"), ("stand", "枪架", "#995010"),
+                             ("cup", "样品杯", "#564495")):
+        x, y, X, Y = spec["rect_mm"][role]
+        envelope = geometry.station(role, (x, y, X, Y))[0]
+        hull = np.asarray(envelope.exterior.coords)[:-1]
+        ys = np.linspace(hull[:, 1].min(), hull[:, 1].max(), 160)
+        reach = [(reach_x(role, v, geometry.roots), v) for v in ys]
+        a, b = screen(X, Y)
+        w, h = .49*(Y-y), .49*(X-x)
+        svg += [f'<polygon points="{line(hull)}" fill="{ink}" fill-opacity=".07" stroke="{ink}" stroke-width="2"/>',
+                f'<polyline points="{line(reach)}" fill="none" stroke="{ink}" stroke-width="3" stroke-dasharray="8 6"/>',
+                f'<rect x="{a:.2f}" y="{b:.2f}" width="{w:.2f}" height="{h:.2f}" fill="{ink}" rx="1"/>',
+                f'<text x="{a+w/2:.2f}" y="{b+h/2+8:.2f}" font-size="23" fill="white" text-anchor="middle">{label}</text>']
+    return "\n".join([*svg, "</svg>\n"])
+
+
 def build():
     spec = current()
     certificate = read(SCOPE / "certificate.json")
@@ -94,7 +147,6 @@ def build():
                    for filename,key in [("certificate.json","certificate_sha256"),("cells.npz","cells_sha256")])):
         raise ValueError("This stage display requires the original reset-safe certificate and zero insets")
     geometry = Geometry(read(SOURCE))
-    charts(spec,geometry)
     frames = read(STAGE / "frames.json")
     resets = read(STAGE / "resets.json")
     for data in [resets,frames]:
@@ -105,6 +157,9 @@ def build():
     for case in cases:
         if sha256((STAGE / (case+".png")).read_bytes()).hexdigest() != cases[case]["main_camera"]["sha256"]:
             raise ValueError("Image changed")
+    charts(spec, geometry)
+    (SOURCE.parents[1] / "final/rectangles.svg").write_bytes(final_svg(spec, geometry).encode())
+
     def number(x):
         return f"{x:.3f}".rstrip("0").rstrip(".")
     rows = []
@@ -113,10 +168,10 @@ def build():
         x,y = spec["review_anchor_mm"][role]
         yaw = {"stand":"60° to 120°", "rack":"−30° to +30°", "cup":"Fixed"}[role]
         rows.append(f'<tr><th style="color:{COLORS[role]}">{NAMES[role]}</th><td>{a} … {c}</td>'
-                    f'<td>{b} … {d}</td><td>{yaw}</td><td>{number(x)}, {number(y)}</td></tr>')
+                    f'<td>{b} … {d}</td><td>{c-a} × {d-b}</td><td>{yaw}</td><td>{number(x)}, {number(y)}</td></tr>')
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pipette Transfer · Stage ranges</title>
+<title>Pipette Transfer · Final ranges</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:auto;padding:30px 4%;max-width:1260px;background:#f4f3ef;color:#1d3038;font:16px/1.55 system-ui,sans-serif}}
 h1,h2,p,figure{{margin:0}}h1{{font:normal clamp(38px,6vw,64px)/1.15 Georgia,serif;margin:8px 0}}
@@ -129,18 +184,22 @@ table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;whi
 th,td{{padding:10px 15px;text-align:left;border-bottom:1px solid #e4ebea}}thead{{background:#e3ebe8}}
 pre{{overflow:auto;font-size:14px;background:#1d3038;color:#edf6f2;padding:14px 18px;border-radius:10px}}
 </style></head><body>
-<small>RECTANGULAR · PROVISIONAL RANGE · PR 44</small>
+<small>RECTANGULAR · FINAL RANGES · PR 44</small>
 <h1>Pipette Transfer</h1>
-<p>These centre ranges are for teleoperation trials. All three setups use the same world frame.
-Full CPU and CUDA motion qualification and the four difficult dual-arm runs remain open.</p>
-<div class="table"><table><thead><tr><th>Station</th><th>X (mm)</th><th>Y (mm)</th><th>World yaw</th>
+<p><strong>CPU</strong> · 48 / 48 reset checks　<a href="{LINK}final/README.md">Review guide</a>　<a href="{LINK}operator_points.csv">Operator sheet</a>　<a href="{LINK}final/points.csv">Original readbacks</a></p>
+<p>The VR review retained all three world XY ranges. The left arm’s farthest stand corner was checked offline only.
+Full motion qualification and continuous dual-arm handoffs remain open.</p>
+<figure><a href="{LINK}final/rectangles.svg"><img src="{LINK}final/rectangles.svg" alt="Final root positions and swept envelopes in world XY"></a>
+<figcaption>Solid rectangles show root positions. Outlines show swept collision envelopes. Dashed curves mark the 900 mm reach screen.</figcaption></figure>
+<p>All coordinates are in millimetres.</p>
+<div class="table"><table><thead><tr><th>Station</th><th>X (mm)</th><th>Y (mm)</th><th>Size X × Y (mm)</th><th>World yaw</th>
 <th>Anchor XY (mm)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<h2>Placement and reach</h2>
+<h2>Original placement and reach checks</h2>
 <div class="grid"><figure><a href="stage/coarse.png"><img src="stage/coarse.png" alt="Coarse screen and swept collision envelopes"></a>
 <figcaption>Individual 5 mm cells precede the joint solve at 1 mm resolution. Constraints include table support
 ({SUPPORT_MM:g} mm), camera visibility, initial hand clearance and 900 mm reach. The stand must serve both arms.</figcaption></figure>
 <figure><a href="stage/rectangles.png"><img src="stage/rectangles.png" alt="Current centre rectangles with the same swept envelopes"></a>
-<figcaption>The stage retains all certified edges. No full edge was shown unreachable.
+<figcaption>The final rectangles retain the certified edges.
 Dashed envelopes include the stand and supported pipette, cup, and rack with every rotated tube position.</figcaption></figure></div>
 <p>Keep {GAP_MM:g} mm between unrelated solids. Only the prescribed fits are allowed. The tube may approach its own rack feet and posts
 while both guides retain it. No penetration is allowed. Once clear of the guides the normal gap applies.</p>
