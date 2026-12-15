@@ -1,12 +1,17 @@
-# 家具装配 · 位置范围
+# Furniture Assembly · 最终位置范围
 
-**[最终候选矩形与实测](final/README.md)** · [操作表](operator_points.csv) · [逐点读回](final/points.csv)
+[桌面坐标图与操作步骤](final/README.md) · [运行参数](../../../../tools/variation/position_profiles/furniture_rectangles.json) · [操作点表](operator_points.csv)
 
-先用左手取板，再用右手试提散轨。F1 在远端叠加 −30°，食指离参考点仍差 14.51 mm，优先观察腕限和取板角度。F2 看翼头和提轨滚转，F3 看铺板是否带动等待轨。长任务使用真实落板姿态。
+| 物体 | X（mm） | Y（mm） | 尺寸（mm） |
+|---|---:|---:|---:|
+| 板架 | [-196, 95] | [265, 670] | 291 × 405 |
+| 散轨 | [-274, 27] | [-701, -298] | 301 × 403 |
 
-[范围图与主相机首帧](rectangular/index.html) · [单环境 CPU 读回](rectangular/stage/physx_cpu.json) · [复核与恢复](RESUME.md)
+板架和散轨的相对偏航范围均为 −30° 至 +30°。XY 为物体根的世界坐标。两者初始投影与整块铺板区至少相隔 20 mm。
 
-`rectangular` 是显式启用的位置变化。直接使用原生任务 ID 仍进入原生任务。此阶段用于场景检查与遥操准备，尚未完成最终验收。
+[范围图与历史主相机首帧](rectangular/index.html) · [复核与恢复](RESUME.md)
+
+`rectangular` 在铺板、插轨、拧紧和 Long 复位时启用位置变化。直接使用原生任务 ID 仍进入原生任务。
 
 ## 预览与复位
 
@@ -18,9 +23,9 @@ python -m tools.variation.position_profiles furniture rectangular Long --headles
 python -m tools.variation.position_profiles furniture rectangular Long --headless --seed 717 --point '{"rack_xy_m":[0,0.49],"rack_yaw_deg":15,"rail_xy_m":[-0.13,-0.354],"rail_yaw_deg":-15,"panel_slot_along_m":0,"panel_slot_cross_m":0,"panel_slot_lean_deg":0}'
 ```
 
-位置用世界坐标米，偏航用度。可将 `rack_xy_m`、`rail_xy_m` 分别替换为 `rack_uv`、`rail_uv`，范围为 [0,1]。缺省参数按种子采样。每次查看 `info["profile_layout"]["0"]` 的 `request`、`layout` 与 `poses_xyz_wxyz`。复现历史布局请保留世界坐标。
+位置用世界坐标米，偏航用度。可将 `rack_xy_m`、`rail_xy_m` 分别替换为 `rack_uv`、`rail_uv`，范围为 [0,1]。缺省参数按种子采样。每次查看 `info["profile_layout"]["0"]` 的 `request`、`layout` 与 `poses_xyz_wxyz`。复现旧范围的布局请使用[对应版本](RESUME.md)和记录中的世界坐标。
 
-- 铺板和双臂任务可设槽内沿板偏移 ±12 mm、横向偏移 ±1 mm 和倾斜 ±1.5°。横向偏移和倾斜还须满足原生槽壁约束。远端首帧的横向偏移为 −1 mm。
+- 铺板和双臂任务可设槽内沿板偏移 ±12 mm、横向偏移 ±1 mm 和倾斜 ±1.5°。横向偏移和倾斜还须满足原生槽壁约束。
 - 插轨可独立设置 `panel_xy_m` 和 `panel_yaw_deg`。平板全部投影必须留在原生铺板区。拧紧时轨已入座，不能另外指定散轨。
 - 同设备、单场景的真实交接可在原生成功后调用 `lay.unwrapped.transfer_to(insert)`、`insert.unwrapped.transfer_to(fasten)`，接收端先完成同布局复位，交接后不再复位。独立入口用于检查起姿。
 
@@ -33,4 +38,4 @@ python -m tools.variation.position_profiles.operator furniture rectangular LayFl
 python -m tools.variation.position_profiles.operator furniture rectangular LayFlatPanel --case stage-panel --teleop-root "$teleop_root" -- --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos --reset-on-place
 ```
 
-在[记录表](operator_points.csv)填写首个困难动作、实际抓持与原生结果。当前硬件操作和双端完整动作仍未验收。
+F1 用左手取板，F2 用右手提轨，F3 观察铺板是否带动等待轨。可在[操作点表](operator_points.csv)另存每轮的首个困难动作、实际抓持与原生结果。人工审核确认了单件位置范围，完整动作成功率和连续交接仍待验证。

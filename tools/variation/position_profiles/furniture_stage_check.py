@@ -1,5 +1,6 @@
-"""Exercise the provisional public rectangular profile, without issuing robot actions."""
+"""Exercise the final rectangular profile, without issuing robot actions."""
 from argparse import ArgumentParser
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -19,12 +20,14 @@ def host_hash(path):
     return sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
 
 
-def verify(stage,record):
+def verify(stage,record,bounds=None):
     if record["stage"]!=stage or record["profile"]!="rectangular":
         raise ValueError("Unexpected profile")
     poses=record["poses_xyz_wxyz"]
     positions=record["layout"]
-    for role,box in operator_rectangles().items():
+    if bounds is None:
+        bounds=operator_rectangles()
+    for role,box in bounds.items():
         if role=="rail" and stage=="FastenScrew":
             if role in positions:
                 raise ValueError("The engaged rail cannot be requested separately")
@@ -44,9 +47,11 @@ def verify(stage,record):
 
 
 def fixed(stage):
-    point=dict(rack_xy_m=[.125,.7],rack_yaw_deg=-30)
+    bounds=operator_rectangles()
+    rack,rail=bounds["rack"],bounds["rail"]
+    point=dict(rack_xy_m=[rack[2]/1000,rack[3]/1000],rack_yaw_deg=-30)
     if stage!="FastenScrew":
-        point.update(rail_xy_m=[.047,-.721],rail_yaw_deg=30)
+        point.update(rail_xy_m=[rail[2]/1000,rail[1]/1000],rail_yaw_deg=30)
     if stage in ("LayFlatPanel","Long"):
         point.update(panel_slot_along_m=0.,panel_slot_cross_m=0.,panel_slot_lean_deg=0.)
     else:
@@ -81,9 +86,11 @@ def run(stage,backend):
         normalized=reset(717,uv)
         if explicit["mode"]!="fixed" or normalized["mode"]!="fixed":
             raise ValueError("Unexpected requested mode")
-        negative=[{"rack_xy_m":[.125,.701]},{"rack_yaw_deg":30.1},{"rack_uv":[.5,.5]}]
+        x,y=point["rack_xy_m"]
+        negative=[{"rack_xy_m":[x,y+.001]},{"rack_yaw_deg":30.1},{"rack_uv":[.5,.5]}]
         if stage!="FastenScrew":
-            negative.extend([{"rail_xy_m":[.047,-.722]},{"rail_yaw_deg":-30.1}])
+            x,y=point["rail_xy_m"]
+            negative.extend([{"rail_xy_m":[x,y-.001]},{"rail_yaw_deg":-30.1}])
         if stage in ("LayFlatPanel","Long"):
             negative.append({"panel_slot_along_m":.013})
         else:
@@ -99,17 +106,14 @@ def run(stage,backend):
         restored=reset(717,point)
         if restored!=explicit:
             raise ValueError("A rejected request changed the reset")
-        shots={}
+        cases={}
         if stage=="Long":
-            for folder in sorted((ROOT/"receipts/framing").glob("*-final")):
-                old=json.loads((folder/"trial.json").read_bytes())
-                row=reset(old["seed"],old["applied"]["request"])
-                for role,pose in old["applied"]["poses_xyz_wxyz"].items():
-                    if not np.allclose(row["poses_xyz_wxyz"][role],pose,rtol=0,atol=1e-6):
-                        raise ValueError("The archived still belongs to a different layout")
-                shots[folder.name]=row
+            with (ROOT.parent/"operator_points.csv").open(encoding="utf-8",newline="") as src:
+                for row in csv.DictReader(src):
+                    if row["stage"]==stage and "rectangular" in row["profiles"].split():
+                        cases[row["case"]]=reset(int(row["seed"]),json.loads(row["point_json"]))
         return dict(uid=uid,device=str(task.unwrapped.device),default=default,random=[first,second],
-                    explicit=explicit,normalized=normalized,rejections=failures,fixed_replayed=True,shots=shots)
+                    explicit=explicit,normalized=normalized,rejections=failures,fixed_replayed=True,operator_cases=cases)
 
 
 def main():
@@ -119,7 +123,7 @@ def main():
     args=parser.parse_args()
     location=Path(__file__).parent
     sources={p.name:host_hash(p) for p in (location/n for n in
-             ("furniture.py","furniture_candidate.py","furniture_stage_check.py","geometry.py","runtime.py"))}
+             ("furniture.py","furniture_candidate.py","furniture_rectangles.json","furniture_stage_check.py","geometry.py","runtime.py"))}
     result=dict(family="furniture",formal=False,backend=args.backend,num_envs=1,controls=0,
                 source_lf_sha256=sources,sapien=sapien.__version__,torch=torch.__version__,
                 coarse=current()["original"],stage=operator_rectangles(),resets={})
