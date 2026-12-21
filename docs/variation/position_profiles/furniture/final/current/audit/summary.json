@@ -1,0 +1,124 @@
+{
+  "family": "furniture",
+  "archive_sha256": "a3d42d94eaabb053f22c9efb50e166d9ce1e02b814dba43654939c0929ec03b2",
+  "backends": {
+    "cpu": {
+      "accepted": 30,
+      "refused": 8,
+      "max_xy_component_m": 3.294582495705356e-08,
+      "max_angle_deg": 1.1494197167394304e-06
+    },
+    "cuda": {
+      "accepted": 30,
+      "refused": 8,
+      "max_xy_component_m": 3.294582495705356e-08,
+      "max_angle_deg": 1.1103784757438007e-05
+    }
+  },
+  "controls": {
+    "original": {
+      "expected_pass": true,
+      "accepted": true,
+      "actor": "rack",
+      "observed_x_m": -0.05050000175833702,
+      "reason": null,
+      "xy_error_m": {
+        "rack": 1.7583370176543767e-09,
+        "rail": 6.437301691697428e-09,
+        "panel": 1.7583370176543767e-09
+      },
+      "angle_error_deg": {
+        "rack": 0.0,
+        "rail": 0.0,
+        "panel": 0.0,
+        "panel_lean": 0.0
+      }
+    },
+    "pose_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": -0.04050000175833702,
+      "reason": null,
+      "xy_error_m": {
+        "rack": 0.009999998241662984,
+        "rail": 6.437301691697428e-09,
+        "panel": 1.7583370176543767e-09
+      },
+      "angle_error_deg": {
+        "rack": 0.0,
+        "rail": 0.0,
+        "panel": 0.0,
+        "panel_lean": 0.0
+      }
+    },
+    "resolved_and_pose": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": -0.04050000175833702,
+      "reason": "Resolved rack differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "remove_actor": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": null,
+      "reason": "'rack'",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "nonfinite": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": -0.05050000175833702,
+      "reason": "Invalid rack pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "zero_quaternion": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": -0.05050000175833702,
+      "reason": "Invalid rack pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "bad_yaw": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": -0.05050000175833702,
+      "reason": null,
+      "xy_error_m": {
+        "rack": 1.7583370176543767e-09,
+        "rail": 6.437301691697428e-09,
+        "panel": 1.7583370176543767e-09
+      },
+      "angle_error_deg": {
+        "rack": 73.73979529168804,
+        "rail": 0.0,
+        "panel": 0.0,
+        "panel_lean": 0.0
+      }
+    },
+    "layout_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "rack",
+      "observed_x_m": -0.05050000175833702,
+      "reason": "Resolved rack differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    }
+  },
+  "yaw_cpu": {
+    "count": 5,
+    "sha256": "353bae57206735a8e3f0aa53dbc35a334366fa6f130c44e58c72bd2535bc5c44"
+  },
+  "points_sha256": "487bda2dcddca6cb36827ca806f4c4718b2fd145f08974f6147f188fe7eb0143"
+}
