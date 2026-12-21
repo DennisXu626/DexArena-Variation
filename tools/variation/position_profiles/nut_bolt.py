@@ -75,6 +75,30 @@ def loose_clearance(xy, axis, yaw_deg, radius=NUT_R):
     return np.linalg.norm(d-u[:,None]*e,axis=1).min()-radius
 
 
+def seat_nut_replay(record):
+    """Return (seed, reset options) for a single-scene SeatNut profile record.
+
+    Only the requested yaw is limited to ±30°. The settled donor quaternion is
+    measured state. Never convert it to a new request, even when just in range.
+    """
+    from copy import deepcopy
+
+    if record.get("profile") != "rectangular" or record.get("stage") != "SeatNut":
+        raise ValueError("Expected a rectangular SeatNut reset record")
+    seed = record.get("native_reset_seed")
+    if isinstance(seed, bool) or not isinstance(seed, Integral):
+        raise ValueError("Expected a single-scene reset with native_reset_seed")
+    request = record["request"]
+    resolved = record["coordinates"]
+    replay = deepcopy(request if record["mode"] == "fixed" else resolved)
+    if replay.get("component", "table") == "table":
+        if replay.get("donor_index") is None:
+            replay["donor_index"] = resolved["donor_index"]
+        if "nut_yaw_deg" not in request:
+            replay.pop("nut_yaw_deg", None)
+    return int(seed), {"profile_layout": {"0": replay}}
+
+
 def donor_row(stage, draw):
     choices = _shared_receiving_catalog()[stage]["layouts"]
     draw.used.add("donor_index")
