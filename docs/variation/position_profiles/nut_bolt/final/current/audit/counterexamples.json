@@ -1,0 +1,64 @@
+{
+  "case": "Long/all.center",
+  "change": "X +10 mm",
+  "baseline": "3354d5921d34afb8ec5759a4bc38223246a7d330",
+  "candidate": "6f889b68d7b31844d211277e583dc09ad0b3d50e",
+  "before": {
+    "original": {
+      "accepted": true,
+      "request_x": -0.217,
+      "actual_x": -0.21699999272823334,
+      "reported_error": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 8.821487429422348e-09
+      }
+    },
+    "pose_only": {
+      "accepted": false,
+      "request_x": -0.217,
+      "actual_x": -0.20699999272823333,
+      "reported_error": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 0.01000000727176667
+      }
+    },
+    "resolved_and_pose": {
+      "accepted": true,
+      "request_x": -0.217,
+      "actual_x": -0.20699999272823333,
+      "reported_error": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 8.821487429422348e-09
+      }
+    }
+  },
+  "after": {
+    "original": {
+      "accepted": true,
+      "request_x": -0.217,
+      "actual_x": -0.21699999272823334,
+      "reported_error": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 8.821487429422348e-09
+      },
+      "reason": null
+    },
+    "pose_only": {
+      "accepted": false,
+      "request_x": -0.217,
+      "actual_x": -0.20699999272823333,
+      "reported_error": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 0.01000000727176667
+      },
+      "reason": null
+    },
+    "resolved_and_pose": {
+      "accepted": false,
+      "request_x": -0.217,
+      "actual_x": -0.20699999272823333,
+      "reported_error": null,
+      "reason": "Resolved table_nut_xy_m differs from request"
+    }
+  }
+}

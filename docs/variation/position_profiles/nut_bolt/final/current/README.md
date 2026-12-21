@@ -1,8 +1,17 @@
 # 螺栓与螺母 · 当前复核
 
+已完成人工审核。
+
+[逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
+
 2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [逐点读数](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [efe83382fa9a](https://github.com/DennisXu626/DexArena-Variation/commit/efe83382fa9ada789d0ce779c942319584f9f9a4)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 后续变更限于展示页、绘图脚本和回执，运行逻辑与任务检查器一致。以下数据仅覆盖已测输入。
+受测提交 [efe83382fa9a](https://github.com/DennisXu626/DexArena-Variation/commit/efe83382fa9ada789d0ce779c942319584f9f9a4)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次在原始采集基础上复算坐标并补测角度，版本差异见[本次证据](audit/revision.json)。
+
+| 物体 | 位置 XY | 偏航 |
+|---|---|---|
+| 螺栓 | [四角、边中点和中心](audit/bolt-xy.png) | [端点与基准](audit/bolt-yaw.png) |
+| 螺母 | [四角、边中点和中心](audit/nut-xy.png) | [端点与基准](audit/nut-yaw.png) |
 
 ## 当前范围与主相机
 
@@ -21,20 +30,20 @@
 
 ## 回归读数
 
-[发布前组合测试及页面检查](integration.json)　四支以当前 main 为底逐文件叠加，重名修改内容相同。家族及通用测试去重后 198/198。另在各支独立复测，并核对 1280 和 390 像素宽度的展示页。组合目录只用于测试。
+[新回归与源文件摘要](audit/revision.json)　独立测试 75/75，四家代码组合 202/202。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
-| 位置及角度 | CPU、CUDA 各 36/36，各 28 条合法输入及 8 条向外 1 mm 拒绝 | [逐点表](points.csv)及包内 cpu.json、cuda.json |
-| 物体根位姿 | 最大 XY 分量误差 1.4305e-08 m，最大偏航误差 1.6954e-05° | poses_xyz_wxyz 与角度读数 |
+| 位置及角度 | CPU、CUDA 各 36/36，各 28 条合法输入及 8 条向外 1 mm 拒绝 | [逐点表](audit/points.csv)及包内 cpu.json、cuda.json |
+| 实测位姿 | 最大 XY 分量误差 1.43051e-08 m，最大角误差 1.8026e-05° | [逐项复算](audit/summary.json) |
 | 初始手姿保持五步 | 短任务最大根位移 CPU 4.070 mm、CUDA 3.362 mm，包含重力落座 | after_five_holds |
 | 双环境局部复位 | 6/6，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
 | 固定与随机重放 | 22/22，抽样及拒绝回滚 6/6 | replay.json、sampling.json |
 | 静态指尖接近 | 8/8 在 10 mm 内，最大误差 0.0018 mm | approach.json |
-| 原生默认 | seed 717，各阶段复位，短任务再执行保持一步。原生对照有 3 个计数读数差异，详见下方。 | main.json、native.json |
-| 家族与共用测试 | 71/71，包含单像素变化反例 | unit.log |
+| 原生默认 | seed 717，四任务复位及三个短任务首步对照 main 逐字段一致 | [main](audit/base.json) · [本版](audit/native.json) |
+| 家族与共用测试 | 75/75，包含原请求与实际位姿反例 | [本轮记录](audit/revision.json) |
 
-重放 34 个实测角略超 ±30° 的交接样本及两个显式端点，36/36 姿态和布局一致。原生退出计数按真实控制步更新，阈值仍为 5。载入时新回合时钟归零。
+重放 34 个实测角略超 ±30° 的交接样本及两个显式端点，36/36 姿态和布局一致。默认原生入口沿用 main 的计数时序。仅显式 shared_table 和 rectangular 按真实控制步计数，退出阈值仍为 5。载入时新回合时钟归零。
 
 **交接角度与重放**　[逐样本对照](donors.json)保留每次输入、实测姿态和重放结果。显式命令限 ±30°。省略角度会继承原生交接四元数、倾角和速度。102 个样本中有 34 个落稳后的实测偏航略超该命令区间。样本 66 在 (−40, −735) mm 读回约 +30.032952°，将读回值写成命令会被拒绝。保留原请求和 donor_index，勿裁剪实测角。单环境 SeatNut 的复现方式如下。
 
@@ -47,13 +56,7 @@ seed, options = seat_nut_replay(info["profile_layout"]["0"])
 _, replay = env.reset(seed=seed, options=options)
 ```
 
-**原生计数变化，提请维护者单独确认**　SeatNut 和 Long 复位时状态列 18 从 main 的 1 变为 0，SeatNut 保持一步后从 2 变为 1。重复读取同一控制帧不再增加退出计数，退出阈值仍为 5。此行为也作用于原生任务。本次保留既有按步计数修复，未改动成功公式、物理参数或计数阈值。
-
-[恢复与时钟读数](restore.json)中，矩形入口保存、载入、同帧重读、下一步的计数依次为 1/1/1/2、4/4/4/5、5/5/5/6。原生及矩形计数 6/6，旧状态 4/4，物理恢复 6/6。含时钟全状态严格相等 0/6，三个短任务各自的时钟差异列为 23、21、1。
-
-## 人工接手
-
-此前 N2 约 −30° 入轴松手后触发原生成功，未录影。操作者记录过三次跟随受阻和一次手柄跳变后恢复，其他边界仍待复核。 先试 N1 与螺栓 Y=161 mm 边，再试 N2、N3 的抓取及入轴。确认栓头锁定，松手后检查螺母是否仍处于啮合状态。 请操作者另存完整请求、首个受阻动作、抓持及原生判定。本轮未采集新的人工动作、长任务成功率、真实交接或硬件结果。静态接近仅检查几何误差。
+默认原生入口沿用 main 的计数时序。仅显式 shared_table 和 rectangular 按真实控制步计数，退出阈值仍为 5。 [保存、恢复和同帧复读](audit/restore.json)的 original 对应显式 shared_table。计数与物理各 6/6，旧格式 4/4，含时钟全状态严格一致 0/6。详见[差异说明](audit/README.md)。
 
 ## 复现
 
