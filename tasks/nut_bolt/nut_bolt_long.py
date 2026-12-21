@@ -329,7 +329,10 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
         self.show_guidance_markers = pop_guidance_marker_flag(kwargs)
         self.robot_init_qpos_noise = float(robot_init_qpos_noise)
         self.object_init_xy_noise = float(object_init_xy_noise)
-        if type(self).__name__ == 'NutBoltLongEnv' and nut_bolt_appearance and nut_bolt_appearance.get('enabled', False):
+        # Registered rectangular tasks are subclasses too. Only the three short
+        # tasks implement the appearance reset hook.
+        if (nut_bolt_appearance and nut_bolt_appearance.get("enabled", False)
+                and getattr(self, "position_layout_task", None) not in ("PickBolt", "SeatNut", "TurnNut")):
             raise ValueError('Nut & Bolt appearance currently supports the three short tasks only')
         self._nut_bolt_appearance = (
             NutBoltAppearance(nut_bolt_appearance, num_envs)

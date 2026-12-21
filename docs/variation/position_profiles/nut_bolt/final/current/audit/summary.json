@@ -301,40 +301,64 @@
     "max_bottom_error_mm": 6.5565107787435295e-06,
     "controls": {
       "positive": {
-        "case": "center",
+        "case": "all.center",
         "actor": "bolt",
         "accepted": true,
         "reason": null
       },
       "raised_bottom": {
-        "case": "center",
+        "case": "all.center",
         "actor": "bolt",
         "accepted": false,
         "reason": "Invalid collision height for bolt"
       },
       "sunk_bottom": {
-        "case": "center",
+        "case": "all.center",
         "actor": "bolt",
         "accepted": false,
         "reason": "Invalid collision height for bolt"
       },
       "off_table": {
-        "case": "center",
+        "case": "all.center",
         "actor": "bolt",
         "accepted": false,
         "reason": "Invalid table support for bolt"
       },
       "missing_shape": {
-        "case": "center",
+        "case": "all.center",
         "actor": "bolt",
         "accepted": false,
         "reason": "Incomplete collision geometry or joints"
       },
       "missing_joint": {
-        "case": "center",
+        "case": "all.center",
         "actor": "bolt",
         "accepted": false,
         "reason": "Invalid joints for robot"
+      },
+      "native_seed": {
+        "case": "all.center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Inconsistent native reset seed"
+      },
+      "robot_offset": {
+        "case": "all.center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "CPU reference mismatch for robot"
+      },
+      "detached_hull": {
+        "case": "all.center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Detached collision footprint for bolt"
+      },
+      "substituted_hull": {
+        "case": "all.center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "CPU reference mismatch for shapes"
       }
     },
     "rows": [

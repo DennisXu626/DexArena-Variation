@@ -225,7 +225,10 @@ def audit(family, stage, seed, request, record):
     """Fail closed. Missing actors, malformed responses and non-finite values are failures."""
     try:
         if (record["mode"] != "fixed" or record["request"] != request
-                or record["seed"] != seed or record["stage"] != stage):
+                or type(seed) is not int or type(record["seed"]) is not int
+                or type(record["native_reset_seed"]) is not int
+                or record["native_reset_seed"] != seed or record["seed"] != seed
+                or record["stage"] != stage):
             raise ValueError("Reset metadata differs from request")
         metrics = errors(family, stage, request, record)
         passed = all(math.isfinite(v) and v < (DEG_LIMIT if name.endswith("_deg") else XY_LIMIT)

@@ -1,0 +1,1418 @@
+[
+  {
+    "stage": "Long",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": -3.0,
+      "nut_yaw_deg": 0,
+      "bolt_xy_m": [
+        -0.2619,
+        0.44920000000000004
+      ]
+    },
+    "active_actor": "bolt",
+    "before": [
+      -0.18777203559875488,
+      0.4229915142059326,
+      0.018422521650791168,
+      0.6543949246406555,
+      0.19014686346054077,
+      0.7104766368865967,
+      0.17559687793254852
+    ],
+    "initial": {
+      "0": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      },
+      "1": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.18777203559875488,
+        0.4229915142059326,
+        0.018422521650791168,
+        0.6543949246406555,
+        0.19014686346054077,
+        0.7104766368865967,
+        0.17559687793254852
+      ],
+      [
+        -0.18830110132694244,
+        0.4230070114135742,
+        0.01842833310365677,
+        0.6544864773750305,
+        0.19010350108146667,
+        0.7105374932289124,
+        0.17505592107772827
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.2618999481201172,
+        0.449199914932251,
+        0.02178460732102394,
+        0.6875693202018738,
+        0.20082920789718628,
+        0.6779879927635193,
+        0.1650708019733429
+      ],
+      [
+        -0.18830110132694244,
+        0.4230070114135742,
+        0.01842833310365677,
+        0.6544864773750305,
+        0.19010350108146667,
+        0.7105374932289124,
+        0.17505592107772827
+      ]
+    ],
+    "full_reset_reference": [
+      -0.2618999481201172,
+      0.449199914932251,
+      0.02178460732102394,
+      0.6875693202018738,
+      0.20082920789718628,
+      0.6779879927635193,
+      0.1650708019733429
+    ],
+    "actual": [
+      -0.2618999481201172,
+      0.449199914932251,
+      0.02178460732102394,
+      0.6875693202018738,
+      0.20082920789718628,
+      0.6779879927635193,
+      0.1650708019733429
+    ],
+    "pose_errors": {
+      "xy_m": 9.963957132704137e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.5847544432290306e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000051880244666,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.5847544432290306e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/left_wrist_camera/rgb",
+      "camera/right_wrist_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "controller/left_arm",
+      "controller/right_arm",
+      "elapsed",
+      "object/bolt",
+      "object/nut",
+      "state/actors/bolt",
+      "state/actors/nut",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 23,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "6dab23872d6f3c32346fd33cdb8a4d35bca5b236495b9a4a348a768d4e6a20b0",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "20f91da4ca454dc41dab0414ba4ea6f2ca06be85809afa35be6c2e3d75c0e15b",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "059beb79835c9c136b8c4ad245632e6be2278ba06add84ac7637fb2909809854",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "1ed4bacdfbb0c018ea7fb3b4cbaca25a686dcf22a64f2f493dbb2e2a5708071c",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "c0addac887da9cdd6a640b17bfe3e143272ff8e3d0ebde72af79da604f571606",
+      "controller/right_arm": "a86b8fc90921357248e8d49b31e11edd799bfacf3f1ed08a84657ced2ee4ee11",
+      "controller/left_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "controller/right_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "f293e4ffd5a4f7089264c38cd27bfc31df0d2b7fdafa3c5766d23256ba43c316",
+      "object/nut": "f24e8ab095181fa870f801c685656aba2d5e760d8f1fbc591350128a3cbf5f9f",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "c9fb10683386214dd3798d106a72e57971b668ed3d476da256e5f8533e554394",
+      "camera/task_wrist_camera/rgb": "c1977022b1eba1f4380e041b36746c9b0f0c0f0f4472e856867215d602304738",
+      "camera/left_wrist_camera/rgb": "1b5da381a2f17cac5799892706a949d7385a1c6a06afebb07ad00c705ba9177f",
+      "camera/right_wrist_camera/rgb": "404ea624e70b69f1f026460d042f5609c76eca5622d0ace240c0b5a2f872a641"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "6dab23872d6f3c32346fd33cdb8a4d35bca5b236495b9a4a348a768d4e6a20b0",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "20f91da4ca454dc41dab0414ba4ea6f2ca06be85809afa35be6c2e3d75c0e15b",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "059beb79835c9c136b8c4ad245632e6be2278ba06add84ac7637fb2909809854",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "1ed4bacdfbb0c018ea7fb3b4cbaca25a686dcf22a64f2f493dbb2e2a5708071c",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "c0addac887da9cdd6a640b17bfe3e143272ff8e3d0ebde72af79da604f571606",
+      "controller/right_arm": "a86b8fc90921357248e8d49b31e11edd799bfacf3f1ed08a84657ced2ee4ee11",
+      "controller/left_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "controller/right_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "f293e4ffd5a4f7089264c38cd27bfc31df0d2b7fdafa3c5766d23256ba43c316",
+      "object/nut": "f24e8ab095181fa870f801c685656aba2d5e760d8f1fbc591350128a3cbf5f9f",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "c9fb10683386214dd3798d106a72e57971b668ed3d476da256e5f8533e554394",
+      "camera/task_wrist_camera/rgb": "c1977022b1eba1f4380e041b36746c9b0f0c0f0f4472e856867215d602304738",
+      "camera/left_wrist_camera/rgb": "1b5da381a2f17cac5799892706a949d7385a1c6a06afebb07ad00c705ba9177f",
+      "camera/right_wrist_camera/rgb": "404ea624e70b69f1f026460d042f5609c76eca5622d0ace240c0b5a2f872a641"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "df3879baedb85a6b8d68c5c7454170f4d7d89c4430b9c08f4e2cc58c03cf5189.png",
+        "after": "6de6adddaffee2c3fadec94666145109b5402fdd89c2c5fed4cb589d4a493272.png",
+        "pixels": 10581,
+        "max_abs": 204
+      },
+      "base_camera/env1": {
+        "before": "c9fb10683386214dd3798d106a72e57971b668ed3d476da256e5f8533e554394.png",
+        "after": "c9fb10683386214dd3798d106a72e57971b668ed3d476da256e5f8533e554394.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env0": {
+        "before": "31335851c5867156c4db6c5d40e7e879eb72fb68fe60f7736e02afd935b148e8.png",
+        "after": "0ce5606d41d3ee0cfac41b9cf40c310416d8762f227172e9a957c3a10c615cf7.png",
+        "pixels": 21350,
+        "max_abs": 173
+      },
+      "task_wrist_camera/env1": {
+        "before": "c1977022b1eba1f4380e041b36746c9b0f0c0f0f4472e856867215d602304738.png",
+        "after": "c1977022b1eba1f4380e041b36746c9b0f0c0f0f4472e856867215d602304738.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "left_wrist_camera/env0": {
+        "before": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png",
+        "after": "b075a5d1c5ca6d15ac4d16ec2537e63908b8ca6804a90377046ad626fe891932.png",
+        "pixels": 69042,
+        "max_abs": 221
+      },
+      "left_wrist_camera/env1": {
+        "before": "1b5da381a2f17cac5799892706a949d7385a1c6a06afebb07ad00c705ba9177f.png",
+        "after": "1b5da381a2f17cac5799892706a949d7385a1c6a06afebb07ad00c705ba9177f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "right_wrist_camera/env0": {
+        "before": "4b7a75f85d310a604a3feb38626d70591b8e8dd217cf77236f8d3a510258323e.png",
+        "after": "efbd344e8157d64b0b5f511b6b0683f53e78f6f9fc8a435a2d4b933ea074ad34.png",
+        "pixels": 42715,
+        "max_abs": 224
+      },
+      "right_wrist_camera/env1": {
+        "before": "404ea624e70b69f1f026460d042f5609c76eca5622d0ace240c0b5a2f872a641.png",
+        "after": "404ea624e70b69f1f026460d042f5609c76eca5622d0ace240c0b5a2f872a641.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "state_before": [
+      {
+        "task_state": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          7.4950810358132e-07,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "bolt": [
+            -0.18777203559875488,
+            0.4229915142059326,
+            0.018422521650791168,
+            0.6543949246406555,
+            0.19014686346054077,
+            0.7104766368865967,
+            0.17559687793254852
+          ],
+          "nut": [
+            -0.21700000762939453,
+            -0.44050002098083496,
+            0.007999970577657223,
+            1.0,
+            -8.450026456330306e-08,
+            8.968396514319465e-07,
+            3.7475405179066e-07
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.199411937908735e-06,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "bolt": [
+            -0.18830110132694244,
+            0.4230070114135742,
+            0.01842833310365677,
+            0.6544864773750305,
+            0.19010350108146667,
+            0.7105374932289124,
+            0.17505592107772827
+          ],
+          "nut": [
+            -0.21700012683868408,
+            -0.44050002098083496,
+            0.007999971508979797,
+            1.0,
+            5.098836481920443e-07,
+            7.57260806949489e-07,
+            1.0997059689543676e-06
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      }
+    ],
+    "state_after": [
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.4556165101330407e-08,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 0,
+        "poses": {
+          "bolt": [
+            -0.2618999481201172,
+            0.449199914932251,
+            0.02178460732102394,
+            0.6875693202018738,
+            0.20082920789718628,
+            0.6779879927635193,
+            0.1650708019733429
+          ],
+          "nut": [
+            -0.21700000762939453,
+            -0.44050002098083496,
+            0.008999999612569809,
+            1.0000001192092896,
+            0.0,
+            0.0,
+            1.2278084327022043e-08
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.199411937908735e-06,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "bolt": [
+            -0.18830110132694244,
+            0.4230070114135742,
+            0.01842833310365677,
+            0.6544864773750305,
+            0.19010350108146667,
+            0.7105374932289124,
+            0.17505592107772827
+          ],
+          "nut": [
+            -0.21700012683868408,
+            -0.44050002098083496,
+            0.007999971508979797,
+            1.0,
+            5.098836481920443e-07,
+            7.57260806949489e-07,
+            1.0997059689543676e-06
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      }
+    ],
+    "full_state": {
+      "task_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.4556165101330407e-08,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed": 0,
+      "poses": {
+        "bolt": [
+          -0.2618999481201172,
+          0.449199914932251,
+          0.02178460732102394,
+          0.6875693202018738,
+          0.20082920789718628,
+          0.6779879927635193,
+          0.1650708019733429
+        ],
+        "nut": [
+          -0.21700000762939453,
+          -0.44050002098083496,
+          0.008999999612569809,
+          1.0000001192092896,
+          0.0,
+          0.0,
+          1.2278084327022043e-08
+        ],
+        "threaded_nut": [
+          0.0,
+          0.0,
+          5.0,
+          0.9999999403953552,
+          0.0,
+          7.574781690777854e-09,
+          0.0
+        ],
+        "platform": [
+          0.0,
+          0.0,
+          -0.20000000298023224,
+          1.0,
+          0.0,
+          0.0,
+          7.096801368788874e-09
+        ]
+      }
+    },
+    "all_selected_poses_match": true,
+    "selected_record": {
+      "profile": "rectangular",
+      "stage": "Long",
+      "mode": "fixed",
+      "seed": 17,
+      "draw_index": 0,
+      "attempts": 1,
+      "request": {
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": -3.0,
+        "nut_yaw_deg": 0,
+        "bolt_xy_m": [
+          -0.2619,
+          0.44920000000000004
+        ]
+      },
+      "coordinates": {
+        "component": "table",
+        "bolt_uv": [
+          0.29999999999999993,
+          0.55
+        ],
+        "bolt_yaw_deg": -3.0,
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_yaw_deg": 0.0
+      },
+      "bounds_m": {
+        "bolt": [
+          [
+            -0.372,
+            0.161
+          ],
+          [
+            -0.005,
+            0.685
+          ]
+        ],
+        "nut": [
+          [
+            -0.394,
+            -0.735
+          ],
+          [
+            -0.04,
+            -0.146
+          ]
+        ]
+      },
+      "layout": {
+        "bolt_spawn_xy_m": [
+          -0.2619,
+          0.44920000000000004
+        ],
+        "bolt_spawn_yaw_deg": -3.0,
+        "table_nut_xy_m": [
+          -0.217,
+          -0.4405
+        ],
+        "free_nut_yaw_deg": 0.0
+      },
+      "poses_xyz_wxyz": {
+        "bolt": [
+          -0.2618999481201172,
+          0.449199914932251,
+          0.02178460732102394,
+          0.6875693202018738,
+          0.20082920789718628,
+          0.6779879927635193,
+          0.1650708019733429
+        ],
+        "nut": [
+          -0.21700000762939453,
+          -0.44050002098083496,
+          0.008999999612569809,
+          1.0000001192092896,
+          0.0,
+          0.0,
+          1.2278084327022043e-08
+        ],
+        "threaded_nut": [
+          0.0,
+          0.0,
+          5.0,
+          0.9999999403953552,
+          0.0,
+          7.574781690777854e-09,
+          0.0
+        ],
+        "platform": [
+          0.0,
+          0.0,
+          -0.20000000298023224,
+          1.0,
+          0.0,
+          0.0,
+          7.096801368788874e-09
+        ]
+      }
+    },
+    "partial_request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": 0,
+      "nut_yaw_deg": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "Long",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": 3.0,
+      "nut_yaw_deg": 0,
+      "bolt_xy_m": [
+        -0.11510000000000004,
+        0.44920000000000004
+      ]
+    },
+    "active_actor": "bolt",
+    "before": [
+      -0.18830110132694244,
+      0.4230070114135742,
+      0.01842833310365677,
+      0.6544864773750305,
+      0.19010350108146667,
+      0.7105374932289124,
+      0.17505592107772827
+    ],
+    "initial": {
+      "0": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      },
+      "1": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.18777203559875488,
+        0.4229915142059326,
+        0.018422521650791168,
+        0.6543949246406555,
+        0.19014686346054077,
+        0.7104766368865967,
+        0.17559687793254852
+      ],
+      [
+        -0.18830110132694244,
+        0.4230070114135742,
+        0.01842833310365677,
+        0.6544864773750305,
+        0.19010350108146667,
+        0.7105374932289124,
+        0.17505592107772827
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.18777203559875488,
+        0.4229915142059326,
+        0.018422521650791168,
+        0.6543949246406555,
+        0.19014686346054077,
+        0.7104766368865967,
+        0.17559687793254852
+      ],
+      [
+        -0.11509999632835388,
+        0.449199914932251,
+        0.02178460918366909,
+        0.6779879927635193,
+        0.1650708168745041,
+        0.6875693798065186,
+        0.20082920789718628
+      ]
+    ],
+    "full_reset_reference": [
+      -0.11509999632835388,
+      0.449199914932251,
+      0.02178460918366909,
+      0.6779879927635193,
+      0.1650708168745041,
+      0.6875693798065186,
+      0.20082920789718628
+    ],
+    "actual": [
+      -0.11509999632835388,
+      0.449199914932251,
+      0.02178460918366909,
+      0.6779879927635193,
+      0.1650708168745041,
+      0.6875693798065186,
+      0.20082920789718628
+    ],
+    "pose_errors": {
+      "xy_m": 8.514694895783269e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.1188313919774373e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000003672007974,
+      "full_reset_xyz_m": 0.009999999999999995,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.1188313919774373e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/left_wrist_camera/rgb",
+      "camera/right_wrist_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "controller/left_arm",
+      "controller/right_arm",
+      "elapsed",
+      "object/bolt",
+      "object/nut",
+      "state/actors/bolt",
+      "state/actors/nut",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 23,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "4a493ae913a4b3a1e9c3a6c7942660bb8009b8854cb3710485bc2167e425f037",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "f62dc9f8e869afe5b98a45cb46de51b409090595c8de6dda584f8f9425e89f54",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "13b6c79cdd583057dadc72601066297d5e1e2ad36e514bf8394abc32050082bd",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "10ae5eb6389efcb5996ed5772b7252d7575e76eb1ebebbc74aa15ee636b2b27e",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/right_arm": "86d0e80ee4df542f570b1499d987c64c7f2f9271896d450c47724480512cecb7",
+      "controller/left_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "controller/right_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "8d3973e2045630db233ef33dc77af696a31ed12b723bd0bf4b621eb3b6f26d1b",
+      "object/nut": "60fc2983d9dce93cfbff7c47d6f93eb8af430cae7a07ed8d12e423f29827e1b4",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "df3879baedb85a6b8d68c5c7454170f4d7d89c4430b9c08f4e2cc58c03cf5189",
+      "camera/task_wrist_camera/rgb": "31335851c5867156c4db6c5d40e7e879eb72fb68fe60f7736e02afd935b148e8",
+      "camera/left_wrist_camera/rgb": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f",
+      "camera/right_wrist_camera/rgb": "4b7a75f85d310a604a3feb38626d70591b8e8dd217cf77236f8d3a510258323e"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "4a493ae913a4b3a1e9c3a6c7942660bb8009b8854cb3710485bc2167e425f037",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "f62dc9f8e869afe5b98a45cb46de51b409090595c8de6dda584f8f9425e89f54",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "13b6c79cdd583057dadc72601066297d5e1e2ad36e514bf8394abc32050082bd",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "10ae5eb6389efcb5996ed5772b7252d7575e76eb1ebebbc74aa15ee636b2b27e",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/right_arm": "86d0e80ee4df542f570b1499d987c64c7f2f9271896d450c47724480512cecb7",
+      "controller/left_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "controller/right_hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "8d3973e2045630db233ef33dc77af696a31ed12b723bd0bf4b621eb3b6f26d1b",
+      "object/nut": "60fc2983d9dce93cfbff7c47d6f93eb8af430cae7a07ed8d12e423f29827e1b4",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "df3879baedb85a6b8d68c5c7454170f4d7d89c4430b9c08f4e2cc58c03cf5189",
+      "camera/task_wrist_camera/rgb": "31335851c5867156c4db6c5d40e7e879eb72fb68fe60f7736e02afd935b148e8",
+      "camera/left_wrist_camera/rgb": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f",
+      "camera/right_wrist_camera/rgb": "4b7a75f85d310a604a3feb38626d70591b8e8dd217cf77236f8d3a510258323e"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "df3879baedb85a6b8d68c5c7454170f4d7d89c4430b9c08f4e2cc58c03cf5189.png",
+        "after": "df3879baedb85a6b8d68c5c7454170f4d7d89c4430b9c08f4e2cc58c03cf5189.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "c9fb10683386214dd3798d106a72e57971b668ed3d476da256e5f8533e554394.png",
+        "after": "ade769c82f49b9ac2f658c51739833ce1e1cfd72a5fc56ec387c7b5e087214d5.png",
+        "pixels": 9020,
+        "max_abs": 199
+      },
+      "task_wrist_camera/env0": {
+        "before": "31335851c5867156c4db6c5d40e7e879eb72fb68fe60f7736e02afd935b148e8.png",
+        "after": "31335851c5867156c4db6c5d40e7e879eb72fb68fe60f7736e02afd935b148e8.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env1": {
+        "before": "c1977022b1eba1f4380e041b36746c9b0f0c0f0f4472e856867215d602304738.png",
+        "after": "a20fee73a2a53fc6892096e522d5bc5f00774bb2d4c8ea163a38e926c1b56d41.png",
+        "pixels": 19965,
+        "max_abs": 173
+      },
+      "left_wrist_camera/env0": {
+        "before": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png",
+        "after": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "left_wrist_camera/env1": {
+        "before": "1b5da381a2f17cac5799892706a949d7385a1c6a06afebb07ad00c705ba9177f.png",
+        "after": "8b6bc6d61e34acb104b3de7b017d499598f6f9aea14838e7c4c0f46a8acc1b7b.png",
+        "pixels": 55444,
+        "max_abs": 220
+      },
+      "right_wrist_camera/env0": {
+        "before": "4b7a75f85d310a604a3feb38626d70591b8e8dd217cf77236f8d3a510258323e.png",
+        "after": "4b7a75f85d310a604a3feb38626d70591b8e8dd217cf77236f8d3a510258323e.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "right_wrist_camera/env1": {
+        "before": "404ea624e70b69f1f026460d042f5609c76eca5622d0ace240c0b5a2f872a641.png",
+        "after": "9457a239ebebbb801b6aa02d45cab10ebe788c34f18caebf828623a1f78d28d0.png",
+        "pixels": 58668,
+        "max_abs": 223
+      }
+    },
+    "passed": true,
+    "state_before": [
+      {
+        "task_state": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.3922831954005233e-07,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "bolt": [
+            -0.18777203559875488,
+            0.4229915142059326,
+            0.018422521650791168,
+            0.6543949246406555,
+            0.19014686346054077,
+            0.7104766368865967,
+            0.17559687793254852
+          ],
+          "nut": [
+            -0.21700000762939453,
+            -0.44050002098083496,
+            0.007999970577657223,
+            1.0,
+            6.31391571914719e-07,
+            5.530910698325897e-07,
+            6.961415977002616e-08
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.199411937908735e-06,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "bolt": [
+            -0.18830110132694244,
+            0.4230070114135742,
+            0.01842833310365677,
+            0.6544864773750305,
+            0.19010350108146667,
+            0.7105374932289124,
+            0.17505592107772827
+          ],
+          "nut": [
+            -0.21700012683868408,
+            -0.44050002098083496,
+            0.007999971508979797,
+            1.0,
+            5.098836481920443e-07,
+            7.57260806949489e-07,
+            1.0997059689543676e-06
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      }
+    ],
+    "state_after": [
+      {
+        "task_state": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.3922831954005233e-07,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "bolt": [
+            -0.18777203559875488,
+            0.4229915142059326,
+            0.018422521650791168,
+            0.6543949246406555,
+            0.19014686346054077,
+            0.7104766368865967,
+            0.17559687793254852
+          ],
+          "nut": [
+            -0.21700000762939453,
+            -0.44050002098083496,
+            0.007999970577657223,
+            1.0,
+            6.31391571914719e-07,
+            5.530910698325897e-07,
+            6.961415977002616e-08
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.4556165101330407e-08,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 0,
+        "poses": {
+          "bolt": [
+            -0.11509999632835388,
+            0.449199914932251,
+            0.02178460918366909,
+            0.6779879927635193,
+            0.1650708168745041,
+            0.6875693798065186,
+            0.20082920789718628
+          ],
+          "nut": [
+            -0.21699999272823334,
+            -0.44050002098083496,
+            0.008999999612569809,
+            1.0000001192092896,
+            0.0,
+            0.0,
+            1.2278084327022043e-08
+          ],
+          "threaded_nut": [
+            0.0,
+            0.0,
+            5.0,
+            0.9999999403953552,
+            0.0,
+            7.574781690777854e-09,
+            0.0
+          ],
+          "platform": [
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            1.0,
+            0.0,
+            0.0,
+            7.096801368788874e-09
+          ]
+        }
+      }
+    ],
+    "full_state": {
+      "task_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.4556165101330407e-08,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed": 0,
+      "poses": {
+        "bolt": [
+          -0.11509999632835388,
+          0.449199914932251,
+          0.02178460918366909,
+          0.6779879927635193,
+          0.1650708168745041,
+          0.6875693798065186,
+          0.20082920789718628
+        ],
+        "nut": [
+          -0.21699999272823334,
+          -0.44050002098083496,
+          0.008999999612569809,
+          1.0000001192092896,
+          0.0,
+          0.0,
+          1.2278084327022043e-08
+        ],
+        "threaded_nut": [
+          0.0,
+          0.0,
+          5.0,
+          0.9999999403953552,
+          0.0,
+          7.574781690777854e-09,
+          0.0
+        ],
+        "platform": [
+          0.0,
+          0.0,
+          -0.20000000298023224,
+          1.0,
+          0.0,
+          0.0,
+          7.096801368788874e-09
+        ]
+      }
+    },
+    "all_selected_poses_match": true,
+    "selected_record": {
+      "profile": "rectangular",
+      "stage": "Long",
+      "mode": "fixed",
+      "seed": 17,
+      "draw_index": 0,
+      "attempts": 1,
+      "request": {
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 3.0,
+        "nut_yaw_deg": 0,
+        "bolt_xy_m": [
+          -0.11510000000000004,
+          0.44920000000000004
+        ]
+      },
+      "coordinates": {
+        "component": "table",
+        "bolt_uv": [
+          0.7,
+          0.55
+        ],
+        "bolt_yaw_deg": 3.0,
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_yaw_deg": 0.0
+      },
+      "bounds_m": {
+        "bolt": [
+          [
+            -0.372,
+            0.161
+          ],
+          [
+            -0.005,
+            0.685
+          ]
+        ],
+        "nut": [
+          [
+            -0.394,
+            -0.735
+          ],
+          [
+            -0.04,
+            -0.146
+          ]
+        ]
+      },
+      "layout": {
+        "bolt_spawn_xy_m": [
+          -0.11510000000000004,
+          0.44920000000000004
+        ],
+        "bolt_spawn_yaw_deg": 3.0,
+        "table_nut_xy_m": [
+          -0.217,
+          -0.4405
+        ],
+        "free_nut_yaw_deg": 0.0
+      },
+      "poses_xyz_wxyz": {
+        "bolt": [
+          -0.11509999632835388,
+          0.449199914932251,
+          0.02178460918366909,
+          0.6779879927635193,
+          0.1650708168745041,
+          0.6875693798065186,
+          0.20082920789718628
+        ],
+        "nut": [
+          -0.21699999272823334,
+          -0.44050002098083496,
+          0.008999999612569809,
+          1.0000001192092896,
+          0.0,
+          0.0,
+          1.2278084327022043e-08
+        ],
+        "threaded_nut": [
+          0.0,
+          0.0,
+          5.0,
+          0.9999999403953552,
+          0.0,
+          7.574781690777854e-09,
+          0.0
+        ],
+        "platform": [
+          0.0,
+          0.0,
+          -0.20000000298023224,
+          1.0,
+          0.0,
+          0.0,
+          7.096801368788874e-09
+        ]
+      }
+    },
+    "partial_request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": 0,
+      "nut_yaw_deg": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  }
+]
