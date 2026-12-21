@@ -1,0 +1,858 @@
+{
+  "backend": "Windows PhysX CPU",
+  "seed": 717,
+  "sapien": "3.0.3",
+  "torch": "2.6.0+cu124",
+  "checker_sha256": "a28d1e09fca87ad272f2dba15092a4c037b634ef32ea752aa2e1e7b2455610a2",
+  "catalog_sha256": "fb8f04c990e659d4f4ee86cb2218e6dc0d4b1c2a64981861af563ac4b007e7b1",
+  "stages": {
+    "SeatNut": {
+      "reference": {
+        "point": {
+          "point": "nut-007-+00",
+          "summary": "experiments/three-family-position-20261203/nut/short-co-table/nut-007-+00/shared/cpu-717/summary.json",
+          "summary_sha256": "0aa424be9b79831c72034383f6eb1abbedfc3961fa5fbd6532bf822b854290ec",
+          "state": "experiments/three-family-position-20261203/nut/short-co-table/nut-007-+00/shared/cpu-717/SeatNut-readback.npz",
+          "state_sha256": "a56efa04d004935d4f95703afca088062e6b331362a5798d75a4e1325a89b3b9",
+          "slot": 0,
+          "seed": 717,
+          "first_native": 222
+        },
+        "layout": {
+          "upright_bolt_xy_m": [
+            -0.13509440422058105,
+            -0.012390566989779472
+          ],
+          "upright_bolt_yaw_deg": 37.01641082690586,
+          "table_nut_xy_m": [
+            -0.08510877937078476,
+            -0.2304040640592575
+          ],
+          "free_nut_yaw_deg": 0.025934229598996945,
+          "free_nut_handoff": [
+            0.008000032044947147,
+            1.0,
+            -1.7472150659614272e-07,
+            3.122673319921887e-07,
+            0.0002263188362121582,
+            -3.6861456464976072e-06,
+            8.421971870120615e-06,
+            2.7308524295222014e-06,
+            0.0009568191599100828,
+            -0.0011829413706436753,
+            0.0001148521841969341
+          ]
+        },
+        "recorded_action_file": "experiments/three-family-position-20261203/nut/short-co-table/nut-007-+00/shared/cpu-717/SeatNut.npz",
+        "recorded_action_sha256": "71509b85dd6144037d27ee2cfdf65892cbcbb1e3616b1228424dd4a6f9f7602f",
+        "trials": {
+          "public_reset": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 1.0
+            },
+            "first_native_success": 222,
+            "first_true_events": {
+              "bolt_locked": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_geometric": 220,
+              "nut_threading_geometric": 220,
+              "nut_aligned": 220,
+              "nut_ready": 222,
+              "stage_nut_placed": 222,
+              "success_condition": 222,
+              "success": 222
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                222
+              ],
+              "nut_engage_hold_count": [
+                0,
+                3
+              ],
+              "nut_horizontal": [
+                0.0002473090135026723,
+                0.22370031476020813
+              ],
+              "nut_z_gap": [
+                0.00012310221791267395,
+                0.06440384685993195
+              ],
+              "nut_tilt_cos": [
+                0.7962989211082458,
+                1.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 222,
+              "bolt_locked": true,
+              "nut_placed": false,
+              "nut_ready": true,
+              "nut_engage_hold_count": 3,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.00047450594138354063,
+              "nut_z_gap": 0.00012310221791267395,
+              "nut_tilt_cos": 0.9937459826469421,
+              "nut_settled": false,
+              "nut_released": true,
+              "stage_nut_placed": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                -0.07178592681884766
+              ]
+            },
+            "steps": 222,
+            "trace": "SeatNut-reference-public_reset.json",
+            "trace_sha256": "062f1878d4432643365beaaa5a42d72effee6d4642c4696ac08d546eba91f17d"
+          },
+          "handoff": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 1.0
+            },
+            "handoff_readback_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "first_native_success": 222,
+            "first_true_events": {
+              "bolt_locked": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_geometric": 220,
+              "nut_threading_geometric": 220,
+              "nut_aligned": 220,
+              "nut_ready": 222,
+              "stage_nut_placed": 222,
+              "success_condition": 222,
+              "success": 222
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                222
+              ],
+              "nut_engage_hold_count": [
+                0,
+                3
+              ],
+              "nut_horizontal": [
+                0.0002473090135026723,
+                0.22370031476020813
+              ],
+              "nut_z_gap": [
+                0.00012310221791267395,
+                0.06440384685993195
+              ],
+              "nut_tilt_cos": [
+                0.7962989211082458,
+                1.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 222,
+              "bolt_locked": true,
+              "nut_placed": false,
+              "nut_ready": true,
+              "nut_engage_hold_count": 3,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.00047450594138354063,
+              "nut_z_gap": 0.00012310221791267395,
+              "nut_tilt_cos": 0.9937459826469421,
+              "nut_settled": false,
+              "nut_released": true,
+              "stage_nut_placed": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                -0.07178592681884766
+              ]
+            },
+            "steps": 222,
+            "trace": "SeatNut-reference-handoff.json",
+            "trace_sha256": "062f1878d4432643365beaaa5a42d72effee6d4642c4696ac08d546eba91f17d"
+          }
+        }
+      },
+      "boundary": {
+        "point": {
+          "point": "inward-p161-nut-060--30",
+          "summary": "experiments/three-family-position-20261203/nut/inward/nut-right-p161/runs/inward-p161-nut-060--30--pairseate24c568e1f622h59b1.0_1.0r1.65-clear148/shared/cpu-717/summary.json",
+          "summary_sha256": "cbbff2b492b9feccdbc8102a1a8b0c9dd3061f39f49dd84420abbd31a8e01e63",
+          "state": "experiments/three-family-position-20261203/nut/inward/nut-right-p161/runs/inward-p161-nut-060--30--pairseate24c568e1f622h59b1.0_1.0r1.65-clear148/shared/cpu-717/SeatNut-readback.npz",
+          "state_sha256": "ced5ffaa53656e78fc5ed938994a3f8b9f8033ef12140c2a197f241a0ef38bf1",
+          "slot": 0,
+          "seed": 717,
+          "first_native": 685
+        },
+        "layout": {
+          "upright_bolt_xy_m": [
+            -0.13509440422058105,
+            -0.012390566989779472
+          ],
+          "upright_bolt_yaw_deg": 37.01641082690586,
+          "table_nut_xy_m": [
+            0.16093823313713074,
+            -0.4253183603286743
+          ],
+          "free_nut_yaw_deg": -29.99184221643647,
+          "free_nut_handoff": [
+            0.008000013418495655,
+            0.9659443497657776,
+            9.728479000159496e-08,
+            2.547854478507361e-07,
+            -0.2587502598762512,
+            4.558195541903842e-06,
+            2.9592971259262413e-05,
+            7.5734460551757365e-06,
+            0.00040529784746468067,
+            0.00015413039363920689,
+            0.001455925521440804
+          ]
+        },
+        "recorded_action_file": "experiments/three-family-position-20261203/nut/inward/nut-right-p161/runs/inward-p161-nut-060--30--pairseate24c568e1f622h59b1.0_1.0r1.65-clear148/shared/cpu-717/SeatNut.npz",
+        "recorded_action_sha256": "a693a986eaeec3796e2a58e61a7507e20af2eb91b1b0e5dd0ebdc3df0e13e865",
+        "trials": {
+          "public_reset": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 1.0
+            },
+            "first_native_success": 685,
+            "first_true_events": {
+              "bolt_locked": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_placed": 683,
+              "nut_geometric": 683,
+              "nut_threading_geometric": 683,
+              "nut_aligned": 683,
+              "nut_ready": 685,
+              "stage_nut_placed": 685,
+              "success_condition": 685,
+              "success": 685
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                685
+              ],
+              "nut_engage_hold_count": [
+                0,
+                3
+              ],
+              "nut_horizontal": [
+                0.0011220118030905724,
+                0.5300042033195496
+              ],
+              "nut_z_gap": [
+                2.60770320892334e-08,
+                0.10175536572933197
+              ],
+              "nut_tilt_cos": [
+                0.8023640513420105,
+                1.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 685,
+              "bolt_locked": true,
+              "nut_placed": true,
+              "nut_ready": true,
+              "nut_engage_hold_count": 3,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.0011309285182505846,
+              "nut_z_gap": 2.60770320892334e-08,
+              "nut_tilt_cos": 1.0,
+              "nut_settled": true,
+              "nut_released": true,
+              "stage_nut_placed": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                0.6644537448883057
+              ]
+            },
+            "steps": 685,
+            "trace": "SeatNut-boundary-public_reset.json",
+            "trace_sha256": "71fb1a987e4f9b972d725d6b50918954a1f7e85068b511c9b6ca1d38659e8ec3"
+          },
+          "handoff": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 1.0
+            },
+            "handoff_readback_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "first_native_success": 685,
+            "first_true_events": {
+              "bolt_locked": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_placed": 683,
+              "nut_geometric": 683,
+              "nut_threading_geometric": 683,
+              "nut_aligned": 683,
+              "nut_ready": 685,
+              "stage_nut_placed": 685,
+              "success_condition": 685,
+              "success": 685
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                685
+              ],
+              "nut_engage_hold_count": [
+                0,
+                3
+              ],
+              "nut_horizontal": [
+                0.0011220118030905724,
+                0.5300042033195496
+              ],
+              "nut_z_gap": [
+                2.60770320892334e-08,
+                0.10175536572933197
+              ],
+              "nut_tilt_cos": [
+                0.8023640513420105,
+                1.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 685,
+              "bolt_locked": true,
+              "nut_placed": true,
+              "nut_ready": true,
+              "nut_engage_hold_count": 3,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.0011309285182505846,
+              "nut_z_gap": 2.60770320892334e-08,
+              "nut_tilt_cos": 1.0,
+              "nut_settled": true,
+              "nut_released": true,
+              "stage_nut_placed": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.13509440422058105,
+                -0.012390566989779472,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                0.6644537448883057
+              ]
+            },
+            "steps": 685,
+            "trace": "SeatNut-boundary-handoff.json",
+            "trace_sha256": "71fb1a987e4f9b972d725d6b50918954a1f7e85068b511c9b6ca1d38659e8ec3"
+          }
+        }
+      }
+    },
+    "TurnNut": {
+      "reference": {
+        "point": {
+          "point": "axis-009-+30",
+          "summary": "experiments/three-family-position-20261203/nut/short-co-table/short-axis-009-+30-actual30cut210t65w1lim0.19-turn-T-Y-20-origin717/shared/cpu-717/summary.json",
+          "summary_sha256": "0f87ca0b97c603ca086b9d1ee367fe46f3a8536b6359727466088655a4dce2cb",
+          "state": "experiments/three-family-position-20261203/nut/short-co-table/short-axis-009-+30-actual30cut210t65w1lim0.19-turn-T-Y-20-origin717/shared/cpu-717/TurnNut-readback.npz",
+          "state_sha256": "dc6c967406259cd849ba75d5617bba59c6383d35598685c014eff05e13e0d278",
+          "slot": 0,
+          "seed": 717,
+          "first_native": 154
+        },
+        "layout": {
+          "upright_bolt_xy_m": [
+            -0.12091851234436035,
+            -0.05304483324289322
+          ],
+          "upright_bolt_yaw_deg": 27.07686215006883,
+          "threaded_nut_relative_yaw_deg": 28.24382781982422
+        },
+        "recorded_action_file": "experiments/three-family-position-20261203/nut/short-co-table/short-axis-009-+30-actual30cut210t65w1lim0.19-turn-T-Y-20-origin717/shared/cpu-717/TurnNut.npz",
+        "recorded_action_sha256": "8fa9c6dacb1bc12c7aa2a1ecede937ab4736f82d3f3ad69c7e11da320f691da1",
+        "trials": {
+          "public_reset": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.0012024795869365335,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 2.2044851779937744,
+              "screwing_task_state": 3.0
+            },
+            "first_native_success": 160,
+            "first_true_events": {
+              "nut_placed": 1,
+              "nut_geometric": 1,
+              "nut_threading_geometric": 1,
+              "nut_aligned": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_turned": 156,
+              "stage_turned": 160,
+              "success_condition": 160,
+              "success": 160
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                601
+              ],
+              "nut_horizontal": [
+                0.0,
+                0.0
+              ],
+              "nut_z_gap": [
+                0.0,
+                3.725290298461914e-09
+              ],
+              "nut_tilt_cos": [
+                1.0,
+                1.0
+              ],
+              "cum_rotation": [
+                0.0,
+                6.2831854820251465
+              ],
+              "rotation_delta": [
+                -0.16789507865905762,
+                0.5074231624603271
+              ],
+              "threaded_depth": [
+                0.0,
+                0.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 601,
+              "nut_placed": true,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.0,
+              "nut_z_gap": 0.0,
+              "nut_tilt_cos": 1.0,
+              "nut_settled": true,
+              "nut_released": true,
+              "nut_turned": true,
+              "cum_rotation": 6.214709281921387,
+              "rotation_delta": 0.0,
+              "threaded_depth": 0.0,
+              "stage_turned": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.12091851234436035,
+                -0.05304483324289322,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.12091851234436035,
+                -0.05304483324289322,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                1.274039626121521
+              ]
+            },
+            "steps": 601,
+            "trace": "TurnNut-reference-public_reset.json",
+            "trace_sha256": "b0f4b4c435ee5c41793142b2c95e327806168f33aa3658a59770010777f26cc2"
+          },
+          "handoff": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.0012024795869365335,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 2.2044851779937744,
+              "screwing_task_state": 3.0
+            },
+            "handoff_readback_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "first_native_success": 154,
+            "first_true_events": {
+              "nut_placed": 1,
+              "nut_geometric": 1,
+              "nut_threading_geometric": 1,
+              "nut_aligned": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_turned": 150,
+              "stage_turned": 154,
+              "success_condition": 154,
+              "success": 154
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                601
+              ],
+              "nut_horizontal": [
+                0.0,
+                0.0
+              ],
+              "nut_z_gap": [
+                0.0,
+                3.725290298461914e-09
+              ],
+              "nut_tilt_cos": [
+                1.0,
+                1.0
+              ],
+              "cum_rotation": [
+                0.0,
+                6.2831854820251465
+              ],
+              "rotation_delta": [
+                -0.3287982940673828,
+                0.3874824047088623
+              ],
+              "threaded_depth": [
+                0.0,
+                0.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 601,
+              "nut_placed": true,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.0,
+              "nut_z_gap": 3.725290298461914e-09,
+              "nut_tilt_cos": 1.0,
+              "nut_settled": true,
+              "nut_released": true,
+              "nut_turned": true,
+              "cum_rotation": 6.2831854820251465,
+              "rotation_delta": 0.0,
+              "threaded_depth": 0.0,
+              "stage_turned": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.12091851234436035,
+                -0.05304483324289322,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.12091851234436035,
+                -0.05304483324289322,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                -2.9552507400512695
+              ]
+            },
+            "steps": 601,
+            "trace": "TurnNut-reference-handoff.json",
+            "trace_sha256": "941893b4adfce630516602d896b028b4ed864d5a287643c2038e77f06ff5b2aa"
+          }
+        }
+      },
+      "boundary": {
+        "point": {
+          "point": "axis-004--30",
+          "summary": "experiments/three-family-position-20261203/nut/short-co-table/short-axis-004--30-observede7a0ff2dab3d-turn-T-Y-20-origin717/shared/cpu-717/summary.json",
+          "summary_sha256": "c54beb284c1bda3390722b081044c43462a56cb363ebd692d3aa80fd2d922930",
+          "state": "experiments/three-family-position-20261203/nut/short-co-table/short-axis-004--30-observede7a0ff2dab3d-turn-T-Y-20-origin717/shared/cpu-717/TurnNut-readback.npz",
+          "state_sha256": "1587a606996090f3afe0c6278f20b2cf60476c08372de421d688a5845df1710d",
+          "slot": 0,
+          "seed": 717,
+          "first_native": 266
+        },
+        "layout": {
+          "upright_bolt_xy_m": [
+            -0.1693987399339676,
+            0.05596683919429779
+          ],
+          "upright_bolt_yaw_deg": 61.580217711927844,
+          "threaded_nut_relative_yaw_deg": -29.456172943115234
+        },
+        "recorded_action_file": "experiments/three-family-position-20261203/nut/short-co-table/short-axis-004--30-observede7a0ff2dab3d-turn-T-Y-20-origin717/shared/cpu-717/TurnNut.npz",
+        "recorded_action_sha256": "f4b630f8879d331961ab0ddb6145a908860b1bd8cbd152b1cf5e235b4e982a32",
+        "trials": {
+          "public_reset": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.02879144996404648,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.9583381861448288,
+              "screwing_task_state": 3.0
+            },
+            "first_native_success": 93,
+            "first_true_events": {
+              "nut_placed": 1,
+              "nut_geometric": 1,
+              "nut_threading_geometric": 1,
+              "nut_aligned": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_turned": 89,
+              "stage_turned": 93,
+              "success_condition": 93,
+              "success": 93
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                601
+              ],
+              "nut_horizontal": [
+                0.0,
+                0.0
+              ],
+              "nut_z_gap": [
+                0.0,
+                3.725290298461914e-09
+              ],
+              "nut_tilt_cos": [
+                1.0,
+                1.0
+              ],
+              "cum_rotation": [
+                0.0,
+                6.2831854820251465
+              ],
+              "rotation_delta": [
+                -0.5827369689941406,
+                0.826906681060791
+              ],
+              "threaded_depth": [
+                0.0,
+                0.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 601,
+              "nut_placed": true,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.0,
+              "nut_z_gap": 0.0,
+              "nut_tilt_cos": 1.0,
+              "nut_settled": true,
+              "nut_released": true,
+              "nut_turned": true,
+              "cum_rotation": 6.2831854820251465,
+              "rotation_delta": 0.0,
+              "threaded_depth": 0.0,
+              "stage_turned": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.1693987399339676,
+                0.05596683919429779,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.1693987399339676,
+                0.05596683919429779,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                -3.3961052894592285
+              ]
+            },
+            "steps": 601,
+            "trace": "TurnNut-boundary-public_reset.json",
+            "trace_sha256": "b84bd21bfafca69fb1977a63d06599ba4c7b5c8f0add921d353a0e80cd40543f"
+          },
+          "handoff": {
+            "public_reset_to_archived_state_max_delta": {
+              "actors/bolt": 0.02879144996404648,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 5.960464477539063e-08,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.9583381861448288,
+              "screwing_task_state": 3.0
+            },
+            "handoff_readback_max_delta": {
+              "actors/bolt": 0.0,
+              "actors/invisible_bolt_plate": 0.0,
+              "actors/nut": 0.0,
+              "actors/table-workspace": 0.0,
+              "articulations/nut_revolute": 0.0,
+              "articulations/panda_sharpa_hand_right_angled_mobile_base": 0.0,
+              "screwing_task_state": 0.0
+            },
+            "first_native_success": 266,
+            "first_true_events": {
+              "nut_placed": 1,
+              "nut_geometric": 1,
+              "nut_threading_geometric": 1,
+              "nut_aligned": 1,
+              "nut_settled": 1,
+              "nut_released": 1,
+              "nut_turned": 262,
+              "stage_turned": 266,
+              "success_condition": 266,
+              "success": 266
+            },
+            "diagnostic_min_max": {
+              "elapsed_steps": [
+                1,
+                601
+              ],
+              "nut_horizontal": [
+                0.0,
+                0.0
+              ],
+              "nut_z_gap": [
+                0.0,
+                3.725290298461914e-09
+              ],
+              "nut_tilt_cos": [
+                1.0,
+                1.0
+              ],
+              "cum_rotation": [
+                0.0,
+                6.2831854820251465
+              ],
+              "rotation_delta": [
+                -0.767585039138794,
+                0.36765313148498535
+              ],
+              "threaded_depth": [
+                0.0,
+                0.0
+              ]
+            },
+            "final": {
+              "elapsed_steps": 601,
+              "nut_placed": true,
+              "nut_geometric": true,
+              "nut_threading_geometric": true,
+              "nut_aligned": true,
+              "nut_horizontal": 0.0,
+              "nut_z_gap": 3.725290298461914e-09,
+              "nut_tilt_cos": 1.0,
+              "nut_settled": true,
+              "nut_released": true,
+              "nut_turned": true,
+              "cum_rotation": 4.991267681121826,
+              "rotation_delta": -0.0012011528015136719,
+              "threaded_depth": 0.0,
+              "stage_turned": true,
+              "success_condition": true,
+              "success": true,
+              "bolt_xyz_m": [
+                -0.1693987399339676,
+                0.05596683919429779,
+                0.03999999910593033
+              ],
+              "nut_xyz_m": [
+                -0.1693987399339676,
+                0.05596683919429779,
+                0.06800000369548798
+              ],
+              "thread_joint_rad": [
+                -5.4687628746032715
+              ]
+            },
+            "steps": 601,
+            "trace": "TurnNut-boundary-handoff.json",
+            "trace_sha256": "d4f776bc326ee31a7b0a05fea429ced482d693d608e4c3c2fb7b3fa96e6e2aae"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "case": "inward-p161-nut-065--15-near--facet71d9ae180",
+  "seed": 717,
+  "backend": "physx_cpu",
+  "layout": {
+    "nut": [
+      0.181,
+      -0.28590909
+    ],
+    "free_nut_yaw": -15,
+    "bolt": [
+      -0.179,
+      -0.272
+    ],
+    "bolt_yaw": -28
+  },
+  "frozen_source_sha256": "6defbcca4967b51904694924973845693a8aa3d9d9d9b040c3e8a4ec0d6884d5",
+  "expected_source_steps": {
+    "PickBolt": {
+      "step": 700
+    }
+  },
+  "stage_summary_sha256": "0745e7f35666692cdf77348458f8bcaf6b1de4f4061729c13707e1c2efd02202",
+  "contacts_sha256": "b762e7a8cd328bdc94f29f877bd6835f3bf8cd958f5ec660cd98fc1972f89bc5",
+  "instrument_sha256": "83cef911ef9274291d1ba9b659e89c9222cf1aa5504b907659ce8a72d41476a3",
+  "contact_columns": [
+    "frame",
+    "substep",
+    "body_a",
+    "body_b",
+    "impulse_Ns",
+    "x_m",
+    "y_m",
+    "z_m"
+  ],
+  "native_events": {
+    "PickBolt": [
+      144
+    ],
+    "SeatNut": [
+      null
+    ]
+  },
+  "cooked_shapes": [
+    {
+      "registration": "NutBoltPickBolt-Sharpa-v1",
+      "per_link": {
+        "mobile_base": [],
+        "mobile_base_model": [],
+        "panda_link0": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_6": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link1": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_0": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_2": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_4": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link2": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_1": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_3": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_5": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link3": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link4": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link5": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link6": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link7": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link8": [],
+        "angle_bracket": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_hand_wrist": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_hand_C_MC": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_CMC_VL": [],
+        "left_index_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_middle_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_ring_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_pinky_MC": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_MC": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_index_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_middle_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_ring_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_pinky_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_MCP_VL": [],
+        "left_index_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_middle_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_ring_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_pinky_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_index_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_middle_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_ring_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_pinky_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_index_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_middle_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_ring_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_pinky_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_index_fingertip": [],
+        "left_middle_fingertip": [],
+        "left_ring_fingertip": [],
+        "left_pinky_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "left_thumb_fingertip": [],
+        "left_pinky_fingertip": []
+      },
+      "actors": {
+        "bolt": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder"
+        ],
+        "free_nut": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ]
+      },
+      "joint_assembly": {
+        "nut_mount": [],
+        "threaded_nut": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ]
+      },
+      "plate": [
+        "PhysxCollisionShapeCylinder"
+      ]
+    },
+    {
+      "registration": "NutBoltSeatNut-Sharpa-v1",
+      "per_link": {
+        "mobile_base": [],
+        "mobile_base_model": [],
+        "panda_link0": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_6": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link1": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_0": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_2": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_4": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link2": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_1": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_3": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "mobile_base_link_5": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link3": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link4": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link5": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link6": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link7": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "panda_link8": [],
+        "angle_bracket": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_hand_wrist": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_hand_C_MC": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_CMC_VL": [],
+        "right_index_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_middle_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_ring_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_pinky_MC": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_MC": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_index_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_middle_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_ring_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_pinky_MCP_VL": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_MCP_VL": [],
+        "right_index_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_middle_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_ring_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_pinky_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_PP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_index_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_middle_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_ring_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_pinky_MP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_index_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_middle_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_ring_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_pinky_DP": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_index_fingertip": [],
+        "right_middle_fingertip": [],
+        "right_ring_fingertip": [],
+        "right_pinky_elastomer": [
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "right_thumb_fingertip": [],
+        "right_pinky_fingertip": []
+      },
+      "actors": {
+        "bolt": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder",
+          "PhysxCollisionShapeCylinder"
+        ],
+        "free_nut": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ]
+      },
+      "joint_assembly": {
+        "nut_mount": [],
+        "threaded_nut": [
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox",
+          "PhysxCollisionShapeBox"
+        ]
+      },
+      "plate": [
+        "PhysxCollisionShapeCylinder"
+      ]
+    }
+  ],
+  "contact_partners": {
+    "PickBolt": {
+      "scene-0_table-workspace": {
+        "peak_point_impulse_Ns": 0.14113928377628326,
+        "sum_impulse_Ns": 10.088363143342576,
+        "first_frame": 1,
+        "last_frame": 144,
+        "frames_with_contact": 86
+      },
+      "left_thumb_PP": {
+        "peak_point_impulse_Ns": 0.02138044312596321,
+        "sum_impulse_Ns": 0.03778985995177209,
+        "first_frame": 40,
+        "last_frame": 41,
+        "frames_with_contact": 2
+      },
+      "left_middle_elastomer": {
+        "peak_point_impulse_Ns": 0.025287339463829994,
+        "sum_impulse_Ns": 24.744241244056525,
+        "first_frame": 43,
+        "last_frame": 138,
+        "frames_with_contact": 90
+      },
+      "left_thumb_elastomer": {
+        "peak_point_impulse_Ns": 0.15195170044898987,
+        "sum_impulse_Ns": 32.428702122670074,
+        "first_frame": 44,
+        "last_frame": 140,
+        "frames_with_contact": 96
+      },
+      "left_middle_DP": {
+        "peak_point_impulse_Ns": 0.023252004757523537,
+        "sum_impulse_Ns": 1.9054258379137536,
+        "first_frame": 76,
+        "last_frame": 118,
+        "frames_with_contact": 17
+      },
+      "left_middle_MP": {
+        "peak_point_impulse_Ns": 0.020785639062523842,
+        "sum_impulse_Ns": 3.9833739827499812,
+        "first_frame": 106,
+        "last_frame": 136,
+        "frames_with_contact": 28
+      },
+      "left_index_elastomer": {
+        "peak_point_impulse_Ns": 0.0166610199958086,
+        "sum_impulse_Ns": 0.0166610199958086,
+        "first_frame": 138,
+        "last_frame": 138,
+        "frames_with_contact": 1
+      },
+      "left_index_DP": {
+        "peak_point_impulse_Ns": 0.04757125675678253,
+        "sum_impulse_Ns": 0.05522499233484268,
+        "first_frame": 138,
+        "last_frame": 138,
+        "frames_with_contact": 1
+      },
+      "left_thumb_DP": {
+        "peak_point_impulse_Ns": 0.05727773159742355,
+        "sum_impulse_Ns": 0.05727773159742355,
+        "first_frame": 139,
+        "last_frame": 139,
+        "frames_with_contact": 1
+      }
+    },
+    "SeatNut": {
+      "scene-0_table-workspace": {
+        "peak_point_impulse_Ns": 0.0010865761432796717,
+        "sum_impulse_Ns": 12.487840705251202,
+        "first_frame": 1,
+        "last_frame": 255,
+        "frames_with_contact": 255
+      },
+      "right_middle_DP": {
+        "peak_point_impulse_Ns": 0.006014255806803703,
+        "sum_impulse_Ns": 0.03533830930973636,
+        "first_frame": 61,
+        "last_frame": 63,
+        "frames_with_contact": 3
+      }
+    }
+  }
+}

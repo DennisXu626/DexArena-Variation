@@ -1,0 +1,1345 @@
+{
+  "sha": "a32ef5b90dbed754020fe1819f5cd391e6ac688e",
+  "teleop_source": "SoftHandGrasping_variation",
+  "teleop_checkout": "de6581d4850f219d2704a8310e3c4952035a3fec",
+  "source_hashes": {
+    "data_gen/teleop/manus_teleop.py": "f999d00a10c6ec4310e36ecff6240ed1dd3b2081b3d613ca3dac3a0f0927094c",
+    "data_gen/teleop/vr_native/mirror.py": "288db5d36010a1e485e1c0b2789bc8de1d9ae88ccb8eb3b5d6ad0921490bc99f"
+  },
+  "rows": [
+    {
+      "stage": "PickBolt",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-PickBolt-operator",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt wide PickBolt --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.919,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "bolt": [
+              [
+                -0.362,
+                -0.566
+              ],
+              [
+                -0.184,
+                1.014
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0.0,
+            "component": "table",
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "bolt_spawn_xy_m": [
+              -0.273,
+              0.2240000000000001
+            ],
+            "bolt_spawn_yaw_deg": 0.0,
+            "free_nut_yaw_deg": 0.0,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.27300000190734863,
+              0.2240000069141388,
+              0.02178460918366909,
+              0.6830126643180847,
+              0.1830126941204071,
+              0.6830126643180847,
+              0.1830126941204071
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              0.0,
+              0.0,
+              -0.20000000298023224,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "PickBolt"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-PickBolt-mirror",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt wide PickBolt --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.57,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "bolt": [
+              [
+                -0.362,
+                -0.566
+              ],
+              [
+                -0.184,
+                1.014
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0.0,
+            "component": "table",
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "bolt_spawn_xy_m": [
+              -0.273,
+              0.2240000000000001
+            ],
+            "bolt_spawn_yaw_deg": 0.0,
+            "free_nut_yaw_deg": 0.0,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.27300000190734863,
+              0.2240000069141388,
+              0.02178460918366909,
+              0.6830126643180847,
+              0.1830126941204071,
+              0.6830126643180847,
+              0.1830126941204071
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              0.0,
+              0.0,
+              -0.20000000298023224,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "PickBolt"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "PickBolt",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-PickBolt-operator",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt rectangular PickBolt --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 3.32,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "bolt": [
+              [
+                -0.362,
+                -0.566
+              ],
+              [
+                -0.184,
+                1.014
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0.0,
+            "component": "table",
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "bolt_spawn_xy_m": [
+              -0.273,
+              0.2240000000000001
+            ],
+            "bolt_spawn_yaw_deg": 0.0,
+            "free_nut_yaw_deg": 0.0,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.27300000190734863,
+              0.2240000069141388,
+              0.02178460918366909,
+              0.6830126643180847,
+              0.1830126941204071,
+              0.6830126643180847,
+              0.1830126941204071
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              0.0,
+              0.0,
+              -0.20000000298023224,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "PickBolt"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-PickBolt-mirror",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt rectangular PickBolt --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.37,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "bolt": [
+              [
+                -0.362,
+                -0.566
+              ],
+              [
+                -0.184,
+                1.014
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0.0,
+            "component": "table",
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0.0
+          },
+          "draw_index": 0,
+          "layout": {
+            "bolt_spawn_xy_m": [
+              -0.273,
+              0.2240000000000001
+            ],
+            "bolt_spawn_yaw_deg": 0.0,
+            "free_nut_yaw_deg": 0.0,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ]
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.27300000190734863,
+              0.2240000069141388,
+              0.02178460918366909,
+              0.6830126643180847,
+              0.1830126941204071,
+              0.6830126643180847,
+              0.1830126941204071
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008999999612569809,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              0.0,
+              0.0,
+              -0.20000000298023224,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "bolt_uv": [
+              0.5,
+              0.5
+            ],
+            "bolt_yaw_deg": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ],
+            "nut_yaw_deg": 0
+          },
+          "seed": 17,
+          "stage": "PickBolt"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-SeatNut-operator",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt wide SeatNut --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 3.12,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.196,
+                -0.07600000000000001
+              ],
+              [
+                -0.043999999999999984,
+                0.07600000000000001
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "draw_index": 0,
+          "layout": {
+            "free_nut_handoff": [
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012,
+              1.826397783588618e-05,
+              1.3604908417619299e-05,
+              -7.299677236005664e-07,
+              -3.1673207558924332e-06,
+              0.00036563153844326735,
+              0.0005251863622106612
+            ],
+            "free_nut_yaw_deg": -29.999319511697912,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ],
+            "upright_bolt_xy_m": [
+              -0.12,
+              0.0
+            ],
+            "upright_bolt_yaw_deg": 37.01641082690586
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0,
+              0.03999999910593033,
+              0.9482781887054443,
+              0.0,
+              0.0,
+              0.3174404799938202
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "seed": 17,
+          "stage": "SeatNut"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-SeatNut-mirror",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt wide SeatNut --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.27,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.196,
+                -0.07600000000000001
+              ],
+              [
+                -0.043999999999999984,
+                0.07600000000000001
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "draw_index": 0,
+          "layout": {
+            "free_nut_handoff": [
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012,
+              1.826397783588618e-05,
+              1.3604908417619299e-05,
+              -7.299677236005664e-07,
+              -3.1673207558924332e-06,
+              0.00036563153844326735,
+              0.0005251863622106612
+            ],
+            "free_nut_yaw_deg": -29.999319511697912,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ],
+            "upright_bolt_xy_m": [
+              -0.12,
+              0.0
+            ],
+            "upright_bolt_yaw_deg": 37.01641082690586
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0,
+              0.03999999910593033,
+              0.9482781887054443,
+              0.0,
+              0.0,
+              0.3174404799938202
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "seed": 17,
+          "stage": "SeatNut"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "SeatNut",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-SeatNut-operator",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt rectangular SeatNut --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 3.47,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.171,
+                -0.054
+              ],
+              [
+                -0.069,
+                0.056
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "draw_index": 0,
+          "layout": {
+            "free_nut_handoff": [
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012,
+              1.826397783588618e-05,
+              1.3604908417619299e-05,
+              -7.299677236005664e-07,
+              -3.1673207558924332e-06,
+              0.00036563153844326735,
+              0.0005251863622106612
+            ],
+            "free_nut_yaw_deg": -29.999319511697912,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ],
+            "upright_bolt_xy_m": [
+              -0.12000000000000001,
+              0.0010000000000000009
+            ],
+            "upright_bolt_yaw_deg": 37.01641082690586
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.03999999910593033,
+              0.9482781887054443,
+              0.0,
+              0.0,
+              0.3174404799938202
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "seed": 17,
+          "stage": "SeatNut"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-SeatNut-mirror",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt rectangular SeatNut --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 3.67,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.171,
+                -0.054
+              ],
+              [
+                -0.069,
+                0.056
+              ]
+            ],
+            "nut": [
+              [
+                -0.085,
+                -0.425
+              ],
+              [
+                0.161,
+                -0.119
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "draw_index": 0,
+          "layout": {
+            "free_nut_handoff": [
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012,
+              1.826397783588618e-05,
+              1.3604908417619299e-05,
+              -7.299677236005664e-07,
+              -3.1673207558924332e-06,
+              0.00036563153844326735,
+              0.0005251863622106612
+            ],
+            "free_nut_yaw_deg": -29.999319511697912,
+            "table_nut_xy_m": [
+              0.03799999999999999,
+              -0.272
+            ],
+            "upright_bolt_xy_m": [
+              -0.12000000000000001,
+              0.0010000000000000009
+            ],
+            "upright_bolt_yaw_deg": 37.01641082690586
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.03999999910593033,
+              0.9482781887054443,
+              0.0,
+              0.0,
+              0.3174404799938202
+            ],
+            "nut": [
+              0.03799999877810478,
+              -0.2720000147819519,
+              0.008000019937753677,
+              0.9659274220466614,
+              8.485254454626556e-08,
+              4.1330278577333956e-07,
+              -0.2588132917881012
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0,
+            "nut_uv": [
+              0.5,
+              0.5
+            ]
+          },
+          "seed": 17,
+          "stage": "SeatNut"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "wide",
+      "operator": {
+        "tag": "dry-wide-TurnNut-operator",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt wide TurnNut --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.969,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.196,
+                -0.07600000000000001
+              ],
+              [
+                -0.043999999999999984,
+                0.07600000000000001
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0
+          },
+          "draw_index": 0,
+          "layout": {
+            "threaded_nut_relative_yaw_deg": -28.344764709472656,
+            "upright_bolt_xy_m": [
+              -0.12,
+              0.0
+            ],
+            "upright_bolt_yaw_deg": 48.27599132691541
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0,
+              0.03999999910593033,
+              0.9125632047653198,
+              0.0,
+              0.0,
+              0.4089357256889343
+            ],
+            "nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              -0.11999999731779099,
+              0.0,
+              0.06800000369548798,
+              0.9849117994308472,
+              -2.6635172289957154e-08,
+              -1.1935691546227645e-08,
+              0.17305710911750793
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0
+          },
+          "seed": 17,
+          "stage": "TurnNut"
+        }
+      },
+      "mirror": {
+        "tag": "dry-wide-TurnNut-mirror",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt wide TurnNut --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 2.919,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.196,
+                -0.07600000000000001
+              ],
+              [
+                -0.043999999999999984,
+                0.07600000000000001
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0
+          },
+          "draw_index": 0,
+          "layout": {
+            "threaded_nut_relative_yaw_deg": -28.344764709472656,
+            "upright_bolt_xy_m": [
+              -0.12,
+              0.0
+            ],
+            "upright_bolt_yaw_deg": 48.27599132691541
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0,
+              0.03999999910593033,
+              0.9125632047653198,
+              0.0,
+              0.0,
+              0.4089357256889343
+            ],
+            "nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              -0.11999999731779099,
+              0.0,
+              0.06800000369548798,
+              0.9849117994308472,
+              -2.6635172289957154e-08,
+              -1.1935691546227645e-08,
+              0.17305710911750793
+            ]
+          },
+          "profile": "wide",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0
+          },
+          "seed": 17,
+          "stage": "TurnNut"
+        }
+      },
+      "passed": true
+    },
+    {
+      "stage": "TurnNut",
+      "profile": "rectangular",
+      "operator": {
+        "tag": "dry-rectangular-TurnNut-operator",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt rectangular TurnNut --case center --teleop-root \"$teleop_root\" -- --dry-run --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos",
+        "exit_code": 0,
+        "elapsed_s": 2.819,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.171,
+                -0.054
+              ],
+              [
+                -0.069,
+                0.056
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0
+          },
+          "draw_index": 0,
+          "layout": {
+            "threaded_nut_relative_yaw_deg": -28.344764709472656,
+            "upright_bolt_xy_m": [
+              -0.12000000000000001,
+              0.0010000000000000009
+            ],
+            "upright_bolt_yaw_deg": 48.27599132691541
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.03999999910593033,
+              0.9125632047653198,
+              0.0,
+              0.0,
+              0.4089357256889343
+            ],
+            "nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.06800000369548798,
+              0.9849117994308472,
+              -2.6635172289957154e-08,
+              -1.1935691546227645e-08,
+              0.17305710911750793
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0
+          },
+          "seed": 17,
+          "stage": "TurnNut"
+        }
+      },
+      "mirror": {
+        "tag": "dry-rectangular-TurnNut-mirror",
+        "command": "python -m tools.variation.position_profiles.operator nut_bolt rectangular TurnNut --case center --teleop-root \"$teleop_root\" --mirror -- --dry-run --listen-port 31878 --ctrl-port 31876",
+        "exit_code": 0,
+        "elapsed_s": 2.92,
+        "reported_dry_run": true,
+        "last": {
+          "attempts": 1,
+          "bounds_m": {
+            "axis": [
+              [
+                -0.171,
+                -0.054
+              ],
+              [
+                -0.069,
+                0.056
+              ]
+            ]
+          },
+          "coordinates": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "component": "table",
+            "donor_index": 0
+          },
+          "draw_index": 0,
+          "layout": {
+            "threaded_nut_relative_yaw_deg": -28.344764709472656,
+            "upright_bolt_xy_m": [
+              -0.12000000000000001,
+              0.0010000000000000009
+            ],
+            "upright_bolt_yaw_deg": 48.27599132691541
+          },
+          "mode": "fixed",
+          "native_reset_seed": 17,
+          "poses_xyz_wxyz": {
+            "bolt": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.03999999910593033,
+              0.9125632047653198,
+              0.0,
+              0.0,
+              0.4089357256889343
+            ],
+            "nut": [
+              0.0,
+              0.0,
+              5.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "platform": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.05700000002980232,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "threaded_nut": [
+              -0.11999999731779099,
+              0.0010000000474974513,
+              0.06800000369548798,
+              0.9849117994308472,
+              -2.6635172289957154e-08,
+              -1.1935691546227645e-08,
+              0.17305710911750793
+            ]
+          },
+          "profile": "rectangular",
+          "request": {
+            "axis_uv": [
+              0.5,
+              0.5
+            ],
+            "donor_index": 0
+          },
+          "seed": 17,
+          "stage": "TurnNut"
+        }
+      },
+      "passed": true
+    }
+  ]
+}

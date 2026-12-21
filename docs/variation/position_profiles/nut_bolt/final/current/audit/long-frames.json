@@ -1,0 +1,297 @@
+{
+  "uid": "NutBoltLongRectangular-Sharpa-v1",
+  "constructor": {
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0
+  },
+  "source": "Windows, NVIDIA GeForce RTX 4070 Laptop GPU. SDK log excludes local paths.",
+  "sdk": {
+    "private_sdk": true,
+    "artifact_sha256": "d6dc0cebfb1a2f7adef54909de8cd37c054281a94d09902092d225c89be083d0",
+    "lock_sha256": "1e13f16fd5f3f9a31ae74fa5bda4071f695ccb356294c5b091aeb74627de4eb8",
+    "sdk_schema": "dexarena-native-lock-sdk-identity-v1",
+    "sdk_identity": {
+      "schema": "dexarena-native-lock-sdk-identity-v1",
+      "version": "3.0.3+dexarena.gpu1.wininterop7",
+      "artifact_sha256": "d6dc0cebfb1a2f7adef54909de8cd37c054281a94d09902092d225c89be083d0",
+      "lock_sha256": "1e13f16fd5f3f9a31ae74fa5bda4071f695ccb356294c5b091aeb74627de4eb8",
+      "source_commit": "731622eac5b140b320076c8a1b6eb4b553c3ccd4",
+      "wheel_sha256": "e6ae42cf35c4758f413cdff52c366cfb42af665d123489e9b6708b95bd8a1098",
+      "sdk_root": "sdk-visibility-v1",
+      "artifact": "artifact.json",
+      "runtime": "runtime",
+      "physx_runtime": "physx-runtime",
+      "native_files": {
+        "OpenImageDenoise.dll": "911580fcf16816df5f8c04da6506a57b5523e289b62fa7b7e6ffbab199c42278",
+        "OpenImageDenoise_core.dll": "53874b869e375150c7c62a79fddb1588a4f43c5efb0148cadd863e1ba61270cf",
+        "OpenImageDenoise_device_cuda.dll": "c998936aaa0ac58d8f4f44cdb82b8da62e54e7f36f027b5e0e3d3aecff02409a",
+        "pysapien.cp310-win_amd64.pyd": "65892ac20b08d7b8e5464a1e11c1b90782af3168033e76c3956653b5f26addf5",
+        "sapien.dll": "8733bf9a4d78450c12b3c91e783f3f535446bb5530472afd8d183b947078dc77",
+        "simsense.dll": "0b4d8291267df648b59cbb364bdae5c4474b78eee68ec25254391d411ffbb13f",
+        "svulkan2.dll": "3dd0b442955b716f32b6c6e0cb6fc5c602c660c95f8a20037c0272303d19f596"
+      },
+      "physx_gpu": {
+        "version": "105.1-physx-5.3.1.patch0",
+        "url": "windows-dll.zip",
+        "archive_sha256": "3951650caa3b77d2fe671ab1418db31f142c29daaa6e32e2520f90e8f7455baa",
+        "dll_sha256": {
+          "PhysXDevice64.dll": "5c4343255f24df885cfdb2845f3fee4a4ad5d94031f397997098444897784b54",
+          "PhysXGpu_64.dll": "f70b3179e71a40853bcc9c5b0e6d500d2c31b1b62cdd24b5888535b58b162ab1"
+        },
+        "gpu_kernel_compiler": "NVIDIA precompiled; compiler version not published; identity pinned by archive and DLL SHA"
+      },
+      "wheel_record_entries_verified": 1150,
+      "expected_loaded": {
+        "OpenImageDenoise.dll": "911580fcf16816df5f8c04da6506a57b5523e289b62fa7b7e6ffbab199c42278",
+        "OpenImageDenoise_core.dll": "53874b869e375150c7c62a79fddb1588a4f43c5efb0148cadd863e1ba61270cf",
+        "OpenImageDenoise_device_cuda.dll": "c998936aaa0ac58d8f4f44cdb82b8da62e54e7f36f027b5e0e3d3aecff02409a",
+        "pysapien.cp310-win_amd64.pyd": "65892ac20b08d7b8e5464a1e11c1b90782af3168033e76c3956653b5f26addf5",
+        "sapien.dll": "8733bf9a4d78450c12b3c91e783f3f535446bb5530472afd8d183b947078dc77",
+        "simsense.dll": "0b4d8291267df648b59cbb364bdae5c4474b78eee68ec25254391d411ffbb13f",
+        "svulkan2.dll": "3dd0b442955b716f32b6c6e0cb6fc5c602c660c95f8a20037c0272303d19f596",
+        "PhysXDevice64.dll": "5c4343255f24df885cfdb2845f3fee4a4ad5d94031f397997098444897784b54",
+        "PhysXGpu_64.dll": "f70b3179e71a40853bcc9c5b0e6d500d2c31b1b62cdd24b5888535b58b162ab1"
+      },
+      "required_loaded": [
+        "PhysXDevice64.dll",
+        "PhysXGpu_64.dll",
+        "pysapien.cp310-win_amd64.pyd",
+        "sapien.dll",
+        "simsense.dll",
+        "svulkan2.dll"
+      ],
+      "build": {
+        "build_mode": "clean_sapien_full_source_with_verified_prebuilt_physx_host",
+        "clean_full_build_executed": true,
+        "clean_full_build_scope": "SAPIEN native and pybind; PhysX dependency provenance is recorded separately",
+        "host_dependency_sha256": "2dbdb4fc7ccb8ee86eb4590e2573a950bacb9c93630104b20b16f497793d8bb3",
+        "physx_host_dependency_reused": true,
+        "source_files_verified": 2178,
+        "reused_objects_verified": {
+          "native": 0,
+          "pybind": 0
+        },
+        "prepared_source_canonical_sha256": "7316f404d0b0f1b0ac5ccbda3b54b2f4113695ef104c7e02735aa7722f8cc76c",
+        "host_physx": {
+          "source_manifest_sha256": "c5086e438878372674d64c36b897b81aaa0f4f19ce0c91a65357498d62de37fa",
+          "build_status_sha256": "a33684db78d6297716153e80b5df91ec4513e53142f4ffa3ee79c3c7ded94527",
+          "stage_manifest_sha256": "561e01dc5ba453598384445f0dad7d1ef47633eb3346c606d7c838c1e9da1984",
+          "stage_files_verified": 375,
+          "host_libraries": 9,
+          "dependency_reused": true
+        }
+      },
+      "capabilities_expected": {
+        "native_gpu_lock_sync_patch_version": 1,
+        "indexed_gpu_apply_patch_version": 1
+      },
+      "build_acceptance": "Clean-source SAPIEN native/pybind CPU build/package only; verified prebuilt PhysX host dependency reused. Native load, actual GPU physics/RGB and family acceptance remain untested.",
+      "native_modules_imported": false,
+      "runtime_acceptance": "Separate actual loaded-path/SHA, native capability and GPU/task evidence required"
+    },
+    "native_capabilities": {
+      "native_gpu_lock_sync_patch_version": 1,
+      "indexed_gpu_apply_patch_version": 1
+    },
+    "native_gpu_lock_sync_patch_version": 1,
+    "indexed_gpu_apply_patch_version": 1,
+    "version": "3.0.3+dexarena.gpu1.wininterop7",
+    "before": {
+      "PhysXDevice64.dll": {
+        "sha256": "5c4343255f24df885cfdb2845f3fee4a4ad5d94031f397997098444897784b54"
+      },
+      "PhysXGpu_64.dll": {
+        "sha256": "f70b3179e71a40853bcc9c5b0e6d500d2c31b1b62cdd24b5888535b58b162ab1"
+      },
+      "pysapien.cp310-win_amd64.pyd": {
+        "sha256": "65892ac20b08d7b8e5464a1e11c1b90782af3168033e76c3956653b5f26addf5"
+      },
+      "sapien.dll": {
+        "sha256": "8733bf9a4d78450c12b3c91e783f3f535446bb5530472afd8d183b947078dc77"
+      },
+      "simsense.dll": {
+        "sha256": "0b4d8291267df648b59cbb364bdae5c4474b78eee68ec25254391d411ffbb13f"
+      },
+      "svulkan2.dll": {
+        "sha256": "3dd0b442955b716f32b6c6e0cb6fc5c602c660c95f8a20037c0272303d19f596"
+      }
+    },
+    "after": {
+      "PhysXDevice64.dll": {
+        "sha256": "5c4343255f24df885cfdb2845f3fee4a4ad5d94031f397997098444897784b54"
+      },
+      "PhysXGpu_64.dll": {
+        "sha256": "f70b3179e71a40853bcc9c5b0e6d500d2c31b1b62cdd24b5888535b58b162ab1"
+      },
+      "pysapien.cp310-win_amd64.pyd": {
+        "sha256": "65892ac20b08d7b8e5464a1e11c1b90782af3168033e76c3956653b5f26addf5"
+      },
+      "sapien.dll": {
+        "sha256": "8733bf9a4d78450c12b3c91e783f3f535446bb5530472afd8d183b947078dc77"
+      },
+      "simsense.dll": {
+        "sha256": "0b4d8291267df648b59cbb364bdae5c4474b78eee68ec25254391d411ffbb13f"
+      },
+      "svulkan2.dll": {
+        "sha256": "3dd0b442955b716f32b6c6e0cb6fc5c602c660c95f8a20037c0272303d19f596"
+      }
+    },
+    "binaries_unchanged": true,
+    "python_before": {
+      "sapien/__init__.py": "da22af8b6068bd0cd59438eac0e23470f74627813e1418aa9f2dd62f116136c6",
+      "sapien/_oidn_tricks.py": "1f7b9437cac0771715db9709326ebcace4cbba70df04604553c160bff359705a",
+      "sapien/_vulkan_tricks.py": "0bac072f2422e9d471085e4660c53198dba614d7230863d2247f30444c4ed633",
+      "sapien/asset/__init__.py": "f85086d38572ba2a0b7c2b408db1c7c8554f2806641d8f4bc09f695158670988",
+      "sapien/core/__init__.py": "5beda47f2a30628299c008e2770a77d150ff16090caebfa0ceb32d5b04b59dc0",
+      "sapien/example/__init__.py": "bdc844ff9b9fcb025915075636ad7f70bb1dc93ec61c9cdbc8f174c2e0c104dd",
+      "sapien/example/empty.py": "8c470119922d38cb86f668c4237a440a335e38af1808cb9384c481e9602953b9",
+      "sapien/example/hello_world.py": "ac2a4fd75a7f09e6e6ffbefa1c69c5414b297206dfee1557862e1280ebe7df4b",
+      "sapien/example/load_urdf.py": "e5e80811329f8e58fee3f8515595cf4e6eb3f7c03a1bc63fdf94dbcb4b51a1f4",
+      "sapien/example/offscreen.py": "e65bdd96f33f5cb905bef0097689271249799f75ad362ff5eb8b7f2152d4d6ab",
+      "sapien/internal_renderer/__init__.py": "d316d346b244a85d08109b3e615571913e1f97e33acc2305c291f4eec4df9e8a",
+      "sapien/physx/__init__.py": "edd3ea3de40b43267f9607a08ff126570bc181da81fc47bdce402288dc0d1370",
+      "sapien/render/__init__.py": "8fc0d0afab3a606b31a7c6d2c587ab651c8b9f006c69e7c29a47972749ab49f6",
+      "sapien/sensor/__init__.py": "e0378d5084291902d8e794647602ff51695adc8613e99489cf9a6e11280895b3",
+      "sapien/sensor/activelight.py": "9210e57bc186675e1c2990b8506f527290c064aefe4e728d58d36ff06d338ccb",
+      "sapien/sensor/depth_processor.py": "a332c48aee83c3612f54e85d7f24a8f7e41d9f246ea830e1717b86c27d8b9bb2",
+      "sapien/sensor/sensor_base.py": "55c183b26c2a75d0886b637ceff74a41153edeb13f6f4628129be2e254a8c43d",
+      "sapien/sensor/simsense_component.py": "1ac37881b5ffd6277b537c5932b6a190aba970e5b8615cd2a9dce3b64f99f7c4",
+      "sapien/sensor/stereodepth.py": "16efeb5f0f8efdff0335af96c45e6cb3bbc9f6e39246b4ade76d076216b32df4",
+      "sapien/show_anything.py": "6d89763d06b783ad3e476a0933bbc0ad3efa8113a2ebb3f381a04f178e38b5de",
+      "sapien/utils/__init__.py": "75b5f0257cb0d18fb1ceb4dbee5c813a1e509f9015489cc6e3e409b7f22bcd72",
+      "sapien/utils/viewer/__init__.py": "2a8452a735662442194542cc2349a8ff35912c02a29ddd668e707cb3a3ee1a22",
+      "sapien/utils/viewer/articulation_window.py": "6b2926b879762e1e3c632edca3a6b230ad0a945328f9886ba6ec30a59186abf4",
+      "sapien/utils/viewer/camera_control.py": "8c3d9caa9c5c319c31a85067efaefddda274ccc992b7b44efd6d33f4db51a357",
+      "sapien/utils/viewer/contact_window.py": "4c706ff411b86373d4f2d4d8ff825bb18933173d5aa002af68a0bfb421b68495",
+      "sapien/utils/viewer/control_window.py": "08ecb39843e97e0cada7b69d47ded06e45027205a9061ae667a43cf1c256ae85",
+      "sapien/utils/viewer/entity_window.py": "8a5cfb90edbecc028d0f348065d89d9962208cefef9733479074f3c50f6cab9f",
+      "sapien/utils/viewer/imgui_ini.py": "8720b3411e8f1ac1dbab04fa0a97a18b3a85a1e4b0ad3eefbce57220261295c3",
+      "sapien/utils/viewer/keyframe_window.py": "72a2250a582ba9466e40db05b01878a5865f42ba437bdb14c753de1bde1119f9",
+      "sapien/utils/viewer/path_window.py": "1d2ee784e7ac47bcd49bf22bcdc0b4eacf6dd8c7e2758e643865d0706a9c734d",
+      "sapien/utils/viewer/plugin.py": "00d9df905ddcad8e86126a65f3596f7130343a3dc86d75113a487c0101d52639",
+      "sapien/utils/viewer/render_window.py": "a6593160c53a4902697b162599439920dbee804c39f0f51f2491a39181841197",
+      "sapien/utils/viewer/scene_window.py": "cc909c902cea2dbb56a533db826659c08b38933856a679fd5fd631b2db29f61e",
+      "sapien/utils/viewer/setting_window.py": "10f96ae3a2eac7032bcd2c5d899990b437fabdec7263329456a8b2c7e57aebce",
+      "sapien/utils/viewer/transform_window.py": "c381b98f1ad9a1d4a3759592b8f5ad7331bc47c2831b81bcb3bb6d24df917f88",
+      "sapien/utils/viewer/viewer.py": "50294b6de052d6ac548735fb6ca3e0b81ed9fba851b4a923d1160f85031d7dd2",
+      "sapien/version.py": "c760c93d61ad8d8b3e34cd568615cd06f8bb8713b583331e0bfa4522e11a43cc",
+      "sapien/wrapper/__init__.py": "bdc844ff9b9fcb025915075636ad7f70bb1dc93ec61c9cdbc8f174c2e0c104dd",
+      "sapien/wrapper/actor_builder.py": "06bb3cb1e9f20121038df055a14951e6e71ba87878cd34cc7c24537e6f0e1e8b",
+      "sapien/wrapper/articulation_builder.py": "a4aa9aea302ff1c41f2246e46c5ff17bd546beaba75f17d5003d30765ad87159",
+      "sapien/wrapper/coacd.py": "941d191b88b95f1a8ae0603b9c83c7f150c3e92b4bc855223e0844c209011dd8",
+      "sapien/wrapper/engine.py": "71903c654d652b281fa968523ce053b7199b03e665231b60e1914200f56a8381",
+      "sapien/wrapper/geometry/__init__.py": "bdc844ff9b9fcb025915075636ad7f70bb1dc93ec61c9cdbc8f174c2e0c104dd",
+      "sapien/wrapper/geometry/blender_usd_to_glb.py": "6ff9e33a6e2679d5328a53f8cf036bd3dff5e91c77af33c84b268f0dc8b35c4d",
+      "sapien/wrapper/geometry/cache.py": "b6fd19e9317383a623c7b2ab561b6ccc6d9cbe47dd63faf8b3deec8e973df250",
+      "sapien/wrapper/geometry/usd.py": "e3d0bac1f8d06d9bb6bb7fabeb49e5f0ea972dd5e95d9ab86874a0ad22f6f32c",
+      "sapien/wrapper/pinocchio_model.py": "054da1d3290002849065bc73870185b8639fe4768d62c2cf9e722f110fb4ec9e",
+      "sapien/wrapper/renderer.py": "92b2ede03ec07fdbd09ccb5c9974c3203488cb0a51e32f55aa36e4068f3759f6",
+      "sapien/wrapper/scene.py": "8509a93cc431addd00d07ea9ebdadc44779e9683031de9b97e759e7aea7197a0",
+      "sapien/wrapper/urchin/__init__.py": "1f441cfb4661dfd29959e5ce16e120ad5593326da964c61b05480e2dcf997113",
+      "sapien/wrapper/urchin/urdf.py": "623e3b86047036949a86b46754a675deb1362380323576b144f26383be6422bc",
+      "sapien/wrapper/urchin/utils.py": "2ffa95a384d263f3bc206b476d93ff99cd1ab4f4a07dc7b496d1769abc3e6da7",
+      "sapien/wrapper/urchin/version.py": "10b83f6a5cea706bd53f77018a93d611f298c4cb5bddd4f06f06e7b6e576c5e6",
+      "sapien/wrapper/urdf_exporter.py": "d403a48ec2bf6191dea2f74175f6cf5e3acb7481ed1c1c0ac5b6623285a1cc07",
+      "sapien/wrapper/urdf_loader.py": "ae86612e16a7c05c105eda394c00bf82a89367081f242c8202770140ab397b45"
+    },
+    "python_after": {
+      "sapien/__init__.py": "da22af8b6068bd0cd59438eac0e23470f74627813e1418aa9f2dd62f116136c6",
+      "sapien/_oidn_tricks.py": "1f7b9437cac0771715db9709326ebcace4cbba70df04604553c160bff359705a",
+      "sapien/_vulkan_tricks.py": "0bac072f2422e9d471085e4660c53198dba614d7230863d2247f30444c4ed633",
+      "sapien/asset/__init__.py": "f85086d38572ba2a0b7c2b408db1c7c8554f2806641d8f4bc09f695158670988",
+      "sapien/core/__init__.py": "5beda47f2a30628299c008e2770a77d150ff16090caebfa0ceb32d5b04b59dc0",
+      "sapien/example/__init__.py": "bdc844ff9b9fcb025915075636ad7f70bb1dc93ec61c9cdbc8f174c2e0c104dd",
+      "sapien/example/empty.py": "8c470119922d38cb86f668c4237a440a335e38af1808cb9384c481e9602953b9",
+      "sapien/example/hello_world.py": "ac2a4fd75a7f09e6e6ffbefa1c69c5414b297206dfee1557862e1280ebe7df4b",
+      "sapien/example/load_urdf.py": "e5e80811329f8e58fee3f8515595cf4e6eb3f7c03a1bc63fdf94dbcb4b51a1f4",
+      "sapien/example/offscreen.py": "e65bdd96f33f5cb905bef0097689271249799f75ad362ff5eb8b7f2152d4d6ab",
+      "sapien/internal_renderer/__init__.py": "d316d346b244a85d08109b3e615571913e1f97e33acc2305c291f4eec4df9e8a",
+      "sapien/physx/__init__.py": "edd3ea3de40b43267f9607a08ff126570bc181da81fc47bdce402288dc0d1370",
+      "sapien/render/__init__.py": "8fc0d0afab3a606b31a7c6d2c587ab651c8b9f006c69e7c29a47972749ab49f6",
+      "sapien/sensor/__init__.py": "e0378d5084291902d8e794647602ff51695adc8613e99489cf9a6e11280895b3",
+      "sapien/sensor/activelight.py": "9210e57bc186675e1c2990b8506f527290c064aefe4e728d58d36ff06d338ccb",
+      "sapien/sensor/depth_processor.py": "a332c48aee83c3612f54e85d7f24a8f7e41d9f246ea830e1717b86c27d8b9bb2",
+      "sapien/sensor/sensor_base.py": "55c183b26c2a75d0886b637ceff74a41153edeb13f6f4628129be2e254a8c43d",
+      "sapien/sensor/simsense_component.py": "1ac37881b5ffd6277b537c5932b6a190aba970e5b8615cd2a9dce3b64f99f7c4",
+      "sapien/sensor/stereodepth.py": "16efeb5f0f8efdff0335af96c45e6cb3bbc9f6e39246b4ade76d076216b32df4",
+      "sapien/show_anything.py": "6d89763d06b783ad3e476a0933bbc0ad3efa8113a2ebb3f381a04f178e38b5de",
+      "sapien/utils/__init__.py": "75b5f0257cb0d18fb1ceb4dbee5c813a1e509f9015489cc6e3e409b7f22bcd72",
+      "sapien/utils/viewer/__init__.py": "2a8452a735662442194542cc2349a8ff35912c02a29ddd668e707cb3a3ee1a22",
+      "sapien/utils/viewer/articulation_window.py": "6b2926b879762e1e3c632edca3a6b230ad0a945328f9886ba6ec30a59186abf4",
+      "sapien/utils/viewer/camera_control.py": "8c3d9caa9c5c319c31a85067efaefddda274ccc992b7b44efd6d33f4db51a357",
+      "sapien/utils/viewer/contact_window.py": "4c706ff411b86373d4f2d4d8ff825bb18933173d5aa002af68a0bfb421b68495",
+      "sapien/utils/viewer/control_window.py": "08ecb39843e97e0cada7b69d47ded06e45027205a9061ae667a43cf1c256ae85",
+      "sapien/utils/viewer/entity_window.py": "8a5cfb90edbecc028d0f348065d89d9962208cefef9733479074f3c50f6cab9f",
+      "sapien/utils/viewer/imgui_ini.py": "8720b3411e8f1ac1dbab04fa0a97a18b3a85a1e4b0ad3eefbce57220261295c3",
+      "sapien/utils/viewer/keyframe_window.py": "72a2250a582ba9466e40db05b01878a5865f42ba437bdb14c753de1bde1119f9",
+      "sapien/utils/viewer/path_window.py": "1d2ee784e7ac47bcd49bf22bcdc0b4eacf6dd8c7e2758e643865d0706a9c734d",
+      "sapien/utils/viewer/plugin.py": "00d9df905ddcad8e86126a65f3596f7130343a3dc86d75113a487c0101d52639",
+      "sapien/utils/viewer/render_window.py": "a6593160c53a4902697b162599439920dbee804c39f0f51f2491a39181841197",
+      "sapien/utils/viewer/scene_window.py": "cc909c902cea2dbb56a533db826659c08b38933856a679fd5fd631b2db29f61e",
+      "sapien/utils/viewer/setting_window.py": "10f96ae3a2eac7032bcd2c5d899990b437fabdec7263329456a8b2c7e57aebce",
+      "sapien/utils/viewer/transform_window.py": "c381b98f1ad9a1d4a3759592b8f5ad7331bc47c2831b81bcb3bb6d24df917f88",
+      "sapien/utils/viewer/viewer.py": "50294b6de052d6ac548735fb6ca3e0b81ed9fba851b4a923d1160f85031d7dd2",
+      "sapien/version.py": "c760c93d61ad8d8b3e34cd568615cd06f8bb8713b583331e0bfa4522e11a43cc",
+      "sapien/wrapper/__init__.py": "bdc844ff9b9fcb025915075636ad7f70bb1dc93ec61c9cdbc8f174c2e0c104dd",
+      "sapien/wrapper/actor_builder.py": "06bb3cb1e9f20121038df055a14951e6e71ba87878cd34cc7c24537e6f0e1e8b",
+      "sapien/wrapper/articulation_builder.py": "a4aa9aea302ff1c41f2246e46c5ff17bd546beaba75f17d5003d30765ad87159",
+      "sapien/wrapper/coacd.py": "941d191b88b95f1a8ae0603b9c83c7f150c3e92b4bc855223e0844c209011dd8",
+      "sapien/wrapper/engine.py": "71903c654d652b281fa968523ce053b7199b03e665231b60e1914200f56a8381",
+      "sapien/wrapper/geometry/__init__.py": "bdc844ff9b9fcb025915075636ad7f70bb1dc93ec61c9cdbc8f174c2e0c104dd",
+      "sapien/wrapper/geometry/blender_usd_to_glb.py": "6ff9e33a6e2679d5328a53f8cf036bd3dff5e91c77af33c84b268f0dc8b35c4d",
+      "sapien/wrapper/geometry/cache.py": "b6fd19e9317383a623c7b2ab561b6ccc6d9cbe47dd63faf8b3deec8e973df250",
+      "sapien/wrapper/geometry/usd.py": "e3d0bac1f8d06d9bb6bb7fabeb49e5f0ea972dd5e95d9ab86874a0ad22f6f32c",
+      "sapien/wrapper/pinocchio_model.py": "054da1d3290002849065bc73870185b8639fe4768d62c2cf9e722f110fb4ec9e",
+      "sapien/wrapper/renderer.py": "92b2ede03ec07fdbd09ccb5c9974c3203488cb0a51e32f55aa36e4068f3759f6",
+      "sapien/wrapper/scene.py": "8509a93cc431addd00d07ea9ebdadc44779e9683031de9b97e759e7aea7197a0",
+      "sapien/wrapper/urchin/__init__.py": "1f441cfb4661dfd29959e5ce16e120ad5593326da964c61b05480e2dcf997113",
+      "sapien/wrapper/urchin/urdf.py": "623e3b86047036949a86b46754a675deb1362380323576b144f26383be6422bc",
+      "sapien/wrapper/urchin/utils.py": "2ffa95a384d263f3bc206b476d93ff99cd1ab4f4a07dc7b496d1769abc3e6da7",
+      "sapien/wrapper/urchin/version.py": "10b83f6a5cea706bd53f77018a93d611f298c4cb5bddd4f06f06e7b6e576c5e6",
+      "sapien/wrapper/urdf_exporter.py": "d403a48ec2bf6191dea2f74175f6cf5e3acb7481ed1c1c0ac5b6623285a1cc07",
+      "sapien/wrapper/urdf_loader.py": "ae86612e16a7c05c105eda394c00bf82a89367081f242c8202770140ab397b45"
+    },
+    "python_source_unchanged": true,
+    "system_vulkan_loader": {
+      "before": {
+        "sha256": "f928ab9f7532ad8bb61933d548d355b85486573ee44fd6a6a003bae2f9e7f0f7"
+      },
+      "after": {
+        "sha256": "f928ab9f7532ad8bb61933d548d355b85486573ee44fd6a6a003bae2f9e7f0f7"
+      },
+      "unchanged": true
+    },
+    "launcher": {
+      "file": "run_task_check.py",
+      "sha256": "e30fa2382d142ad6a16763235a0527d844ab31fed01d13a77675a9c5eb3bf848",
+      "checker": "tools/variation/position_profiles/check_cuda.py",
+      "checker_sha256": "66f33ec59f77d397103e96577937eeec6eb44c3cb9f987a9fc7d00cc2d7d8a2b",
+      "validator": "tools/variation/sapien_sdk/native_lock/tools/native_lock_identity.py",
+      "validator_sha256": "494427f2a991c89c25eafd3ce69b3053d5ea2cb635e70a03fc318702899a242e"
+    }
+  },
+  "output_sha256": "8c66a08671d63f7bc997deaed59881e1eb828c13b9f941c91edc488560b43093",
+  "frames_png_sha256": {
+    "0ce5606d41d3ee0cfac41b9cf40c310416d8762f227172e9a957c3a10c615cf7.png": "76e11e9f0020eab553af30bbe4a9bb13d8f7f59c51e8363f1d3db50a19300d36",
+    "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png": "2a9963d7474567180c753ef7bf2106e526808c6e64cc2908340455784404f353",
+    "1b5da381a2f17cac5799892706a949d7385a1c6a06afebb07ad00c705ba9177f.png": "7c983e61b93102c63e26cff540456bae725d373795d77297bb9925a17389e208",
+    "31335851c5867156c4db6c5d40e7e879eb72fb68fe60f7736e02afd935b148e8.png": "b5184820d52a15545e4a1f0dbf1e4f37269c68af3396068f5c739fc9e32e983a",
+    "404ea624e70b69f1f026460d042f5609c76eca5622d0ace240c0b5a2f872a641.png": "3cd50cf812286569967ef768eab0f0e431def761c93a970852cb523c3fb988bf",
+    "4b7a75f85d310a604a3feb38626d70591b8e8dd217cf77236f8d3a510258323e.png": "6664f99c2883d0aff1c0413d7b94aa46ebd1211fd66bbf4234fd1db838d2fb88",
+    "6de6adddaffee2c3fadec94666145109b5402fdd89c2c5fed4cb589d4a493272.png": "b1ff50cf65887286998c4bf43c8960db2381a44e29e65e02a3c0cc6d126f5d32",
+    "8b6bc6d61e34acb104b3de7b017d499598f6f9aea14838e7c4c0f46a8acc1b7b.png": "f891040ee30f6a1e3e2ce82f5fb672ad0ca057c8f2fc0b3a1e9609a4a5439988",
+    "9457a239ebebbb801b6aa02d45cab10ebe788c34f18caebf828623a1f78d28d0.png": "80fa301ece702f3a0d7c4e4fb3e8a492787e755f8f8d52b8199febdeac305a08",
+    "a20fee73a2a53fc6892096e522d5bc5f00774bb2d4c8ea163a38e926c1b56d41.png": "1db3926d34e7434fea5f3ba92700e74c70a5505c324c6fc455a34163e44c6134",
+    "ade769c82f49b9ac2f658c51739833ce1e1cfd72a5fc56ec387c7b5e087214d5.png": "608bd6988fe9ea0a8079b19c21bfa59d03062e1cc691f4f2526d6d3b51016a3f",
+    "b075a5d1c5ca6d15ac4d16ec2537e63908b8ca6804a90377046ad626fe891932.png": "7320a0384fa8796e98e13bb82c697eea3beaf1959db0630c01367721bdf2913e",
+    "c1977022b1eba1f4380e041b36746c9b0f0c0f0f4472e856867215d602304738.png": "85ee7635d82de6ddd47d1f92b3cfadc4191b4e1e8c5a57d8fbbd91a2b37abe57",
+    "c9fb10683386214dd3798d106a72e57971b668ed3d476da256e5f8533e554394.png": "bf4425a84df1e45d200915877464a771dd1b91358905e519c5e54eb1db67ab51",
+    "df3879baedb85a6b8d68c5c7454170f4d7d89c4430b9c08f4e2cc58c03cf5189.png": "d3a1a7bfe6a3d83134fad7091084d05c7d1c6030dafc88253f5a72ba55a042fd",
+    "efbd344e8157d64b0b5f511b6b0683f53e78f6f9fc8a435a2d4b933ea074ad34.png": "fff4ef4f63a670e0bc161144798eda73b40f5eb10e541a1a955eef41b1fd9fcf"
+  },
+  "archive_sha256": "7f2bb9ab75425e2cc5b478b889669c262b42bf9de34bee6643a0ec9034ad3264"
+}

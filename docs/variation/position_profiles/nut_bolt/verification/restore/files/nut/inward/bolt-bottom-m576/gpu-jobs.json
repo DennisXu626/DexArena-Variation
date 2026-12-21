@@ -1,0 +1,34 @@
+{
+  "156110": {
+    "card": 5,
+    "workers": 4,
+    "observed": "2026-12-04T10:36:18.935082+00:00",
+    "capacity": {
+      "index": 5,
+      "available_shards": 19,
+      "total_shards": 19,
+      "free_mib": 81920,
+      "used_mib": 0,
+      "total_mib": 81920,
+      "title": "GPU 5 · Shard 19/19 · 0/81920 MiB"
+    },
+    "command": "sbatch --export=NONE --parsable --gres=gpu:5 -c 4 -t 12:00:00 --job-name=nut-inward576-5 -o /mnt/ceph2/lyt/three-family-position-20261203/evidence/nut/job-%j.log /data/home/lyt/three-family-position-20261203/nut/short_one_order_job-14e4ce805e98.sh 5 /data/home/lyt/three-family-position-20261203/nut/inward-worker-576-5114dd9f3718.py",
+    "state": "156110|RUNNING|gres/shard:idx5:1|4"
+  },
+  "156113": {
+    "card": 1,
+    "workers": 1,
+    "observed": "2026-12-04T10:44:01.031621+00:00",
+    "capacity": {
+      "index": 1,
+      "available_shards": 19,
+      "total_shards": 19,
+      "free_mib": 81920,
+      "used_mib": 0,
+      "total_mib": 81920,
+      "title": "GPU 1 · Shard 19/19 · 0/81920 MiB"
+    },
+    "command": "sbatch --export=NONE --parsable --gres=gpu:1 -c 1 -t 12:00:00 --job-name=nut-inward576-1 -o /mnt/ceph2/lyt/three-family-position-20261203/evidence/nut/job-%j.log /data/home/lyt/three-family-position-20261203/nut/short_one_order_job-14e4ce805e98.sh 1 /data/home/lyt/three-family-position-20261203/nut/inward-worker-576-5114dd9f3718.py",
+    "state": "156113|RUNNING|gres/shard:idx1:1|2"
+  }
+}

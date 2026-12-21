@@ -1,0 +1,71 @@
+{
+  "previous": "f86359e376900c3e81cc66380d593309c10c8da8",
+  "case": "Long/all.center",
+  "before": {
+    "actor": "bolt",
+    "tests": {
+      "stale_seed": "accepted",
+      "offset_qpos": "accepted",
+      "unrelated_geometry": "accepted",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  },
+  "after": {
+    "actor": "bolt",
+    "tests": {
+      "stale_seed": "all.center",
+      "offset_qpos": "CPU reference mismatch for robot",
+      "unrelated_geometry": "Detached collision footprint for bolt",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  },
+  "previous_appearance": {
+    "NutBoltLong-Sharpa-v1": {
+      "false": {
+        "accepted": true,
+        "appearance": false,
+        "episodes": null,
+        "records": 0
+      },
+      "true": {
+        "accepted": false,
+        "type": "ValueError",
+        "error": "Nut & Bolt appearance currently supports the three short tasks only"
+      }
+    },
+    "NutBoltLongRectangular-Sharpa-v1": {
+      "false": {
+        "accepted": true,
+        "appearance": false,
+        "episodes": null,
+        "records": 0
+      },
+      "true": {
+        "accepted": true,
+        "appearance": true,
+        "episodes": [
+          0
+        ],
+        "records": 0
+      }
+    },
+    "NutBoltPickBoltRectangular-Sharpa-v1": {
+      "false": {
+        "accepted": true,
+        "appearance": false,
+        "episodes": null,
+        "records": 0
+      },
+      "true": {
+        "accepted": true,
+        "appearance": true,
+        "episodes": [
+          2
+        ],
+        "records": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "original": "regular/bolt/bottom/+30",
+  "original_N": 8,
+  "threshold": 5,
+  "accepted_failures": [
+    "bolt-164-+30",
+    "bolt-128-+30",
+    "bolt-126-+30",
+    "bolt-056-+30",
+    "bolt-162-+30"
+  ],
+  "native": [
+    "bolt-092-+30",
+    "bolt-090-+30",
+    "bolt-000-+30"
+  ],
+  "unknown": [],
+  "source": "boundary-only.json",
+  "source_sha256": "c4b5fbcb39a07fa6db6e53b1d03af08df0548d01cdb406d516a2bd8727a15f1a",
+  "failure_support": {
+    "bolt-164-+30": {
+      "phase_review": "boundary-finite/bolt-164-+30.json",
+      "review_sha256": "7955889eac490418d805592500e1e519bbc18eb5e0db2d9fd6bf9ec5a3bbb35b",
+      "actions": [
+        {
+          "case": "short-bolt-164-+30-regrip67229982s1917viaed2dc996",
+          "source": "9cb1b42eb09b7819cafb414caf9d8a30eb1384f7fa66042dd65c06b51f7b5b13",
+          "target_controls_sha256": "e4287787a464b0eeb93ddac7d4e4868f373cfff68f340dac44dec253dfed3865",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-164-+30-regrip67229982s1917viaed2dc996/shared/cpu-717/summary.json",
+              "sha256": "a4f6b47b41440a1df3083501ea69d40f34a4bbef2630a99e46eccad4f04172be",
+              "stage_archive_sha256": "33a7a43926cdc5b20d57f26c09baf3ef6d223f9e41bbde86535ab793262e82d2",
+              "stage": "PickBolt",
+              "frames": 459,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-164-+30-regrip67229982s1917viaed2dc996/shared/cpu-1917/summary.json",
+              "sha256": "4a74fc45d7cf304ae118c561f8737bddc5ddaba3080886649830cf3803e98abf",
+              "stage_archive_sha256": "c951bc0059c39ecb613b4b5a83bf4a6735a5f8fd6cb5ffd966fa2651a5e80083",
+              "stage": "PickBolt",
+              "frames": 459,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-164-+30-regrip67229982s1917viaed2dc996/shared/cuda-forward/summary.json",
+              "sha256": "d57458c4cf3e66843d76a293928dd5098e6ca42b0f1aa63c8857d78a40f92439",
+              "stage_archive_sha256": "0dd43129d016cc0ccb2cf581d48855299b3c43dcbad8654775a7c58a2f67dc20",
+              "stage": "PickBolt",
+              "frames": 459,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-164-+30-regrip67229982s1917viaed2dc996/shared/cuda-forward/summary.json",
+              "sha256": "d57458c4cf3e66843d76a293928dd5098e6ca42b0f1aa63c8857d78a40f92439",
+              "stage_archive_sha256": "0dd43129d016cc0ccb2cf581d48855299b3c43dcbad8654775a7c58a2f67dc20",
+              "stage": "PickBolt",
+              "frames": 459,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "short-bolt-164-+30-transport659579c000-p0.085",
+          "source": "c8c403de82d9a720a18d2d6a6d889c529118ff07005fe8d9cb1ff68b3ed55035",
+          "target_controls_sha256": "b3b3f9db52fb5ad6efac4ef7af519fd1468fb61bc24896f4f487168d6232c2ac",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-164-+30-transport659579c000-p0.085/shared/cpu-717/summary.json",
+              "sha256": "d0197e58a87fbc39e1c79e148f96a77aab4149d25db3f3bfb8ea36f73f85d145",
+              "stage_archive_sha256": "36b05e479f0944963398c5347fef392ef4e6d18ceb19af907a13034fdc2b3493",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-164-+30-transport659579c000-p0.085/shared/cpu-1917/summary.json",
+              "sha256": "1311904da87d548f4350819caecc20fd6ca4fcd440b883c8e4eb94af090dac98",
+              "stage_archive_sha256": "36b05e479f0944963398c5347fef392ef4e6d18ceb19af907a13034fdc2b3493",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-164-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "2011652f357bb91cc5e3febfbfc323bbdd709ad2751bbb7ee2dd3ec15a7f7f63",
+              "stage_archive_sha256": "99a21744dd5b8787fe42efc063ef87123d906d564cc91a5fe1f2ce417476acce",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-164-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "2011652f357bb91cc5e3febfbfc323bbdd709ad2751bbb7ee2dd3ec15a7f7f63",
+              "stage_archive_sha256": "99a21744dd5b8787fe42efc063ef87123d906d564cc91a5fe1f2ce417476acce",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    },
+    "bolt-128-+30": {
+      "phase_review": "boundary-finite/bolt-128-+30.json",
+      "review_sha256": "7de37b2b3227560e7b6b091beb7bf65638b6a7a108b7624416541e3d948e96b3",
+      "actions": [
+        {
+          "case": "short-bolt-128-+30-headcarrymeasured-acadd024",
+          "source": "afed9b02c91565e203b5db52d8b0dd775c703e0dcedd1da1565feb9c417d9723",
+          "target_controls_sha256": "76b63aadfd33875f2301227c663269bdc81fdb215e0e3a6caadcf09e8692dbde",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-128-+30-headcarrymeasured-acadd024/shared/cpu-717/summary.json",
+              "sha256": "bf919a1eeeeeb3a6bba6feb34f4811f69ecf898e22e892cd668b352304167790",
+              "stage_archive_sha256": "87221c06d9fc5a0da0e7f1658c54a8cf060a11bb1744d581ad237c5dffca2fa3",
+              "stage": "PickBolt",
+              "frames": 307,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-128-+30-headcarrymeasured-acadd024/shared/cpu-1917/summary.json",
+              "sha256": "cc851076ea86dab4b7ee5367286843adcea11bbb72d3ac2b4b3f77324664821e",
+              "stage_archive_sha256": "b83fa5e97ec9ea4f847615809cff74f07c4c52212768236a805ff8d0bdfb61e4",
+              "stage": "PickBolt",
+              "frames": 307,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-128-+30-headcarrymeasured-acadd024/shared/cuda-forward/summary.json",
+              "sha256": "321f5861c79d10b60d0d700482e8f3f1d1d07964adda1ad2022293d487174b6e",
+              "stage_archive_sha256": "276ecf0b3f2f4205e74180834956510d7d6451af9f4fa16aa735cb015a1daf9f",
+              "stage": "PickBolt",
+              "frames": 307,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-128-+30-headcarrymeasured-acadd024/shared/cuda-forward/summary.json",
+              "sha256": "321f5861c79d10b60d0d700482e8f3f1d1d07964adda1ad2022293d487174b6e",
+              "stage_archive_sha256": "276ecf0b3f2f4205e74180834956510d7d6451af9f4fa16aa735cb015a1daf9f",
+              "stage": "PickBolt",
+              "frames": 307,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "short-bolt-128-+30-transport659579c000-p0.085",
+          "source": "8a3baada27465374e803d22f38e39df111d233b21a73426ba3997b4b3b9956e9",
+          "target_controls_sha256": "3551c3a72a696da3f26b3c7ef58beca2fcbd0538908d55bd19cd68cfacfb93f4",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-128-+30-transport659579c000-p0.085/shared/cpu-717/summary.json",
+              "sha256": "abe32b8448d9cd267b41fb54ba22d6854fca621a0e7a04e8cc46c9c51ba930ab",
+              "stage_archive_sha256": "1f96f1d8182bf5418b2d98bee2e3e8e809d1e55b71ebde38f5139cb61b4eb325",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-128-+30-transport659579c000-p0.085/shared/cpu-1917/summary.json",
+              "sha256": "c69efdc4808ff522305739a767c3dcd84a86aecff9d981556b845cc92324ebec",
+              "stage_archive_sha256": "1f96f1d8182bf5418b2d98bee2e3e8e809d1e55b71ebde38f5139cb61b4eb325",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-128-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "0ee44f3d4484099e9670c5045df7920621cc215f36af2ae35a7811031f67974f",
+              "stage_archive_sha256": "1f40b0d6e24254817631cb5abdc3d8faa42eabf40ddfb7af7bbf7169ea950cad",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-128-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "0ee44f3d4484099e9670c5045df7920621cc215f36af2ae35a7811031f67974f",
+              "stage_archive_sha256": "1f40b0d6e24254817631cb5abdc3d8faa42eabf40ddfb7af7bbf7169ea950cad",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    },
+    "bolt-126-+30": {
+      "phase_review": "boundary-finite/bolt-126-+30.json",
+      "review_sha256": "81095bf69ab9495600df6b85f603a69de6b66f6007bc9273b6eec34415d99826",
+      "actions": [
+        {
+          "case": "short-bolt-126-+30-stroke55s717g100-d707230c-1d28d696a",
+          "source": "e79d27e6db5674de3c26328982bb2699aa8c34825caa8390c6c0c4c32f9feb70",
+          "target_controls_sha256": "70489c8e3eccd784f2ac148b3dad399e2aeeb9bae1e6c816b8e54f46b1b17211",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-126-+30-stroke55s717g100-d707230c-1d28d696a/shared/cpu-717/summary.json",
+              "sha256": "6b4dcea83bb9022395d1cdd1ceb4343cc7da2620c7b02e6b28d1716f64c2aa83",
+              "stage_archive_sha256": "d5c8a5b403581f4e08221346d0186c4b4828da9bc3cc63c032dd739156cbae35",
+              "stage": "PickBolt",
+              "frames": 280,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-126-+30-stroke55s717g100-d707230c-1d28d696a/shared/cpu-1917/summary.json",
+              "sha256": "99056d47a87d57cd8b5eac0d057c5e9eb3ba4d4073d1cf2ee6e847badfcd9594",
+              "stage_archive_sha256": "33f3b85b751d32e3e4cb84bc1a995960fcdc221871539282b1e8d73e73af66bd",
+              "stage": "PickBolt",
+              "frames": 280,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-126-+30-stroke55s717g100-d707230c-1d28d696a/shared/cuda-forward/summary.json",
+              "sha256": "21442f6a028739bb1d13b3ca1c696c4e959c542372c19414af6bd6b89645f2cc",
+              "stage_archive_sha256": "9fbcfb84edae8d934a570374adcdc2ae0f2f837cd708bc841805b41527aa9b65",
+              "stage": "PickBolt",
+              "frames": 280,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-126-+30-stroke55s717g100-d707230c-1d28d696a/shared/cuda-forward/summary.json",
+              "sha256": "21442f6a028739bb1d13b3ca1c696c4e959c542372c19414af6bd6b89645f2cc",
+              "stage_archive_sha256": "9fbcfb84edae8d934a570374adcdc2ae0f2f837cd708bc841805b41527aa9b65",
+              "stage": "PickBolt",
+              "frames": 280,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "short-bolt-126-+30-transport659579c000-p0.085",
+          "source": "11b26431db26a3d7b9f8ef0c5fb77c7ecfcabc825fd8ba019431ad42639d68bf",
+          "target_controls_sha256": "a75126711e0f8cd3a3022186cce8d664c6dd39b3157b47dcd9f65cb7dccba498",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-126-+30-transport659579c000-p0.085/shared/cpu-717/summary.json",
+              "sha256": "a079c55a92e22b5c94be5da5466d41fe7e2f7912b92c8b285451f473897ad067",
+              "stage_archive_sha256": "337c53735f007f1ea8bf5aba865646ef129fac32319a05ba606ac5cb95617a22",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-126-+30-transport659579c000-p0.085/shared/cpu-1917/summary.json",
+              "sha256": "71e5c8d923f7bfaf8431d21a6503e665dbd7e0840d4de96419ff0899393a8cda",
+              "stage_archive_sha256": "337c53735f007f1ea8bf5aba865646ef129fac32319a05ba606ac5cb95617a22",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-126-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "60efeafed8f4e7800bd8e76583cdadb1c6f13513969aed75f02d6d1319016fb3",
+              "stage_archive_sha256": "56df83f0aae3c6c13f108f31095234636c4bcb630087481e35af5d2d66dd7bae",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-126-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "60efeafed8f4e7800bd8e76583cdadb1c6f13513969aed75f02d6d1319016fb3",
+              "stage_archive_sha256": "56df83f0aae3c6c13f108f31095234636c4bcb630087481e35af5d2d66dd7bae",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    },
+    "bolt-056-+30": {
+      "phase_review": "boundary-finite/bolt-056-+30.json",
+      "review_sha256": "a9d6d167d7f857316f321b28752bdd36afac3e858d9fc4b99136845311fc0ddd",
+      "actions": [
+        {
+          "case": "short-bolt-056-+30-headfeedback157open20v6.0-89123d6",
+          "source": "930121276cd32096d0a8d8ae77cdc7551c823315978afaed6c3eebc4cdbbbac1",
+          "target_controls_sha256": "f2426dcc38e62b736cda8ff0749c9be043b95a50d7d3b765c5f3549fabdce92e",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-056-+30-headfeedback157open20v6.0-89123d6/shared/cpu-717/summary.json",
+              "sha256": "da3bd2a7fe0e7a2798b64a11842045702d985eae12bd8052dce73983536b3709",
+              "stage_archive_sha256": "ab217edbc0cf4bbcf1f4a0eb034ed433f6b587c90eecd2d1a83457ee79c37814",
+              "stage": "PickBolt",
+              "frames": 700,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-056-+30-headfeedback157open20v6.0-89123d6/shared/cpu-1917/summary.json",
+              "sha256": "b7b765a10a7072b325dbe6820e44c1b9332384d565ba0c63c86294fbb08079b6",
+              "stage_archive_sha256": "4d83df63c1ce2e38b68bf10f2148b656bebde59a96fb6517d50a782c40dbce81",
+              "stage": "PickBolt",
+              "frames": 700,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-056-+30-headfeedback157open20v6.0-89123d6/shared/cuda-forward/summary.json",
+              "sha256": "9f3d67c55e14801bc96093fa27ca99e3396e2c2fced1c010fef3877d2115a8ae",
+              "stage_archive_sha256": "d5d05bc880cf1e3e69ef0e1e2ba1b25e21ee2b0ae625055d5294fc5739ae3631",
+              "stage": "PickBolt",
+              "frames": 700,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-056-+30-headfeedback157open20v6.0-89123d6/shared/cuda-forward/summary.json",
+              "sha256": "9f3d67c55e14801bc96093fa27ca99e3396e2c2fced1c010fef3877d2115a8ae",
+              "stage_archive_sha256": "d5d05bc880cf1e3e69ef0e1e2ba1b25e21ee2b0ae625055d5294fc5739ae3631",
+              "stage": "PickBolt",
+              "frames": 700,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "short-bolt-056-+30-transport659579c000-p0.085",
+          "source": "d17700a0a91cd7643ac0d93347bf84d1334d8219189d8e6dbf9309eb6f359098",
+          "target_controls_sha256": "5808081d785d76efda70eceb9135500621f53d1ac8410e04830f00ab4c7cc414",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-056-+30-transport659579c000-p0.085/shared/cpu-717/summary.json",
+              "sha256": "f42e964ea822ce3c2ebd1bbb64ea03410757b47e0a3bbd6e7087837b83e08b72",
+              "stage_archive_sha256": "fcdf23fd125d6d248eeb4aae6826596bfc87cc31ea9db0282c8ec40dfede82ae",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-056-+30-transport659579c000-p0.085/shared/cpu-1917/summary.json",
+              "sha256": "8cc26c4c97ca51a35c54216be1396bf9d34b8216202b23d4056214185f49f5e0",
+              "stage_archive_sha256": "878a02e67969ee1c376818cb600ee17d609e13df92306177f8b7e74967c4c01b",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-056-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "f89554bea804e860e38fa41af104021bd8faacd9ef8f8492e6494c24f54311c3",
+              "stage_archive_sha256": "7d43e9a5a1e31105bec01b0973761190f24b3300ec6860a20a21c3e0b8af7c35",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-056-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "f89554bea804e860e38fa41af104021bd8faacd9ef8f8492e6494c24f54311c3",
+              "stage_archive_sha256": "7d43e9a5a1e31105bec01b0973761190f24b3300ec6860a20a21c3e0b8af7c35",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    },
+    "bolt-162-+30": {
+      "phase_review": "boundary-finite/bolt-162-+30.json",
+      "review_sha256": "19db4681c17630b2134c85df1d4b5c7e385a183b6a94afbc9c2601cf1fc61d22",
+      "actions": [
+        {
+          "case": "short-bolt-162-+30-measuredcontacts1917g0-e3beb47b",
+          "source": "32d7e89d2585b35821427407d2b50adb45245095a8be310f920c0786a27b98dd",
+          "target_controls_sha256": "61655683ece4e8a263d67065bb37dbb11f8bfc96c4331272b5e30d0d0c7bbc6c",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-162-+30-measuredcontacts1917g0-e3beb47b/shared/cpu-717/summary.json",
+              "sha256": "801d44a215b8a56a25b8aa161d0fa63d3df310f44d7c270bf7959fb25f00c6ba",
+              "stage_archive_sha256": "ab9503cac0e20b7dd974caf9b8337ff456feb7494a81d54ae7ab9d5665bc8653",
+              "stage": "PickBolt",
+              "frames": 498,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-162-+30-measuredcontacts1917g0-e3beb47b/shared/cpu-1917/summary.json",
+              "sha256": "0eba4eae8d044166accac2617c69697a92f43cecee7bafec016b16c665a0636a",
+              "stage_archive_sha256": "ab9503cac0e20b7dd974caf9b8337ff456feb7494a81d54ae7ab9d5665bc8653",
+              "stage": "PickBolt",
+              "frames": 498,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-162-+30-measuredcontacts1917g0-e3beb47b/shared/cuda-forward/summary.json",
+              "sha256": "4c25a96cd8f00419ef1042392e09c493c291a079e747ff59f5827adec562360d",
+              "stage_archive_sha256": "badfa54bbec892adf89708b30cfbd26fac265f0b0ee202e0c8a1b3e7124174f4",
+              "stage": "PickBolt",
+              "frames": 498,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-162-+30-measuredcontacts1917g0-e3beb47b/shared/cuda-forward/summary.json",
+              "sha256": "4c25a96cd8f00419ef1042392e09c493c291a079e747ff59f5827adec562360d",
+              "stage_archive_sha256": "badfa54bbec892adf89708b30cfbd26fac265f0b0ee202e0c8a1b3e7124174f4",
+              "stage": "PickBolt",
+              "frames": 498,
+              "order": "cuda-forward"
+            }
+          ]
+        },
+        {
+          "case": "short-bolt-162-+30-transport659579c000-p0.085",
+          "source": "ec7c36fdff310482d3936af9092691978d7e643a1d6d18bdf213fe7809f6a033",
+          "target_controls_sha256": "afe3de50acb41a1828fba58c6424e7c3dc042fd108974ebd16b64bdec830757d",
+          "observations": [
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-162-+30-transport659579c000-p0.085/shared/cpu-717/summary.json",
+              "sha256": "3abeca6da99a0c58c145f94c9a9ab4d31fecaf94d275ee29138040c5aa679ca8",
+              "stage_archive_sha256": "bc0ea745475b1755aeab0488d2f1bb4017bbb15cd247becd200abeb3d0753e6b",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-717"
+            },
+            {
+              "seed": 1917,
+              "slot": 0,
+              "raw": "short-co-table/short-bolt-162-+30-transport659579c000-p0.085/shared/cpu-1917/summary.json",
+              "sha256": "f8158c408a041fb9e569fed8402ed970a5f30443afce44573d51bdab1f244765",
+              "stage_archive_sha256": "bc0ea745475b1755aeab0488d2f1bb4017bbb15cd247becd200abeb3d0753e6b",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cpu-1917"
+            },
+            {
+              "seed": 717,
+              "slot": 0,
+              "raw": "pair/short-co-table/short-bolt-162-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "5c14632ed3e924c6912676beb543f05c01b446696941f1bd0af59d5b1b411c50",
+              "stage_archive_sha256": "780a0d36eef60fd3fa63a9faa06763f5fe5970b4bc9f7e1ee9e3e7bd2ef001e9",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            },
+            {
+              "seed": 1917,
+              "slot": 1,
+              "raw": "pair/short-co-table/short-bolt-162-+30-transport659579c000-p0.085/shared/cuda-forward/summary.json",
+              "sha256": "5c14632ed3e924c6912676beb543f05c01b446696941f1bd0af59d5b1b411c50",
+              "stage_archive_sha256": "780a0d36eef60fd3fa63a9faa06763f5fe5970b4bc9f7e1ee9e3e7bd2ef001e9",
+              "stage": "PickBolt",
+              "frames": 216,
+              "order": "cuda-forward"
+            }
+          ]
+        }
+      ],
+      "native_present": false
+    }
+  },
+  "activated": 1796369655.285736
+}

@@ -1,0 +1,56 @@
+{
+  "case": "inward-left-m362-bolt-055--15-near--upright6006d374f354y0",
+  "carrier": "shared",
+  "seeds": [
+    717
+  ],
+  "backend": "cpu",
+  "layout": {
+    "bolt": [
+      -0.362,
+      1.014
+    ],
+    "bolt_yaw": -15,
+    "nut": [
+      -0.085,
+      -0.119
+    ],
+    "free_nut_yaw": 26
+  },
+  "frozen_source_sha256": "cbcc3ae4ea4c7c8181a4efa080b880e03affdb54a438ba977d399a02774e442a",
+  "stages": {
+    "PickBolt": {
+      "registration": "NutBoltPickBolt-Sharpa-v1",
+      "registered_source_sha256": "fd8d4d0e5411b5df66e556334351596ae2b4f37be3de6d5cf9909d5e1b162b24",
+      "actual_class": "NutBoltPickBoltEnv",
+      "action_map": {
+        "arm": [
+          0,
+          7
+        ],
+        "hand": [
+          7,
+          29
+        ]
+      },
+      "robot": "panda_sharpa_hand_left_angled_mobile_base",
+      "has_nut": true,
+      "has_platform": true,
+      "source_start": 0,
+      "source_end": 524,
+      "active_slots": [
+        true
+      ],
+      "first_native": [
+        460
+      ],
+      "frames": 460,
+      "archive_sha256": "9515e56c2f30085dc4c6593f5af810a347e7db9ddb2cfd3fbac1af82cd233c3c",
+      "loose_nut_max_xy_drift_m": [
+        0.0004918695776723325
+      ]
+    }
+  },
+  "donor_type": "fresh same run",
+  "program_sha256": "4d39ca64c444086a1eb717125dcb79da8ae8df9854cb82d20ce449cc0a131b8c"
+}

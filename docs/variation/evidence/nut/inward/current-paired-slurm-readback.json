@@ -1,0 +1,475 @@
+{
+  "node": "NodeName=lyg0318 Arch=x86_64 CoresPerSocket=38  CPUAlloc=4 CPUEfctv=152 CPUTot=152 CPULoad=2.11 AvailableFeatures=(null) ActiveFeatures=(null) Gres=gpu:idx0:1,gpu:idx1:1,gpu:idx2:1,gpu:idx3:1,gpu:idx4:1,gpu:idx5:1,gpu:idx6:1,gpu:idx7:1,shard:idx0:19,shard:idx1:19,shard:idx2:19,shard:idx3:19,shard:idx4:19,shard:idx5:19,shard:idx6:19,shard:idx7:19 NodeAddr=10.10.41.78 NodeHostName=lyg0318 Version=25.05.8 OS=Linux 5.15.0-94-generic #104-Ubuntu SMP Tue Jan 9 15:25:40 UTC 2024  RealMemory=980102 AllocMem=0 FreeMem=500087 Sockets=2 Boards=1 State=MIXED+DRAIN ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A Partitions=a100  BootTime=2026-10-28T12:54:02 SlurmdStartTime=2026-12-03T11:34:55 LastBusyTime=2026-12-04T22:33:18 ResumeAfterTime=None CfgTRES=cpu=152,mem=980102M,billing=152,gres/gpu=8,gres/shard=152 AllocTRES=cpu=4,gres/shard=1 CurrentWatts=0 AveWatts=0 Reason=Duplicate jobid [slurm@2026-12-04T22:33:19]",
+  "queue": [
+    "156961|fur-cuda-current-4|PENDING|(launch failed requeued held)|gres/shard:idx4:1",
+    "156960|fur-cuda-current-3|PENDING|(launch failed requeued held)|gres/shard:idx3:1",
+    "156959|fur-cuda-current-2|PENDING|(launch failed requeued held)|gres/shard:idx2:1",
+    "156958|fur-cuda-current-0|PENDING|(launch failed requeued held)|gres/shard:idx0:1",
+    "156957|nut-inward566-near-1|PENDING|(launch failed requeued held)|gres/shard:idx1:1",
+    "156956|nut-inwardaudit-p181-p176-5|PENDING|(launch failed requeued held)|gres/shard:idx5:1",
+    "156794|nut-inwardp161-contact-5|PENDING|(launch failed requeued held)|gres/shard:idx5:1"
+  ],
+  "ledgers": {
+    "156794": {
+      "records": [
+        {
+          "key": "inward-p161-nut-065--15-near--facet71d9ae180",
+          "physical_card": "5",
+          "job": "156794",
+          "rank": 1,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390400.011374,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "6defbcca4967b51904694924973845693a8aa3d9d9d9b040c3e8a4ec0d6884d5",
+          "inward_point": "inward-p161-nut-065--15-near",
+          "rc": 0,
+          "finished": 1796391308.5421677
+        },
+        {
+          "key": "inward-p161-nut-065--15-near--prior12d4878b470",
+          "physical_card": "5",
+          "job": "156794",
+          "rank": 3,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390400.0109768,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "64a023846598e9992f3137b65e5c30d82a5ed5447309084343e660ec98a824d0",
+          "inward_point": "inward-p161-nut-065--15-near",
+          "rc": 0,
+          "finished": 1796391380.288605
+        },
+        {
+          "key": "inward-p161-nut-071--15-near--facet72f428888",
+          "physical_card": "5",
+          "job": "156794",
+          "rank": 0,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390400.0180693,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "411869c95bef8b075b6218fd5817397c01ea3525866ce2c01ffb4267c555b282",
+          "inward_point": "inward-p161-nut-071--15-near",
+          "rc": 0,
+          "finished": 1796391315.0852473
+        },
+        {
+          "key": "inward-p161-nut-071--15-near--prior441d7d46360",
+          "physical_card": "5",
+          "job": "156794",
+          "rank": 2,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390400.0175807,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "d81f7cc95d6a0e5b33ed71804185b70b4f0507e3a478f186ba63cb60ad26f86a",
+          "inward_point": "inward-p161-nut-071--15-near",
+          "rc": 0,
+          "finished": 1796391401.6124864
+        }
+      ],
+      "infrastructure": [],
+      "claimed": [
+        "inward-p161-nut-065--15-near--facet71d9ae180",
+        "inward-p161-nut-065--15-near--prior12d4878b470",
+        "inward-p161-nut-071--15-near--facet72f428888",
+        "inward-p161-nut-071--15-near--prior441d7d46360"
+      ],
+      "remote": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/nut/inward-p161"
+    },
+    "156956": {
+      "records": [
+        {
+          "key": "inward-p176-nut-065--15-near--facetaed645a17",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 3,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391738.6046078,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "6ee1af648665e99022495f056cbafcbe2244e62046cbc6eac405e0a56d810dfe",
+          "inward_point": "inward-p176-nut-065--15-near",
+          "rc": 0,
+          "finished": 1796392376.7159166
+        },
+        {
+          "key": "inward-p176-nut-065--15-near--prior6ab965f9e70",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 2,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391734.5100255,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "e9cdf438001272cdeb587dcd2bc6dd78aa30f5a3c8136fe161c6684e2ba1e7d3",
+          "inward_point": "inward-p176-nut-065--15-near",
+          "rc": 0,
+          "finished": 1796392416.1576762
+        },
+        {
+          "key": "inward-p176-nut-071--15-near--facet68cabddfc",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 0,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391810.7301404,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "a3bc9cd58c9ad95e903cdbd0bbe9598de4b36694ef424a90f5c66d61ef1aedc4",
+          "inward_point": "inward-p176-nut-071--15-near",
+          "rc": 0,
+          "finished": 1796392439.412998
+        },
+        {
+          "key": "inward-p176-nut-071--15-near--prior90b4a52a1c0",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 1,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391769.121328,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "f63620372827c899b4df9fe3a4907245b36c987f1e05c551cffe65b030dd1985",
+          "inward_point": "inward-p176-nut-071--15-near",
+          "rc": 0,
+          "finished": 1796392437.617065
+        },
+        {
+          "key": "inward-p181-nut-065--15-near--facete1a906887",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 3,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390797.7298932,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "03a0ef92f32ba465ecd15d05c4212c491f0f65450c74a11dd8c68daed0d3ffaa",
+          "inward_point": "inward-p181-nut-065--15-near",
+          "rc": 0,
+          "finished": 1796391738.6002913
+        },
+        {
+          "key": "inward-p181-nut-065--15-near--prioraf0b369b9e0",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 1,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390797.729507,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "9c2423468b6597da861b54ea399ab42c694974858f442e0bf37f0940a786dfe6",
+          "inward_point": "inward-p181-nut-065--15-near",
+          "rc": 0,
+          "finished": 1796391769.1176782
+        },
+        {
+          "key": "inward-p181-nut-071--15-near--facet61efa74a2",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 2,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390797.7339177,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "40b4f74da542bf38c71b0a60dc69e1e218ee2d51882c264b1422d77a2b581397",
+          "inward_point": "inward-p181-nut-071--15-near",
+          "rc": 0,
+          "finished": 1796391734.506119
+        },
+        {
+          "key": "inward-p181-nut-071--15-near--prioraab24268f20",
+          "physical_card": "5",
+          "job": "156956",
+          "rank": 0,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390797.7333353,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "2d761f3cbe3d838288a0d7c02f0c6590f47cc4a4d29886e8dd3f367a82531495",
+          "inward_point": "inward-p181-nut-071--15-near",
+          "rc": 0,
+          "finished": 1796391810.7264776
+        }
+      ],
+      "infrastructure": [],
+      "claimed": [
+        "inward-p176-nut-065--15-near--facetaed645a17",
+        "inward-p176-nut-065--15-near--prior6ab965f9e70",
+        "inward-p176-nut-071--15-near--facet68cabddfc",
+        "inward-p176-nut-071--15-near--prior90b4a52a1c0",
+        "inward-p181-nut-065--15-near--facete1a906887",
+        "inward-p181-nut-065--15-near--prioraf0b369b9e0",
+        "inward-p181-nut-071--15-near--facet61efa74a2",
+        "inward-p181-nut-071--15-near--prioraab24268f20"
+      ],
+      "remote": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/nut/inward-audit-p181-p176"
+    },
+    "156957": {
+      "records": [
+        {
+          "key": "inward-m566-bolt-000-+15-near--original9ec3c788",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 1,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390806.0351377,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "606ce7a3f73bc13530ac7e13690755860d93ce98769c914719255b7505dc6254",
+          "inward_point": "inward-m566-bolt-000-+15-near",
+          "rc": 0,
+          "finished": 1796391803.830561
+        },
+        {
+          "key": "inward-m566-bolt-000-+15-near--regrip-liftslowa2363306f",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 3,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391493.6174185,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "aea88c52870817d1d111b8fcc8d14b13eda84f074a98f85467597b7c6f75f453",
+          "inward_point": "inward-m566-bolt-000-+15-near",
+          "rc": 0,
+          "finished": 1796392497.364199
+        },
+        {
+          "key": "inward-m566-bolt-000--15-near--originalae760ae5",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 3,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390806.0352933,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "5aab2134069c7c44d4d41b686ef54499b506ca873a6aa519e788902554e71bd4",
+          "inward_point": "inward-m566-bolt-000--15-near",
+          "rc": 0,
+          "finished": 1796391493.6140988
+        },
+        {
+          "key": "inward-m566-bolt-000--15-near--regrip-liftslow2c5c81a46",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 0,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391755.3980052,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "6642c26fdcb8de5b5f964857c5cb6e287db903e0844b5a7219f989b13c105e74",
+          "inward_point": "inward-m566-bolt-000--15-near",
+          "rc": 0,
+          "finished": 1796392452.9917004
+        },
+        {
+          "key": "inward-m566-bolt-000--15-near--regrip1f751dcan136r8100b91e0",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 2,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391798.6392863,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "86bad86c0aa26d061688b607077386abadb7cb645da0a6c19b174c4284d8722d",
+          "inward_point": "inward-m566-bolt-000--15-near",
+          "rc": 0,
+          "finished": 1796392430.257342
+        },
+        {
+          "key": "inward-m566-bolt-092-+15-near--original841f3535",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 1,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796391803.8340106,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "d4e64a4e940c02d6992df24ae9098f546533a79c7cf5cb863171d0b8c6c3aaff",
+          "inward_point": "inward-m566-bolt-092-+15-near",
+          "rc": 0,
+          "finished": 1796392640.9167945
+        },
+        {
+          "key": "inward-m566-bolt-092--15-near--originalb2c1e3b9",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 2,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796392430.260468,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "5177670638606694628ed373227c01b1af85b74521cf624faa20b39583a5a253",
+          "inward_point": "inward-m566-bolt-092--15-near",
+          "rc": 0,
+          "finished": 1796392758.0135186
+        },
+        {
+          "key": "inward-m566-bolt-164-+15-near--originalb19370aa",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 2,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390806.0405452,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "f1191cf8e205c688771b1fa0e86299600a5a30ca8f6c0d36e755e72a96f535f8",
+          "inward_point": "inward-m566-bolt-164-+15-near",
+          "rc": 0,
+          "finished": 1796391798.6358461
+        },
+        {
+          "key": "inward-m566-bolt-164--15-near--original892d2e02",
+          "physical_card": "1",
+          "job": "156957",
+          "rank": 0,
+          "seeds": [
+            717,
+            1917
+          ],
+          "claim_time": 1796390806.0410416,
+          "entry_sha256": "9b65df5a9190a887448b088e6a1bdaf981f56c75365fb1176e04b9c332320f0d",
+          "source": "401a4119b5dc4f681fb5a5206ae9a8ed6ced0be3e8effdef1d7db542423604a3",
+          "inward_point": "inward-m566-bolt-164--15-near",
+          "rc": 0,
+          "finished": 1796391755.3943908
+        }
+      ],
+      "infrastructure": [],
+      "claimed": [
+        "inward-m566-bolt-000-+15-near--original9ec3c788",
+        "inward-m566-bolt-000-+15-near--regrip-liftslowa2363306f",
+        "inward-m566-bolt-000--15-near--originalae760ae5",
+        "inward-m566-bolt-000--15-near--regrip-liftslow2c5c81a46",
+        "inward-m566-bolt-000--15-near--regrip1f751dcan136r8100b91e0",
+        "inward-m566-bolt-092-+15-near--original841f3535",
+        "inward-m566-bolt-092--15-near--originalb2c1e3b9",
+        "inward-m566-bolt-164-+15-near--originalb19370aa",
+        "inward-m566-bolt-164--15-near--original892d2e02"
+      ],
+      "remote": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/nut/inward-m566"
+    }
+  },
+  "observed_utc": "2026-12-04T15:25:11.494484+00:00",
+  "monica": {
+    "node": "lyg0318",
+    "observed_utc": "2026-12-04T15:24:44.294888+00:00",
+    "time": 1796397884.294888,
+    "cards": [
+      {
+        "index": 0,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 0 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 1,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 1 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 2,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 2 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 3,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 3 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 4,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 4 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 5,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 5 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 6,
+        "available_shards": 18,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 6 \u00b7 Shard 18/19 \u00b7 0/0 MiB"
+      },
+      {
+        "index": 7,
+        "available_shards": 19,
+        "total_shards": 19,
+        "free_mib": 0,
+        "used_mib": 0,
+        "total_mib": 0,
+        "title": "GPU 7 \u00b7 Shard 19/19 \u00b7 0/0 MiB"
+      }
+    ]
+  }
+}

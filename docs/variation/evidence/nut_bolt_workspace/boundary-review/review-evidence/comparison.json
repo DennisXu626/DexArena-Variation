@@ -1,0 +1,125 @@
+{
+  "enrolled_xy_mm": [
+    -171,
+    56
+  ],
+  "requested_angle_deg": 30,
+  "actual_xy_mm": [
+    -169.39874267578125,
+    55.96683883666992
+  ],
+  "axis_error_mm": 1.6016006621869245,
+  "first_engagement_deg": 29.345237731933594,
+  "native_events": {
+    "PickBolt": 142,
+    "SeatNut": 310,
+    "TurnNut": 92
+  },
+  "issued_source_ranges": [
+    [
+      0,
+      142
+    ],
+    [
+      700,
+      1010
+    ],
+    [
+      1500,
+      2101
+    ]
+  ],
+  "observation_frames": 601,
+  "opened_last_five_net_rad": [
+    10.832135200500488,
+    10.832135200500488,
+    10.832135200500488,
+    10.832135200500488,
+    10.832135200500488
+  ],
+  "identical_arrays_per_archive": {
+    "PickBolt-event-state.npz": 7,
+    "PickBolt-initial.npz": 7,
+    "PickBolt.npz": 10,
+    "SeatNut-event-state.npz": 7,
+    "SeatNut-initial.npz": 7,
+    "SeatNut-readback.npz": 7,
+    "SeatNut-source.npz": 7,
+    "SeatNut.npz": 10,
+    "TurnNut-event-state.npz": 7,
+    "TurnNut-initial.npz": 7,
+    "TurnNut-readback.npz": 7,
+    "TurnNut-source.npz": 7,
+    "TurnNut.npz": 10
+  },
+  "measured_task_commit": "d11efb5f7b06da4cf74cc4046ffa8f5030f2851a",
+  "registered_task_sha256": {
+    "tasks/nut_bolt/nut_bolt_pick_bolt.py": {
+      "checkout": "fd8d4d0e5411b5df66e556334351596ae2b4f37be3de6d5cf9909d5e1b162b24",
+      "git_blob": "fe84052949fb842e99208b5872d1eea3f5e36c1b4dcd3cb2d659b7915b789512"
+    },
+    "tasks/nut_bolt/nut_bolt_seat_nut.py": {
+      "checkout": "58f4826da725f05b8cef05ba7c93e12b7ac22911b5d603c8fd1764a841f42e65",
+      "git_blob": "610ff2ffabfe191324e01c3dbbe73d2d542c5179ff26e3f19c7db1838612480e"
+    },
+    "tasks/nut_bolt/nut_bolt_turn_nut.py": {
+      "checkout": "25c1163e57b96910219beeb3d5d4fe192da878a91a2b58309811be1221cdc1f6",
+      "git_blob": "2bbc36a3b9881aec8c2a3495e933b6516e457b284f361982e63984cff6f1bfe9"
+    }
+  },
+  "runner_sha256": "4d39ca64c444086a1eb717125dcb79da8ae8df9854cb82d20ce449cc0a131b8c",
+  "frozen_controls_sha256": "3011de1fa2527e5ae301b8ca8be439e68c5666378435f9d0d6d388a38fc86d32",
+  "planning_receipt_sha256": "bdd3a077942e1e4bdaeab74d18d0f15e6a2acd86d2d0c3cf9aaae2050c4de607",
+  "cold_receipt_sha256": "bdd3a077942e1e4bdaeab74d18d0f15e6a2acd86d2d0c3cf9aaae2050c4de607",
+  "cold_receipt": "nut-axis004-cold/short-axis-004-+30-edgeorderedb635347c6b/shared/cpu-717/summary.json",
+  "camera": {
+    "PickBolt": {
+      "step": 142,
+      "pixels": {
+        "bolt": 26,
+        "nut": 16
+      },
+      "sha256": {
+        "PickBolt.json": "de59fd5e6570982c5807ae9de432888b4f21ab9dc3eec0f6e0863e1a480f0873",
+        "PickBolt.png": "0e3fe884403399aed5f75b1d55d33744a1dd5882a27d1aa04a4b78d79b140038",
+        "PickBolt-segmentation.npz": "b23988c4a5433237ca6369247afdc904afbe5cabae1b87cb6ceda4e45056626d"
+      }
+    },
+    "SeatNut": {
+      "step": 310,
+      "pixels": {
+        "bolt": 13,
+        "nut": 10
+      },
+      "sha256": {
+        "SeatNut.json": "bf3045adc3b79cf91a7b4d1ab48fe81ec86e24e8cd55063d17b819eefc40da52",
+        "SeatNut.png": "2901857a7d5decf75ba6a14c9e94542d9048e933f770d565d77bf1f611ee8ee3",
+        "SeatNut-segmentation.npz": "9473942057ba034aa517419eaad9a6f5ce0f97ae6ef8910bf204a95e93b89b6f"
+      }
+    },
+    "TurnNut": {
+      "step": 92,
+      "pixels": {
+        "bolt": 0,
+        "nut": 0
+      },
+      "sha256": {
+        "TurnNut.json": "883c6208bdaad8bdecd8126638268c16750bac54a056367349ba822ffba4441b",
+        "TurnNut.png": "c3cdb42ddb6c3167e826274e20806fe133efed55484ed6c145afd614ae59f77d",
+        "TurnNut-segmentation.npz": "e2c745e6f90c53545f74abb913f814038f144ddcc974ce79a9218bb85e97e872"
+      }
+    },
+    "TurnNut-open-tail": {
+      "step": 601,
+      "pixels": {
+        "bolt": 1,
+        "nut": 0
+      },
+      "sha256": {
+        "TurnNut-open-tail.json": "c86515ad58855b667cbc4f6bfa30e73ac5bad896eb71e07bd31a2256d6b00b13",
+        "TurnNut-open-tail.png": "559b00fb8b578a5818527c1dd402a11ad1120cc9dc34f41beedda9f111509e1b",
+        "TurnNut-open-tail-segmentation.npz": "ccf3fb2d6315933f23067c726ddc63a70754aff2db2cd692059ea9fe04960725"
+      }
+    }
+  }
+}

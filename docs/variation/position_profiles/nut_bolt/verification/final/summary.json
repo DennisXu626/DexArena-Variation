@@ -1,0 +1,156 @@
+{
+  "family": "nut_bolt",
+  "base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "prior": "a3577ab2a0aa6e2c5db9adade3e0818a7d063faf",
+  "source": "69ec262c358ad23b2b7f6da6bdf46bc05661b608",
+  "tree": "7ebb54d78d9acac9bacfd42fbd302f41886fa706",
+  "combined_source": "70449be93252ac6e331f7e8f35f0a38f079addf9",
+  "combined_tree": "0c489f4304bef45545d8f90a2f6590fe45b44c39",
+  "points": {
+    "total": 294,
+    "accept": 272,
+    "reject": 22,
+    "mismatch": 0
+  },
+  "groups": {
+    "seed_replay": [
+      18,
+      0,
+      0
+    ],
+    "boundary": [
+      82,
+      8,
+      0
+    ],
+    "interpolation": [
+      30,
+      0,
+      0
+    ],
+    "extrapolation": [
+      28,
+      2,
+      0
+    ],
+    "xy_only": [
+      82,
+      8,
+      0
+    ],
+    "yaw_only": [
+      12,
+      0,
+      0
+    ],
+    "operator": [
+      12,
+      0,
+      0
+    ],
+    "joint": [
+      8,
+      4,
+      0
+    ]
+  },
+  "reasons": {
+    "axis_disc": 22
+  },
+  "margins": {
+    "table": {
+      "m": 0.01585898999999996,
+      "pair": "bolt/table",
+      "sample": "PickBolt/rectangular/boundary/bolt/B2"
+    },
+    "pair": {
+      "m": 0.07331398233354597,
+      "pair": "axis/nut",
+      "sample": "SeatNut/wide/boundary/nut/B2"
+    }
+  },
+  "paired": 12,
+  "faults": 9,
+  "actions": [
+    {
+      "file": "wide-representative.json",
+      "case": "representative",
+      "profile": "wide",
+      "stages": [
+        "PickBolt",
+        "SeatNut",
+        "TurnNut"
+      ],
+      "first_steps": [
+        133,
+        129,
+        161
+      ],
+      "passed": 3,
+      "handoffs": 2
+    },
+    {
+      "file": "wide-recorded-boundary.json",
+      "case": "recorded-boundary",
+      "profile": "wide",
+      "stages": [
+        "SeatNut"
+      ],
+      "first_steps": [
+        555
+      ],
+      "passed": 1,
+      "handoffs": 0
+    },
+    {
+      "file": "rectangular-representative.json",
+      "case": "representative",
+      "profile": "rectangular",
+      "stages": [
+        "PickBolt",
+        "SeatNut",
+        "TurnNut"
+      ],
+      "first_steps": [
+        133,
+        129,
+        161
+      ],
+      "passed": 3,
+      "handoffs": 2
+    },
+    {
+      "file": "rectangular-recorded-boundary.json",
+      "case": "recorded-boundary",
+      "profile": "rectangular",
+      "stages": [
+        "SeatNut"
+      ],
+      "first_steps": [
+        555
+      ],
+      "passed": 1,
+      "handoffs": 0
+    }
+  ],
+  "unit_tests": 35,
+  "command_exits": {
+    "passed": 24,
+    "total": 24
+  },
+  "files_reviewed": 401,
+  "python_sources": 42,
+  "source_text_lines": 269120,
+  "human": {
+    "completed": 0,
+    "named_rows": 7,
+    "applicable_profile_cases": 12
+  },
+  "figures": 14,
+  "existing_family_tests": {
+    "files": 4,
+    "family_passed": 57,
+    "combined_passed": 57,
+    "skipped": 0
+  }
+}

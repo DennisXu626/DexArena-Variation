@@ -1,0 +1,20 @@
+{
+  "reviewed_commit": "ab12c0cbacc945f70f92f7d5b5cc09e176d2c1f9",
+  "backend": "Windows physx_cpu, single scene",
+  "observations": {
+    "cache45.log": {
+      "sha256": "3a5d2aea2720d13910324eafeeb224334077ed3aa49fe8434068d416c7a8fbf1",
+      "stdout": [
+        "cloned same storage True accepted True",
+        "original same storage True RuntimeError unsupported operation: some elements of the input tensor and the written-to tensor refer to a single memory location. Please clone() the tensor before performing the operation. has record False"
+      ]
+    },
+    "raw-width.log": {
+      "sha256": "4d3c97e3bc10155f20be947ab5448f0bdd42af7e9ac589fd13c012f5a17623a5",
+      "stdout": [
+        "ValueError screwing_task_state must have 19, 20, 22, or 24 fields",
+        "saved-xy [0.08596932888031006, -0.2914658188819885] before-xy [0.061904728412628174, -0.30246832966804504] after-xy [0.08596932888031006, -0.2914658188819885] state-preserved False clock before/after 1 0 record before/after True False"
+      ]
+    }
+  }
+}

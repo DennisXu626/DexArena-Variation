@@ -24,6 +24,7 @@ def load(name, path):
 
 
 PARENT = load('furniture_appearance_cpu', 'tasks/furniture_assembly/appearance.py')
+POSITION = load('nut_bolt_position_cpu', 'tasks/nut_bolt/position_layout.py')
 with patch.dict(sys.modules, {'tasks.furniture_assembly.appearance': PARENT}):
     MODULE = load('nut_bolt_appearance_cpu', 'tasks/nut_bolt/appearance.py')
 
@@ -101,7 +102,8 @@ class NativeResetSpy:
 with patch.dict(sys.modules, {'sapien': SimpleNamespace()}):
     PARENT_SCOPE = load('furniture_reset_scope_cpu', 'tasks/furniture_assembly/reset_scope.py')
 with patch.dict(sys.modules, {'tasks.furniture_assembly.reset_scope': PARENT_SCOPE,
-                              'tasks.nut_bolt.appearance': MODULE}):
+                              'tasks.nut_bolt.appearance': MODULE,
+                              'tasks.nut_bolt.position_layout': POSITION}):
     RESET_MODULE = load('nut_bolt_reset_scope_cpu', 'tasks/nut_bolt/reset_scope.py')
 
 
@@ -146,6 +148,33 @@ class NutBoltResetScopeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'partial reset must omit seed'):
                 env.reset(seed=seed, options={'env_idx': [1]})
             self.assertEqual(self.snapshot(env), before)
+
+    def test_position_request_validates_every_row_before_reset(self):
+        env = ResetHarness()
+        env.position_layout_task = "PickBolt"
+        env.bolt_spawn_xy = (-.25, -.22)
+        before = self.snapshot(env)
+        for bad in ([True, -.22], [float("nan"), -.22], [10**1000, 0], [-.3201, -.22]):
+            options = {"position_layout": {"0": {}, "1": {"bolt_spawn_xy_m": bad}}}
+            with self.assertRaisesRegex(ValueError, "position_layout env 1"):
+                env.reset(options=options)
+            self.assertEqual(self.snapshot(env), before)
+        with self.assertRaisesRegex(ValueError, "one string key per selected"):
+            env.reset(options={"env_idx": [1], "position_layout": {"0": {}}})
+        with self.assertRaisesRegex(ValueError, "state restoration"):
+            env.reset(options={"reset_to_env_states": {}, "position_layout": {"0": {}, "1": {}}})
+        self.assertEqual(self.snapshot(env), before)
+
+    def test_position_request_uses_selected_short_task_and_preserves_native_long(self):
+        env = ResetHarness()
+        with self.assertRaisesRegex(ValueError, "three Nut & Bolt short tasks"):
+            env.reset(options={"position_layout": {"0": {}, "1": {}}})
+        env.position_layout_task = "TurnNut"
+        env.bolt_place_center_xy = (-.12, 0.)
+        options = {"env_idx": [1], "position_layout": {"1": {"threaded_nut_relative_yaw_deg": 20}}}
+        env.reset(options=options)
+        self.assertEqual(options, {"env_idx": [1], "position_layout": {"1": {"threaded_nut_relative_yaw_deg": 20}}})
+        self.assertEqual(env.calls[-1][1]["position_layout"], options["position_layout"])
 
     def test_invalid_indices_rejected_before_parent_reset(self):
         for indices in ([1, 0], [], [0, 0], [-1], [2], [.5], [True], np.array([[0]])):
@@ -485,8 +514,9 @@ class NutBoltAppearanceTests(unittest.TestCase):
         self.assertEqual(Counter(MODULE.role_order('nut')), dict(reference_face=1, body=5))
 
     def test_protected_task_formulas_and_physics_match_main(self):
-        # Scope wrappers only affect reset bookkeeping. Normalize those wrappers
-        # and compare judgment, rewards, locking and geometry with the main tree.
+        # Compare against the reviewed main object even in a clean PR checkout.
+        # Shared-table and rectangular tasks alone count once per control step.
+        base = "00cc8e0469207afa03e49981fa65aa5cb2d144fe"
         paths = [ROOT / 'tasks/nut_bolt' / f'nut_bolt_{name}.py'
                  for name in ('long', 'pick_bolt', 'seat_nut', 'turn_nut')]
         methods = {'evaluate', '_get_obs_extra', 'compute_dense_reward', '_refresh_hold_state', '_hold_pose',
@@ -519,7 +549,29 @@ class NutBoltAppearanceTests(unittest.TestCase):
                     return ast.parse('self._threaded_depth.zero_()').body[0]
                 return node
         for path in paths:
-            old = subprocess.check_output(['git', 'show', f'HEAD:{path.relative_to(ROOT).as_posix()}'], cwd=ROOT, text=True)
+            old = subprocess.check_output(['git', 'show', f'{base}:{path.relative_to(ROOT).as_posix()}'], cwd=ROOT, text=True)
+            if path.name == 'nut_bolt_long.py':
+                original = """        self._nut_aligned_exit_streak = self._reset_scoped_value(
+            self._nut_aligned_exit_streak, torch.where(
+                outside_exit,
+                self._nut_aligned_exit_streak + 1.0,
+                torch.zeros_like(self._nut_aligned_exit_streak),
+            )
+        )"""
+                reviewed = """        new_step = (self._elapsed_steps != self._alignment_last_step
+                    if self._shared_table_workspace or getattr(self, "profile", None) == "rectangular"
+                    else torch.ones_like(outside_exit))
+        next_streak = torch.where(outside_exit, self._nut_aligned_exit_streak + 1.0, 0.0)
+        self._nut_aligned_exit_streak = self._reset_scoped_value(
+            self._nut_aligned_exit_streak,
+            torch.where(new_step, next_streak, self._nut_aligned_exit_streak),
+        )
+        self._alignment_last_step = self._reset_scoped_value(
+            self._alignment_last_step, self._elapsed_steps.clone()
+        )"""
+                self.assertEqual(old.count(original), 1)
+                old = old.replace(original, reviewed)
+
             def signatures(text):
                 tree = Normalize().visit(ast.parse(text))
                 return {node.name: ast.dump(node, include_attributes=False) for node in ast.walk(tree)

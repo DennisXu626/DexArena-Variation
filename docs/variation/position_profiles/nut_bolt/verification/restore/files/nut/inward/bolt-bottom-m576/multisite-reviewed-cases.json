@@ -1,0 +1,32 @@
+{
+  "inward-m576-bolt-000--15-near": {
+    "cases": [
+      "inward-m576-bolt-000--15-near--originale0bbf9a7",
+      "inward-m576-bolt-000--15-near--fixture620aac3n400f3f186a7g1p18",
+      "inward-m576-bolt-000--15-near--regripbba4a979n359rfba439850"
+    ],
+    "failure_phase": "The original CPU 1917 carried the bolt near the plate and let it fall while tilted. CPU 717 and both A100 slots lost the pickup earlier. Neither registered phase native predicate nor a slide into the plate was counted as a lock.",
+    "physical_reason": "The cold fixture correction preserved the CPU 1917 trajectory through frame 400. This second operation slid the bolt within 2.64 mm of the plate centre in frame 437, where its shaft was still 95.19 degrees from up and its root was at 18.56 mm. The other remedy used the actual paired GPU rest state after 359 frames and preserved all recorded arrays through that frame. Its two GPU slots stayed at least 430.23 mm from the plate and did not acquire a lifting grasp.",
+    "platform_assessment": "Both independent cold originals and both original A100 slots were reopened. The CPU fixture result and the separate paired regrasp address the measured failures at this exact input. The distinct physical paths contrast the premature CPU drop with the failed GPU pickup. No contrary same-input native was found."
+  },
+  "inward-m576-bolt-092-+15-near": {
+    "cases": [
+      "inward-m576-bolt-092-+15-near--original841f3535",
+      "inward-m576-bolt-092-+15-near--regripf640ad8fn80r01dd9b2c0",
+      "inward-m576-bolt-092-+15-near--regripb3b065ban80r01dd9b2c0"
+    ],
+    "failure_phase": "Both original CPU trajectories moved the lying bolt about 36.6 mm along the table without achieving a sustained lift.",
+    "physical_reason": "The same-site second grasp used each seed's own measured resting shaft pose after 80 saved steps. The two retuned continuations lifted the bolt by 49.17 and 21.40 mm, but remained more than 555 mm from the plate and did not lock.",
+    "platform_assessment": "The distinct second grasps, both original cold seeds, and preserved prefixes were reopened at the exact enrolled point. No same-input paired A100 observations or eligible native locks are recorded. The shortest measured approach is from a targeted regrasp, without a successful carry."
+  },
+  "inward-m576-bolt-164-+15-near": {
+    "cases": [
+      "inward-m576-bolt-164-+15-near--originalb19370aa",
+      "inward-m576-bolt-164-+15-near--regrip8701e8can339r01dd9b2c0",
+      "inward-m576-bolt-164-+15-near--regrip920203cdn339r9a6561110"
+    ],
+    "failure_phase": "The original cold attempts slid the bolt along the table by 106.85 and 109.90 mm without producing a sustained lift.",
+    "physical_reason": "Two different retargeted material grasps begin after the original bolt rests. Each retains the actual first 339 control and world-state frames. Both replays leave the bolt at the table and more than 538 mm away from the target plate.",
+    "platform_assessment": "Both cold original seeds and the corresponding same-input first-failure repairs were reopened. No eligible A100 result has been recorded. Changing the grasp controls changed the planning targets without changing the enrolled scene."
+  }
+}
