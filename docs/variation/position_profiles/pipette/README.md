@@ -2,6 +2,8 @@
 
 已完成人工审核。
 
+本轮核对固定单环境的原生种子、关节与物体碰撞轮廓，46 份 CPU 状态与独立重采结果一致。倾斜枪尖按半径 3.5 mm 的端面最低点核对。12 个采样布局全部通过，抬升和下沉反例共 24 个，全部拒绝。矩形 Long 双向局部复位 2/2。未选行 23 项读数与 6 对相机原帧完全一致。 [交叉核对与实测](final/current/audit/README.md#本轮交叉核对) · [前后反例](final/current/audit/association_controls.json)
+
 [三维姿态及支撑](final/current/audit/README.md#三维姿态及支撑) · [CPU 支撑读数](final/current/audit/support.json) · [新旧反例](final/current/audit/spatial_controls.json)
 
 [逐物体图与验证方法](final/current/audit/README.md) · [复算结果](final/current/audit/summary.json) · [偏航及关节读数](final/current/audit/angles.json)
