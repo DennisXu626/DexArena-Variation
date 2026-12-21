@@ -2,13 +2,15 @@
 
 已完成人工审核。
 
+本轮核对固定单环境的原生种子、关节与物体碰撞轮廓，40 份 CPU 状态与独立重采结果一致。Long 沿用原生单环境限制。短任务仍按两个环境分别复位。 [交叉核对与实测](audit/README.md#本轮交叉核对) · [前后反例](audit/association_controls.json)
+
 [三维姿态及支撑](audit/README.md#三维姿态及支撑) · [CPU 支撑读数](audit/support.json) · [新旧反例](audit/spatial_controls.json)
 
 [逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
 
 2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [原采集点表](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [1e44bf5d4aa8](https://github.com/DennisXu626/DexArena-Variation/commit/1e44bf5d4aa860274140be493400677d095b74c2)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。另以 [42b8f282a0](https://github.com/DennisXu626/DexArena-Variation/commit/42b8f282a0cce3455963e5f28c395d4eb2cd6d1b) 补充单阶段对照，唯一增量为 `verify_furniture_rgb.py`。v7 点位复验和两版单阶段对照使用补充提交。 本次复算双端三维位姿并补采 CPU 碰撞轮廓与关节，版本差异见[本次证据](audit/revision.json)。
+原始采集提交 [1e44bf5d4aa8](https://github.com/DennisXu626/DexArena-Variation/commit/1e44bf5d4aa860274140be493400677d095b74c2)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。另以 [42b8f282a0](https://github.com/DennisXu626/DexArena-Variation/commit/42b8f282a0cce3455963e5f28c395d4eb2cd6d1b) 补充单阶段对照，唯一增量为 `verify_furniture_rgb.py`。v7 点位复验和两版单阶段对照使用补充提交。 本次受测代码 [904b6fcb7317](https://github.com/DennisXu626/DexArena-Variation/commit/904b6fcb731786748f7601a88501fbc24715d24c)，复算双端三维位姿并重采 CPU 碰撞轮廓与关节，版本差异见[本次证据](audit/revision.json)。
 
 | 物体 | 位置 XY | 偏航 |
 |---|---|---|
@@ -32,18 +34,18 @@
 
 ## 回归读数
 
-[新回归与源文件摘要](audit/revision.json)　独立测试 75/75，四家族代码组合 206/206。下表的双端数据来自原始回执重新计算。
+[新回归与源文件摘要](audit/revision.json)　独立测试 78/78，四家族代码组合 212/212。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
 | 位置及角度 | CPU、CUDA 各 38/38，各 30 条合法输入及 8 条向外 1 mm 拒绝 | [逐点表](audit/points.csv)及包内 cpu.json、cuda.json |
 | 实测位姿 | 最大 XY 分量误差 3.29458e-08 m，最大角误差 1.11038e-05° | [逐项复算](audit/summary.json) |
 | 初始手姿保持五步 | 短任务最大根位移 CPU 1.500 mm、CUDA 1.500 mm，包含重力落座 | after_five_holds |
-| 双环境局部复位 | 6/6，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
+| 短任务双环境局部复位 | 6/6，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
 | 固定与随机重放 | 24/24，抽样及拒绝回滚 4/4 | replay.json、sampling.json |
 | 静态指尖接近 | 8/8 在 10 mm 内，最大误差 0.0072 mm | approach.json |
 | 原生默认 | seed 717，各阶段复位，短任务再执行保持一步。原生对照逐字段无差异。 | main.json、native.json |
-| 家族与共用测试 | 71/71，包含原请求与实际位姿反例 | [本轮记录](audit/revision.json) |
+| 家族与共用测试 | 78/78，含种子、关节与轮廓反例 | [本轮记录](audit/revision.json) |
 
 逐像素隔离验收仅覆盖 Windows v7，两轮各 6/6。v5 首次 5/6，重跑 6/6。仅重置 env0 时，未选 env1 木桌区域一像素蓝通道相差 1。未发现状态或驱动目标变化，渲染差异的根因未确定。
 

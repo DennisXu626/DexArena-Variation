@@ -15,16 +15,18 @@
 <figure><a href="../final/rectangles.svg"><img src="../final/rectangles.svg" alt="当前范围及扫掠包络"></a><figcaption>02　当前运行范围 · 交付矩形</figcaption></figure></div>
 <p><small>点击图片查看原图。世界坐标 +X 向前，+Y 向左。实色区域表示物体根位置，外轮廓为扫掠包络。接口使用米，图表使用毫米。</small></p></section>
 <section><h2>逐物体边界</h2><p>每个矩形的四角与四边中点均有 CPU 和 CUDA 读数。偏航图采用固定中心的真实碰撞体投影，5 个 CPU 初态含一组基准。</p><div class="individual"><div><strong>板架</strong><a href="../final/current/audit/rack-xy.png">位置八点</a><a href="../final/current/audit/rack-yaw.png">角度对照</a></div><div><strong>散轨</strong><a href="../final/current/audit/rail-xy.png">位置八点</a><a href="../final/current/audit/rail-yaw.png">角度对照</a></div></div></section>
-<section><h2>验证结果</h2><dl><div><dt>CPU 请求</dt><dd>38 / 38</dd></div><div><dt>CUDA 请求</dt><dd>38 / 38</dd></div><div><dt>局部复位 · v7</dt><dd>6 / 6</dd></div><div><dt>固定与随机重放</dt><dd>24 / 24</dd></div></dl>
+<section><h2>验证结果</h2><dl><div><dt>CPU 请求</dt><dd>38 / 38</dd></div><div><dt>CUDA 请求</dt><dd>38 / 38</dd></div><div><dt>短任务复位 · v7</dt><dd>6 / 6</dd></div><div><dt>固定与随机重放</dt><dd>24 / 24</dd></div></dl>
 <p>每端含 30 条合法请求和 8 条越界拒绝。静态接近 8/8 在 10 mm 内。复位与静态接近无法证明全程无碰撞或动作成功。</p>
-<aside>Windows 逐像素隔离结论仅覆盖 v7，两轮各 6/6。v5 首次 5/6，重跑 6/6。仅重置 env0 时，未选 env1 木桌区域一像素蓝通道相差 1。未发现状态或驱动目标变化，渲染差异的根因未确定。</aside><nav><a href="../final/current/run.json">采集版本及校验值</a><a href="../final/current/readbacks.zip">原始回执</a><a href="../final/current/pairs.json">双环境读数</a><a href="../final/current/frames.zip">复位原帧</a><a href="../final/current/pairs-v5.json">v5 差异记录</a></nav></section>
+<aside>Windows 逐像素隔离结论仅覆盖 v7，两轮各 6/6。v5 首次 5/6，重跑 6/6。仅重置 env0 时，未选 env1 木桌区域一像素蓝通道相差 1。未发现状态或驱动目标变化，渲染差异的根因未确定。</aside><nav><a href="../final/current/run.json">采集版本及校验值</a><a href="../final/current/readbacks.zip">原始回执</a><a href="../final/current/pairs.json">短任务双环境读数</a><a href="../final/current/frames.zip">短任务原帧</a><a href="../final/current/pairs-v5.json">v5 差异记录</a></nav></section>
 <section><h2>三维姿态与支撑</h2><p>槽内板按板架偏航和槽内倾角计算完整姿态。平板、散轨与已入槽导轨分别使用原生支撑高度。</p>
-<dl><div><dt>双端合法初态</dt><dd>60 / 60</dd></div><div><dt>CPU 支撑复核</dt><dd>30 / 30</dd></div><div><dt>最小桌边余量</dt><dd>5.500 mm</dd></div><div><dt>新增反例拒绝</dt><dd>9 / 9</dd></div></dl>
+<dl><div><dt>双端合法初态</dt><dd>60 / 60</dd></div><div><dt>CPU 支撑复核</dt><dd>30 / 30</dd></div><div><dt>最小桌边余量</dt><dd>5.500 mm</dd></div><div><dt>姿态与支撑反例</dt><dd>9 / 9</dd></div></dl>
 <p>双端复算使用原始位姿。CPU 补采碰撞轮廓和关节，最低点相对原生支撑高度的最大偏差为 0.00001 mm。桌边余量与物体间净距分开核对。</p>
 <nav><a href="../final/current/audit/points.csv">双端三维读数</a><a href="../final/current/audit/support.json">碰撞体与关节</a><a href="../final/current/audit/spatial_controls.json">新旧反例对照</a><a href="../final/current/audit/summary.json">支撑与误差汇总</a></nav></section>
+<section><h2>复位与回执核验</h2><p>本轮核对固定单环境的原生种子、关节与物体碰撞轮廓，40 份 CPU 状态与独立重采结果一致。Long 沿用原生单环境限制。短任务仍按两个环境分别复位。</p><p>原生种子错误、有限关节值偏移和错位轮廓三个原反例均被拒绝。核验覆盖已记录的复位与保持状态。</p>
+<nav><a href="../final/current/audit/reference.json">独立重采摘要</a><a href="../final/current/audit/association_controls.json">修复前后对照</a><a href="../final/current/audit/README.md#本轮交叉核对">核验与复现</a></nav></section>
 <section><h2>使用与复现</h2><div class="grid"><div><h3>复现当前场景</h3><pre>python -m tools.variation.position_profiles furniture rectangular Long --case rack-far-lean</pre>
 <p>在仓库根目录运行。添加 --headless 只读复位数据。省略 --case 及其参数可随机布置，空格切换布局。双臂控制请按<a href="../README.md">操作指南</a>接入原生控制器。</p></div>
 <div><h3>从原始请求核对位姿</h3><p>按固定配置换算坐标和朝向，分别检查解析布局和场景读回。原有 7 个反例及新增姿态和支撑反例全部拒绝，原始对照通过。</p><nav><a href="../final/current/audit/summary.json">反例与误差</a><a href="../final/current/audit/angles.json">角度、关节与支撑</a><a href="../final/current/audit/revision.json">版本及回归</a><a href="../final/current/audit/README.md">复核方法</a></nav></div></div>
 <details><summary>历史范围与版本</summary><nav><a href="../../../evidence/furniture_workspace/boundary-review/native-review.html">历史关键帧</a><a href="../final/current/audit/media.json">页面与媒体摘要</a></nav><p>旧 F1 板架 (125, 700) mm 已调整为 (95, 670) mm。旧远端立板和外侧散轨首帧超界。</p><p><a href="stage/stills.json">旧场景输入</a> · <a href="reserved-zone-certificate.json">铺板区证书</a> · <a href="../final/run.json">原候选记录</a></p></details></section>
-<footer><span>复核代码　33d8896b05c1　 /　 对照 main　15ab57fd821d</span><a href="../final/README.md">完整参数与复现方法</a></footer>
+<footer><span>复核代码　904b6fcb7317　 /　 对照 main　15ab57fd821d</span><a href="../final/README.md">完整参数与复现方法</a></footer>
 </main></body></html>
