@@ -1,6 +1,12 @@
+[当前矩形与验证](index.html) · [历史关键帧](native-review.html) · [媒体归档摘要](../../../position_profiles/pipette/final/current/audit/media.json)
+
+已完成人工审核。
+
+原始页面与录像已归档。历史清单中的哈希对应原采集版本，当前静态页另列摘要。
+
 # Pipette Transfer · 共桌位置边界
 
-The latest tested code is `7f42b000e122`. [State and transfer review](../../../position_profiles/pipette/verification/restore/README.md) · [Interactive evidence](index.html#review)
+The tested code for this archive is `7f42b000e122`. [State and transfer review](../../../position_profiles/pipette/verification/restore/README.md) · [Interactive evidence](index.html#review)
 
 ## Current position profiles
 
@@ -16,7 +22,7 @@ AspirateLiquid、DispenseLiquid。五物三站，保留 20 mm 净距和真实交
 
 Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原 Linux 全链 415／573／1253 步已复验。78 份历史 Windows 回执缺逐案 SDK 版本。 Windows 吸液使用默认关节噪声，排液使用默认设置。第 597 步交接，排液累计第 1324 步。
 
-[打开离线展示](native-review.html) · [媒体来源与校验](sources.json)
+[历史关键帧](native-review.html) · [媒体来源与校验](sources.json)
 
 ![共桌主相机起姿](range.jpg)
 
@@ -34,7 +40,7 @@ Windows 西北角 105° 复现吸液第 438 步、排液本段第 727 步。 原
 
 Windows PhysX CPU · seed 717 · 历史代表布局同步补录。两段在第 352 步交接。
 
-[回放及关键帧](native-review.html#replay)
+[历史关键帧](native-review.html#replay)
 
 ## 验证与证据
 

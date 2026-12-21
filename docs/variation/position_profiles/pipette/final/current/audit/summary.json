@@ -6,13 +6,171 @@
       "accepted": 36,
       "refused": 12,
       "max_xy_component_m": 2.6696556743033284e-08,
-      "max_angle_deg": 2.6137021507111058e-06
+      "max_angle_deg": 2.6137021507111058e-06,
+      "max_support_z_m": 7.390975942378475e-09,
+      "max_rotation_deg": 2.613702155359178e-06,
+      "max_tip_m": 1.0507336961153937e-08
     },
     "cuda": {
       "accepted": 36,
       "refused": 12,
       "max_xy_component_m": 2.6696556743033284e-08,
-      "max_angle_deg": 6.771657410808984e-06
+      "max_angle_deg": 6.771657410808984e-06,
+      "max_support_z_m": 1.862645149230957e-08,
+      "max_rotation_deg": 6.782306960116903e-06,
+      "max_tip_m": 1.0507336961153937e-08
+    }
+  },
+  "pose_controls": {
+    "positive": {
+      "case": "all.center",
+      "actor": "sample_cup",
+      "before": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": true,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 7.152557379708213e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.0,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "raised": {
+      "case": "all.center",
+      "actor": "sample_cup",
+      "before": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 7.152557379708213e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.05,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "sunk": {
+      "case": "all.center",
+      "actor": "sample_cup",
+      "before": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        -0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 7.152557379708213e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.05,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "local_roll": {
+      "case": "all.center",
+      "actor": "sample_cup",
+      "before": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.24250000715255737,
+        -0.3935000002384186,
+        0.0,
+        0.9537169507482269,
+        0.3007057995042731,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 7.152557379708213e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.0,
+        "rotation_error_deg": 35.0
+      }
+    },
+    "lost_tilt": {
+      "case": "outer",
+      "actor": "pipette",
+      "before": [
+        -0.27016744017601013,
+        0.12003815174102783,
+        0.23898860812187195,
+        0.9999870657920837,
+        0.004892156459391117,
+        -0.0013994168257340789,
+        0.0
+      ],
+      "after": [
+        -0.27016744017601013,
+        0.12003815174102783,
+        0.23898860812187195,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 7.536276880326653e-09,
+        "support_z_error_m": 4.088517024936067e-10,
+        "rotation_error_deg": 0.583087353605657,
+        "tip_error_m": 0.002238881081113694
+      }
     }
   },
   "controls": {
@@ -122,9 +280,1458 @@
       "angle_error_deg": null
     }
   },
+  "support_cpu": {
+    "count": 36,
+    "min_edge_mm": 5.225900000000024,
+    "max_bottom_error_mm": 0.03563025013201937,
+    "controls": {
+      "positive": {
+        "case": "anchor",
+        "actor": "sample_cup",
+        "accepted": true,
+        "reason": null
+      },
+      "raised_bottom": {
+        "case": "anchor",
+        "actor": "sample_cup",
+        "accepted": false,
+        "reason": "Invalid collision height for sample_cup"
+      },
+      "sunk_bottom": {
+        "case": "anchor",
+        "actor": "sample_cup",
+        "accepted": false,
+        "reason": "Invalid collision height for sample_cup"
+      },
+      "off_table": {
+        "case": "anchor",
+        "actor": "sample_cup",
+        "accepted": false,
+        "reason": "Invalid table support for sample_cup"
+      },
+      "missing_shape": {
+        "case": "anchor",
+        "actor": "sample_cup",
+        "accepted": false,
+        "reason": "Incomplete collision geometry or joints"
+      },
+      "missing_joint": {
+        "case": "anchor",
+        "actor": "sample_cup",
+        "accepted": false,
+        "reason": "Invalid joints for robot"
+      }
+    },
+    "rows": [
+      {
+        "stage": "AspirateLiquid",
+        "case": "anchor",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 169.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 119.5
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 109.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 176.5
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 212.5
+          }
+        }
+      },
+      {
+        "stage": "DispenseLiquid",
+        "case": "anchor",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 169.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 119.5
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 109.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 176.5
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 212.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "anchor",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 169.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 119.5
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 109.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 176.5
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 212.5
+          }
+        }
+      },
+      {
+        "stage": "AspirateLiquid",
+        "case": "outer",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 85.8449
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 120.60501098632812
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 186.2259
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 235.8661
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 0.03563025013201937,
+            "table_edge_mm": 142.05270000000002
+          }
+        }
+      },
+      {
+        "stage": "DispenseLiquid",
+        "case": "outer",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 85.8449
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 120.60501098632812
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 186.2259
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 235.8661
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 0.03563025013201937,
+            "table_edge_mm": 142.05270000000002
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "outer",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 85.8449
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 120.60501098632812
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 186.2259
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 235.8661
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 0.03563025013201937,
+            "table_edge_mm": 142.05270000000002
+          }
+        }
+      },
+      {
+        "stage": "AspirateLiquid",
+        "case": "P1",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 6.868600000000015
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 119.5
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 109.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 176.5
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 72.5
+          }
+        }
+      },
+      {
+        "stage": "AspirateLiquid",
+        "case": "P2",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 169.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 119.5
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 5.225900000000024
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 176.5
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 212.5
+          }
+        }
+      },
+      {
+        "stage": "DispenseLiquid",
+        "case": "P3",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 169.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 5.92730712890625
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 109.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 75.1891
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 212.5
+          }
+        }
+      },
+      {
+        "stage": "DispenseLiquid",
+        "case": "P4",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 169.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 189.60499572753906
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 109.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 304.8661
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 212.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "all.center",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.edge.xmin",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 29.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 72.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.corner.00",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 29.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 72.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.edge.xmax",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 288.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 331.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.corner.01",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 29.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 72.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.edge.ymin",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.corner.10",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 288.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 331.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.edge.ymax",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "stand.corner.11",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 288.5
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 331.5
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.edge.xmin",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 5.225900000000024
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.corner.00",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 5.225900000000024
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.edge.xmax",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 242.2259
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.corner.01",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 5.225900000000024
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.edge.ymin",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.corner.10",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 242.2259
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.edge.ymax",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "cup.corner.11",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 242.2259
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.edge.xmin",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 31.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 88.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.corner.00",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 31.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 88.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.edge.xmax",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 205.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 262.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.corner.01",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 31.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 88.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.edge.ymin",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.corner.10",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 205.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 262.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.edge.ymax",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "rack.corner.11",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 205.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 262.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "all.repeat",
+        "actors": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        }
+      }
+    ],
+    "sha256": "c819503c140b4a1deade61c6737c8a8c158011ace8ba6d73d887ea8e8bdbc149"
+  },
   "yaw_cpu": {
     "count": 5,
-    "sha256": "04ca55c10bda1af7f90d50385dbf85477d00e0985162e1611a166320d639d3e3"
+    "sha256": "04ca55c10bda1af7f90d50385dbf85477d00e0985162e1611a166320d639d3e3",
+    "support": [
+      {
+        "case": "yaw.reference",
+        "reset": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        },
+        "held": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 1.1175870895385742e-05,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 7.726252082562723e-06,
+            "table_edge_mm": 174.9316
+          },
+          "pipette": {
+            "expected_bottom_mm": 12.0,
+            "bottom_error_mm": 3.30964894690311e-05,
+            "table_edge_mm": 201.9986
+          }
+        }
+      },
+      {
+        "case": "stand.yaw.low",
+        "reset": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 136.36860000000001
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        },
+        "held": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 3.725290298461914e-06,
+            "table_edge_mm": 136.36860000000001
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 7.726252082562723e-06,
+            "table_edge_mm": 174.9316
+          },
+          "pipette": {
+            "expected_bottom_mm": 12.0,
+            "bottom_error_mm": 5.9908064859115484e-05,
+            "table_edge_mm": 201.9916
+          }
+        }
+      },
+      {
+        "case": "stand.yaw.high",
+        "reset": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 136.36860000000001
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        },
+        "held": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 136.36860000000001
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 118.0
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 7.726252082562723e-06,
+            "table_edge_mm": 174.9316
+          },
+          "pipette": {
+            "expected_bottom_mm": 12.0,
+            "bottom_error_mm": 9.871047648601916e-06,
+            "table_edge_mm": 201.9985
+          }
+        }
+      },
+      {
+        "case": "rack.yaw.low",
+        "reset": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 92.92718505859375
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        },
+        "held": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 1.1175870895385742e-05,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 92.92718505859375
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 7.726252082562723e-06,
+            "table_edge_mm": 174.9316
+          },
+          "pipette": {
+            "expected_bottom_mm": 12.0,
+            "bottom_error_mm": 3.30964894690311e-05,
+            "table_edge_mm": 201.9986
+          }
+        }
+      },
+      {
+        "case": "rack.yaw.high",
+        "reset": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 92.92718505859375
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 3.0,
+            "bottom_error_mm": 4.917383193969727e-07,
+            "table_edge_mm": 175.0
+          },
+          "pipette": {
+            "expected_bottom_mm": 19.0,
+            "bottom_error_mm": 2.2411346485284867e-05,
+            "table_edge_mm": 202.0
+          }
+        },
+        "held": {
+          "pipette_stand": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 1.1175870895385742e-05,
+            "table_edge_mm": 159.0
+          },
+          "tube_rack": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 92.92718505859375
+          },
+          "sample_cup": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 123.72590000000002
+          },
+          "test_tube": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 7.726252082562723e-06,
+            "table_edge_mm": 174.9316
+          },
+          "pipette": {
+            "expected_bottom_mm": 12.0,
+            "bottom_error_mm": 0.00011188290496555453,
+            "table_edge_mm": 201.9978
+          }
+        }
+      }
+    ]
   },
-  "points_sha256": "a9cabbf075728a702de4f6f83e91cd8a7a4833f0dc36dfa19f9e6b8004b47e91"
+  "points_sha256": "fba5665fb5b429bb999dde335d01690e3fb3e30c40bfa5c7917f2d2701bd54ad"
 }
