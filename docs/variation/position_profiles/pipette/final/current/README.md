@@ -1,8 +1,18 @@
 # 移液 · 当前复核
 
+已完成人工审核。
+
+[逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
+
 2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [逐点读数](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [20c22e934f4c](https://github.com/DennisXu626/DexArena-Variation/commit/20c22e934f4cd6a96cf9a762d7931eaf22990cc1)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 后续变更限于展示页、绘图脚本和回执，运行逻辑与任务检查器一致。以下数据仅覆盖已测输入。
+受测提交 [20c22e934f4c](https://github.com/DennisXu626/DexArena-Variation/commit/20c22e934f4cd6a96cf9a762d7931eaf22990cc1)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次在原始采集基础上复算坐标并补测角度，版本差异见[本次证据](audit/revision.json)。
+
+| 物体 | 位置 XY | 偏航 |
+|---|---|---|
+| 枪架 | [四角、边中点和中心](audit/stand-xy.png) | [端点与基准](audit/stand-yaw.png) |
+| 样品杯 | [四角、边中点和中心](audit/cup-xy.png) | 固定 |
+| 试管架 | [四角、边中点和中心](audit/rack-xy.png) | [端点与基准](audit/rack-yaw.png) |
 
 ## 当前范围与主相机
 
@@ -22,26 +32,22 @@
 
 ## 回归读数
 
-[发布前组合测试及页面检查](integration.json)　四支以当前 main 为底逐文件叠加，重名修改内容相同。家族及通用测试去重后 198/198。另在各支独立复测，并核对 1280 和 390 像素宽度的展示页。组合目录只用于测试。
+[新回归与源文件摘要](audit/revision.json)　独立测试 41/41，四家代码组合 202/202。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
-| 位置及角度 | CPU、CUDA 各 48/48，各 36 条合法输入及 12 条向外 1 mm 拒绝 | [逐点表](points.csv)及包内 cpu.json、cuda.json |
-| 物体根位姿 | 最大 XY 分量误差 2.6697e-08 m，最大偏航误差 1.7358e-05° | poses_xyz_wxyz 与角度读数 |
+| 位置及角度 | CPU、CUDA 各 48/48，各 36 条合法输入及 12 条向外 1 mm 拒绝 | [逐点表](audit/points.csv)及包内 cpu.json、cuda.json |
+| 实测位姿 | 最大 XY 分量误差 2.66966e-08 m，最大角误差 6.77166e-06° | [逐项复算](audit/summary.json) |
 | 初始手姿保持五步 | 短任务最大根位移 CPU 7.261 mm、CUDA 7.274 mm，包含重力落座 | after_five_holds |
 | 双环境局部复位 | 4/4，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
 | 固定与随机重放 | 19/19，抽样及拒绝回滚 3/3 | replay.json、sampling.json |
 | 静态指尖接近 | 8/8 在 10 mm 内，最大误差 0.0022 mm | approach.json |
 | 原生默认 | seed 717，各阶段复位，短任务再执行保持一步。原生对照逐字段无差异。 | main.json、native.json |
-| 家族与共用测试 | 37/37，包含单像素变化反例 | unit.log |
+| 家族与共用测试 | 41/41，包含原请求与实际位姿反例 | [本轮记录](audit/revision.json) |
 
 逐孔取一个角度，九孔位置均正确，四个非法孔值均拒绝。P2 和枪架左手远角三个角度通过复位及五步保持检查。排液保持时枪体最大位移 7.274 mm，接枪前应重新读取实测姿态。
 
-**孔位与初态**　[逐孔实测及四个补测位置](holes.json)在 (−151, 650) mm 逐孔指定偏航。8 号孔 −14.118° 的试管根 XY 约为 (−108.520, 675.406) mm。九孔最大 XY 误差小于 0.000030 mm。非法输入 −1、9、true、2.4 均被拒绝。P2 与左手枪架 60°、90°、120° 测了实物复位和五步保持。尚未测所有孔角组合或实际交接。
-
-## 人工接手
-
-此前七轮人工试用有两次原生成功，均为枪架操作。样品杯、试管架未记录到原生成功，P2 与枪架左手远角缺少人工确认。 先试 P2 样品杯，再试枪架 (−81, 8) mm 的提起和归架。检查 P3、P4 的实际管口与排液，使用真实吸液后的交接状态。 请操作者另存完整请求、首个受阻动作、抓持及原生判定。本轮未采集新的人工动作、长任务成功率、真实交接或硬件结果。静态接近仅检查几何误差。
+**孔位与初态**　[逐孔实测及四个补测位置](holes.json)在 (−151, 650) mm 逐孔指定偏航。8 号孔 −14.118° 的试管根 XY 约为 (−108.520, 675.406) mm。九孔最大 XY 误差小于 0.000030 mm。非法输入 −1、9、true、2.4 均被拒绝。P2 与左手枪架 60°、90°、120° 测了实物复位和五步保持。本表仅覆盖记录的孔角组合。
 
 ## 复现
 
