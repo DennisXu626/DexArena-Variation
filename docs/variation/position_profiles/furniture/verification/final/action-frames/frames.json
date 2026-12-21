@@ -1,0 +1,146 @@
+{
+  "family": "furniture",
+  "profile": "rectangular",
+  "case": "representative",
+  "actions_sha256": "9a256fb02692fa02a67f8aeeaffc91d810471caed71f3e498a9f76f85e643302",
+  "headless_receipt": "rectangular-representative.json",
+  "headless_sha256": "7af27cb02404ab888b5938ac9da0f5ebe19eb8d9b92a86ac7da31ce0ac68009a",
+  "full_receipt_equal": true,
+  "camera_backend": "gpu",
+  "physics_backend": "physx_cpu",
+  "sapien": "3.0.3",
+  "cameras": {
+    "LayFlatPanel": {
+      "uid": "FurnitureAssemblyLayFlatPanelRectangular-Sharpa-v1",
+      "seed": 74,
+      "target": [
+        -0.13821730762720108,
+        -0.06450000405311584,
+        0.22
+      ],
+      "eye": [
+        0.661782692372799,
+        -0.43950000405311584,
+        1.0825
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    },
+    "InsertRail": {
+      "uid": "FurnitureAssemblyInsertRailRectangular-Sharpa-v1",
+      "seed": 23,
+      "target": [
+        -0.12999999523162842,
+        -0.20700000040233135,
+        0.1
+      ],
+      "eye": [
+        0.47800000476837157,
+        -0.49200000040233133,
+        0.7555
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    },
+    "FastenScrew": {
+      "uid": "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1",
+      "seed": 717,
+      "target": [
+        -0.11749999597668648,
+        -0.05999999865889549,
+        0.12
+      ],
+      "eye": [
+        0.4201000040233135,
+        -0.3119999986588955,
+        0.6995999999999999
+      ],
+      "fov_rad": 0.9,
+      "size": [
+        704,
+        416
+      ]
+    }
+  },
+  "frames": [
+    {
+      "stage": "LayFlatPanel",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "LayFlatPanel-0000.png",
+      "sha256": "64a942747bf4f738bd39667a41833c08214530120d54a67ce2afeb6ba5caa066",
+      "rgb_sha256": "8e1e5c55db7e0604314be43055c94526eaf6736f26e03674f14d0f23b2f3da8a"
+    },
+    {
+      "stage": "LayFlatPanel",
+      "step": 43,
+      "event": "is grasped",
+      "file": "LayFlatPanel-0043.png",
+      "sha256": "fe5da9c71de06059c2b41db6619eb318a7e17c61f8297eb65ff397c81ba9aefd",
+      "rgb_sha256": "2aaaa7e50cee337f9e6cff85ce10442459153a881dd831fb2246ac181ee97e65"
+    },
+    {
+      "stage": "LayFlatPanel",
+      "step": 138,
+      "event": "Native success",
+      "file": "LayFlatPanel-0138.png",
+      "sha256": "8743e09d1869b099f7d3de431fddf136d8c23c5d70016da2c0bdeadef07e138e",
+      "rgb_sha256": "3b20c4d26a90dabec9912cb9eb91e698bb0afabbb23afa95a787371da42ab927"
+    },
+    {
+      "stage": "InsertRail",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "InsertRail-0000.png",
+      "sha256": "8e2c14c9907e64fb7974a158d01f7ded38e302ed096e01d49a90d73359e54edc",
+      "rgb_sha256": "d0b2ddc81cf08931c17766601ed7417d4acb54f54513457ab6f0636cb30d93ab"
+    },
+    {
+      "stage": "InsertRail",
+      "step": 180,
+      "event": "is lifted",
+      "file": "InsertRail-0180.png",
+      "sha256": "163a22897f88e7a3e1953b3cacac2ca0b312a051228610bd44b76fb1f72b6807",
+      "rgb_sha256": "728067b8a203d651903bd7df41ef5ea15160e3c6f0df6f1a386119c385cb3c9c"
+    },
+    {
+      "stage": "InsertRail",
+      "step": 464,
+      "event": "Native success",
+      "file": "InsertRail-0464.png",
+      "sha256": "ab8bfddb8f9ce7b3cf6f486b7879156cf2f2c2f63bdb13cd3ef84c8eca8880f2",
+      "rgb_sha256": "b18e8a142ed78a012ca27fff408e11e7f52df3c1c5bb578c54410feaaa378dea"
+    },
+    {
+      "stage": "FastenScrew",
+      "step": 0,
+      "event": "Initial pose",
+      "file": "FastenScrew-0000.png",
+      "sha256": "0cda23cd1a1aa9013668f2361778ece771824b754dd5d940aeff78e98adcc86a",
+      "rgb_sha256": "a5d46ebb358c0f5a9edf05f0945c610dd638ba7f0d7f2267901e9b92bc166f14"
+    },
+    {
+      "stage": "FastenScrew",
+      "step": 73,
+      "event": "touched once",
+      "file": "FastenScrew-0073.png",
+      "sha256": "b36ec251596d85662609abc1603807ef2a05d06b36af20a8c09f8e7e3c5a6149",
+      "rgb_sha256": "6aae6a7b39a71e0dfe6cd923e7012cfcae095bcb9e06fe1cc38ad88d6b93f2e6"
+    },
+    {
+      "stage": "FastenScrew",
+      "step": 196,
+      "event": "Native success",
+      "file": "FastenScrew-0196.png",
+      "sha256": "8cc0af253c8982e9e03be3c7a33888d7062d7e4168f664477581ac3ed32c286b",
+      "rgb_sha256": "08cab7b61f91a3dc88b87522051dd05366abbd600f466884227a204aac43918d"
+    }
+  ],
+  "passed": true
+}

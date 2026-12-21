@@ -1,0 +1,638 @@
+[
+  {
+    "profile": "wide",
+    "stage": "LayFlatPanel",
+    "observation_mode": "state",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires shape (1, 134) and dtype torch.float32, got (1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs requires shape (1, 134) and dtype torch.float32, got (1, 2) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "wide",
+    "stage": "LayFlatPanel",
+    "observation_mode": "state_dict",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires observation keys ['agent', 'extra']",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs/agent/qpos requires shape (1, 29) and dtype torch.float32, got (1, 1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "rectangular",
+    "stage": "LayFlatPanel",
+    "observation_mode": "state",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires shape (1, 134) and dtype torch.float32, got (1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs requires shape (1, 134) and dtype torch.float32, got (1, 2) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 1.1920928955078125e-07,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "rectangular",
+    "stage": "LayFlatPanel",
+    "observation_mode": "state_dict",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires observation keys ['agent', 'extra']",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs/agent/qpos requires shape (1, 29) and dtype torch.float32, got (1, 1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_panel_task_state requires native rows shaped [(1, 6)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 1.1920928955078125e-07,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "wide",
+    "stage": "InsertRail",
+    "observation_mode": "state",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires shape (1, 153) and dtype torch.float32, got (1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs requires shape (1, 153) and dtype torch.float32, got (1, 2) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "wide",
+    "stage": "InsertRail",
+    "observation_mode": "state_dict",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires observation keys ['agent', 'extra']",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs/agent/qpos requires shape (1, 29) and dtype torch.float32, got (1, 1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "rectangular",
+    "stage": "InsertRail",
+    "observation_mode": "state",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires shape (1, 153) and dtype torch.float32, got (1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs requires shape (1, 153) and dtype torch.float32, got (1, 2) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "rectangular",
+    "stage": "InsertRail",
+    "observation_mode": "state_dict",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires observation keys ['agent', 'extra']",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs/agent/qpos requires shape (1, 29) and dtype torch.float32, got (1, 1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_rail_task_state requires native rows shaped [(1, 4)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "wide",
+    "stage": "FastenScrew",
+    "observation_mode": "state",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires shape (1, 93) and dtype torch.float32, got (1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs requires shape (1, 93) and dtype torch.float32, got (1, 2) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "wide",
+    "stage": "FastenScrew",
+    "observation_mode": "state_dict",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires observation keys ['agent', 'extra']",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs/agent/qpos requires shape (1, 29) and dtype torch.float32, got (1, 1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "rectangular",
+    "stage": "FastenScrew",
+    "observation_mode": "state",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires shape (1, 93) and dtype torch.float32, got (1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs requires shape (1, 93) and dtype torch.float32, got (1, 2) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  },
+  {
+    "profile": "rectangular",
+    "stage": "FastenScrew",
+    "observation_mode": "state_dict",
+    "verified_mirror": true,
+    "raw_clears_mirror": true,
+    "direct_write_clears_record": true,
+    "numpy_checkpoint": true,
+    "native_cached_observation": true,
+    "rejection_controls": [
+      {
+        "case": "obs-schema",
+        "reason": "obs requires observation keys ['agent', 'extra']",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "obs-width",
+        "reason": "obs/agent/qpos requires shape (1, 29) and dtype torch.float32, got (1, 1, 1) and torch.float32",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-reset-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "native-direct-width",
+        "reason": "env_states/furniture_wing_screw_task_state requires native rows shaped [(1, 3)], got (1, 2)",
+        "preserved": true,
+        "passed": true
+      },
+      {
+        "case": "reset-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      },
+      {
+        "case": "direct-interrupted-write",
+        "reason": "injected after native scene write",
+        "preserved": true,
+        "state_max_error": 0.0,
+        "passed": true
+      }
+    ],
+    "elapsed": 1,
+    "passed": true,
+    "exit_code": 0
+  }
+]

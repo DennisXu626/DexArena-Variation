@@ -1,0 +1,575 @@
+{
+  "tested": "904b6fcb731786748f7601a88501fbc24715d24c",
+  "prior": "2d4708e619fd407ba5c7d6438198adf1cb515626",
+  "main": "15ab57fd821dbc448948de65617755fc7d3d3349",
+  "branch_comparison": [
+    "docs/variation/position_profiles/furniture/final/current/audit/association_controls.json",
+    "docs/variation/position_profiles/furniture/final/current/audit/reference.json",
+    "docs/variation/position_profiles/furniture/final/current/audit/summary.json",
+    "tests/test_position_review_associations.py",
+    "tools/variation/position_profiles/audit_readbacks.py",
+    "tools/variation/position_profiles/check_cuda.py",
+    "tools/variation/position_profiles/request_audit.py",
+    "tools/variation/position_profiles/support_audit.py",
+    "tools/variation/position_profiles/support_reference.py",
+    "tools/variation/position_profiles/verify.py"
+  ],
+  "integrated": {
+    "trees": {
+      "42": "40a41fbb2fc6c7cd8a0599ef144ec6c0e5e99ea7",
+      "43": "8f19aaf9c0cd5aa3db6ee64198cb0117da6e8cab",
+      "44": "7abc956836e6086cc794271dad8e8956237c4cd8",
+      "45": "e4f53c3060967a95e22a0dd2b399a34720e743b6"
+    },
+    "main": "15ab57fd821dbc448948de65617755fc7d3d3349",
+    "counts": {
+      "42": 78,
+      "43": 49,
+      "44": 50,
+      "45": 84,
+      "0": 212
+    }
+  },
+  "hardware": "Windows CPU",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "packages": {
+      "gymnasium": "0.29.1",
+      "mani_skill": "3.0.0b22",
+      "sapien": "3.0.3",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pillow": "12.3.0"
+    }
+  },
+  "capture_source": "1e44bf5d4aa860274140be493400677d095b74c2",
+  "reused_cuda": true,
+  "scripts": {
+    "request_audit.py": "c9753b438ccf11fa9579208d413d0000ed80abd83f919930055b4b5289620e16",
+    "review_points.py": "857b7e0c24a5a9959c79b89ac0035ba0091d27c622b9e17d9243c875d0cb28ec",
+    "audit_readbacks.py": "4475029809ecab4c2e1e84c179a976df18eb6e6ef665b233f2b5d288f12dde66",
+    "review_angles.py": "198dbc7c140bd4fe0d4a09b8e6ea6df63b244aed0e67c2c96184816a44656f8c",
+    "review_maps.py": "69619bbb02b94acc5b3ef82593dec56f57c2c62e3e5f81bc972016eec970ba8d",
+    "verify_media.py": "d95a507833c861b57402c2ae8111f8444bf970b216b690c462a06d4b5e2957e6",
+    "review_support.py": "72d6767f99a18919ac3d8283ce1eb1c0786f672625e01a66ca34edbb342e2e9c",
+    "support_audit.py": "49d9c85718e30b3b11106a8a38012f31c9b5db17e1cbc431ea7f0aed510a9fd3",
+    "check_cuda.py": "66f33ec59f77d397103e96577937eeec6eb44c3cb9f987a9fc7d00cc2d7d8a2b",
+    "verify.py": "45a1f3e4c5b0a98bdce6e9fd27176cf03b849e7a16f42ead7022e5258c4f7261",
+    "support_reference.py": "dcf2dd48b24fc490c788dde324586e09acb9b31d25f48e271145157a678078c0"
+  },
+  "static": [
+    "python tools/variation/check_static.py"
+  ],
+  "invocation": [
+    "python -m tools.variation.position_profiles.review_support furniture OUTPUT/support.json",
+    "python -m tools.variation.position_profiles.review_angles furniture OUTPUT/angles.json",
+    "python -m tools.variation.position_profiles.support_reference furniture OUTPUT/support.json OUTPUT/angles.json OUTPUT/reference.json",
+    "python -m tools.variation.position_profiles.audit_readbacks furniture OUTPUT",
+    "python -m tools.variation.position_profiles.verify_media 15ab57fd821dbc448948de65617755fc7d3d3349",
+    "python -m tools.variation.position_profiles furniture rectangular Long --case rack-far-lean --headless",
+    "python -m unittest -v test_furniture_appearance test_furniture_linux_capture test_furniture_linux_sdk_runner test_furniture_reset_scope test_furniture_stage test_furniture_validation test_position_review_contract test_position_review_frames test_position_review_oracle test_position_review_associations"
+  ],
+  "tests": {
+    "standalone": 78,
+    "combined": 212,
+    "method": "Union of changed source and test files on main. Shared paths identical. No merge commit."
+  },
+  "test_output_excerpts": {
+    "unit": [
+      "test_configuration_override_precedence (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_fixed_reset_leaves_unselected_materials_and_records_unchanged (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_invalid_selection_rejected_without_material_or_record_update (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_later_invalid_request_preserves_all_materials_records_and_rng (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_later_unbound_environment_preserves_earlier_random_stream (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_local_reset_reuses_panel_texture_and_restores_native_pixels (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_original_restores_captured_fields_and_preserves_protected_roles (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_random_local_reset_preserves_unselected_rng (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_same_seed_and_reset_sequence_reproduce_32_rounds (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_wood_profiles_differ_at_equal_color_and_plain_finish_is_uniform (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_catalog_material_readback_rejects_different_scheme_or_protected_color (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+      "test_diagnostic_or_windows_receipt_cannot_claim_linux_acceptance (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+      "test_run_receipt_is_bound_to_outputs_and_required_loaded_components (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+      "test_build_receipt_cannot_omit_core_identity (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_changed_shaders_and_vulkan_loader_descriptors_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_exact_artifact_only_with_applied_common_patch_identities (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_incompatible_or_pure_wheel_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_nut_requires_recipe_link_provenance_and_ordered_two_additive_patches (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_only_mapped_native_binding_official_physx_and_system_driver (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_unidentified_staged_code_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_unsafe_zip_member_rejected_before_private_root_creation (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_wheel_and_physx_bytes_are_checked (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_wheel_stage_checks_exact_python_and_elf_inventory (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_child_arguments_survive_repository_cwd_change (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_nut_standard_requires_both_native_capabilities_and_fixed_camera (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_office_mouse_requires_pinned_linux_collision_package_and_caches (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_only_standard_native_linux_cuda_is_accepted (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_opt_in_and_office_native_appearances_are_checked (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_optical_cli_rejects_other_tasks_and_preflight (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_optical_mode_runs_the_standalone_tool_only (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_optical_requires_full_clean_cuda_matrix (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_python_marker_and_non_native_alias_are_rejected (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_render_observer_is_scoped_to_the_checker_even_when_it_exits (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_vulkan_mapping_requires_one_live_loader_and_allows_teardown (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_actual_reset_scopes_existing_target_and_initializes_all_rows (test_furniture_reset_scope.FrankaResetTests) ... ok",
+      "test_actual_nested_rand_preserves_full_torch_and_partial_numpy_streams (test_furniture_reset_scope.NativeRandomStreamTests) ... ok",
+      "test_actual_reset_agent_preserves_original_full_and_selected_streams (test_furniture_reset_scope.NativeRandomStreamTests) ... ok",
+      "test_controller_failure_restores_mask_and_instance_reset_attributes (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_cuda_sync_precedes_apply_and_runs_after_success_or_failure (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_duplicate_cpu_scope_and_helpers_return_to_normal_after_reset (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_empty_index_groups_are_not_applied (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_failures_restore_instance_override_and_previous_scope (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_full_gpu_and_cpu_keep_native_apply (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_gpu_capability_rejected_before_creating_or_applying_indices (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_partial_controller_reset_preserves_other_targets_and_ordinary_behavior (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_partial_gpu_wraps_both_apply_fetch_cycles_and_get_info (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_partial_reconfiguration_rejected_before_native_reset (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_reset_mixin_forwards_other_families_layout (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_selected_indices_use_gpu_index_and_require_fetch (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_unsupported_partial_gpu_reset_rejects_before_any_scope_mutation (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_archived_single_scene_receipts (test_furniture_stage.OperatorStage) ... ok",
+      "test_final_chart (test_furniture_stage.OperatorStage) ... ok",
+      "test_final_requires_integer_subset_and_approval_history (test_furniture_stage.OperatorStage) ... ok",
+      "test_operator_sheet (test_furniture_stage.OperatorStage) ... ok",
+      "test_range_reserve_and_edges (test_furniture_stage.OperatorStage) ... ok",
+      "test_selected_pixel_changes_are_measured_independently (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_solid_color_and_blank_images_rejected (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_valid_batched_task_images (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_wrong_shape_dtype_and_missing_task_cameras_rejected (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_committed_scoped_baseline_is_supported (test_furniture_validation.StaticBaselineTests) ... ok",
+      "test_native_baseline_is_supported (test_furniture_validation.StaticBaselineTests) ... ok",
+      "test_scope_normalization_does_not_hide_judgment_changes (test_furniture_validation.StaticBaselineTests) ... ok",
+      "test_native_seed (test_position_review_associations.Associations) ... ok",
+      "test_reference_in_both_phases (test_position_review_associations.Associations) ... ok",
+      "test_substitutions_at_archive_entry (test_position_review_associations.Associations) ... ok",
+      "test_boundaries_move_one_root_at_a_time (test_position_review_contract.OperatorInputs) ... ok",
+      "test_coordinate_representations_are_exclusive (test_position_review_contract.OperatorInputs) ... ok",
+      "test_long_bolt_starts_free (test_position_review_contract.OperatorInputs) ... ok",
+      "test_short_reference_exists_and_can_be_moved (test_position_review_contract.OperatorInputs) ... ok",
+      "test_lossless_channel_and_pixel (test_position_review_frames.FrameChecks) ... ok",
+      "test_archives_and_negative_controls (test_position_review_oracle.FixedRequests) ... ok",
+      "test_collision_support_missing_or_modified (test_position_review_oracle.FixedRequests) ... ok",
+      "test_each_active_frame_and_quaternion_sign (test_position_review_oracle.FixedRequests) ... ok",
+      "test_embedded_and_nested_recordings (test_position_review_oracle.FixedRequests) ... ok",
+      "test_every_active_stage_requires_all_target_actors (test_position_review_oracle.FixedRequests) ... ok",
+      "test_pose_and_support_controls (test_position_review_oracle.FixedRequests) ... ok",
+      "test_uv_endpoints_and_invalid_inputs (test_position_review_oracle.FixedRequests) ... ok",
+      "test_yaw_layout_and_pose_cannot_move_together (test_position_review_oracle.FixedRequests) ... ok",
+      "Ran 78 tests in 4.148s",
+      "OK"
+    ],
+    "combined": [
+      "test_configuration_override_precedence (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_fixed_reset_leaves_unselected_materials_and_records_unchanged (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_invalid_selection_rejected_without_material_or_record_update (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_later_invalid_request_preserves_all_materials_records_and_rng (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_later_unbound_environment_preserves_earlier_random_stream (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_local_reset_reuses_panel_texture_and_restores_native_pixels (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_original_restores_captured_fields_and_preserves_protected_roles (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_random_local_reset_preserves_unselected_rng (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_same_seed_and_reset_sequence_reproduce_32_rounds (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_wood_profiles_differ_at_equal_color_and_plain_finish_is_uniform (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+      "test_catalog_material_readback_rejects_different_scheme_or_protected_color (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+      "test_diagnostic_or_windows_receipt_cannot_claim_linux_acceptance (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+      "test_run_receipt_is_bound_to_outputs_and_required_loaded_components (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+      "test_build_receipt_cannot_omit_core_identity (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_changed_shaders_and_vulkan_loader_descriptors_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_exact_artifact_only_with_applied_common_patch_identities (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_incompatible_or_pure_wheel_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_nut_requires_recipe_link_provenance_and_ordered_two_additive_patches (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_only_mapped_native_binding_official_physx_and_system_driver (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_unidentified_staged_code_rejected (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_unsafe_zip_member_rejected_before_private_root_creation (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_wheel_and_physx_bytes_are_checked (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_wheel_stage_checks_exact_python_and_elf_inventory (test_furniture_linux_sdk_runner.PrivateWheelContracts) ... ok",
+      "test_child_arguments_survive_repository_cwd_change (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_nut_standard_requires_both_native_capabilities_and_fixed_camera (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_office_mouse_requires_pinned_linux_collision_package_and_caches (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_only_standard_native_linux_cuda_is_accepted (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_opt_in_and_office_native_appearances_are_checked (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_optical_cli_rejects_other_tasks_and_preflight (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_optical_mode_runs_the_standalone_tool_only (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_pipette_optical_requires_full_clean_cuda_matrix (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_python_marker_and_non_native_alias_are_rejected (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_render_observer_is_scoped_to_the_checker_even_when_it_exits (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_vulkan_mapping_requires_one_live_loader_and_allows_teardown (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+      "test_actual_reset_scopes_existing_target_and_initializes_all_rows (test_furniture_reset_scope.FrankaResetTests) ... ok",
+      "test_actual_nested_rand_preserves_full_torch_and_partial_numpy_streams (test_furniture_reset_scope.NativeRandomStreamTests) ... ok",
+      "test_actual_reset_agent_preserves_original_full_and_selected_streams (test_furniture_reset_scope.NativeRandomStreamTests) ... ok",
+      "test_controller_failure_restores_mask_and_instance_reset_attributes (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_cuda_sync_precedes_apply_and_runs_after_success_or_failure (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_duplicate_cpu_scope_and_helpers_return_to_normal_after_reset (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_empty_index_groups_are_not_applied (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_failures_restore_instance_override_and_previous_scope (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_full_gpu_and_cpu_keep_native_apply (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_gpu_capability_rejected_before_creating_or_applying_indices (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_partial_controller_reset_preserves_other_targets_and_ordinary_behavior (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_partial_gpu_wraps_both_apply_fetch_cycles_and_get_info (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_partial_reconfiguration_rejected_before_native_reset (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_reset_mixin_forwards_other_families_layout (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_selected_indices_use_gpu_index_and_require_fetch (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_unsupported_partial_gpu_reset_rejects_before_any_scope_mutation (test_furniture_reset_scope.ResetScopeTests) ... ok",
+      "test_archived_single_scene_receipts (test_furniture_stage.OperatorStage) ... ok",
+      "test_final_chart (test_furniture_stage.OperatorStage) ... ok",
+      "test_final_requires_integer_subset_and_approval_history (test_furniture_stage.OperatorStage) ... ok",
+      "test_operator_sheet (test_furniture_stage.OperatorStage) ... ok",
+      "test_range_reserve_and_edges (test_furniture_stage.OperatorStage) ... ok",
+      "test_selected_pixel_changes_are_measured_independently (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_solid_color_and_blank_images_rejected (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_valid_batched_task_images (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_wrong_shape_dtype_and_missing_task_cameras_rejected (test_furniture_validation.ImageEvidenceTests) ... ok",
+      "test_committed_scoped_baseline_is_supported (test_furniture_validation.StaticBaselineTests) ... ok",
+      "test_native_baseline_is_supported (test_furniture_validation.StaticBaselineTests) ... ok",
+      "test_scope_normalization_does_not_hide_judgment_changes (test_furniture_validation.StaticBaselineTests) ... ok",
+      "test_only_integer_capacity_keys_pass_through_and_physics_stays_locked (test_office_devices_appearance.OfficeCapacityConfig) ... ok",
+      "test_reset_preflight_rejects_before_any_native_write (test_office_devices_appearance.OfficeCapacityConfig) ... ok",
+      "test_closed_triangle_support_includes_interior_touch_and_degenerate_faces (test_office_devices_appearance.OfficeExactUvSafety) ... ok",
+      "test_batched_marker_uses_own_actual_key_pose_and_native_reset_mask (test_office_devices_appearance.OfficeKeyMarkerScope) ... ok",
+      "test_keycap_material_keeps_atlas_sampler_uv_and_restores_original_pixels (test_office_devices_appearance.OfficePartPreparation) ... ok",
+      "test_only_proven_part_is_private_and_all_arrays_survive (test_office_devices_appearance.OfficePartPreparation) ... ok",
+      "test_triangle_partition_preserves_indices_attributes_and_texture_handle (test_office_devices_appearance.OfficePartPreparation) ... ok",
+      "test_explicit_and_render_read_do_not_draw_rng (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_independent_reproducible_per_environment_streams (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_invalid_indices_and_reset_only_fields (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_later_invalid_request_is_atomic_for_rng_materials_records (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_later_unbound_request_is_atomic (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_original_restores_actual_native_and_other_pbr (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_override_precedence_and_records (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_per_env_requires_canonical_keys_and_dictionary_requests (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_two_private_strips_upload_pixels_without_rebinding_or_changing_source (test_office_devices_appearance.OfficeSelections) ... ok",
+      "test_actual_public_ids_forward_with_all_four_precedence_levels (test_office_devices_appearance.PublicOfficeReset) ... ok",
+      "test_all_expansion_ids_forward_and_reject_late_typo (test_office_devices_appearance.PublicOfficeReset) ... ok",
+      "test_constructor_selection_with_unbound_adapter_and_state_restoration (test_office_devices_appearance.PublicOfficeReset) ... ok",
+      "test_disabled_defaults_ignore_selection_and_keep_constructor_only_controls (test_office_devices_appearance.PublicOfficeReset) ... ok",
+      "test_keycaps_and_device_channels_select_independently_before_native_reset (test_office_devices_appearance.PublicOfficeReset) ... ok",
+      "test_later_explicit_and_random_errors_do_not_enter_native_reset (test_office_devices_appearance.PublicOfficeReset) ... ok",
+      "test_linux_rejects_missing_capability_before_starting_any_task (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+      "test_linux_requires_native_gpu_and_indexed_capability (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+      "test_windows_keeps_original_dll_setup (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+      "test_batches_are_atomic_and_layout_sequence_is_independent (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+      "test_invalid_numeric_and_conflicting_options (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+      "test_passive_devices_have_independent_legal_draws_and_overrides (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+      "test_teleoperation_rectangles_and_presets (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+      "test_both_reset_routes_and_display_poses (test_office_preview.PreviewTests) ... ok",
+      "test_default_sampling_and_explicit_layout_are_distinct (test_office_preview.PreviewTests) ... ok",
+      "test_final_is_an_integer_subset_of_preview (test_office_preview.PreviewTests) ... ok",
+      "test_unrecognized_physical_parent_or_outside_policy (test_office_preview.PreviewTests) ... ok",
+      "test_arm_reset_consumes_and_writes_only_selected_environment (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_candidate_requires_compatible_rendering (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_configuration_precedence (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_constructor_per_env_validation_precedes_rng_creation (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_explicit_does_not_consume_rng (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_illegal_selection_rejected (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_later_invalid_environment_is_atomic (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_local_rng_records_and_materials (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_material_isolation_keeps_native_aliases_within_one_build_only (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_native_binding_shape_and_parent_mapping (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_original_complete_restore_and_protected_fields (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_parent_reset_preflight_rejects_indices_per_env_and_restore_without_side_effects (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_partial_seed_rejected_before_state_rng_or_records_change (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_record_identity (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_repaired_pass_policy_is_identical_native_and_enabled_and_cup_only (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_replaced_later_material_is_atomic (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_state_view_mapping_preserves_aliases_and_catches_both_errors (test_pipette_appearance.PipetteAppearanceTests) ... ok",
+      "test_public_reset_checks_every_random_choice_before_any_draw (test_pipette_appearance.PublicResetTests) ... ok",
+      "test_public_reset_forwards_valid_ids_and_preserves_override_precedence (test_pipette_appearance.PublicResetTests) ... ok",
+      "test_public_reset_preflights_initial_reconfigure_with_unbound_materials (test_pipette_appearance.PublicResetTests) ... ok",
+      "test_public_reset_preserves_disabled_and_state_restore_routes (test_pipette_appearance.PublicResetTests) ... ok",
+      "test_public_reset_rejects_a_last_env_typo_for_every_published_candidate (test_pipette_appearance.PublicResetTests) ... ok",
+      "test_public_reset_rejects_active_overrides_that_require_construction_or_rendering (test_pipette_appearance.PublicResetTests) ... ok",
+      "test_parked_tool_uses_both_guide_faces_and_world_heading (test_pipette_rectangular.PipetteRectangularTest) ... ok",
+      "test_random_parked_gun_stays_supported (test_pipette_rectangular.PipetteRectangularTest) ... ok",
+      "test_rotating_nine_rack_targets (test_pipette_rectangular.PipetteRectangularTest) ... ok",
+      "test_runtime_and_preview_accept_the_lf_and_crlf_pairs (test_pipette_shader_sources.PipetteShaderSourcesTests) ... ok",
+      "test_runtime_and_preview_reject_mixed_and_unreviewed_bytes (test_pipette_shader_sources.PipetteShaderSourcesTests) ... ok",
+      "test_final_ranges_match_the_runtime_and_robot_view (test_pipette_stage.TestPipetteStage) ... ok",
+      "test_raw_main_frames_and_relative_links (test_pipette_stage.TestPipetteStage) ... ok",
+      "test_requests_readback_and_rejections (test_pipette_stage.TestPipetteStage) ... ok",
+      "test_single_source_and_signed_coarse_scope (test_pipette_stage.TestPipetteStage) ... ok",
+      "test_atomic_invalid_second_environment (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_empty_and_unknown_choices (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_explicit_does_not_consume_rng (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_full_reset_preserves_native_torch_draws (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_invalid_selection_indices (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_local_rng_and_records (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_memory_profile_cannot_override_physics (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_original_and_protected_roles (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_partial_reset_consumes_selected_task_rng_only (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_precedence (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_protected_task_formulas_and_physics_match_main (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_role_counts (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_unbound_second_environment_is_atomic (test_nut_bolt_appearance.NutBoltAppearanceTests) ... ok",
+      "test_full_reseed_delegates_native_bit_stream (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_invalid_indices_rejected_before_parent_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_invalid_per_env_rejected_for_reset_and_adapter_construction (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_partial_seed_rejected_before_any_write (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_partial_without_seed_delegates_unchanged (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_position_request_uses_selected_short_task_and_preserves_native_long (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_position_request_validates_every_row_before_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_public_reset_checks_each_candidate_and_rejects_a_bad_random_tail (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_public_reset_checks_effective_constructor_config_before_initial_binding (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_public_reset_keeps_constructor_enablement_and_plain_restore (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_public_reset_rejects_invalid_selection_types_before_native_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_public_reset_rejects_last_explicit_id_before_native_reset (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_public_reset_resolves_precedence_for_selected_environments (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_state_restore_conflict_is_atomic_and_plain_restore_delegates (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_valid_index_sequences_normalize_to_long_without_mutating_options (test_nut_bolt_appearance.NutBoltResetScopeTests) ... ok",
+      "test_hold_flip_uses_selected_state_and_native_body_indices_once (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_native_capability_gates_both_patches (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_nut_park_xy_comes_from_current_actor_buffer (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_partial_scope_never_touches_mismatched_unselected_flags (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_publish_is_indexed_int32_for_each_buffer (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_restore_keeps_all_nonzero_velocity_and_pose (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_swap_publishes_only_actual_selected_nut_and_articulation (test_nut_bolt_gpu_hold.GPUHoldContractTests) ... ok",
+      "test_complete_canonical_pbr_and_explicit_null_textures (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_distinct_step_contexts_count_once_and_freeze_real_action (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_embedded_texture_has_owner_without_fabricated_file_digest (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_material_readback_is_frozen_before_later_restore (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_missing_named_texture_fails (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_missing_pbr_field_fails (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_native_helper_thin_wrapper_preserves_actual_reset_associations (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_priming_saves_real_before_after_and_both_private_controllers (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_real_texture_file_and_sampling_metadata (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_roles_use_actual_slot_positions_including_protected_parts (test_nut_bolt_runtime_evidence.RawEvidenceTests) ... ok",
+      "test_common_profile_uses_only_the_private_host_and_pinned_patch_order (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_cuda_alias_requires_the_same_mapped_driver_and_handle (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_linux_fixtures_preserve_native_physics_and_raster_cases (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_marker_in_separate_object_is_rejected (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_non_linux_build_fails_before_writing (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_patch_is_locked_to_real_setter (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_raster_loader_records_live_vulkan_and_actual_teardown (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_release_headers_check_bytes_and_generated_config_separately (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_solver_gate_rejects_wrong_architecture_or_digest (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_wheel_build_requires_both_markers_before_writing_receipt (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_wheel_cli_help_and_invalid_jobs_preserve_the_original_exit (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_wrong_archive_does_not_create_work_directory (test_nut_linux_recipe.NutLinuxRecipeTests) ... ok",
+      "test_omission_and_explicit_angle (test_nut_replay.HandoffReplay) ... ok",
+      "test_partial_preserves_resolved_donor (test_nut_replay.HandoffReplay) ... ok",
+      "test_wrong_scope (test_nut_replay.HandoffReplay) ... ok",
+      "test_final_clearance (test_nut_review.OperatorReview) ... ok",
+      "test_final_operator_points (test_nut_review.OperatorReview) ... ok",
+      "test_final_subset (test_nut_review.OperatorReview) ... ok",
+      "test_starts (test_nut_review.OperatorReview) ... ok",
+      "test_still (test_nut_review.OperatorReview) ... ok",
+      "test_subset (test_nut_review.OperatorReview) ... ok",
+      "test_appearance_scope (test_position_review_associations.Associations) ... ok",
+      "test_long_pair_frames_and_states (test_position_review_associations.Associations) ... ok",
+      "test_native_seed (test_position_review_associations.Associations) ... ok",
+      "test_reference_in_both_phases (test_position_review_associations.Associations) ... ok",
+      "test_substitutions_at_archive_entry (test_position_review_associations.Associations) ... ok",
+      "test_tilted_gun (test_position_review_associations.Associations) ... ok",
+      "test_boundaries_move_one_root_at_a_time (test_position_review_contract.OperatorInputs) ... ok",
+      "test_coordinate_representations_are_exclusive (test_position_review_contract.OperatorInputs) ... ok",
+      "test_long_bolt_starts_free (test_position_review_contract.OperatorInputs) ... ok",
+      "test_short_reference_exists_and_can_be_moved (test_position_review_contract.OperatorInputs) ... ok",
+      "test_lossless_channel_and_pixel (test_position_review_frames.FrameChecks) ... ok",
+      "test_archives_and_negative_controls (test_position_review_oracle.FixedRequests) ... ok",
+      "test_collision_support_missing_or_modified (test_position_review_oracle.FixedRequests) ... ok",
+      "test_each_active_frame_and_quaternion_sign (test_position_review_oracle.FixedRequests) ... ok",
+      "test_embedded_and_nested_recordings (test_position_review_oracle.FixedRequests) ... ok",
+      "test_every_active_stage_requires_all_target_actors (test_position_review_oracle.FixedRequests) ... ok",
+      "test_pose_and_support_controls (test_position_review_oracle.FixedRequests) ... ok",
+      "test_uv_endpoints_and_invalid_inputs (test_position_review_oracle.FixedRequests) ... ok",
+      "test_yaw_layout_and_pose_cannot_move_together (test_position_review_oracle.FixedRequests) ... ok",
+      "Ran 212 tests in 9.567s",
+      "OK"
+    ],
+    "static": [
+      "{\"status\": \"passed\", \"python_syntax_files\": 101, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+    ],
+    "media": [
+      "547 changed files scanned"
+    ]
+  },
+  "sha256": {
+    "angles.json": "353bae57206735a8e3f0aa53dbc35a334366fa6f130c44e58c72bd2535bc5c44",
+    "association_controls.json": "f80c48df3deb11809ac48e64dbf8092a6a25c4c2df7d4c614a3ac3d40437b198",
+    "counterexamples.json": "f099b120a4815caaa48f5a7ba76c649649eb09548be1d99b2fad6d8afd6b9672",
+    "media.json": "b6b2399ec1f59f602ba9403442581879414662d7fd95f0b48e7f083b773d375c",
+    "points.csv": "215117c512d308f046d34955c39297920dba93ce20b4c14780566a10d66334fd",
+    "rack-xy.png": "0bf8aaf056b09fc3fc6911d8dc3b9c4a70382f96511211c03e9b38222ad283e0",
+    "rack-yaw.png": "5ba7fdac9ff03ccaf4b764d07f008d119c85f0f4ed5cd67f173f26d83f2e4346",
+    "rail-xy.png": "cbc0315aa35a7d7336a341a7cc70cd908866a8a83ecf13f8232e4d1bc4a6d830",
+    "rail-yaw.png": "e679b891bd4ca28d2e163eb39c1b7786149cf367db83f8154889df7d2e234a57",
+    "reference.json": "466c59bcdf73935191f83dedbcfd122b2d77b1ef8665beaee3beea0022d1237d",
+    "spatial_controls.json": "c63150df232620a3bab137823f05d5252c012b283fd42a6d0d9eac74fb4e1fbf",
+    "summary.json": "01175b98df4aea3cdeda862afca9c45933d2e088ea3c31d230400f1361300a01",
+    "support.json": "20bd5aee4d3b46d6eff19fb1f1601ddaf9e6e9ecdf8f2293bb28c5dec852bcea"
+  },
+  "presentation": [
+    {
+      "n": "42",
+      "width": 1280,
+      "height": 2815,
+      "scrollWidth": 1280,
+      "images": [
+        [
+          1024,
+          1024
+        ],
+        [
+          300,
+          136
+        ],
+        [
+          300,
+          136
+        ]
+      ],
+      "broken": 0,
+      "title": "家具装配 · 矩形位置审核 | DexArena"
+    },
+    {
+      "n": "42",
+      "width": 390,
+      "height": 4092,
+      "scrollWidth": 390,
+      "images": [
+        [
+          1024,
+          1024
+        ],
+        [
+          300,
+          136
+        ],
+        [
+          300,
+          136
+        ]
+      ],
+      "broken": 0,
+      "title": "家具装配 · 矩形位置审核 | DexArena"
+    }
+  ],
+  "inherited": {
+    "prior_cpu_and_yaw": "33d8896b05c10e67593a28c4a771654e8ca26847",
+    "original_request_and_camera": "1e44bf5d4aa860274140be493400677d095b74c2",
+    "scope": "Reuse the published CPU and CUDA point receipts, short-task isolation, RGB and approach records. Recollect CPU reference observations for all legal reset and yaw cases."
+  },
+  "reproduction": "Set PYTHONPATH to include tests and the repository root. Use new output paths. Compare independent CPU captures to reference.json, keeping the published files unchanged. The reference fingerprints cover only these inputs and phases.",
+  "scene_replay": {
+    "case": "rack-far-lean",
+    "seed": 717,
+    "fields_equal": [
+      "attempts",
+      "bounds_m",
+      "coordinates",
+      "draw_index",
+      "layout",
+      "mode",
+      "native_reset_seed",
+      "poses_xyz_wxyz",
+      "profile",
+      "request",
+      "seed",
+      "stage"
+    ]
+  },
+  "historical_presentation": [
+    {
+      "n": "42",
+      "width": 1280,
+      "height": 1748,
+      "scrollWidth": 1280,
+      "images": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "broken": 0,
+      "title": "家具装配 · 历史关键帧"
+    },
+    {
+      "n": "42",
+      "width": 390,
+      "height": 4262,
+      "scrollWidth": 390,
+      "images": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "broken": 0,
+      "title": "家具装配 · 历史关键帧"
+    }
+  ],
+  "reference_states": 40,
+  "fresh_observation_comparison": {
+    "support": {
+      "matching": 30,
+      "total": 30
+    },
+    "angles": {
+      "matching": 5,
+      "total": 5
+    }
+  }
+}

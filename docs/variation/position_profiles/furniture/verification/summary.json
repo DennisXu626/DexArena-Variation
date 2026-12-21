@@ -1,0 +1,101 @@
+{
+  "family": "furniture",
+  "base_main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "previous_profile_head": "d97923ee2fe09c4de46355f8c2bf4d796eaa0df9",
+  "runtime_sha": "94c67611b0b596cd2bfb32dac25dd091962ecee3",
+  "runtime_tree": "b0b6e4651e0a2b54dde6881d5694f1937abb0e70",
+  "figures_sha": "6c8c6803f4dbc1fc18a499b60ffd3f991c98e27d",
+  "figures_tree": "368e81489999a2abb932dc402970afc99a736d74",
+  "point_ledger_sha": "51d6483f3ca85d1b5dccecea1d05845b6b7ac8f4",
+  "point_ledger_tree": "326c6a753ef847a7ad36aad834c365ce390c80f0",
+  "point_counts": {
+    "seed_replay": {
+      "expected_acceptance": 18,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "boundary": {
+      "expected_acceptance": 124,
+      "expected_rejection": 2,
+      "mismatch": 0
+    },
+    "interpolation": {
+      "expected_acceptance": 42,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "extrapolation": {
+      "expected_acceptance": 42,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "xy_only": {
+      "expected_acceptance": 126,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "yaw_only": {
+      "expected_acceptance": 38,
+      "expected_rejection": 4,
+      "mismatch": 0
+    },
+    "operator": {
+      "expected_acceptance": 12,
+      "expected_rejection": 0,
+      "mismatch": 0
+    },
+    "joint": {
+      "expected_acceptance": 4,
+      "expected_rejection": 2,
+      "mismatch": 0
+    }
+  },
+  "original_grid": {
+    "accepted": 226,
+    "expected_rejections": 2,
+    "mismatches": 0,
+    "total": 228
+  },
+  "expanded_reset_grid": {
+    "accepted": 406,
+    "expected_rejections": 8,
+    "mismatches": 0,
+    "total": 414
+  },
+  "paired": {
+    "passed": 12,
+    "measured": 12,
+    "largest_requested_xy_error_m": 2.4816064400419644e-07,
+    "held_channel_changes": 0,
+    "displaced_pose_rejected": 12
+  },
+  "sampling": {
+    "passed": 12,
+    "fixed_reset_controls": 30
+  },
+  "native_actions": {
+    "stages": 6,
+    "met": 6,
+    "handoffs": 4
+  },
+  "additional_actions": {
+    "stages": 2,
+    "met": 2,
+    "handoffs": 0
+  },
+  "software_operator_mirror_pairs": 6,
+  "human": {
+    "completed": 0,
+    "named_rows": 6,
+    "applicable_profile_cases": 12
+  },
+  "unit_regressions": [
+    {
+      "command": "python -m unittest discover -s tests -p test_furniture_reset_scope.py",
+      "tests": 16,
+      "passed": true
+    }
+  ],
+  "asset_command": "PYTHONPATH=. python docs/variation/position_profiles/furniture/verification/reproduce/runtime_assets.py furniture docs/variation/position_profiles/furniture/verification/assets.json",
+  "restore_command": "PYTHONPATH=. python docs/variation/position_profiles/furniture/verification/reproduce/restore_controls.py furniture docs/variation/position_profiles/furniture/verification/restore.json"
+}

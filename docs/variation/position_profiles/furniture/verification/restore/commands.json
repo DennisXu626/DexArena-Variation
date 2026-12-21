@@ -1,0 +1,620 @@
+{
+  "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+  "tree": "6699bd37e1fa1aa2074e992d8fe5d1dd995f6185",
+  "combined_source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+  "combined_tree": "0e7e9e2f6a675548d7d2d5dc3f96ba4fe3d80451",
+  "runtime_by_campaign": {
+    "cpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "integration": {
+      "python": "3.10.20",
+      "sapien": "3.0.3",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+      "indexed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    },
+    "combined-gpu": {
+      "python": "3.10.20",
+      "sapien": "3.0.3+dexarena.gpu1.linux1",
+      "mani_skill": "3.0.0b22",
+      "torch": "2.12.0.dev20260407+cu128",
+      "sdk_sha256": "8bd16de2070f3f1e2f85a03a0d3d3eb24c911fe5fd25b0ec1de58f19576349ca",
+      "indexed": 1,
+      "gpu": "NVIDIA GeForce RTX 5090"
+    }
+  },
+  "runs": [
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state furniture ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 47.86,
+      "output": [
+        "Flat state controls 18/18"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs furniture ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 76.53,
+      "output": [
+        "Checkpoint inputs and native receipts 6/6"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps furniture ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 58.43,
+      "output": [
+        "furniture 66 snapshots 6426 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries furniture ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 35.44,
+      "output": [
+        "Matched acceptance and readback 415 / 415"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults furniture ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 39.73,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "LayFlatPanel/rectangular/joint/-/rack at receiving-zone edge Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 22.16,
+      "output": [
+        "FurnitureAssemblyInsertRailWide-Sharpa-v1 first native success 464 final True",
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "wide-far",
+      "command": "python -m tools.variation.position_profiles.replay furniture wide --case far --output ./measurements/wide-far.json",
+      "exit_code": 0,
+      "elapsed_s": 12.22,
+      "output": [
+        "FurnitureAssemblyInsertRailWide-Sharpa-v1 first native success 465 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 23.19,
+      "output": [
+        "FurnitureAssemblyInsertRailRectangular-Sharpa-v1 first native success 464 final True",
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "rectangular-far",
+      "command": "python -m tools.variation.position_profiles.replay furniture rectangular --case far --output ./measurements/rectangular-far.json",
+      "exit_code": 0,
+      "elapsed_s": 13.04,
+      "output": [
+        "FurnitureAssemblyInsertRailRectangular-Sharpa-v1 first native success 465 final True",
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 1/1"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "checkpoints",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_transfer furniture ./measurements/checkpoints.json",
+      "exit_code": 0,
+      "elapsed_s": 23.71,
+      "output": [
+        "Transfer controls 12/12"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling furniture ./measurements/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 24.1,
+      "output": [
+        "Partial request / fixed replay / rejection controls 12 / 12"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify furniture --output ./measurements/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 22.56,
+      "output": [
+        "FurnitureAssemblyInsertRailRectangular-Sharpa-v1 5 / 5",
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 5 / 5",
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 5 / 5",
+        "Passed 30 / 30"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles furniture wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 6.5,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "assembly_panel",
+        "assembly_rail_body",
+        "assembly_screw_head",
+        "insert_rail",
+        "insert_screw",
+        "panel",
+        "rack",
+        "rail"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles furniture rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 6.36,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actor_keys": [
+        "assembly_panel",
+        "assembly_rail_body",
+        "assembly_screw_head",
+        "insert_rail",
+        "insert_screw",
+        "panel",
+        "rack",
+        "rail"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "support",
+      "command": "python -m tools.variation.position_profiles.verify_support furniture ./measurements/support.json",
+      "exit_code": 0,
+      "elapsed_s": 16.02,
+      "output": [
+        "Transfer controls 18/18"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "wing",
+      "command": "python -m tools.variation.position_profiles.verify_wing_clearance ./measurements/wing.json",
+      "exit_code": 0,
+      "elapsed_s": 15.71,
+      "output": [
+        "Transfer controls 8/8"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "handoff",
+      "command": "python -m tools.variation.position_profiles.verify_furniture_handoff ./measurements/handoff.json",
+      "exit_code": 0,
+      "elapsed_s": 16.87,
+      "output": [
+        "Handoff controls 2 / 2"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "second-transfer",
+      "command": "python -m tools.variation.position_profiles.verify_seated_transfer furniture ./measurements/second-transfer.json",
+      "exit_code": 0,
+      "elapsed_s": 31.62,
+      "output": [
+        "Transfer controls 4/4"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "placement",
+      "command": "python -m tools.variation.position_profiles.verify_placement furniture ./measurements/placement.json",
+      "exit_code": 0,
+      "elapsed_s": 31.93,
+      "output": [
+        "outside-native original False None None",
+        "outside-native wide False None None",
+        "outside-native rectangular False None None",
+        "Placement fixtures 9 / 9"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "elapsed_s": 0.19,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 94, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ]
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "test_furniture_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 0.19,
+      "output": [
+        "test_wood_profiles_differ_at_equal_color_and_plain_finish_is_uniform (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 10 tests in 0.117s",
+        "OK"
+      ],
+      "tests": 10,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "test_furniture_linux_capture.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_linux_capture.py",
+      "exit_code": 0,
+      "elapsed_s": 0.09,
+      "output": [
+        "test_run_receipt_is_bound_to_outputs_and_required_loaded_components (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.036s",
+        "OK"
+      ],
+      "tests": 3,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "test_furniture_linux_sdk_runner.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_linux_sdk_runner.py",
+      "exit_code": 0,
+      "elapsed_s": 0.09,
+      "output": [
+        "test_vulkan_mapping_requires_one_live_loader_and_allows_teardown (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 21 tests in 0.026s",
+        "OK"
+      ],
+      "tests": 21,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "test_furniture_reset_scope.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_reset_scope.py",
+      "exit_code": 0,
+      "elapsed_s": 0.94,
+      "output": [
+        "test_unsupported_partial_gpu_reset_rejects_before_any_scope_mutation (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 16 tests in 0.097s",
+        "OK"
+      ],
+      "tests": 16,
+      "skipped": 0
+    },
+    {
+      "campaign": "cpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "test_furniture_validation.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_validation.py",
+      "exit_code": 0,
+      "elapsed_s": 0.36,
+      "output": [
+        "test_scope_normalization_does_not_hide_judgment_changes (test_furniture_validation.StaticBaselineTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.271s",
+        "OK"
+      ],
+      "tests": 7,
+      "skipped": 0
+    },
+    {
+      "campaign": "gpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows furniture ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 62.66,
+      "output": [
+        "Three-scene CUDA restores: 60 / 60"
+      ]
+    },
+    {
+      "campaign": "gpu",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "paired",
+      "command": "python -m tools.variation.position_profiles.verify furniture --paired --output ./measurements/paired.json",
+      "exit_code": 0,
+      "elapsed_s": 16.45,
+      "output": [
+        "FurnitureAssemblyInsertRailRectangular-Sharpa-v1 2 / 2",
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 2 / 2",
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 2 / 2",
+        "Passed 12 / 12"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "flat",
+      "command": "python -m tools.variation.position_profiles.verify_flat_state furniture ./measurements/flat.json",
+      "exit_code": 0,
+      "elapsed_s": 20.65,
+      "output": [
+        "Flat state controls 18/18"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "inputs",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_inputs furniture ./measurements/inputs.json",
+      "exit_code": 0,
+      "elapsed_s": 44.1,
+      "output": [
+        "Checkpoint inputs and native receipts 6/6"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "snapshots",
+      "command": "python -m tools.variation.position_profiles.compare_steps furniture ./measurements/snapshots.json",
+      "exit_code": 0,
+      "elapsed_s": 38.22,
+      "output": [
+        "furniture 66 snapshots 6426 channel fingerprints"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries furniture ./measurements",
+      "exit_code": 0,
+      "elapsed_s": 23.27,
+      "output": [
+        "Matched acceptance and readback 415 / 415"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults furniture ./measurements/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 30.14,
+      "output": [
+        "Matched acceptance and readback 1 / 1",
+        "LayFlatPanel/rectangular/joint/-/rack at receiving-zone edge Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture wide --case representative --output ./measurements/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 19.85,
+      "output": [
+        "FurnitureAssemblyInsertRailWide-Sharpa-v1 first native success 464 final True",
+        "FurnitureAssemblyFastenScrewWide-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay furniture rectangular --case representative --output ./measurements/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 17.53,
+      "output": [
+        "FurnitureAssemblyInsertRailRectangular-Sharpa-v1 first native success 464 final True",
+        "FurnitureAssemblyFastenScrewRectangular-Sharpa-v1 first native success 196 final True",
+        "Final native success 3/3 executed stages",
+        "Met replay requirements 3/3"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "checkpoints",
+      "command": "python -m tools.variation.position_profiles.verify_checkpoint_transfer furniture ./measurements/checkpoints.json",
+      "exit_code": 0,
+      "elapsed_s": 15.13,
+      "output": [
+        "Transfer controls 12/12"
+      ]
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_furniture_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 0.19,
+      "output": [
+        "test_wood_profiles_differ_at_equal_color_and_plain_finish_is_uniform (test_furniture_appearance.FurnitureAppearanceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 10 tests in 0.118s",
+        "OK"
+      ],
+      "tests": 10,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_furniture_linux_capture.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_linux_capture.py",
+      "exit_code": 0,
+      "elapsed_s": 0.08,
+      "output": [
+        "test_run_receipt_is_bound_to_outputs_and_required_loaded_components (test_furniture_linux_capture.FurnitureLinuxEvidenceTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.035s",
+        "OK"
+      ],
+      "tests": 3,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_furniture_linux_sdk_runner.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_linux_sdk_runner.py",
+      "exit_code": 0,
+      "elapsed_s": 0.1,
+      "output": [
+        "test_vulkan_mapping_requires_one_live_loader_and_allows_teardown (test_furniture_linux_sdk_runner.ProbeContracts) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 21 tests in 0.029s",
+        "OK"
+      ],
+      "tests": 21,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_furniture_reset_scope.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_reset_scope.py",
+      "exit_code": 0,
+      "elapsed_s": 0.97,
+      "output": [
+        "test_unsupported_partial_gpu_reset_rejects_before_any_scope_mutation (test_furniture_reset_scope.ResetScopeTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 16 tests in 0.095s",
+        "OK"
+      ],
+      "tests": 16,
+      "skipped": 0
+    },
+    {
+      "campaign": "integration",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "test_furniture_validation.py",
+      "command": "python -m unittest discover -v -s tests -p test_furniture_validation.py",
+      "exit_code": 0,
+      "elapsed_s": 0.37,
+      "output": [
+        "test_scope_normalization_does_not_hide_judgment_changes (test_furniture_validation.StaticBaselineTests) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.276s",
+        "OK"
+      ],
+      "tests": 7,
+      "skipped": 0
+    },
+    {
+      "campaign": "combined-gpu",
+      "source": "aa0a6e5653e3d3b9c75a5dfcaf2453d3f5b6ece9",
+      "tag": "rows",
+      "command": "python -m tools.variation.position_profiles.verify_restore_rows furniture ./measurements/rows.json",
+      "exit_code": 0,
+      "elapsed_s": 109.05,
+      "output": [
+        "Three-scene CUDA restores: 60 / 60"
+      ]
+    },
+    {
+      "campaign": "visual",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "charts",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries ./render-review",
+      "elapsed_s": 4.17,
+      "exit_code": 0
+    },
+    {
+      "campaign": "visual",
+      "source": "3db74feaafb2b65f4a50ae3e513f5c48adbc81b7",
+      "tag": "render",
+      "command": "python docs/variation/position_profiles/furniture/verification/final/reproduce/capture_actions.py furniture rectangular docs/variation/position_profiles/furniture/verification/final/rectangular-representative.json ./render-review/action-frames",
+      "elapsed_s": 18.24,
+      "exit_code": 0
+    }
+  ]
+}

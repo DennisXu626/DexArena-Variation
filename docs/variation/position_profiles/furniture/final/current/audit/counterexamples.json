@@ -1,0 +1,81 @@
+{
+  "case": "Long/all.center",
+  "change": "X +10 mm",
+  "baseline": "3844709a7cdb2c0d8a0521ae12fe102d65f5cf26",
+  "candidate": "d70454792b07000cdf38c53f6a1cf17161114d10",
+  "before": {
+    "original": {
+      "accepted": true,
+      "request_x": -0.0505,
+      "actual_x": -0.05050000175833702,
+      "reported_error": {
+        "rack": 1.7583370315321645e-09,
+        "rail": 6.437301691697428e-09
+      }
+    },
+    "pose_only": {
+      "accepted": false,
+      "request_x": -0.0505,
+      "actual_x": -0.04050000175833702,
+      "reported_error": {
+        "rack": 0.00999999824166297,
+        "rail": 6.437301691697428e-09
+      }
+    },
+    "resolved_and_pose": {
+      "accepted": true,
+      "request_x": -0.0505,
+      "actual_x": -0.04050000175833702,
+      "reported_error": {
+        "rack": 1.7583370315321645e-09,
+        "rail": 6.437301691697428e-09
+      }
+    },
+    "remove_actor": {
+      "accepted": true,
+      "request_x": -0.0505,
+      "actual_x": null,
+      "reported_error": {
+        "rail": 6.437301691697428e-09
+      }
+    }
+  },
+  "after": {
+    "original": {
+      "accepted": true,
+      "request_x": -0.0505,
+      "actual_x": -0.05050000175833702,
+      "reported_error": {
+        "rack": 1.7583370176543767e-09,
+        "rail": 6.437301691697428e-09,
+        "panel": 1.7583370176543767e-09
+      },
+      "reason": null
+    },
+    "pose_only": {
+      "accepted": false,
+      "request_x": -0.0505,
+      "actual_x": -0.04050000175833702,
+      "reported_error": {
+        "rack": 0.009999998241662984,
+        "rail": 6.437301691697428e-09,
+        "panel": 1.7583370176543767e-09
+      },
+      "reason": null
+    },
+    "resolved_and_pose": {
+      "accepted": false,
+      "request_x": -0.0505,
+      "actual_x": -0.04050000175833702,
+      "reported_error": null,
+      "reason": "Resolved rack differs from request"
+    },
+    "remove_actor": {
+      "accepted": false,
+      "request_x": -0.0505,
+      "actual_x": null,
+      "reported_error": null,
+      "reason": "'rack'"
+    }
+  }
+}
