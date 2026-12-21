@@ -1,5 +1,9 @@
 # 家具装配最终位置范围
 
+[当前验证及高清实景](current/README.md) · [双端逐点读数](current/points.csv) · [复位回执](current/pairs.json) · [展示页](../rectangular/index.html)
+
+CPU 与 CUDA 各 38/38，短任务局部复位 6/6。Windows v7 两次严格隔离检查均为 6/6。v5 首次 5/6，重跑 6/6。仅重置 env0 时，未选 env1 木桌区域一像素蓝通道相差 1。未发现状态或驱动目标变化，渲染差异的根因未确定。
+
 [运行参数](../../../../../tools/variation/position_profiles/furniture_rectangles.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
 | 物体 | X（mm） | Y（mm） | 尺寸（mm） |
@@ -44,7 +48,7 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
     print(info["profile_layout"]["0"])
 ```
 
-## 本轮审核
+## 先前人工审核及位置检查
 
 | 点位（世界 XY，mm） | 操作者反馈与原生判定 |
 |---|---|
@@ -54,9 +58,9 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
 
 操作表保留 F1 的 −30° 和 F2 的 +30°。复现另一端时，只需在请求中反转对应物体的偏航。表中的 `pending` 留给后续独立记录。板架槽内偏移和倾角仍受原生槽壁约束。插轨使用独立平板起点，真实交接需要在原生成功后调用 `transfer_to`，或在同一 Long 回合内连续操作。
 
-本轮 PhysX CPU 点位检查 38/38 通过，包含 30 个合法请求和 8 个越界拒绝。固定与随机重播 24/24，部分请求与拒绝回滚 4/4。静态食指接近检查 8/8 在 10 mm 内，F1 误差约 0.125 mm。与调整前版本相比，原生任务在 seed 717 下的四阶段复位及三项短任务保持一步的状态完全一致。Long 仅复位，未统计全范围动作成功率或验证连续交接。
+先前 PhysX CPU 点位检查 38/38 通过，包含 30 个合法请求和 8 个越界拒绝。固定与随机重播 24/24，部分请求与拒绝回滚 4/4。静态食指接近检查 8/8 在 10 mm 内，F1 误差约 0.125 mm。与调整前版本相比，原生任务在 seed 717 下的四阶段复位及三项短任务保持一步的状态完全一致。Long 仅复位，未统计全范围动作成功率或验证连续交接。
 
-## 历史验证记录
+## 历史验证记录（仅供回溯）
 
 下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)和[四阶段复位](stage.json)对应调整前的候选范围。原[板架](rack.png)和[散轨](rail.png)单图、[主相机首帧](../rectangular/index.html#long)按原版本保留。
 

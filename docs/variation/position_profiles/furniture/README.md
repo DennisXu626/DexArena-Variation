@@ -1,5 +1,7 @@
 # Furniture Assembly · 最终位置范围
 
+[当前验证及高清实景](final/current/README.md) · [双端逐点读数](final/current/points.csv) · [复位回执](final/current/pairs.json) · [展示页](rectangular/index.html)
+
 [桌面坐标图与操作步骤](final/README.md) · [运行参数](../../../../tools/variation/position_profiles/furniture_rectangles.json) · [操作点表](operator_points.csv)
 
 | 物体 | X（mm） | Y（mm） | 尺寸（mm） |
@@ -9,7 +11,7 @@
 
 板架和散轨的相对偏航范围均为 −30° 至 +30°。XY 为物体根的世界坐标。两者初始投影与整块铺板区至少相隔 20 mm。
 
-[范围图与历史主相机首帧](rectangular/index.html) · [复核与恢复](RESUME.md)
+[范围图与当前主相机首帧](rectangular/index.html) · [复核与恢复](RESUME.md)
 
 `rectangular` 在铺板、插轨、拧紧和 Long 复位时启用位置变化。直接使用原生任务 ID 仍进入原生任务。
 

@@ -99,10 +99,10 @@ def chart(name,boxes):
     plt.close(fig)
 
 
-def final_svg():
+def final_svg(*, coarse=False):
     """Robot view in world mm, matching the Office Desk axes and scale."""
     cert = read(COARSE)
-    boxes = operator_rectangles()
+    boxes = cert["best"] if coarse else operator_rectangles()
 
     def screen(x, y):
         return 605-.49*y, 298-.49*x
@@ -156,3 +156,4 @@ if __name__=="__main__":
         chart("operator",preview_rectangles())
     else:
         (ROOT.parent/"final/rectangles.svg").write_bytes(final_svg().encode())
+        (ROOT.parent/"final/coarse.svg").write_bytes(final_svg(coarse=True).encode())
