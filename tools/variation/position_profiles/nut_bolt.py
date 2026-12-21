@@ -1,6 +1,7 @@
 """Free-object centres and the shared pick/seat/turn receiving domain."""
 import math
 import json
+from hashlib import sha256
 from pathlib import Path
 from .review import evidence_directory
 from ..rectangular_audit import GAP_MM, SUPPORT_MM
@@ -12,6 +13,8 @@ from tasks.nut_bolt import nut_bolt_pick_bolt, nut_bolt_seat_nut, nut_bolt_turn_
 from tasks.nut_bolt.workspace import _shared_receiving_catalog, shared_pick_catalog
 from tasks.nut_bolt.nut_bolt_long import NutBoltLongEnv
 from .geometry import UnavailableLayout, clear_table, footprint
+from .nut_boundary import approved_boxes
+from .nut_geometry import check_placement_gap, validate_rectangles
 
 CUDA_HANDOFF = True
 STAGES = {s: f"NutBolt{s}-Sharpa-v1" for s in ("PickBolt", "SeatNut", "TurnNut", "Long")}
@@ -20,21 +23,20 @@ OVERVIEW = "PickBolt"
 REQUEST_FIELDS = {'component', 'preset', 'donor_index'} | {
     role + suffix for role in ('bolt', 'nut', 'axis') for suffix in ("_xy_m", "_uv", "_yaw_deg")
 }
-from .nut_boundary import approved_boxes
+
+
 def review_config():
-    """Use a strict subset for operators. Keep the signed screening ledger immutable."""
+    """Validate the live range against the archived operator preview and signed screening."""
     path = Path(__file__).with_name("nut_review_bounds.json")
     conf = json.loads(path.read_bytes())
-    parent = approved_boxes(evidence_directory("nut_bolt"))
-    if (conf["scope"] != "manual-review" or conf["units"] != "mm" or
-            conf["order"] != ["xmin", "ymin", "xmax", "ymax"] or
-            set(conf["world_mm"]) != set(parent)):
-        raise ValueError("Invalid operator bounds")
-    for role, values in conf["world_mm"].items():
-        a, b, c, d = parent[role]
-        x, y, X, Y = values
-        if not (a <= x < X <= c and b <= y < Y <= d):
-            raise ValueError("Operator bounds must be inside the approved rectangle")
+    raw = path.with_name("nut_preview.json").read_bytes()
+    if conf.get("preview_sha256") != sha256(raw).hexdigest():
+        raise ValueError("Unrecognized Nut and Bolt preview")
+    approved = approved_boxes(evidence_directory("nut_bolt"))
+    preview = validate_rectangles(json.loads(raw), approved, "manual-review")
+    boxes = validate_rectangles(conf, preview, "teleoperation-final")
+    check_placement_gap(boxes, 1000 * NutBoltLongEnv.bolt_place_center_xy[1],
+                        1000 * NutBoltLongEnv.bolt_place_radius, GAP_MM)
     return conf
 
 

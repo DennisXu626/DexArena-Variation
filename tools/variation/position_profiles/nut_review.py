@@ -51,8 +51,6 @@ def examples(stage):
         for row in csv.DictReader(stream):
             if row["stage"]==stage:
                 yield row["case"],int(row["seed"]),json.loads(row["point_json"])
-    if stage=="Long":
-        yield "camera",717,json.loads(SAMPLE.read_bytes())["request"]
     for i,angle in enumerate((-30.,30.)):
         if stage in ("PickBolt","Long"):
             x=dict(bolt_xy_m=BOLT[i].tolist(),bolt_yaw_deg=angle,nut_xy_m=NUT[1-i].tolist(),nut_yaw_deg=-angle)
@@ -83,6 +81,9 @@ def run(backend):
                 raise ValueError("Seed stream mismatch")
             p=accepted[-1][-1]
             invalid=[]
+            if phase=="Long":
+                # The archived camera trial starts at Y = 21.36 mm, inside the excluded band.
+                invalid.append(json.loads(SAMPLE.read_bytes())["request"])
             for key,val in p.items():
                 if key.endswith("yaw_deg"):
                     invalid.append(dict(p,**{key:181. if key=="axis_yaw_deg" else 30.01}))

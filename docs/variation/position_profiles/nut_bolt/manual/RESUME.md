@@ -1,6 +1,8 @@
 # Review scope and recovery
 
-> This archive describes the earlier stage. Current CPU and CUDA checks, isolation and operator instructions are in the [2026-12-13 review](../final/README.md).
+> [Final ranges](../final/README.md) · [Runtime limits](../../../../../tools/variation/position_profiles/nut_review_bounds.json) · [Original preview](../../../../../tools/variation/position_profiles/nut_preview.json)
+>
+> The records and plots in this directory cover the earlier preview. To reproduce them, use [94dd703](https://github.com/DennisXu626/DexArena-Variation/commit/94dd703c24a904f82d0335728720211af5b08139) with its original operator sheet. The camera trial starts at bolt Y = 21.36 mm, outside the final range. The final entry check expects this request to be rejected. The original head and signed results below remain historical.
 
 The manual boxes retain the near edges of the certified rectangles. Far X and Y edges use a 5 mm grid and a centre-to-shoulder estimate of 1,115 mm. This is a practical allowance for grasping near extension. It does not prove grasp feasibility. Keep the 20 mm clearance, support, wrist clearance and physical predecessor checks throughout the task.
 

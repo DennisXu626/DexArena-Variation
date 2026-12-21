@@ -8,9 +8,39 @@ NUT_R = np.hypot(22*COS+3,22*.55)
 HEAD_Z = 24*COS+1
 BOLT_X_MIN = -40*COS-24*SIN
 BOLT_Y = 40*SIN+24*COS
+# Conservative arc correction between the 2° headings used by nut_screen.
+BOLT_SWEEP_PAD_MM = 62*(1-cos(pi/180))
+BOLT_SWEEP_Y_MM = BOLT_Y + BOLT_SWEEP_PAD_MM
+TUBE_SIDES = 64
+NUT_SWEEP_Y_MM = NUT_R / cos(pi/TUBE_SIDES)
 ALIGN_X = -40*COS+24*SIN
 TIP = tuple((40+.75*i,40+.75*(i+1),15*(.8-.55*i/19)) for i in range(20))
 BOLT_X_MAX = max(np.hypot(hi,r) for _,hi,r in TIP)
+
+
+def validate_rectangles(data, parent, scope):
+    """Check an integer-mm subset at each step from screening to the final layout."""
+    boxes = data.get("world_mm")
+    if (data.get("scope") != scope or data.get("units") != "mm" or
+            data.get("order") != ["xmin", "ymin", "xmax", "ymax"] or
+            not isinstance(boxes, dict) or boxes.keys() != parent.keys()):
+        raise ValueError("Invalid Nut and Bolt range or parent")
+    for role, (a, b, c, d) in parent.items():
+        rect = boxes[role]
+        if not isinstance(rect, list) or len(rect) != 4 or not all(type(n) is int for n in rect):
+            raise ValueError("Expected four integer millimetre coordinates")
+        x, y, X, Y = rect
+        if not (a <= x < X <= c and b <= y < Y <= d):
+            raise ValueError(f"{role} must stay within its parent rectangle")
+    return boxes
+
+
+def check_placement_gap(boxes, centre_y_mm, radius_mm, gap_mm):
+    """The robot sees +Y on its left. Keep both swept footprints clear at spawn."""
+    if boxes["bolt"][1] - BOLT_SWEEP_Y_MM < centre_y_mm + radius_mm + gap_mm:
+        raise ValueError("Swept bolt too close to the placement disc")
+    if boxes["nut"][3] + NUT_SWEEP_Y_MM > centre_y_mm - radius_mm - gap_mm:
+        raise ValueError("Swept nut too close to the placement disc")
 
 
 def _head_sq(dx,dy,dz,c,s,relax):

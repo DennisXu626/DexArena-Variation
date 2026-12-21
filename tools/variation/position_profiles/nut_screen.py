@@ -16,7 +16,7 @@ from scipy.spatial import ConvexHull
 from shapely.geometry import MultiPoint, box
 
 from ..display_camera import camera_spec
-from .nut_geometry import pick_distance, NUT_R
+from .nut_geometry import BOLT_SWEEP_PAD_MM, NUT_R, TUBE_SIDES, pick_distance
 from ..rectangular_audit import GAP_MM, SUPPORT_MM, area_product, outward
 
 # First joint centres, measured link-length budgets and table collision bounds.
@@ -44,7 +44,7 @@ def hull(p):
 
 
 def tube(r, bottom, top):
-    n = 64
+    n = TUBE_SIDES
     angles = np.arange(n)*2*pi/n
     xy = np.c_[np.cos(angles),np.sin(angles)] * (r/cos(pi/n))
     return np.vstack([np.c_[xy,np.full(n,z)] for z in (bottom,top)])
@@ -59,7 +59,7 @@ def clouds():
                     for xyz in product((lo,hi),(-r,r),(max(0,z-r),z+r))])
     raw = np.vstack([src @ [[cos(t),sin(t),0],[-sin(t),cos(t),0],[0,0,1]]
                      for t in np.deg2rad(np.arange(-30,31,2))])
-    e = 62*(1-cos(pi/180))
+    e = BOLT_SWEEP_PAD_MM
     fallen = hull(np.vstack([raw+[x,y,0] for x,y in product((-e,e),repeat=2)]))
     # Bound all legal lock positions; no extra user-facing axis rectangle.
     standing = hull(np.vstack([tube(AXIS_D+r,z0,z1) for r,z0,z1 in

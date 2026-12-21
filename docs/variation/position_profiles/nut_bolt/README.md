@@ -1,34 +1,53 @@
-# Nut & Bolt · operator review
+# Nut and Bolt · 最终位置范围
 
-**[Final rectangles and measured checks](final/README.md)** · [Operator sheet](operator_points.csv) · [Readbacks](final/points.csv)
+[桌面坐标图与操作步骤](final/README.md) · [运行参数](../../../../tools/variation/position_profiles/nut_review_bounds.json) · [操作点表](operator_points.csv)
 
-Start with `PickBolt / center` and repeat with `N1`. Review the combined layout with `Long / opposite`. Human trials are pending.
+| 物体 | X（mm） | Y（mm） | 尺寸（mm） |
+|---|---:|---:|---:|
+| 螺栓 | [-372, -5] | [161, 685] | 367 × 524 |
+| 螺母 | [-394, -40] | [-735, -146] | 354 × 589 |
 
-[Scene and plots](index.html) · [Reset readbacks](manual/entry.json) · [Review limits](../../../../tools/variation/position_profiles/nut_review_bounds.json) · [Operator sheet](operator_points.csv) · [Coverage and recovery](manual/RESUME.md)
+螺栓和螺母的相对偏航范围均为 −30° 至 +30°。XY 为物体根的世界坐标。初始扫掠包络与放置圆的净距均至少为 20 mm。
 
-The registered rectangular profile is provisional. Existing native task IDs keep their own initialisation. The GUI shows layouts. Your usual controller supplies actions through the registered Gym environment. Use the task asset and SDK setup of the target checkout.
+## 启动与重置
 
-```sh
-python -m tools.variation.position_profiles nut_bolt rectangular Long --case center
-python -m tools.variation.position_profiles nut_bolt rectangular Long --headless --seed 717 --count 3
-python -m tools.variation.position_profiles.nut_review --output review/entries.json
-```
-
-Use world XY in metres and yaw in degrees. Each free body permits −30° through +30°. The example keeps the original task controller. Attach your operator loop after reset and pass its actions to `env.step`. Close the environment after use.
+在项目环境和原任务资产就绪后，从仓库根目录运行。任务可选 `PickBolt`、`SeatNut`、`TurnNut` 和 `Long`。下例先从当前范围随机采样，再指定两个物体的中点布局。XY 输入单位为米，角度输入单位为度。
 
 ```python
 import gymnasium as gym
 from tools.variation.position_profiles import register
 
 uid = register("nut_bolt", "rectangular", "Long")
-env = gym.make(uid, sim_backend="physx_cpu", control_mode="pd_joint_pos",
-               obs_mode="state", num_envs=1, reconfiguration_freq=0)
-point = dict(bolt_xy_m=[-0.372, 0.02136364], bolt_yaw_deg=30,
-             nut_xy_m=[-0.08, -0.22], nut_yaw_deg=0)
-obs, info = env.reset(seed=717, options={"profile_layout": {"0": point}})
-print(info["profile_layout"]["0"])
+env = gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="none",
+               obs_mode="state", control_mode="pd_joint_pos", reconfiguration_freq=0)
+try:
+    obs, info = env.reset(seed=717)
+    centre = dict(bolt_xy_m=[-0.1885, 0.423], bolt_yaw_deg=0.,
+                  nut_xy_m=[-0.217, -0.4405], nut_yaw_deg=0.)
+    obs, info = env.reset(seed=717, options={"profile_layout": {"0": centre}})
+    print(info["profile_layout"]["0"]["poses_xyz_wxyz"])
+    # 将遥操端的关节位置命令传给 env.step(action)。
+finally:
+    env.close()
 ```
 
-Omit the point for sampling. Use `PickBolt` for pickup, `SeatNut` for an independent locked bolt and free nut, or `TurnNut` for the engaged mechanism. The latter two take `axis_xy_m`, `axis_yaw_deg` and optional `donor_index`. The receiving pose must fit the native placement circle. An actual long episode always takes the axis from its own locked bolt. Keep the same scene through the handoff.
+原生任务沿用各自的 Gym ID 和默认布局。`PickBolt` 从躺栓和自由螺母开始。`SeatNut` 使用锁定轴和自由螺母，`TurnNut` 从已啮合状态开始。后两者可指定 `axis_xy_m`、`axis_yaw_deg` 和 `donor_index`。锁定时六个栓头顶点均须位于原生放置圆内。连续 Long 使用现场锁定轴，交接期间不重置。
 
-The reset [photo](rectangular/paired/long/rim/trial/reset.png) and [video](rectangular/paired/long/rim/trial/trial.mp4) document an earlier CPU episode. Its request appears in the current reset checks under Long → camera. See the current report for reset and isolation checks. Motion review is pending.
+## 本地检查
+
+```sh
+python -B -m unittest discover -s tests -p test_nut_review.py
+python -B -m tools.variation.position_profiles.nut_review --output review/entries.json
+python -B -m tools.variation.position_profiles.nut_review_figures
+```
+
+最后一条命令需要 NumPy、SciPy 和 Shapely，生成[最终范围图](final/rectangles.svg)及[包络、支撑和视野检查](final/geometry.json)。[历史主相机画面](index.html)和[原候选复位记录](manual/entry.json)保留原始输入。[恢复说明](manual/RESUME.md)列出适用版本。
+
+## MANUS
+
+在已安装遥操控制端的主机上使用下列入口。其他短任务按操作点表替换任务及点位。Long 的双臂控制使用上面的 Gym 入口。
+
+```sh
+python -m tools.variation.position_profiles.operator nut_bolt rectangular PickBolt --case N1 --teleop-root /path/to/teleop
+python -m tools.variation.position_profiles.operator nut_bolt rectangular SeatNut --case N2 --teleop-root /path/to/teleop
+```

@@ -1,23 +1,23 @@
-# 螺栓螺母 · 待遥操审核的最终候选矩形
+# 螺栓螺母最终位置范围
 
-[场景、粗筛和包络](../index.html) · [运行参数](../../../../../tools/variation/position_profiles/nut_review_bounds.json) · [操作与反馈表](../operator_points.csv) · [逐点实测](points.csv) · [版本](run.json) · [原始读回](readbacks.zip)
+[运行参数](../../../../../tools/variation/position_profiles/nut_review_bounds.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
-2026-12-13。世界 XY 单位为 mm，接口使用 m，偏航用度。适用 `PickBolt`、`SeatNut`、`TurnNut` 及 Long 的复位。范围冻结供人工试用。操作者负责确认可达性、抓持、碰撞和连续交接。维护者保留原自动筛选记录，人工反馈独立保存。
+| 物体 | X（mm） | Y（mm） | 尺寸（mm） |
+|---|---:|---:|---:|
+| 螺栓 | [-372, -5] | [161, 685] | 367 × 524 |
+| 螺母 | [-394, -40] | [-735, -146] | 354 × 589 |
 
-| 物体及单独范围图 | X | Y |
-|---|---:|---:|
-| [bolt](bolt.png) | [-372, 60] | [-60, 750] |
-| [nut](nut.png) | [-394, 25] | [-800, -146] |
+螺栓和螺母的相对偏航范围均为 −30° 至 +30°。坐标为物体根的世界 XY，接口使用米。两个最远角沿 X、Y 各内收 65 mm。躺栓仅保留放置圆左侧的范围。
 
-左手在 N1 拾栓立放。右手在 N2、N3 检查南侧两角的抓取和入轴。旋母使用实际锁定轴，保留原生半径 100 mm 放置圆及完整栓头条件。opposite 将两个远角合在一个连续场景中。
+N2 的右手试次位于 (−40, −735) mm，偏航约 −30°。操作者反馈很好，螺母入轴、松手，原生成功条件成立。过程中出现 3 次手臂跟随受阻提示，镜像记录到 1 次右手柄位姿跳变并恢复。本轮未开启录制。N2、N3 及 opposite 已切换到最终矩形。本地 63 项 Nut & Bolt 测试和 4 项通用测试通过。螺栓 Y = 161 mm 边及其余螺母边界尚未逐点人工遥操。
 
-旧测试把分支自身 HEAD 当作 main。新测试固定真实 base，单列原有的按控制步计数改动。实测原生 SeatNut 与 Long 在 reset 时第 18 列从 main 的 1 变为 0，SeatNut 保持一步后从 2 变为 1。其余对照字段一致。阈值仍为 5。原边界录像输入超出现矩形，保留在原生入口复核。矩形入口改用合法中心点和保持动作。
+![螺栓、螺母最终矩形与扫掠包络](rectangles.svg)
 
-存储、载入、同帧重读、下一步实测分别为 1/1/1/2、4/4/4/5、5/5/5/6。原生与矩形计数 6/6，旧格式 4/4，物理恢复 6/6。新回合重置时钟，严格全状态相等为 0/6，差异只出现在记录中的时钟列。详见原件 counter.json，含逐步成功标志。
+从操作者视角俯视，+X 向前，+Y 向左。实色矩形为根位置范围，外轮廓为碰撞体扫掠包络，虚线为机械臂伸距粗筛上限。放置圆圆心为 (−120, 0) mm，半径为 100 mm。初始包络与放置圆的[最小净距](geometry.json)分别为螺栓 20.206 mm、螺母 20.816 mm。锁定时保留完整栓头约束。
 
 ## 操作步骤
 
-从仓库根目录运行。首行复现候选对照，第二行复现困难点，第三行打开双臂预览。省略位置变化时使用原生 Gym ID。
+从仓库根目录运行。首行复现中点布局，第二行复现困难点，第三行打开双臂预览。省略位置变化时使用原生 Gym ID。
 
 ```bash
 python -m tools.variation.position_profiles nut_bolt rectangular PickBolt --case center --headless
@@ -46,9 +46,17 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
     print(info["profile_layout"]["0"])
 ```
 
-表中所有人工结果从 pending 开始。记录第一个受阻动作、接近侧、实际抓法、接触／滑落、交接、成功标志及视频帧号。遇阻先回到同阶段对照点，保持邻物不变。独立短任务复位和连续 Long 分开判断。
+左手 N1 检查远角拾栓和立放，右手 N2、N3 检查抓取及入轴。N1 在 ±30° 的可达性已获操作者确认。N2 在约 −30° 的试次中完成入轴和松手。螺栓 Y = 161 mm 边及其余螺母边界未逐点遥操。全范围动作成功率及连续交接仍待验证。
 
-## 提交者复验
+## 历史验证记录
+
+下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)对应[调整前的候选范围](../../../../../tools/variation/position_profiles/nut_preview.json)。[旧螺栓图](bolt.png)和[旧螺母图](nut.png)仅供回溯。
+
+旧测试把分支自身 HEAD 当作 main。新测试固定真实 base，单列原有的按控制步计数改动。实测原生 SeatNut 与 Long 在 reset 时第 18 列从 main 的 1 变为 0，SeatNut 保持一步后从 2 变为 1。其余对照字段一致。阈值仍为 5。原边界录像输入超出当时的候选矩形，保留在原生入口复核。矩形入口改用合法中心点和保持动作。
+
+存储、载入、同帧重读、下一步实测分别为 1/1/1/2、4/4/4/5、5/5/5/6。原生与矩形计数 6/6，旧格式 4/4，物理恢复 6/6。新回合重置时钟，严格全状态相等为 0/6，差异只出现在记录中的时钟列。详见原件 counter.json，含逐步成功标志。
+
+### 原候选范围的提交者复验
 
 | 项目 | 实测和限制 | 原件 |
 |---|---|---|
@@ -65,7 +73,7 @@ Long 的四角和边中点逐物体改变 XY，其余根固定在中心。相对
 
 ## 复现和范围限制
 
-[受测提交](https://github.com/DennisXu626/DexArena-Variation/commit/aa40aeb9e357ee2a1e7edeb3f02edfb1b42b7e2a)，目标 [main](https://github.com/DennisXu626/DexArena-Variation/commit/00cc8e0469207afa03e49981fa65aa5cb2d144fe)。四支本地组合树 `6b63e475a41b1cb3bf19fd4381351df0184f81cd`。仅归档和说明随后更新。运行文件 Git 标识、参数、环境、SDK 摘要、输入及原件摘要见 [run.json](run.json) 和 [资产清单](asset-index.zip)。原生资产没有独立包版本号。Windows 本机串行使用 RTX 4070 Laptop，不涉及服务器调度。CPU 与 CUDA 使用各自记录的 SAPIEN 环境。
+[受测提交](https://github.com/DennisXu626/DexArena-Variation/commit/aa40aeb9e357ee2a1e7edeb3f02edfb1b42b7e2a)，目标 [main](https://github.com/DennisXu626/DexArena-Variation/commit/00cc8e0469207afa03e49981fa65aa5cb2d144fe)。四支本地组合树 `6b63e475a41b1cb3bf19fd4381351df0184f81cd`。该轮测试后只更新了归档和说明。运行文件 Git 标识、参数、环境、SDK 摘要、输入及原件摘要见 [run.json](run.json) 和 [资产清单](asset-index.zip)。原生资产没有独立包版本号。Windows 本机串行使用 RTX 4070 Laptop，不涉及服务器调度。CPU 与 CUDA 使用各自记录的 SAPIEN 环境。
 
 ```bash
 python -m unittest discover -s tests -p test_position_review_contract.py
@@ -77,6 +85,6 @@ python -m tools.variation.position_profiles.review_approach nut_bolt --output ap
 
 Windows CUDA 使用仓库的 `tools/variation/sapien_sdk/native_lock/tools/run_task_check.py`，指定已安装的私有 SDK、PhysX 目录、artifact 和独立输出目录，以 `tools/variation/position_profiles/check_cuda.py` 为 checker，分别传入 `points nut_bolt` 和 `pairs nut_bolt`。在具备匹配 CUDA 环境的主机可用 `review_points nut_bolt --backend physx_cuda --output cuda.json` 和 `verify nut_bolt --paired --output pairs.json` 两个模块入口。原生对照脚本收录在原件包中，在原生与受测仓库分别运行 `python -m native_check nut_bolt output.json`，将解压脚本目录与仓库根加入 Python 路径。
 
-[历史范围和恢复说明](../manual/RESUME.md)按各自受测版本保存。历史双模式脚本只用于复核旧提交。当前对外入口为 `rectangular`。硬件、完整短任务成功率和四个困难双臂回合均待后续验证。本次没有重新计票或变更范围。
+[历史范围和恢复说明](../manual/RESUME.md)按各自受测版本保存。历史双模式脚本只用于复核旧提交。当前对外入口为 `rectangular`。硬件、完整短任务成功率和四个困难双臂回合均待后续验证。
 
 计数复现使用 `python -m tools.variation.position_profiles.verify_nut_restore counter.json`。保护逻辑单测需要 Git 本地能读取指定 main 对象。
