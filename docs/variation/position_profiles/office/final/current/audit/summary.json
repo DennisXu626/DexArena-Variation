@@ -1,0 +1,121 @@
+{
+  "family": "office",
+  "archive_sha256": "8cb2cb638dc776b2dd671c5ae1abfaa50a539812ef6cbe968322b3ed40fdaa40",
+  "backends": {
+    "cpu": {
+      "accepted": 37,
+      "refused": 12,
+      "max_xy_component_m": 1.6689300497141346e-08,
+      "max_angle_deg": 5.008956122765085e-06
+    },
+    "cuda": {
+      "accepted": 37,
+      "refused": 12,
+      "max_xy_component_m": 1.6689300497141346e-08,
+      "max_angle_deg": 5.008956122765085e-06
+    }
+  },
+  "controls": {
+    "original": {
+      "expected_pass": true,
+      "accepted": true,
+      "actor": "mouse",
+      "observed_x_m": -0.20900000631809235,
+      "reason": null,
+      "xy_error_m": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 1.3828277634075903e-08
+      },
+      "angle_error_deg": {
+        "laptop": 0.0,
+        "keyboard": 0.0,
+        "mouse": 0.0
+      }
+    },
+    "pose_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": -0.19900000631809234,
+      "reason": null,
+      "xy_error_m": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 0.009999993681907682
+      },
+      "angle_error_deg": {
+        "laptop": 0.0,
+        "keyboard": 0.0,
+        "mouse": 0.0
+      }
+    },
+    "resolved_and_pose": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": -0.19900000631809234,
+      "reason": "Resolved mouse differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "remove_actor": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": null,
+      "reason": "'mouse'",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "nonfinite": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": -0.20900000631809235,
+      "reason": "Invalid mouse pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "zero_quaternion": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": -0.20900000631809235,
+      "reason": "Invalid mouse pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "bad_yaw": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": -0.20900000631809235,
+      "reason": null,
+      "xy_error_m": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 1.3828277634075903e-08
+      },
+      "angle_error_deg": {
+        "laptop": 0.0,
+        "keyboard": 0.0,
+        "mouse": 106.26020470831196
+      }
+    },
+    "layout_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "mouse",
+      "observed_x_m": -0.20900000631809235,
+      "reason": "Resolved mouse differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    }
+  },
+  "yaw_cpu": {
+    "count": 7,
+    "sha256": "ea1371c4061f673553fd4a00f3aa35aaeecfc475c3f2e504ceb2a290ee3aca74"
+  },
+  "points_sha256": "bfa8c17915de6ff2f5e172a2c3c1bf5ab2df159c00b13f851da880c28d754aa9"
+}
