@@ -1,36 +1,33 @@
 {
-  "tested": "f572f67aed95ddd715d77a61d366d05fb900fe7f",
-  "prior": "cea1331b184e61835378c543b3757461edfd3ed0",
+  "tested": "56fb10d09817f4a6fdf7027ae623b23fb76a1797",
+  "prior": "25feca19115535bc4f13d63a3e41d886491bb3d1",
   "main": "15ab57fd821dbc448948de65617755fc7d3d3349",
   "branch_comparison": [
-    "docs/variation/evidence/office_workspace/boundary-review/README.md",
-    "docs/variation/evidence/office_workspace/boundary-review/native-review.html",
-    "docs/variation/position_profiles/office/final/current/audit/media.json",
-    "docs/variation/position_profiles/office/final/current/audit/points.csv",
-    "docs/variation/position_profiles/office/final/current/audit/spatial_controls.json",
+    "docs/variation/position_profiles/office/final/current/audit/association_controls.json",
+    "docs/variation/position_profiles/office/final/current/audit/reference.json",
     "docs/variation/position_profiles/office/final/current/audit/summary.json",
-    "docs/variation/position_profiles/office/final/current/audit/support.json",
-    "tests/test_position_review_oracle.py",
+    "tests/test_position_review_associations.py",
     "tools/variation/position_profiles/audit_readbacks.py",
+    "tools/variation/position_profiles/check_cuda.py",
     "tools/variation/position_profiles/request_audit.py",
-    "tools/variation/position_profiles/review_support.py",
     "tools/variation/position_profiles/support_audit.py",
-    "tools/variation/position_profiles/verify_media.py"
+    "tools/variation/position_profiles/support_reference.py",
+    "tools/variation/position_profiles/verify.py"
   ],
   "integrated": {
     "trees": {
-      "42": "fc04831c15b2bc909e7da6508301bec559e098a8",
-      "43": "6c1b0c4c6c4509b264bc027aef21e31e14e1d8d0",
-      "44": "398e0246a50fb91f70a5b3fc3f58c7a789867a2b",
-      "45": "f36ba4a8909397fa396733ece3edc8e3e59a2611"
+      "42": "40a41fbb2fc6c7cd8a0599ef144ec6c0e5e99ea7",
+      "43": "8f19aaf9c0cd5aa3db6ee64198cb0117da6e8cab",
+      "44": "7abc956836e6086cc794271dad8e8956237c4cd8",
+      "45": "e4f53c3060967a95e22a0dd2b399a34720e743b6"
     },
     "main": "15ab57fd821dbc448948de65617755fc7d3d3349",
     "counts": {
-      "42": 75,
-      "43": 46,
-      "44": 45,
-      "45": 79,
-      "0": 206
+      "42": 78,
+      "43": 49,
+      "44": 50,
+      "45": 84,
+      "0": 212
     }
   },
   "hardware": "Windows CPU",
@@ -50,28 +47,33 @@
   "capture_source": "3b1099f6efb82731f248de3148e70b696266d9aa",
   "reused_cuda": true,
   "scripts": {
-    "request_audit.py": "76f2460283f05553e887045f92473fd0db525362cbb2ae4bf179757fe05d1447",
+    "request_audit.py": "c9753b438ccf11fa9579208d413d0000ed80abd83f919930055b4b5289620e16",
     "review_points.py": "857b7e0c24a5a9959c79b89ac0035ba0091d27c622b9e17d9243c875d0cb28ec",
-    "audit_readbacks.py": "02cf3c71ffdc432fada4b7091fb2dfbae6581fe402bbf3ba08a1ff7f9e4a58bd",
+    "audit_readbacks.py": "4475029809ecab4c2e1e84c179a976df18eb6e6ef665b233f2b5d288f12dde66",
     "review_angles.py": "198dbc7c140bd4fe0d4a09b8e6ea6df63b244aed0e67c2c96184816a44656f8c",
     "review_maps.py": "69619bbb02b94acc5b3ef82593dec56f57c2c62e3e5f81bc972016eec970ba8d",
     "verify_media.py": "d95a507833c861b57402c2ae8111f8444bf970b216b690c462a06d4b5e2957e6",
     "review_support.py": "72d6767f99a18919ac3d8283ce1eb1c0786f672625e01a66ca34edbb342e2e9c",
-    "support_audit.py": "5c894ae4b13a5f61dd2b79092726d0421ba8239e10021181dde32d8f9d4af1db"
+    "support_audit.py": "49d9c85718e30b3b11106a8a38012f31c9b5db17e1cbc431ea7f0aed510a9fd3",
+    "check_cuda.py": "66f33ec59f77d397103e96577937eeec6eb44c3cb9f987a9fc7d00cc2d7d8a2b",
+    "verify.py": "45a1f3e4c5b0a98bdce6e9fd27176cf03b849e7a16f42ead7022e5258c4f7261",
+    "support_reference.py": "dcf2dd48b24fc490c788dde324586e09acb9b31d25f48e271145157a678078c0"
   },
   "static": [
     "python tools/variation/check_static.py"
   ],
   "invocation": [
     "python -m tools.variation.position_profiles.review_support office OUTPUT/support.json",
+    "python -m tools.variation.position_profiles.review_angles office OUTPUT/angles.json",
+    "python -m tools.variation.position_profiles.support_reference office OUTPUT/support.json OUTPUT/angles.json OUTPUT/reference.json",
     "python -m tools.variation.position_profiles.audit_readbacks office OUTPUT",
     "python -m tools.variation.position_profiles.verify_media 15ab57fd821dbc448948de65617755fc7d3d3349",
     "python -m tools.variation.position_profiles office rectangular Long --case edge --headless",
-    "python -m unittest -v test_office_devices_appearance test_office_linux_checks test_office_position_workspace test_office_preview test_position_review_contract test_position_review_frames test_position_review_oracle"
+    "python -m unittest -v test_office_devices_appearance test_office_linux_checks test_office_position_workspace test_office_preview test_position_review_contract test_position_review_frames test_position_review_oracle test_position_review_associations"
   ],
   "tests": {
-    "standalone": 46,
-    "combined": 206,
+    "standalone": 49,
+    "combined": 212,
     "method": "Union of changed source and test files on main. Shared paths identical. No merge commit."
   },
   "test_output_excerpts": {
@@ -109,11 +111,14 @@
       "test_default_sampling_and_explicit_layout_are_distinct (test_office_preview.PreviewTests) ... ok",
       "test_final_is_an_integer_subset_of_preview (test_office_preview.PreviewTests) ... ok",
       "test_unrecognized_physical_parent_or_outside_policy (test_office_preview.PreviewTests) ... ok",
+      "test_reference_in_both_phases (test_position_review_associations.Associations) ... ok",
+      "test_substitutions_at_archive_entry (test_position_review_associations.Associations) ... ok",
       "test_boundaries_move_one_root_at_a_time (test_position_review_contract.OperatorInputs) ... ok",
       "test_coordinate_representations_are_exclusive (test_position_review_contract.OperatorInputs) ... ok",
       "test_long_bolt_starts_free (test_position_review_contract.OperatorInputs) ... ok",
       "test_short_reference_exists_and_can_be_moved (test_position_review_contract.OperatorInputs) ... ok",
       "test_lossless_channel_and_pixel (test_position_review_frames.FrameChecks) ... ok",
+      "test_archives_and_negative_controls (test_position_review_oracle.FixedRequests) ... ok",
       "test_collision_support_missing_or_modified (test_position_review_oracle.FixedRequests) ... ok",
       "test_each_active_frame_and_quaternion_sign (test_position_review_oracle.FixedRequests) ... ok",
       "test_embedded_and_nested_recordings (test_position_review_oracle.FixedRequests) ... ok",
@@ -121,7 +126,7 @@
       "test_pose_and_support_controls (test_position_review_oracle.FixedRequests) ... ok",
       "test_uv_endpoints_and_invalid_inputs (test_position_review_oracle.FixedRequests) ... ok",
       "test_yaw_layout_and_pose_cannot_move_together (test_position_review_oracle.FixedRequests) ... ok",
-      "Ran 46 tests in 2.907s",
+      "Ran 49 tests in 4.470s",
       "OK"
     ],
     "combined": [
@@ -318,6 +323,12 @@
       "test_starts (test_nut_review.OperatorReview) ... ok",
       "test_still (test_nut_review.OperatorReview) ... ok",
       "test_subset (test_nut_review.OperatorReview) ... ok",
+      "test_appearance_scope (test_position_review_associations.Associations) ... ok",
+      "test_long_pair_frames_and_states (test_position_review_associations.Associations) ... ok",
+      "test_native_seed (test_position_review_associations.Associations) ... ok",
+      "test_reference_in_both_phases (test_position_review_associations.Associations) ... ok",
+      "test_substitutions_at_archive_entry (test_position_review_associations.Associations) ... ok",
+      "test_tilted_gun (test_position_review_associations.Associations) ... ok",
       "test_boundaries_move_one_root_at_a_time (test_position_review_contract.OperatorInputs) ... ok",
       "test_coordinate_representations_are_exclusive (test_position_review_contract.OperatorInputs) ... ok",
       "test_long_bolt_starts_free (test_position_review_contract.OperatorInputs) ... ok",
@@ -331,19 +342,20 @@
       "test_pose_and_support_controls (test_position_review_oracle.FixedRequests) ... ok",
       "test_uv_endpoints_and_invalid_inputs (test_position_review_oracle.FixedRequests) ... ok",
       "test_yaw_layout_and_pose_cannot_move_together (test_position_review_oracle.FixedRequests) ... ok",
-      "Ran 206 tests in 6.502s",
+      "Ran 212 tests in 9.567s",
       "OK"
     ],
     "static": [
       "{\"status\": \"passed\", \"python_syntax_files\": 96, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
     ],
     "media": [
-      "936 changed files scanned"
+      "940 changed files scanned"
     ]
   },
   "sha256": {
     "angles.json": "ea1371c4061f673553fd4a00f3aa35aaeecfc475c3f2e504ceb2a290ee3aca74",
     "archive.json": "508780279a5faebdaf1e7fe68b9668594451ca5671011ef9e64863314995fff5",
+    "association_controls.json": "77028fb0aacf7b2d40ee24667f48cf01221301a0a7b3cf0d0f6444cae10669c9",
     "counterexamples.json": "5ff9967070238265c60f29476c2dcec6b74b6fc9d5dbfb135f0167d31008e93d",
     "keyboard-xy.png": "e06aa1c9a0dbc6a793231191aacd82abc0ec3d597c6a5f3f01762fa1841b6a7e",
     "keyboard-yaw.png": "4ff9994fc1e1a6609878d453d499a190e0da5822fd5669c8d0a0c96a3120835a",
@@ -353,15 +365,16 @@
     "mouse-xy.png": "8060c3f10a7f57aa56e9253bd9d26cdf0f426933d35093bee6befe225e4becd3",
     "mouse-yaw.png": "dd6d6b2108962b9676e53c26a0f0102c12ed369b5b1b7e5d2fa2cb23d9d5fe81",
     "points.csv": "7f046639b1b7fffc285163395c3febbc3c30fd6e26ace13b15a5791beeb75bf2",
+    "reference.json": "88e41c2631ccd9f7ca71d61b3c3858293b0e44f866e281ec6a571879a61b3631",
     "spatial_controls.json": "2ccdbe3322bb7d7577a9ac27da5a39aaa4135f9527b84ff0d6517b8f10cc9ffb",
-    "summary.json": "697d792ddc87bc3b56c1370780135cf7f9f28d774ec0c17b8ca03bc8c2f71d19",
+    "summary.json": "4d14c7b25b2300e26f4db62be6ed58828def7814d14db134c449e2082c536624",
     "support.json": "072978baf530c95e4257fab7f5cd4fd3be5f5fb627a2c10258f26c2b66c65efd"
   },
   "presentation": [
     {
       "n": "43",
       "width": 1280,
-      "height": 2555,
+      "height": 2789,
       "scrollWidth": 1280,
       "images": [
         [
@@ -383,7 +396,7 @@
     {
       "n": "43",
       "width": 390,
-      "height": 3868,
+      "height": 4149,
       "scrollWidth": 390,
       "images": [
         [
@@ -404,11 +417,11 @@
     }
   ],
   "inherited": {
-    "angles_and_baseline": "c5b815637dbd2eff6323893bc364c3b6013e7cda",
+    "prior_cpu_and_yaw": "f572f67aed95ddd715d77a61d366d05fb900fe7f",
     "original_request_and_camera": "3b1099f6efb82731f248de3148e70b696266d9aa",
-    "scope": "CPU yaw, native, subset reset, IK and CUDA evidence retained. New CPU geometry and joints at legal reset inputs only."
+    "scope": "Reuse the published CPU and CUDA point receipts, short-task isolation, RGB and approach records. Recollect CPU reference observations for all legal reset and yaw cases."
   },
-  "reproduction": "Set PYTHONPATH to include tests and the repository root. The collector uses the constructor and input rows from cpu.json in the archived readbacks.zip. The archived support.json is the new CPU supplement.",
+  "reproduction": "Set PYTHONPATH to include tests and the repository root. Use new output paths. Compare independent CPU captures to reference.json, keeping the published files unchanged. The reference fingerprints cover only these inputs and phases.",
   "scene_replay": {
     "case": "edge",
     "seed": 31217,
@@ -584,5 +597,16 @@
       "broken": 0,
       "title": "办公桌 · 历史关键帧"
     }
-  ]
+  ],
+  "reference_states": 51,
+  "fresh_observation_comparison": {
+    "support": {
+      "matching": 37,
+      "total": 37
+    },
+    "angles": {
+      "matching": 7,
+      "total": 7
+    }
+  }
 }

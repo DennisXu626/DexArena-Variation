@@ -2,13 +2,15 @@
 
 已完成人工审核。
 
+本轮核对固定单环境的原生种子、关节与物体碰撞轮廓，51 份 CPU 状态与独立重采结果一致。Long 沿用原生单环境限制。短任务仍按两个环境分别复位。 [交叉核对与实测](audit/README.md#本轮交叉核对) · [前后反例](audit/association_controls.json)
+
 [三维姿态及支撑](audit/README.md#三维姿态及支撑) · [CPU 支撑读数](audit/support.json) · [新旧反例](audit/spatial_controls.json)
 
 [逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
 
 2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [原采集点表](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [3b1099f6efb8](https://github.com/DennisXu626/DexArena-Variation/commit/3b1099f6efb82731f248de3148e70b696266d9aa)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次复算双端三维位姿并补采 CPU 碰撞轮廓与关节，版本差异见[本次证据](audit/revision.json)。
+原始采集提交 [3b1099f6efb8](https://github.com/DennisXu626/DexArena-Variation/commit/3b1099f6efb82731f248de3148e70b696266d9aa)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次受测代码 [56fb10d09817](https://github.com/DennisXu626/DexArena-Variation/commit/56fb10d09817f4a6fdf7027ae623b23fb76a1797)，复算双端三维位姿并重采 CPU 碰撞轮廓与关节，版本差异见[本次证据](audit/revision.json)。
 
 | 物体 | 位置 XY | 偏航 |
 |---|---|---|
@@ -34,18 +36,18 @@
 
 ## 回归读数
 
-[新回归与源文件摘要](audit/revision.json)　独立测试 46/46，四家族代码组合 206/206。下表的双端数据来自原始回执重新计算。
+[新回归与源文件摘要](audit/revision.json)　独立测试 49/49，四家族代码组合 212/212。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
 | 位置及角度 | CPU、CUDA 各 49/49，各 37 条合法输入及 12 条向外 1 mm 拒绝 | [逐点表](audit/points.csv)及包内 cpu.json、cuda.json |
 | 实测位姿 | 最大 XY 分量误差 1.66893e-08 m，最大角误差 5.00896e-06° | [逐项复算](audit/summary.json) |
 | 初始手姿保持五步 | 短任务最大根位移 CPU 0.000 mm、CUDA 0.000 mm，包含重力落座 | after_five_holds |
-| 双环境局部复位 | 6/6，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
+| 短任务双环境局部复位 | 6/6，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
 | 固定与随机重放 | 23/23，抽样及拒绝回滚 4/4 | replay.json、sampling.json |
 | 静态指尖接近 | 9/9 在 10 mm 内，最大误差 0.0693 mm | approach.json |
 | 原生默认 | seed 717，各阶段复位，短任务再执行保持一步。原生对照逐字段无差异。 | main.json、native.json |
-| 家族与共用测试 | 42/42，包含原请求与实际位姿反例 | [本轮记录](audit/revision.json) |
+| 家族与共用测试 | 49/49，含种子、关节与轮廓反例 | [本轮记录](audit/revision.json) |
 
 TypeKeys 原生、矩形入口各 2/2。未选行 16 对画面逐像素一致，状态和回调期间控制目标最大差为 0。标记位置最大误差小于 0.000096 mm。
 
