@@ -2,6 +2,8 @@
 
 已完成人工审核。
 
+本轮核对固定单环境的原生种子、关节与物体碰撞轮廓，38 份 CPU 状态与独立重采结果一致。原生与矩形 Long 都拒绝启用外观。关闭外观的八个入口均正常，三个短任务的原生和矩形入口启用后均新增一条记录。矩形 Long 双向局部复位 2/2。未选行 23 项读数与 8 对相机原帧完全一致。 [交叉核对与实测](final/current/audit/README.md#本轮交叉核对) · [前后反例](final/current/audit/association_controls.json)
+
 [三维姿态及支撑](final/current/audit/README.md#三维姿态及支撑) · [CPU 支撑读数](final/current/audit/support.json) · [新旧反例](final/current/audit/spatial_controls.json)
 
 [逐物体图与验证方法](final/current/audit/README.md) · [复算结果](final/current/audit/summary.json) · [偏航及关节读数](final/current/audit/angles.json)
