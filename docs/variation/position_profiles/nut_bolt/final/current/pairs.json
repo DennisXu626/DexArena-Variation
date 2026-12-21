@@ -1,0 +1,1404 @@
+[
+  {
+    "stage": "PickBolt",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": -3.0,
+      "nut_yaw_deg": 0,
+      "bolt_xy_m": [
+        -0.2619,
+        0.44920000000000004
+      ]
+    },
+    "active_actor": "bolt",
+    "before": [
+      -0.18777203559875488,
+      0.4229915142059326,
+      0.018422521650791168,
+      0.6543949246406555,
+      0.19014686346054077,
+      0.7104766368865967,
+      0.17559687793254852
+    ],
+    "initial": {
+      "0": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      },
+      "1": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.18777203559875488,
+        0.4229915142059326,
+        0.018422521650791168,
+        0.6543949246406555,
+        0.19014686346054077,
+        0.7104766368865967,
+        0.17559687793254852
+      ],
+      [
+        -0.18830110132694244,
+        0.4230070114135742,
+        0.01842833310365677,
+        0.6544864773750305,
+        0.19010350108146667,
+        0.7105374932289124,
+        0.17505592107772827
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.2618999481201172,
+        0.449199914932251,
+        0.02178460732102394,
+        0.6875693202018738,
+        0.20082920789718628,
+        0.6779879927635193,
+        0.1650708019733429
+      ],
+      [
+        -0.18830110132694244,
+        0.4230070114135742,
+        0.01842833310365677,
+        0.6544864773750305,
+        0.19010350108146667,
+        0.7105374932289124,
+        0.17505592107772827
+      ]
+    ],
+    "full_reset_reference": [
+      -0.2618999481201172,
+      0.449199914932251,
+      0.02178460732102394,
+      0.6875693202018738,
+      0.20082920789718628,
+      0.6779879927635193,
+      0.1650708019733429
+    ],
+    "actual": [
+      -0.2618999481201172,
+      0.449199914932251,
+      0.02178460732102394,
+      0.6875693202018738,
+      0.20082920789718628,
+      0.6779879927635193,
+      0.1650708019733429
+    ],
+    "pose_errors": {
+      "xy_m": 9.963957132704137e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.5847544432290306e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000051880244666,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.5847544432290306e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/bolt",
+      "object/nut",
+      "state/actors/bolt",
+      "state/actors/nut",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 20,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "6dab23872d6f3c32346fd33cdb8a4d35bca5b236495b9a4a348a768d4e6a20b0",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "20f91da4ca454dc41dab0414ba4ea6f2ca06be85809afa35be6c2e3d75c0e15b",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "14fa473efc76b8d482002f0c1f9fcf8571b96abf37c02868fe6813d5981cf519",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "ce7dfbc156929a28207fc4843f5b54de9d77320a107043e7e1da117ccb653a3b",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "09b2d26468b673c275ade4c661ad1ba5aba9e9adf0557803b1233eadaea8b4a7",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "f293e4ffd5a4f7089264c38cd27bfc31df0d2b7fdafa3c5766d23256ba43c316",
+      "object/nut": "f24e8ab095181fa870f801c685656aba2d5e760d8f1fbc591350128a3cbf5f9f",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "4d3f149210a926c37f9ab69004ffcf2583263dcd620f12e7c1df4d6e9a9d2360",
+      "camera/task_wrist_camera/rgb": "6352f9f78848e1fe7d9c26d42bf2620b16e88991e43b9e17534151847a05088f",
+      "camera/wrist_camera/rgb": "98988a30e639c3860f9b77ebd61c8437f2b128eb62f6b7603a072ff0ae04b2f8"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "6dab23872d6f3c32346fd33cdb8a4d35bca5b236495b9a4a348a768d4e6a20b0",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "20f91da4ca454dc41dab0414ba4ea6f2ca06be85809afa35be6c2e3d75c0e15b",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "14fa473efc76b8d482002f0c1f9fcf8571b96abf37c02868fe6813d5981cf519",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "ce7dfbc156929a28207fc4843f5b54de9d77320a107043e7e1da117ccb653a3b",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "09b2d26468b673c275ade4c661ad1ba5aba9e9adf0557803b1233eadaea8b4a7",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "f293e4ffd5a4f7089264c38cd27bfc31df0d2b7fdafa3c5766d23256ba43c316",
+      "object/nut": "f24e8ab095181fa870f801c685656aba2d5e760d8f1fbc591350128a3cbf5f9f",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "4d3f149210a926c37f9ab69004ffcf2583263dcd620f12e7c1df4d6e9a9d2360",
+      "camera/task_wrist_camera/rgb": "6352f9f78848e1fe7d9c26d42bf2620b16e88991e43b9e17534151847a05088f",
+      "camera/wrist_camera/rgb": "98988a30e639c3860f9b77ebd61c8437f2b128eb62f6b7603a072ff0ae04b2f8"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "f062cd472380a7b473a87ef3f8846be8bb9cabf70e281c0914a45d1f171858c6.png",
+        "after": "6954c125d5226e63fc9546cc9447dae7f563572403ff3c2a2a7902e3f79824d0.png",
+        "pixels": 3571,
+        "max_abs": 196
+      },
+      "base_camera/env1": {
+        "before": "4d3f149210a926c37f9ab69004ffcf2583263dcd620f12e7c1df4d6e9a9d2360.png",
+        "after": "4d3f149210a926c37f9ab69004ffcf2583263dcd620f12e7c1df4d6e9a9d2360.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env0": {
+        "before": "d2c9f80173f366c428523c942c6003e03467feee71733d3ea3f13c6d6f45ba29.png",
+        "after": "014cd76ffc14e54a75bb5b20a0d40883c4fd1bd21d51a96d0df6a9e7c8363183.png",
+        "pixels": 22808,
+        "max_abs": 175
+      },
+      "task_wrist_camera/env1": {
+        "before": "6352f9f78848e1fe7d9c26d42bf2620b16e88991e43b9e17534151847a05088f.png",
+        "after": "6352f9f78848e1fe7d9c26d42bf2620b16e88991e43b9e17534151847a05088f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env0": {
+        "before": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png",
+        "after": "b075a5d1c5ca6d15ac4d16ec2537e63908b8ca6804a90377046ad626fe891932.png",
+        "pixels": 69042,
+        "max_abs": 221
+      },
+      "wrist_camera/env1": {
+        "before": "98988a30e639c3860f9b77ebd61c8437f2b128eb62f6b7603a072ff0ae04b2f8.png",
+        "after": "98988a30e639c3860f9b77ebd61c8437f2b128eb62f6b7603a072ff0ae04b2f8.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": 0,
+      "nut_yaw_deg": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "PickBolt",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": 3.0,
+      "nut_yaw_deg": 0,
+      "bolt_xy_m": [
+        -0.11510000000000004,
+        0.44920000000000004
+      ]
+    },
+    "active_actor": "bolt",
+    "before": [
+      -0.18830110132694244,
+      0.4230070114135742,
+      0.01842833310365677,
+      0.6544864773750305,
+      0.19010350108146667,
+      0.7105374932289124,
+      0.17505592107772827
+    ],
+    "initial": {
+      "0": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      },
+      "1": {
+        "bolt_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "bolt_yaw_deg": 0,
+        "nut_yaw_deg": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.18777203559875488,
+        0.4229915142059326,
+        0.018422521650791168,
+        0.6543949246406555,
+        0.19014686346054077,
+        0.7104766368865967,
+        0.17559687793254852
+      ],
+      [
+        -0.18830110132694244,
+        0.4230070114135742,
+        0.01842833310365677,
+        0.6544864773750305,
+        0.19010350108146667,
+        0.7105374932289124,
+        0.17505592107772827
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.18777203559875488,
+        0.4229915142059326,
+        0.018422521650791168,
+        0.6543949246406555,
+        0.19014686346054077,
+        0.7104766368865967,
+        0.17559687793254852
+      ],
+      [
+        -0.11509999632835388,
+        0.449199914932251,
+        0.02178460918366909,
+        0.6779879927635193,
+        0.1650708168745041,
+        0.6875693798065186,
+        0.20082920789718628
+      ]
+    ],
+    "full_reset_reference": [
+      -0.11509999632835388,
+      0.449199914932251,
+      0.02178460918366909,
+      0.6779879927635193,
+      0.1650708168745041,
+      0.6875693798065186,
+      0.20082920789718628
+    ],
+    "actual": [
+      -0.11509999632835388,
+      0.449199914932251,
+      0.02178460918366909,
+      0.6779879927635193,
+      0.1650708168745041,
+      0.6875693798065186,
+      0.20082920789718628
+    ],
+    "pose_errors": {
+      "xy_m": 8.514694895783269e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.1188313919774373e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000003672007974,
+      "full_reset_xyz_m": 0.009999999999999995,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.1188313919774373e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/bolt",
+      "object/nut",
+      "state/actors/bolt",
+      "state/actors/nut",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 20,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "4a493ae913a4b3a1e9c3a6c7942660bb8009b8854cb3710485bc2167e425f037",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "f62dc9f8e869afe5b98a45cb46de51b409090595c8de6dda584f8f9425e89f54",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "3e89943553dc0d6545e9b571bd5ed27e968857f391448afd3eb7283c5a9e27bf",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "ce7dfbc156929a28207fc4843f5b54de9d77320a107043e7e1da117ccb653a3b",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "8d3973e2045630db233ef33dc77af696a31ed12b723bd0bf4b621eb3b6f26d1b",
+      "object/nut": "60fc2983d9dce93cfbff7c47d6f93eb8af430cae7a07ed8d12e423f29827e1b4",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "f062cd472380a7b473a87ef3f8846be8bb9cabf70e281c0914a45d1f171858c6",
+      "camera/task_wrist_camera/rgb": "d2c9f80173f366c428523c942c6003e03467feee71733d3ea3f13c6d6f45ba29",
+      "camera/wrist_camera/rgb": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "4a493ae913a4b3a1e9c3a6c7942660bb8009b8854cb3710485bc2167e425f037",
+      "state/actors/invisible_bolt_plate": "2803f1d4fc8bb65ee36c23a2d29f54967d0d5133cbad09029b26d62980868c23",
+      "state/actors/nut": "f62dc9f8e869afe5b98a45cb46de51b409090595c8de6dda584f8f9425e89f54",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "3e89943553dc0d6545e9b571bd5ed27e968857f391448afd3eb7283c5a9e27bf",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "ce7dfbc156929a28207fc4843f5b54de9d77320a107043e7e1da117ccb653a3b",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/bolt_place_region_marker": "b85992acf28be2e336558ae9a321bb850494f94d83e006924dec0b8302934ab6",
+      "object/bolt": "8d3973e2045630db233ef33dc77af696a31ed12b723bd0bf4b621eb3b6f26d1b",
+      "object/nut": "60fc2983d9dce93cfbff7c47d6f93eb8af430cae7a07ed8d12e423f29827e1b4",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "afc6e0b57e66f8a3d3a09d3d06ec9aac39c432fba386f74f508d7e0eeb2f4d78",
+      "camera/base_camera/rgb": "f062cd472380a7b473a87ef3f8846be8bb9cabf70e281c0914a45d1f171858c6",
+      "camera/task_wrist_camera/rgb": "d2c9f80173f366c428523c942c6003e03467feee71733d3ea3f13c6d6f45ba29",
+      "camera/wrist_camera/rgb": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "f062cd472380a7b473a87ef3f8846be8bb9cabf70e281c0914a45d1f171858c6.png",
+        "after": "f062cd472380a7b473a87ef3f8846be8bb9cabf70e281c0914a45d1f171858c6.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "4d3f149210a926c37f9ab69004ffcf2583263dcd620f12e7c1df4d6e9a9d2360.png",
+        "after": "2c3f792ab792bc125de61de3a58b3447fa0b8488949c48c8897951849a3b377b.png",
+        "pixels": 3008,
+        "max_abs": 195
+      },
+      "task_wrist_camera/env0": {
+        "before": "d2c9f80173f366c428523c942c6003e03467feee71733d3ea3f13c6d6f45ba29.png",
+        "after": "d2c9f80173f366c428523c942c6003e03467feee71733d3ea3f13c6d6f45ba29.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env1": {
+        "before": "6352f9f78848e1fe7d9c26d42bf2620b16e88991e43b9e17534151847a05088f.png",
+        "after": "0eb2b222f7331a539ddca1598c3423e17b834e856e9703ee19fbc92c05a72137.png",
+        "pixels": 21494,
+        "max_abs": 175
+      },
+      "wrist_camera/env0": {
+        "before": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png",
+        "after": "0f9889031a4b0c4f31748f1c3896a89508ca55f881e80824f33e12adfc21561f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env1": {
+        "before": "98988a30e639c3860f9b77ebd61c8437f2b128eb62f6b7603a072ff0ae04b2f8.png",
+        "after": "8b6bc6d61e34acb104b3de7b017d499598f6f9aea14838e7c4c0f46a8acc1b7b.png",
+        "pixels": 52907,
+        "max_abs": 220
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "nut_uv": [
+        0.5,
+        0.5
+      ],
+      "bolt_yaw_deg": 0,
+      "nut_yaw_deg": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "SeatNut",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "axis_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0,
+      "nut_xy_m": [
+        -0.2878,
+        -0.41104999999999997
+      ]
+    },
+    "active_actor": "nut",
+    "before": [
+      -0.21698784828186035,
+      -0.44048237800598145,
+      0.007999970577657223,
+      0.9659384489059448,
+      7.40248182751202e-08,
+      6.478999239334371e-07,
+      -0.25877174735069275
+    ],
+    "initial": {
+      "0": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "1": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.21698784828186035,
+        -0.44048237800598145,
+        0.007999970577657223,
+        0.9659384489059448,
+        7.40248182751202e-08,
+        6.478999239334371e-07,
+        -0.25877174735069275
+      ],
+      [
+        -0.2169969230890274,
+        -0.440493106842041,
+        0.007999973371624947,
+        0.9659610390663147,
+        4.545400997812976e-07,
+        3.9369419368995295e-07,
+        -0.2586873769760132
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.2878000736236572,
+        -0.41105008125305176,
+        0.008000019937753677,
+        0.9659274816513062,
+        8.485254454626556e-08,
+        4.13302814195049e-07,
+        -0.2588133215904236
+      ],
+      [
+        -0.2169969230890274,
+        -0.440493106842041,
+        0.007999973371624947,
+        0.9659610390663147,
+        4.545400997812976e-07,
+        3.9369419368995295e-07,
+        -0.2586873769760132
+      ]
+    ],
+    "full_reset_reference": [
+      -0.2878000736236572,
+      -0.41105008125305176,
+      0.008000019937753677,
+      0.9659274816513062,
+      8.485254454626556e-08,
+      4.13302814195049e-07,
+      -0.2588133215904236
+    ],
+    "actual": [
+      -0.2878000736236572,
+      -0.41105008125305176,
+      0.008000019937753677,
+      0.9659274816513062,
+      8.485254454626556e-08,
+      4.13302814195049e-07,
+      -0.2588133215904236
+    ],
+    "pose_errors": {
+      "xy_m": 1.0964716744199381e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.009999926376672888,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/nut",
+      "state/actors/nut",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 19,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "c82a97570491c4853f80e69f8044f75c07a928ebb5201e17a7ea0b6d24b08f67",
+      "state/actors/invisible_bolt_plate": "48c10c1036412cb868c9c8c856f9ec54152131bb5bc73b4dff01e54abf2e3755",
+      "state/actors/nut": "be3eaf3d2da1a4dc2d1f3e87723edfbaa11b465539fca49692834619bc9e3e54",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "afad8f300b582cf68d0e858e78a9d6232741a5078d70a135b602540a19fdf9dd",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "0a7c8150d7ed8dbb5711a111967371d929dd848852603c5331d21e3aef58fab5",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "09b2d26468b673c275ade4c661ad1ba5aba9e9adf0557803b1233eadaea8b4a7",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "4a5aa30b44b1589e29a834a519ccb66d654ca209275acce6fc2f6488f40c2826",
+      "object/nut": "c6ab3a89f9420fe026f9ddc78a43eff0ca35555353d4770af821da48fe4c9fd8",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "de9e7e0852b4803ffbc5177d593d09f96b58c6c7069f0088b104bf2b7d0bbd8d",
+      "camera/base_camera/rgb": "ab3c6d7ed8e142cbb5480aebeb4694f881fa32febc2ae8884ad16adb71d9e95f",
+      "camera/task_wrist_camera/rgb": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a",
+      "camera/wrist_camera/rgb": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "c82a97570491c4853f80e69f8044f75c07a928ebb5201e17a7ea0b6d24b08f67",
+      "state/actors/invisible_bolt_plate": "48c10c1036412cb868c9c8c856f9ec54152131bb5bc73b4dff01e54abf2e3755",
+      "state/actors/nut": "be3eaf3d2da1a4dc2d1f3e87723edfbaa11b465539fca49692834619bc9e3e54",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "afad8f300b582cf68d0e858e78a9d6232741a5078d70a135b602540a19fdf9dd",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "0a7c8150d7ed8dbb5711a111967371d929dd848852603c5331d21e3aef58fab5",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "09b2d26468b673c275ade4c661ad1ba5aba9e9adf0557803b1233eadaea8b4a7",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "4a5aa30b44b1589e29a834a519ccb66d654ca209275acce6fc2f6488f40c2826",
+      "object/nut": "c6ab3a89f9420fe026f9ddc78a43eff0ca35555353d4770af821da48fe4c9fd8",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "de9e7e0852b4803ffbc5177d593d09f96b58c6c7069f0088b104bf2b7d0bbd8d",
+      "camera/base_camera/rgb": "ab3c6d7ed8e142cbb5480aebeb4694f881fa32febc2ae8884ad16adb71d9e95f",
+      "camera/task_wrist_camera/rgb": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a",
+      "camera/wrist_camera/rgb": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "6971186e6b052c73c8b173c2070b7bb9ef96f50cd6cccd9c7fd8ee9f54b8fc65.png",
+        "after": "9e6211eb02ffe6270a070840081f7598adeb08bfc6f87511fd014d207b74e72c.png",
+        "pixels": 11803,
+        "max_abs": 219
+      },
+      "base_camera/env1": {
+        "before": "ab3c6d7ed8e142cbb5480aebeb4694f881fa32febc2ae8884ad16adb71d9e95f.png",
+        "after": "ab3c6d7ed8e142cbb5480aebeb4694f881fa32febc2ae8884ad16adb71d9e95f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env0": {
+        "before": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e.png",
+        "after": "f55187a529528b223527bd846fe1e8a1cae5557c421c415f71af54fe40221b84.png",
+        "pixels": 28767,
+        "max_abs": 175
+      },
+      "task_wrist_camera/env1": {
+        "before": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a.png",
+        "after": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env0": {
+        "before": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8.png",
+        "after": "1d7478c32a93a148bfbd9fd35414a07b2974c4c38d7ddc009095bae85d694120.png",
+        "pixels": 68690,
+        "max_abs": 223
+      },
+      "wrist_camera/env1": {
+        "before": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e.png",
+        "after": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "axis_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "SeatNut",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "axis_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0,
+      "nut_xy_m": [
+        -0.1462,
+        -0.41104999999999997
+      ]
+    },
+    "active_actor": "nut",
+    "before": [
+      -0.21700036525726318,
+      -0.44050002098083496,
+      0.007999970577657223,
+      0.9659274220466614,
+      8.664447364026273e-07,
+      2.4689501287866733e-07,
+      -0.258812814950943
+    ],
+    "initial": {
+      "0": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "1": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "nut_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.2169959545135498,
+        -0.4404935836791992,
+        0.007999970577657223,
+        0.9659556150436401,
+        2.293621292892567e-07,
+        4.805145863429061e-07,
+        -0.25870776176452637
+      ],
+      [
+        -0.21700036525726318,
+        -0.44050002098083496,
+        0.007999970577657223,
+        0.9659274220466614,
+        8.664447364026273e-07,
+        2.4689501287866733e-07,
+        -0.258812814950943
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.2169959545135498,
+        -0.4404935836791992,
+        0.007999970577657223,
+        0.9659556150436401,
+        2.293621292892567e-07,
+        4.805145863429061e-07,
+        -0.25870776176452637
+      ],
+      [
+        -0.1462000012397766,
+        -0.41105008125305176,
+        0.008000019937753677,
+        0.9659274816513062,
+        8.485254454626556e-08,
+        4.13302814195049e-07,
+        -0.2588133215904236
+      ]
+    ],
+    "full_reset_reference": [
+      -0.1462000012397766,
+      -0.41105008125305176,
+      0.008000019937753677,
+      0.9659274816513062,
+      8.485254454626556e-08,
+      4.13302814195049e-07,
+      -0.2588133215904236
+    ],
+    "actual": [
+      -0.1462000012397766,
+      -0.41105008125305176,
+      0.008000019937753677,
+      0.9659274816513062,
+      8.485254454626556e-08,
+      4.13302814195049e-07,
+      -0.2588133215904236
+    ],
+    "pose_errors": {
+      "xy_m": 8.126250962609916e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.009999998760553498,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/nut",
+      "state/actors/nut",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 19,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "cb9fa95d3b0825b3ed93ab945000dec60c521fbc21a9a2e93464d0fb841323a5",
+      "state/actors/invisible_bolt_plate": "7eb5830e58d3f761f57a38f272da9eac404a3f7e777837865afb9d89893cb2a6",
+      "state/actors/nut": "e709a6c34b37459cc21a8a079d01331d7efbc5b6d98f69e92dfe849d2c1d674d",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "2e10eb1fd1a8e5daf9b9a43105f19a11abaa5fefe6b6543eca5aeac4dc610c67",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "0a7c8150d7ed8dbb5711a111967371d929dd848852603c5331d21e3aef58fab5",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "cf34e8699ebc03efcaad78b825562cccfcdf40cb54a1253da83d55f03705c59e",
+      "object/nut": "1b083954cab0c6d9e93a10a47e7092fc6c31789b710af4e9944628f5c334e21c",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "1b12bf9071718baf955a22fab84b8ddacd8a606d3eb5f9731e1c4612f0e7124a",
+      "camera/base_camera/rgb": "6971186e6b052c73c8b173c2070b7bb9ef96f50cd6cccd9c7fd8ee9f54b8fc65",
+      "camera/task_wrist_camera/rgb": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e",
+      "camera/wrist_camera/rgb": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "cb9fa95d3b0825b3ed93ab945000dec60c521fbc21a9a2e93464d0fb841323a5",
+      "state/actors/invisible_bolt_plate": "7eb5830e58d3f761f57a38f272da9eac404a3f7e777837865afb9d89893cb2a6",
+      "state/actors/nut": "e709a6c34b37459cc21a8a079d01331d7efbc5b6d98f69e92dfe849d2c1d674d",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "2e10eb1fd1a8e5daf9b9a43105f19a11abaa5fefe6b6543eca5aeac4dc610c67",
+      "state/articulations/nut_revolute": "98b87f486f8f32307eb5851c2915184daa94dd22909dc4abdac70a65a05e3e34",
+      "state/screwing_task_state": "0a7c8150d7ed8dbb5711a111967371d929dd848852603c5331d21e3aef58fab5",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "cf34e8699ebc03efcaad78b825562cccfcdf40cb54a1253da83d55f03705c59e",
+      "object/nut": "1b083954cab0c6d9e93a10a47e7092fc6c31789b710af4e9944628f5c334e21c",
+      "object/threaded_nut": "84fff00a29bed0359b2f4d262cc1f0f014742eea9a6706cadf07da756bfa8fd6",
+      "object/platform": "1b12bf9071718baf955a22fab84b8ddacd8a606d3eb5f9731e1c4612f0e7124a",
+      "camera/base_camera/rgb": "6971186e6b052c73c8b173c2070b7bb9ef96f50cd6cccd9c7fd8ee9f54b8fc65",
+      "camera/task_wrist_camera/rgb": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e",
+      "camera/wrist_camera/rgb": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "6971186e6b052c73c8b173c2070b7bb9ef96f50cd6cccd9c7fd8ee9f54b8fc65.png",
+        "after": "6971186e6b052c73c8b173c2070b7bb9ef96f50cd6cccd9c7fd8ee9f54b8fc65.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "ab3c6d7ed8e142cbb5480aebeb4694f881fa32febc2ae8884ad16adb71d9e95f.png",
+        "after": "d2be16a50e70232dee7064ba6dd7a79884acce2f86169059cf0886f6554651f3.png",
+        "pixels": 10015,
+        "max_abs": 201
+      },
+      "task_wrist_camera/env0": {
+        "before": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e.png",
+        "after": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env1": {
+        "before": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a.png",
+        "after": "14c04ebfa549866dc0974e6be21cfcb68643a36b19d1a9fe668acf9986ad0cf7.png",
+        "pixels": 27588,
+        "max_abs": 173
+      },
+      "wrist_camera/env0": {
+        "before": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8.png",
+        "after": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env1": {
+        "before": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e.png",
+        "after": "e31c42c1ebd71c4997bc6def504d48d2af48c4edf8e89be17126f46281afcd22.png",
+        "pixels": 57106,
+        "max_abs": 222
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "axis_uv": [
+        0.5,
+        0.5
+      ],
+      "donor_index": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "TurnNut",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "donor_index": 0,
+      "axis_xy_m": [
+        -0.16,
+        0.010000000000000009
+      ]
+    },
+    "active_actor": "bolt",
+    "before": [
+      -0.11999988555908203,
+      0.0,
+      0.03999999910593033,
+      0.912563145160675,
+      0.0,
+      0.0,
+      0.40893569588661194
+    ],
+    "initial": {
+      "0": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "1": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.11999988555908203,
+        0.0,
+        0.03999999910593033,
+        0.912563145160675,
+        0.0,
+        0.0,
+        0.40893569588661194
+      ],
+      [
+        -0.11999999731779099,
+        0.0,
+        0.03999999910593033,
+        0.912563145160675,
+        0.0,
+        0.0,
+        0.40893569588661194
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.16000008583068848,
+        0.009999990463256836,
+        0.03999999910593033,
+        0.9125632643699646,
+        0.0,
+        0.0,
+        0.4089357554912567
+      ],
+      [
+        -0.11999999731779099,
+        0.0,
+        0.03999999910593033,
+        0.912563145160675,
+        0.0,
+        0.0,
+        0.40893569588661194
+      ]
+    ],
+    "full_reset_reference": [
+      -0.16000008583068848,
+      0.009999990463256836,
+      0.03999999910593033,
+      0.9125632643699646,
+      0.0,
+      0.0,
+      0.4089357554912567
+    ],
+    "actual": [
+      -0.16000008583068848,
+      0.009999990463256836,
+      0.03999999910593033,
+      0.9125632643699646,
+      0.0,
+      0.0,
+      0.4089357554912567
+    ],
+    "pose_errors": {
+      "xy_m": 8.63588823117557e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.009999914169316084,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/bolt",
+      "object/platform",
+      "object/threaded_nut",
+      "state/actors/bolt",
+      "state/actors/invisible_bolt_plate",
+      "state/articulations/nut_revolute",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 19,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "f49c8df497fcdeee9868433e11401e043704517176b5b18bb9bfec46a41123e6",
+      "state/actors/invisible_bolt_plate": "48c10c1036412cb868c9c8c856f9ec54152131bb5bc73b4dff01e54abf2e3755",
+      "state/actors/nut": "53d566f8e7382adb4dc50a33af95dfe30b667a65d106cb5f5239e24667b38a8f",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "afad8f300b582cf68d0e858e78a9d6232741a5078d70a135b602540a19fdf9dd",
+      "state/articulations/nut_revolute": "a1f4553873c8ea97406ff252d291dd40386783c1e8b26fae706cab91f20631ce",
+      "state/screwing_task_state": "1c9407457984ddf8c752fd56a13d8c7c7e9c67084fd04ef5e449e4d2b1facc25",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "09b2d26468b673c275ade4c661ad1ba5aba9e9adf0557803b1233eadaea8b4a7",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "fbb9095c0f18c1680187ba3d3d785e755bbfb10ff3b6562a4b8d4edced5087d8",
+      "object/nut": "1b35d28c57a4c9d5ce7695210d0ddb6b9547c40ade7a3b0a7695735399eb4b3b",
+      "object/threaded_nut": "f36a3fe9349b53daecb06c5d0cf38059f20124988962642cf994c5d542205426",
+      "object/platform": "de9e7e0852b4803ffbc5177d593d09f96b58c6c7069f0088b104bf2b7d0bbd8d",
+      "camera/base_camera/rgb": "84caa3af02b36c7a2fbf1884db4d54cdb433e69972d125c2b5d013e08e9ac667",
+      "camera/task_wrist_camera/rgb": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a",
+      "camera/wrist_camera/rgb": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/bolt": "f49c8df497fcdeee9868433e11401e043704517176b5b18bb9bfec46a41123e6",
+      "state/actors/invisible_bolt_plate": "48c10c1036412cb868c9c8c856f9ec54152131bb5bc73b4dff01e54abf2e3755",
+      "state/actors/nut": "53d566f8e7382adb4dc50a33af95dfe30b667a65d106cb5f5239e24667b38a8f",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "afad8f300b582cf68d0e858e78a9d6232741a5078d70a135b602540a19fdf9dd",
+      "state/articulations/nut_revolute": "a1f4553873c8ea97406ff252d291dd40386783c1e8b26fae706cab91f20631ce",
+      "state/screwing_task_state": "1c9407457984ddf8c752fd56a13d8c7c7e9c67084fd04ef5e449e4d2b1facc25",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "09b2d26468b673c275ade4c661ad1ba5aba9e9adf0557803b1233eadaea8b4a7",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "fbb9095c0f18c1680187ba3d3d785e755bbfb10ff3b6562a4b8d4edced5087d8",
+      "object/nut": "1b35d28c57a4c9d5ce7695210d0ddb6b9547c40ade7a3b0a7695735399eb4b3b",
+      "object/threaded_nut": "f36a3fe9349b53daecb06c5d0cf38059f20124988962642cf994c5d542205426",
+      "object/platform": "de9e7e0852b4803ffbc5177d593d09f96b58c6c7069f0088b104bf2b7d0bbd8d",
+      "camera/base_camera/rgb": "84caa3af02b36c7a2fbf1884db4d54cdb433e69972d125c2b5d013e08e9ac667",
+      "camera/task_wrist_camera/rgb": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a",
+      "camera/wrist_camera/rgb": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "441098cd16afd35e99a148a6e06e41ebe5d7acdea739ddc01f3978df475c0111.png",
+        "after": "2d17646617109ec18f5580548c8d3662eeda6f375b775196f16152895546cc18.png",
+        "pixels": 11759,
+        "max_abs": 219
+      },
+      "base_camera/env1": {
+        "before": "84caa3af02b36c7a2fbf1884db4d54cdb433e69972d125c2b5d013e08e9ac667.png",
+        "after": "84caa3af02b36c7a2fbf1884db4d54cdb433e69972d125c2b5d013e08e9ac667.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env0": {
+        "before": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e.png",
+        "after": "f55187a529528b223527bd846fe1e8a1cae5557c421c415f71af54fe40221b84.png",
+        "pixels": 28767,
+        "max_abs": 175
+      },
+      "task_wrist_camera/env1": {
+        "before": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a.png",
+        "after": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env0": {
+        "before": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8.png",
+        "after": "1d7478c32a93a148bfbd9fd35414a07b2974c4c38d7ddc009095bae85d694120.png",
+        "pixels": 68690,
+        "max_abs": 223
+      },
+      "wrist_camera/env1": {
+        "before": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e.png",
+        "after": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "donor_index": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "TurnNut",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "donor_index": 0,
+      "axis_xy_m": [
+        -0.08000000000000002,
+        0.010000000000000009
+      ]
+    },
+    "active_actor": "bolt",
+    "before": [
+      -0.11999999731779099,
+      0.0,
+      0.03999999910593033,
+      0.912563145160675,
+      0.0,
+      0.0,
+      0.40893569588661194
+    ],
+    "initial": {
+      "0": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      },
+      "1": {
+        "axis_uv": [
+          0.5,
+          0.5
+        ],
+        "donor_index": 0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.11999988555908203,
+        0.0,
+        0.03999999910593033,
+        0.912563145160675,
+        0.0,
+        0.0,
+        0.40893569588661194
+      ],
+      [
+        -0.11999999731779099,
+        0.0,
+        0.03999999910593033,
+        0.912563145160675,
+        0.0,
+        0.0,
+        0.40893569588661194
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.11999988555908203,
+        0.0,
+        0.03999999910593033,
+        0.912563145160675,
+        0.0,
+        0.0,
+        0.40893569588661194
+      ],
+      [
+        -0.07999999821186066,
+        0.009999990463256836,
+        0.03999999910593033,
+        0.9125632643699646,
+        0.0,
+        0.0,
+        0.4089357554912567
+      ]
+    ],
+    "full_reset_reference": [
+      -0.07999999821186066,
+      0.009999990463256836,
+      0.03999999910593033,
+      0.9125632643699646,
+      0.0,
+      0.0,
+      0.4089357554912567
+    ],
+    "actual": [
+      -0.07999999821186066,
+      0.009999990463256836,
+      0.03999999910593033,
+      0.9125632643699646,
+      0.0,
+      0.0,
+      0.4089357554912567
+    ],
+    "pose_errors": {
+      "xy_m": 9.702933201522434e-09,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000001788143902,
+      "full_reset_xyz_m": 0.009999999999999995,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": null,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/task_wrist_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/bolt",
+      "object/platform",
+      "object/threaded_nut",
+      "state/actors/bolt",
+      "state/actors/invisible_bolt_plate",
+      "state/articulations/nut_revolute",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/screwing_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 19,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "65030e7b0a50559a137d75a16c1e337e77d0aff373dcb67de04681282b416fc3",
+      "state/actors/invisible_bolt_plate": "7eb5830e58d3f761f57a38f272da9eac404a3f7e777837865afb9d89893cb2a6",
+      "state/actors/nut": "9090aa3306cef18d7a320de058fdd37097b7ca35744baa294f146ac38488dfe2",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "2e10eb1fd1a8e5daf9b9a43105f19a11abaa5fefe6b6543eca5aeac4dc610c67",
+      "state/articulations/nut_revolute": "6df30dee16dc3d7d0f4cec48d9c2f5124d08f32a1d64f6ed3a4d77a01c44fff5",
+      "state/screwing_task_state": "1c9407457984ddf8c752fd56a13d8c7c7e9c67084fd04ef5e449e4d2b1facc25",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "fb3693b7dd2319a144f8ace340df006c98ea8e9e055358e50b9826a85bb79a5b",
+      "object/nut": "4b0aa409279431787525f2a14d92f93833fcb515d04aa9c84e8eb6fc033a3c35",
+      "object/threaded_nut": "3fb67910f8c9cb759170ac5f3592fc19c4821e76fdd60769a8ac48526ebf385c",
+      "object/platform": "1b12bf9071718baf955a22fab84b8ddacd8a606d3eb5f9731e1c4612f0e7124a",
+      "camera/base_camera/rgb": "441098cd16afd35e99a148a6e06e41ebe5d7acdea739ddc01f3978df475c0111",
+      "camera/task_wrist_camera/rgb": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e",
+      "camera/wrist_camera/rgb": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/actors/bolt": "65030e7b0a50559a137d75a16c1e337e77d0aff373dcb67de04681282b416fc3",
+      "state/actors/invisible_bolt_plate": "7eb5830e58d3f761f57a38f272da9eac404a3f7e777837865afb9d89893cb2a6",
+      "state/actors/nut": "9090aa3306cef18d7a320de058fdd37097b7ca35744baa294f146ac38488dfe2",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "2e10eb1fd1a8e5daf9b9a43105f19a11abaa5fefe6b6543eca5aeac4dc610c67",
+      "state/articulations/nut_revolute": "6df30dee16dc3d7d0f4cec48d9c2f5124d08f32a1d64f6ed3a4d77a01c44fff5",
+      "state/screwing_task_state": "1c9407457984ddf8c752fd56a13d8c7c7e9c67084fd04ef5e449e4d2b1facc25",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "e406480ef86ff569be5d2b21bccc0a99b9d1164837ec902e278f009b9a88726d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/bolt": "fb3693b7dd2319a144f8ace340df006c98ea8e9e055358e50b9826a85bb79a5b",
+      "object/nut": "4b0aa409279431787525f2a14d92f93833fcb515d04aa9c84e8eb6fc033a3c35",
+      "object/threaded_nut": "3fb67910f8c9cb759170ac5f3592fc19c4821e76fdd60769a8ac48526ebf385c",
+      "object/platform": "1b12bf9071718baf955a22fab84b8ddacd8a606d3eb5f9731e1c4612f0e7124a",
+      "camera/base_camera/rgb": "441098cd16afd35e99a148a6e06e41ebe5d7acdea739ddc01f3978df475c0111",
+      "camera/task_wrist_camera/rgb": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e",
+      "camera/wrist_camera/rgb": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "441098cd16afd35e99a148a6e06e41ebe5d7acdea739ddc01f3978df475c0111.png",
+        "after": "441098cd16afd35e99a148a6e06e41ebe5d7acdea739ddc01f3978df475c0111.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "84caa3af02b36c7a2fbf1884db4d54cdb433e69972d125c2b5d013e08e9ac667.png",
+        "after": "d2be16a50e70232dee7064ba6dd7a79884acce2f86169059cf0886f6554651f3.png",
+        "pixels": 9968,
+        "max_abs": 201
+      },
+      "task_wrist_camera/env0": {
+        "before": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e.png",
+        "after": "40cfc35856bab5db6583af1ebaa9d595cb3d528aadda0e1ad2d93f581419e94e.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "task_wrist_camera/env1": {
+        "before": "2c7ebbba02defe521da0b0f2b92e2cb1e5fdac337f1a633616a59c9c8c0bd08a.png",
+        "after": "14c04ebfa549866dc0974e6be21cfcb68643a36b19d1a9fe668acf9986ad0cf7.png",
+        "pixels": 27588,
+        "max_abs": 173
+      },
+      "wrist_camera/env0": {
+        "before": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8.png",
+        "after": "f6d9538008c2d8c58a381d7e3a38a6886fb913487573dbf82baedb37f0c7e9b8.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env1": {
+        "before": "14d0933baec01f12725ba6cba9a43bb0950116b36b76301d9f6f58e16519bc5e.png",
+        "after": "d127cdb1a753abfa0830604f6a515e1f1b7706af3547b5144cc6a62c25815750.png",
+        "pixels": 57106,
+        "max_abs": 222
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "donor_index": 0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  }
+]

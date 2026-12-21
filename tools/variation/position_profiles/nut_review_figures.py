@@ -133,3 +133,5 @@ if __name__ == "__main__":
         report = final_report()
         (ROOT/"final/rectangles.svg").write_bytes(final_svg(report["world_mm"]).encode())
         (ROOT/"final/geometry.json").write_bytes((json.dumps(report, indent=2)+"\n").encode())
+        coarse = json.loads((ROOT/"screening.json").read_bytes())["world_mm"]
+        (ROOT/"final/coarse.svg").write_bytes(final_svg(coarse).encode())

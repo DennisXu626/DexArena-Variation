@@ -1,5 +1,7 @@
 # Nut and Bolt · 最终位置范围
 
+[当前验证及高清实景](final/current/README.md) · [双端逐点读数](final/current/points.csv) · [复位回执](final/current/pairs.json) · [展示页](index.html)
+
 [桌面坐标图与操作步骤](final/README.md) · [运行参数](../../../../tools/variation/position_profiles/nut_review_bounds.json) · [操作点表](operator_points.csv)
 
 | 物体 | X（mm） | Y（mm） | 尺寸（mm） |
@@ -41,7 +43,7 @@ python -B -m tools.variation.position_profiles.nut_review --output review/entrie
 python -B -m tools.variation.position_profiles.nut_review_figures
 ```
 
-最后一条命令需要 NumPy、SciPy 和 Shapely，生成[最终范围图](final/rectangles.svg)及[包络、支撑和视野检查](final/geometry.json)。[历史主相机画面](index.html)和[原候选复位记录](manual/entry.json)保留原始输入。[恢复说明](manual/RESUME.md)列出适用版本。
+最后一条命令需要 NumPy、SciPy 和 Shapely，生成[最终范围图](final/rectangles.svg)及[包络、支撑和视野检查](final/geometry.json)。[当前展示页](index.html)和[原候选复位记录](manual/entry.json)保留原始输入。[恢复说明](manual/RESUME.md)列出适用版本。
 
 ## MANUS
 

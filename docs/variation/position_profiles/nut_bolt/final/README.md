@@ -1,5 +1,9 @@
 # 螺栓螺母最终位置范围
 
+[当前验证及高清实景](current/README.md) · [双端逐点读数](current/points.csv) · [复位回执](current/pairs.json) · [展示页](../index.html)
+
+CPU 与 CUDA 各 36/36，短任务局部复位 6/6。重放 34 个实测角略超 ±30° 的交接样本及两个显式端点，36/36 姿态和布局一致。原生退出计数按真实控制步更新，阈值仍为 5。载入时新回合时钟归零。 [交接姿态重放示例与计数差异](current/README.md)。
+
 [运行参数](../../../../../tools/variation/position_profiles/nut_review_bounds.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
 | 物体 | X（mm） | Y（mm） | 尺寸（mm） |
@@ -48,7 +52,7 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
 
 左手 N1 检查远角拾栓和立放，右手 N2、N3 检查抓取及入轴。N1 在 ±30° 的可达性已获操作者确认。N2 在约 −30° 的试次中完成入轴和松手。螺栓 Y = 161 mm 边及其余螺母边界未逐点遥操。全范围动作成功率及连续交接仍待验证。
 
-## 历史验证记录
+## 历史验证记录（仅供回溯）
 
 下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)对应[调整前的候选范围](../../../../../tools/variation/position_profiles/nut_preview.json)。[旧螺栓图](bolt.png)和[旧螺母图](nut.png)仅供回溯。
 

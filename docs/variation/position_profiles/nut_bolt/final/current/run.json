@@ -1,0 +1,202 @@
+{
+  "family": "nut_bolt",
+  "date": "2026-12-22",
+  "base": "15ab57fd821dbc448948de65617755fc7d3d3349",
+  "merge_base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "before": "8f7e27af75e163a09948dd35e72deb502b0c3d10",
+  "tested": "efe83382fa9ada789d0ce779c942319584f9f9a4",
+  "primary_revision": "efe83382fa9ada789d0ce779c942319584f9f9a4",
+  "additional_diagnostics": null,
+  "checks": {
+    "unit": 71,
+    "native_default_differences": [
+      {
+        "field": "/SeatNut/reset/screwing_task_state/0/18",
+        "main": 1.0,
+        "branch": 0.0
+      },
+      {
+        "field": "/SeatNut/hold/screwing_task_state/0/18",
+        "main": 2.0,
+        "branch": 1.0
+      },
+      {
+        "field": "/Long/reset/screwing_task_state/0/18",
+        "main": 1.0,
+        "branch": 0.0
+      }
+    ],
+    "replay": 22,
+    "sampling": 6,
+    "approach": 8,
+    "max_approach_mm": 0.0018023125789519406,
+    "cpu": {
+      "legal": 28,
+      "rejected": 8,
+      "passed": 36,
+      "max_xy_m": 1.4305114759416426e-08,
+      "max_yaw_deg": 2.8124538573592872e-06,
+      "max_shift_mm": 4.069768920903517
+    },
+    "cuda": {
+      "legal": 28,
+      "rejected": 8,
+      "passed": 36,
+      "max_xy_m": 1.4305114759416426e-08,
+      "max_yaw_deg": 1.69535177576563e-05,
+      "max_shift_mm": 3.3621656089861944
+    },
+    "paired": {
+      "pairs": [
+        6,
+        6
+      ]
+    },
+    "nut": {
+      "donor_replay": 36,
+      "invalid": 3,
+      "restore": 6,
+      "strict": 0,
+      "counters": 6,
+      "legacy": 4
+    }
+  },
+  "case": "opposite",
+  "sdk": {
+    "points": {
+      "version": "3.0.3+dexarena.gpu1.wininterop7",
+      "artifact_sha256": "d6dc0cebfb1a2f7adef54909de8cd37c054281a94d09902092d225c89be083d0",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    },
+    "pairs": {
+      "version": "3.0.3+dexarena.gpu1.wininterop7",
+      "artifact_sha256": "d6dc0cebfb1a2f7adef54909de8cd37c054281a94d09902092d225c89be083d0",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    }
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "packages": {
+      "gymnasium": "0.29.1",
+      "mani_skill": "3.0.0b22",
+      "sapien": "3.0.3",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pillow": "12.3.0"
+    },
+    "cuda_device": "NVIDIA GeForce RTX 4070 Laptop GPU, 617.71, 8188 MiB"
+  },
+  "primary_sdk": [
+    "3.0.3+dexarena.gpu1.wininterop7",
+    "3.0.3+dexarena.gpu1.wininterop7"
+  ],
+  "paired_constructor": {
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0
+  },
+  "operator_sha256": "e7de9d748a91290decc7ed7776e3fc47be37b0e34a036be2c6c0b8e26a9f6c3b",
+  "asset_manifest_entries": 625,
+  "members": {
+    "approach.json": "b9391d1d7fa575701aa010566bb547cbda5a8a8a30e894088b6444f99c79a662",
+    "assets.json": "2ade94382e52d227466f938e6df3a5af58c12a2b45aeb7c19f395b2f9f9b79b8",
+    "cpu.json": "08513ca31e958396f3952d1df3357c283340d3a1cd1da805995e175bba92e45e",
+    "cuda.json": "716813af662a6c9ed6b1b93bf5b6745c0caf1b37e233e84d9b8a588b98a9bfaf",
+    "donors.json": "b49b1e8ff2a932e20732a513b922df2118d19fd1e315e3ed513b0911f2f17495",
+    "main.json": "6954d31a37d0ceace42692c3ac62305a332c8a222b05fbcb4ac3f7e8719925af",
+    "native.json": "5bd026ebf513d98355f230c6dd3b2e60521797032ffa9a05de63aa88c579bd1f",
+    "native_check.py": "f72de5ff942cff40d2738514305c672c78eb77fa6cd00e65193163a09d441437",
+    "operator_points.csv": "e7de9d748a91290decc7ed7776e3fc47be37b0e34a036be2c6c0b8e26a9f6c3b",
+    "pairs.json": "5662195623942885a5a5f3f9cbf365f7f8178c65b164aa1d6f4596ece0584ad7",
+    "replay.json": "97705b33d7a6a1e03a847884304afa2e3a9c861f047eb202be9612f04ad46c94",
+    "restore.json": "fa48c193303499f6ea1871487152a60f4487e483dfd61249f0f36441cf3d368a",
+    "sampling.json": "1a79504377f52e2a7e7c93c76861875ebc6fad870dcf0917c86b48f72a98dbf7",
+    "sdk/pairs.json": "18701bcff7fd4bcc69a504524f3fb9f5a54f02ee72e2072d4428b2d612f8ad3b",
+    "sdk/points.json": "18701bcff7fd4bcc69a504524f3fb9f5a54f02ee72e2072d4428b2d612f8ad3b",
+    "unit.log": "8790bc5d31a43c781b83d37ea04bd832b2766930c3f93039e55f286d56304db9"
+  },
+  "git_blobs": {
+    "docs/variation/position_profiles/nut_bolt/operator_points.csv": "bffd7b9cde9a0f601e48e05031697f12d394aa2c",
+    "tasks/nut_bolt/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tasks/nut_bolt/appearance.py": "c1cc8c6cb0fb3304e5eea70d532d11073a91273c",
+    "tasks/nut_bolt/gpu_hold.py": "c5e11a6d00d2ac9e5e87432c655802e8d77b99f8",
+    "tasks/nut_bolt/nut_bolt_long.py": "2b7cb58075b3600e8910c57007d1c22c71f545c3",
+    "tasks/nut_bolt/nut_bolt_pick_bolt.py": "1e4e856a1c8cf7d95c8981ebdbb7c41a9e85c026",
+    "tasks/nut_bolt/nut_bolt_seat_nut.py": "ed8ab8dfbf40ad5e679ba7580cdd88e573e18956",
+    "tasks/nut_bolt/nut_bolt_turn_nut.py": "ef63688274742e1917a613b0b129758211af0ffd",
+    "tasks/nut_bolt/position_layout.py": "279a8f76ce50b1e0dae228173110f85cdeb620b8",
+    "tasks/nut_bolt/reset_scope.py": "d2866f6a0e08ce61d758b079cd49f88ffbd21d1f",
+    "tasks/nut_bolt/shared_pick_layouts.json": "5a0ac7f533d85342af2930fff8145f77d0b174f1",
+    "tasks/nut_bolt/shared_receiving_layouts.json": "6679880befc74f8d07546a11852d85975b8ea4ef",
+    "tasks/nut_bolt/workspace.py": "71cf0a3ed3ffca95c37734ce9dd02e7ec5831820",
+    "tasks/nut_bolt/workspace_cells.json": "6ad5166ce976dfb051efc1ce0eac34bd81d07a24",
+    "tests/test_nut_bolt_appearance.py": "99c01a9ba857fb598c88ab10abc7ea34b47afee3",
+    "tests/test_nut_bolt_gpu_hold.py": "48f99d8a8572e35125b88adc9ea15d1ba82c78de",
+    "tests/test_nut_bolt_runtime_evidence.py": "824fbfbd3966cb25a024678539637515edb3d224",
+    "tests/test_nut_linux_recipe.py": "b89d799964761c922999fb2cfe64f652c444aeab",
+    "tests/test_nut_replay.py": "dceee61b5f6ee3d01cf2ec39ac9cedba98fb01e2",
+    "tests/test_nut_review.py": "cccfecc092f8579f43abd8b75b79fdfd13671903",
+    "tests/test_position_review_contract.py": "34faf3803360280df9d086f43235517b159e1695",
+    "tests/test_position_review_frames.py": "ec9b90925fb863dccfd3ce0ea098067fe41018b5",
+    "tools/variation/display_camera.py": "1ad0138462a0b1ecd3b245576d734c3bd17e28d1",
+    "tools/variation/position_profiles/__init__.py": "015ffa5f05668c2f8ffb9135f7c693f0ceacdff3",
+    "tools/variation/position_profiles/__main__.py": "81e22ae1204908bce303c7912ae7911b23e3fa15",
+    "tools/variation/position_profiles/check_cuda.py": "fe75d8590e9399dfc8f974c69f7974444b61764b",
+    "tools/variation/position_profiles/checkpoint.py": "6c525892a9c5f57f9c0a50c268fb1377a231e857",
+    "tools/variation/position_profiles/compare_steps.py": "a0767e478175e84e01c3c4f9a09f0aea6b2e0a54",
+    "tools/variation/position_profiles/geometry.py": "86891e8efc2d1eb26de0c52eaee4e5743b930483",
+    "tools/variation/position_profiles/handoff.py": "2a67b58459b7466a34679fa400285945b6bb3833",
+    "tools/variation/position_profiles/measure_reference.py": "6cfd7a43b5517e1356e1e2fc247056b20fcba21a",
+    "tools/variation/position_profiles/nut_approved.json": "c81d51dc6b02741e74edf5553b195e90abb435f3",
+    "tools/variation/position_profiles/nut_bolt.py": "9861a5cd3aeb315dc65f3ee9793c4071731f5abb",
+    "tools/variation/position_profiles/nut_bound.py": "6eb9c0cc01b17f308357cb50c95f9684f06edbf7",
+    "tools/variation/position_profiles/nut_boundary.py": "db4f2ad61e8533ef3923ba4b57c72a9af13ef395",
+    "tools/variation/position_profiles/nut_geometry.py": "169b03b95b131988ded1bda2c74ea466141c9008",
+    "tools/variation/position_profiles/nut_preview.json": "02a16ae6e15284fc790ce84cfcd500774648827f",
+    "tools/variation/position_profiles/nut_review.py": "3f887d22a58d95cf663e3e4a96e219b9a56b1b02",
+    "tools/variation/position_profiles/nut_review_bounds.json": "10894cc12cdebbad06ab16e588e239aa66a90946",
+    "tools/variation/position_profiles/nut_review_figures.py": "5bb143afb84801b098907dc797e16c95aa70065c",
+    "tools/variation/position_profiles/nut_screen.py": "35e4fe38be38acca38342659a0899fe123ca46fb",
+    "tools/variation/position_profiles/operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+    "tools/variation/position_profiles/plot_boundaries.py": "c2e9193bbfaad103f3fa9c0634419d99db950699",
+    "tools/variation/position_profiles/preview.py": "fe23c9aedf2136c3888cc2742563bfb968e30708",
+    "tools/variation/position_profiles/receiving_probe.py": "f997a0590b6c81c0425c12f8a1df8f96315cf74a",
+    "tools/variation/position_profiles/reference.py": "825b17bc9eee955dcddd33501eb085b49bf4a574",
+    "tools/variation/position_profiles/reference_nut_bolt.py": "03398e2f9a9f467c29ddd1fe4781ac6ca71d5815",
+    "tools/variation/position_profiles/replay.py": "8e072f496087b04c078e82c9ad40efecd9fd7908",
+    "tools/variation/position_profiles/review.py": "224ce16ca5f5a740585f8391f14b51bae607d992",
+    "tools/variation/position_profiles/review_approach.py": "ac67905b218fa6813a48792fbd7cec0dcb2dc936",
+    "tools/variation/position_profiles/review_frame.py": "a42808c4bf25e9a7b9f333818c25b55c89c82e30",
+    "tools/variation/position_profiles/review_points.py": "5044298be5ef5d79790f4ef0c2fc905286b11f88",
+    "tools/variation/position_profiles/runtime.py": "afa3b92e0de3edc97003055e1a1b6d91195f1c45",
+    "tools/variation/position_profiles/verify.py": "a8889bc034703bad14fbcbd86c0f5a826689e03d",
+    "tools/variation/position_profiles/verify_boundaries.py": "8e468c01d17184ab2999152ae6b3ccca0fb3f485",
+    "tools/variation/position_profiles/verify_checkpoint_inputs.py": "683d295a236671121be00970363122f14d17e8be",
+    "tools/variation/position_profiles/verify_checkpoint_transfer.py": "6ac4580ede2e47099111c9056f45ddd5780dfd58",
+    "tools/variation/position_profiles/verify_faults.py": "bbc06fe6e58de2700950483b4ddbdb8451af98cb",
+    "tools/variation/position_profiles/verify_flat_state.py": "b91a8d7312b97ac6eb8cea8beb11b4c3dbeb7fc4",
+    "tools/variation/position_profiles/verify_nut_donors.py": "3899fca4762a3a72c7abb5ad6d8b039555ca2ee6",
+    "tools/variation/position_profiles/verify_nut_restore.py": "3f7ce9dde4ca6915779e7d90c4217b2c7259d5be",
+    "tools/variation/position_profiles/verify_placement.py": "045ef5e502fce468d5ef53966d009c265eff8648",
+    "tools/variation/position_profiles/verify_restore_rows.py": "38f51557af714730e6c62ef35d308136025da6d1",
+    "tools/variation/position_profiles/verify_sampling.py": "a37404dd2af39ab02de2131dfff1c34dc18dd6a8",
+    "tools/variation/position_profiles/verify_seated_transfer.py": "e4e639773ef33476ba47097e592a3620742f0b72",
+    "tools/variation/position_profiles/verify_support.py": "908682580d814e616ad79e5fbfd3663d9fabeda7"
+  },
+  "files": {
+    "donors.json": "fef994ba4f71ecff41bb55d1fcae6ff8077e247af658999ad442e7891ae230af",
+    "frames.json": "0ba4b21ad6c16a9e53e4abdf2fc46c1d198d149372450e2121700711588cb8a4",
+    "frames.zip": "dcd29bc44a4d5abfdae1c23370ab7cf8c96cd7772b84ec90742bf824cb0054cd",
+    "pairs.json": "1db64eee0556e357f09cb993d0304ac4d08aef4cf76a8f23d323ee37e9f0be74",
+    "points.csv": "db9fe86d49aff047aef07f7118e4e3a5775740f63d09c1b2a15dd79ed8c9c93c",
+    "readbacks.zip": "080680cfb494d0282f5b685360754b711abf7418b50801fb83637c6aedef0085",
+    "restore.json": "9a26c23655ecb6f839f031cbe99dd1ec533eb413ce84af2ed12ad74e82e383e9",
+    "scene.json": "2a9b724c0fd911773546f7424c63af3caea73afc8f58c3f22043f29f95ea658f",
+    "scene.png": "782afa38f1790bad8f66c8ad4af76b272dc27eb44d1783b009d084c9bb50aefa"
+  }
+}
