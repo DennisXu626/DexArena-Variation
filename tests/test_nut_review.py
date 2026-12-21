@@ -99,7 +99,10 @@ class OperatorReview(unittest.TestCase):
         self.assertIn("bolt_xy_m",sample["reason"])
         self.assertIn("outside",sample["reason"])
         self.assertTrue(clip["native_success"])
-        for fname,index in [("reset.png","reset.json"),("trial.mp4","trial.video.json")]:
-            self.assertEqual(sha256((RIM/"trial"/fname).read_bytes()).hexdigest(),load(RIM/"trial"/index)["sha256"])
+        self.assertEqual(sha256((RIM/"trial/reset.png").read_bytes()).hexdigest(),
+                         load(RIM/"trial/reset.json")["sha256"])
+        video, = load(DOC/"final/current/audit/archive.json")["clips"]
+        self.assertEqual(video["sha256"], load(RIM/"trial/trial.video.json")["sha256"])
+        self.assertFalse((ROOT/video["path"]).exists())
         camera=load(RIM/"trial/reset.json")["calibration"]["expected"]
         self.assertEqual((camera["width"],camera["height"],camera["vertical_fov_deg"]),(1024,1024,90))

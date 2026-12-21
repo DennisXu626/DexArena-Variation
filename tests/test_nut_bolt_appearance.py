@@ -515,7 +515,7 @@ class NutBoltAppearanceTests(unittest.TestCase):
 
     def test_protected_task_formulas_and_physics_match_main(self):
         # Compare against the reviewed main object even in a clean PR checkout.
-        # The only intentional predicate-side edit counts one alignment exit per control step.
+        # Shared-table and rectangular tasks alone count once per control step.
         base = "00cc8e0469207afa03e49981fa65aa5cb2d144fe"
         paths = [ROOT / 'tasks/nut_bolt' / f'nut_bolt_{name}.py'
                  for name in ('long', 'pick_bolt', 'seat_nut', 'turn_nut')]
@@ -558,7 +558,9 @@ class NutBoltAppearanceTests(unittest.TestCase):
                 torch.zeros_like(self._nut_aligned_exit_streak),
             )
         )"""
-                reviewed = """        new_step = self._elapsed_steps != self._alignment_last_step
+                reviewed = """        new_step = (self._elapsed_steps != self._alignment_last_step
+                    if self._shared_table_workspace or getattr(self, "profile", None) == "rectangular"
+                    else torch.ones_like(outside_exit))
         next_streak = torch.where(outside_exit, self._nut_aligned_exit_streak + 1.0, 0.0)
         self._nut_aligned_exit_streak = self._reset_scoped_value(
             self._nut_aligned_exit_streak,

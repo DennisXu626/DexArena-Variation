@@ -5,7 +5,6 @@ from contextlib import closing
 from copy import deepcopy
 import itertools
 import json
-import math
 from pathlib import Path
 
 import gymnasium as gym
@@ -14,50 +13,7 @@ import numpy as np
 from . import families, register
 from .geometry import UnavailableLayout
 from .review import evidence_directory
-
-
-def expected(family, row):
-    layout = row["layout"]
-    poses = row["poses_xyz_wxyz"]
-    if family in ("office", "furniture"):
-        active = {k: v for k, v in layout.items() if k in poses}
-        return ({k: v[:2] for k, v in active.items()},
-                {k: v[2] + (180 if k == "mouse" else 0) for k, v in active.items()})
-    if family == "pipette":
-        angle = math.radians(layout["rack_yaw_deg"])
-        x, y = layout["rack_xy_m"]
-        hole = layout["tube_hole"]
-        dx, dy = .035 * (hole % 3 - 1), .035 * (hole // 3 - 1)
-        mouth = [x + dx * math.cos(angle) - dy * math.sin(angle),
-                 y + dx * math.sin(angle) + dy * math.cos(angle)]
-        return (dict(sample_cup=layout["cup_xy_m"], pipette_stand=layout["stand_xy_m"],
-                     tube_rack=[x, y], test_tube=mouth),
-                dict(pipette_stand=layout["stand_yaw_deg"], tube_rack=layout["rack_yaw_deg"]))
-    if family != "nut_bolt":
-        raise ValueError(family)
-    xy = {"bolt": layout.get("bolt_spawn_xy_m", layout.get("upright_bolt_xy_m"))}
-    angles = {"bolt": layout.get("bolt_spawn_yaw_deg", layout.get("upright_bolt_yaw_deg"))}
-    if "table_nut_xy_m" in layout:
-        xy["nut"] = layout["table_nut_xy_m"]
-        angles["nut"] = layout["free_nut_yaw_deg"]
-    if "threaded_nut_relative_yaw_deg" in layout:
-        angles["threaded_nut"] = angles["bolt"] + layout["threaded_nut_relative_yaw_deg"]
-    return xy, angles
-
-
-def errors(family, data):
-    xy, angles = expected(family, data)
-    poses = data["poses_xyz_wxyz"]
-    delta = {k: max(abs(x - y) for x, y in zip(target, poses[k][:2])) for k, target in xy.items()}
-    yaw = {}
-    for k, target in angles.items():
-        w, x, y, z = poses[k][3:]
-        if k == "bolt" and "bolt_spawn_xy_m" in data["layout"]:
-            heading = math.atan2(2 * (y*z - w*x), 2 * (x*z + w*y))
-        else:
-            heading = math.atan2(2 * (w*z + x*y), 1 - 2 * (y*y + z*z))
-        yaw[k] = abs((math.degrees(heading) - target + 180) % 360 - 180)
-    return delta, yaw
+from .request_audit import audit, outside, rectangles
 
 
 def boundaries(family, bounds):
@@ -105,20 +61,19 @@ def observe_hold(env, record):
 def check(env, family, stage, case, seed, request, legal=True, hold=False):
     row = dict(stage=stage, case=case, seed=seed, env_idx=0, request=request, legal=legal)
     try:
-        _, info = env.reset(seed=seed, options={"profile_layout": {"0": request}})
+        _, info = env.reset(seed=seed, options={"profile_layout": {"0": deepcopy(request)}})
     except UnavailableLayout as err:
         if legal:
             raise
-        row.update(refusal=str(err), passed="outside" in str(err) and case.split(".")[0] + "_xy_m" in str(err))
+        row.update(refusal=str(err), passed=outside(family, case, request, str(err)))
         return row
-    record = info["profile_layout"]["0"]
-    delta, yaw = errors(family, record)
-    row.update(layout=record["layout"], poses_xyz_wxyz=record["poses_xyz_wxyz"],
-               xy_component_error_m=delta, yaw_error_deg=yaw, native_reset_seed=record["native_reset_seed"],
-               mode=record["mode"], passed=bool(legal and record["mode"] == "fixed" and
-               record["request"] == request and record["seed"] == seed and record["stage"] == stage and
-               max(delta.values()) < 1e-5 and max(yaw.values()) < .002))
-    if hold:
+    record = info.get("profile_layout", {}).get("0", {})
+    row.update(audit(family, stage, seed, request, record))
+    row["passed"] = bool(legal and row["passed"])
+    for key in ("layout", "poses_xyz_wxyz", "native_reset_seed", "mode"):
+        if key in record:
+            row[key] = record[key]
+    if hold and row["passed"]:
         row["after_five_holds"] = observe_hold(env, record)
     return row
 
@@ -146,7 +101,7 @@ def main():
             _, info = env.reset(seed=717)
             bounds = info["profile_layout"]["0"]["bounds_m"]
             if stage == "Long":
-                for name, point, legal in boundaries(args.family, bounds):
+                for name, point, legal in boundaries(args.family, rectangles(args.family)):
                     checks.append(check(env, args.family, stage, name, 717, point, legal))
             result["stages"][stage] = dict(uid=uid, bounds_m=bounds, checks=checks)
             print(uid, sum(r["passed"] for r in checks), "/", len(checks), flush=True)

@@ -1,0 +1,115 @@
+{
+  "family": "nut_bolt",
+  "archive_sha256": "080680cfb494d0282f5b685360754b711abf7418b50801fb83637c6aedef0085",
+  "backends": {
+    "cpu": {
+      "accepted": 28,
+      "refused": 8,
+      "max_xy_component_m": 1.4305114759416426e-08,
+      "max_angle_deg": 3.6562066156875517e-06
+    },
+    "cuda": {
+      "accepted": 28,
+      "refused": 8,
+      "max_xy_component_m": 1.4305114759416426e-08,
+      "max_angle_deg": 1.8025976942226407e-05
+    }
+  },
+  "controls": {
+    "original": {
+      "expected_pass": true,
+      "accepted": true,
+      "actor": "nut",
+      "observed_x_m": -0.21699999272823334,
+      "reason": null,
+      "xy_error_m": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 8.821487429422348e-09
+      },
+      "angle_error_deg": {
+        "bolt": 0.0,
+        "nut": 0.0
+      }
+    },
+    "pose_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": -0.20699999272823333,
+      "reason": null,
+      "xy_error_m": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 0.01000000727176667
+      },
+      "angle_error_deg": {
+        "bolt": 0.0,
+        "nut": 0.0
+      }
+    },
+    "resolved_and_pose": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": -0.20699999272823333,
+      "reason": "Resolved table_nut_xy_m differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "remove_actor": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": null,
+      "reason": "'nut'",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "nonfinite": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": -0.21699999272823334,
+      "reason": "Invalid nut pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "zero_quaternion": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": -0.21699999272823334,
+      "reason": "Invalid nut pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "bad_yaw": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": -0.21699999272823334,
+      "reason": null,
+      "xy_error_m": {
+        "bolt": 7.867813067718998e-09,
+        "nut": 8.821487429422348e-09
+      },
+      "angle_error_deg": {
+        "bolt": 0.0,
+        "nut": 73.73979529168804
+      }
+    },
+    "layout_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "nut",
+      "observed_x_m": -0.21699999272823334,
+      "reason": "Resolved table_nut_xy_m differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    }
+  },
+  "yaw_cpu": {
+    "count": 5,
+    "sha256": "6451d7179e9f97203fa44e2c459ede6fa330c9304db4f950b185929f3c3fa985"
+  },
+  "points_sha256": "6547d045209c6b8e2dfd763431874c0ca77a031e20fc42a677f24513306faeec"
+}

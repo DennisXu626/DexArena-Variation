@@ -1618,8 +1618,11 @@ class NutBoltLongEnv(NutBoltResetScopeMixin, BaseEnv):
             | (tilt_cos < self.nut_tilt_cos_exit)
             | (z_gap > self.nut_seat_z_window_exit)
         )
-        # A reset, observation or state read may evaluate the same control frame twice.
-        new_step = self._elapsed_steps != self._alignment_last_step
+        # Workspace restore can read one control frame twice. Default tasks retain
+        # the original evaluation-based count, including the first reset read.
+        new_step = (self._elapsed_steps != self._alignment_last_step
+                    if self._shared_table_workspace or getattr(self, "profile", None) == "rectangular"
+                    else torch.ones_like(outside_exit))
         next_streak = torch.where(outside_exit, self._nut_aligned_exit_streak + 1.0, 0.0)
         self._nut_aligned_exit_streak = self._reset_scoped_value(
             self._nut_aligned_exit_streak,
