@@ -1,0 +1,292 @@
+[
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide"
+    ],
+    "case": "nominal stations",
+    "request": {
+      "stand_uv": [
+        0.5,
+        0.5
+      ],
+      "cup_uv": [
+        0.5,
+        0.5
+      ],
+      "rack_uv": [
+        0.5,
+        0.5
+      ],
+      "stand_yaw_deg": 90
+    },
+    "expected": true
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide"
+    ],
+    "case": "insufficient cup to foot clearance",
+    "request": {
+      "component": "table",
+      "stand_yaw_deg": 61.44676431799845,
+      "stand_uv": [
+        0.07113803632834459,
+        0.8366279254526263
+      ],
+      "cup_uv": [
+        0.7404435649786555,
+        0.9821847560754791
+      ],
+      "rack_uv": [
+        0.8904453555635162,
+        0.007675898271638171
+      ]
+    },
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide"
+    ],
+    "case": "nominal stations",
+    "request": {
+      "stand_uv": [
+        0.5,
+        0.5
+      ],
+      "cup_uv": [
+        0.5,
+        0.5
+      ],
+      "rack_uv": [
+        0.5,
+        0.5
+      ],
+      "stand_yaw_deg": 90
+    },
+    "expected": true
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide"
+    ],
+    "case": "insufficient cup to foot clearance",
+    "request": {
+      "component": "table",
+      "stand_yaw_deg": 61.44676431799845,
+      "stand_uv": [
+        0.07113803632834459,
+        0.8366279254526263
+      ],
+      "cup_uv": [
+        0.7404435649786555,
+        0.9821847560754791
+      ],
+      "rack_uv": [
+        0.8904453555635162,
+        0.007675898271638171
+      ]
+    },
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "opposite workstation corners",
+    "request": {
+      "stand_xy_m": [
+        -0.341,
+        -0.313
+      ],
+      "cup_xy_m": [
+        -0.067,
+        0.05
+      ],
+      "rack_xy_m": [
+        -0.029,
+        0.503
+      ],
+      "stand_yaw_deg": 60
+    },
+    "expected": true
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "northwest workstations",
+    "request": {
+      "stand_xy_m": [
+        -0.341,
+        -0.189
+      ],
+      "cup_xy_m": [
+        -0.35,
+        0.05
+      ],
+      "rack_xy_m": [
+        -0.35,
+        0.503
+      ],
+      "stand_yaw_deg": 105
+    },
+    "expected": true
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "opposite workstation corners",
+    "request": {
+      "stand_xy_m": [
+        -0.341,
+        -0.313
+      ],
+      "cup_xy_m": [
+        -0.067,
+        0.05
+      ],
+      "rack_xy_m": [
+        -0.029,
+        0.503
+      ],
+      "stand_yaw_deg": 60
+    },
+    "expected": true
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "northwest workstations",
+    "request": {
+      "stand_xy_m": [
+        -0.341,
+        -0.189
+      ],
+      "cup_xy_m": [
+        -0.35,
+        0.05
+      ],
+      "rack_xy_m": [
+        -0.35,
+        0.503
+      ],
+      "stand_yaw_deg": 105
+    },
+    "expected": true
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 19.9 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19268547577020237
+      ]
+    },
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 19.9 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19268547577020237
+      ]
+    },
+    "expected": false,
+    "expected_reason": "clearance:cup/rack"
+  },
+  {
+    "stage": "AspirateLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 20.1 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19288547577020237
+      ]
+    },
+    "expected": true
+  },
+  {
+    "stage": "DispenseLiquid",
+    "profiles": [
+      "wide",
+      "rectangular"
+    ],
+    "case": "cup-rack 20.1 mm envelope",
+    "request": {
+      "stand_xy_m": [
+        -0.25,
+        -0.25
+      ],
+      "stand_yaw_deg": 90,
+      "cup_xy_m": [
+        -0.17,
+        0.045
+      ],
+      "rack_xy_m": [
+        -0.17,
+        0.19288547577020237
+      ]
+    },
+    "expected": true
+  }
+]

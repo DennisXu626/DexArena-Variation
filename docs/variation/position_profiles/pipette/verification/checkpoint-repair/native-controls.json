@@ -1,0 +1,540 @@
+[
+  {
+    "profile": "wide",
+    "case": "parked",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "off-stand",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": false,
+      "stand_distance_m": 0.17839153110980988,
+      "linear_m_s": 0.48874473571777344,
+      "angular_rad_s": 0.005555430892854929,
+      "hand_distance_m": 0.2404240369796753,
+      "plunger_m": 1.9390637362448615e-07,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "parked-at-597",
+    "native_success": true,
+    "donor_step": 597,
+    "observed": {
+      "terminal_step": 597,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006394959054887295,
+      "linear_m_s": 0.002222512848675251,
+      "angular_rad_s": 0.013657484203577042,
+      "hand_distance_m": 0.1596652865409851,
+      "plunger_m": 0.001220553764142096,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "off-stand-at-597",
+    "native_success": true,
+    "donor_step": 597,
+    "observed": {
+      "terminal_step": 597,
+      "stepped_native_success": true,
+      "stepped_native_returned": false,
+      "stand_distance_m": 0.17844931781291962,
+      "linear_m_s": 0.48898640275001526,
+      "angular_rad_s": 0.015261312946677208,
+      "hand_distance_m": 0.24041715264320374,
+      "plunger_m": 6.404783334801323e-07,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "tube-out",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        false,
+        false
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Test tube must clear both guide grids at transfer (axis=False, wall=False)",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "linear-motion",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.20000000298023224,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "angular-motion",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.5,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "plunger-down",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.014999999664723873,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette plunger must be released at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "wide",
+    "case": "hand-at-body",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 1.6049041562382627e-07,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "parked",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "off-stand",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": false,
+      "stand_distance_m": 0.17839153110980988,
+      "linear_m_s": 0.48874473571777344,
+      "angular_rad_s": 0.005555430892854929,
+      "hand_distance_m": 0.2404240369796753,
+      "plunger_m": 1.9390637362448615e-07,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "parked-at-597",
+    "native_success": true,
+    "donor_step": 597,
+    "observed": {
+      "terminal_step": 597,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006394959054887295,
+      "linear_m_s": 0.002222512848675251,
+      "angular_rad_s": 0.013657484203577042,
+      "hand_distance_m": 0.1596652865409851,
+      "plunger_m": 0.001220553764142096,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "off-stand-at-597",
+    "native_success": true,
+    "donor_step": 597,
+    "observed": {
+      "terminal_step": 597,
+      "stepped_native_success": true,
+      "stepped_native_returned": false,
+      "stand_distance_m": 0.17844931781291962,
+      "linear_m_s": 0.48898640275001526,
+      "angular_rad_s": 0.015261312946677208,
+      "hand_distance_m": 0.24041715264320374,
+      "plunger_m": 6.404783334801323e-07,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "tube-out",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        false,
+        false
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Test tube must clear both guide grids at transfer (axis=False, wall=False)",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "linear-motion",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.20000000298023224,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "angular-motion",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.5,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "plunger-down",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 0.1596721112728119,
+      "plunger_m": 0.014999999664723873,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette plunger must be released at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  },
+  {
+    "profile": "rectangular",
+    "case": "hand-at-body",
+    "native_success": true,
+    "donor_step": 602,
+    "observed": {
+      "terminal_step": 602,
+      "stepped_native_success": true,
+      "stepped_native_returned": true,
+      "stand_distance_m": 0.006400162819772959,
+      "linear_m_s": 0.002756380243226886,
+      "angular_rad_s": 0.015615597367286682,
+      "hand_distance_m": 1.6049041562382627e-07,
+      "plunger_m": 0.0012205212842673063,
+      "tube_guides": [
+        true,
+        true
+      ]
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette must be returned, stationary and clear of the hand at transfer",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "donor_preserved": true
+  }
+]

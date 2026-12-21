@@ -1,0 +1,943 @@
+{
+  "runtime_head": "8f0490538e22313c01d233704b847df1620a9fa3",
+  "runtime_source_sha256": {
+    "tasks/pipette_transfer/pipette_transfer_long.py": "34d62a844deaaa2e4bc0bd06e19dff6c4f7b1319ffa93b01770c30ddd9f64371",
+    "tasks/pipette_transfer/pipette_transfer_aspirate_liquid.py": "f8d53a4d410f1087ded229b1e58a11e3561cc084d59398cc34aec81ee2443624",
+    "tasks/pipette_transfer/pipette_transfer_dispense_liquid.py": "5a287b2781c3fdb9816cdc197a56403476bcd92cb7192856aba58efcc4330d5b",
+    "tasks/pipette_transfer/position_layout.py": "78c6e1054948210647358cf1911b3baadb5ca4ab8a8ca06546c3124e0d344403",
+    "tasks/config/sim_profiles.py": "cc91fd1985f72574a159b3e79cad38a44ef59a1c4abdeba43a3d619da1546191",
+    "utils/camera_configs.py": "c362553bb577805cea2c2ee4e7c413cb8c8f8134a01dca81c8f0adedabbd116f",
+    "tasks/assets/task_object_meshes/pipette/mobility.urdf": "82fe5a621d62cde957707deeb490f067109a103627f88a8be8f44a6e5b4ec776"
+  },
+  "registered_tasks": {
+    "PipetteTransferAspirateLiquid-Sharpa-v1": {
+      "stage": 0,
+      "success": "stage > 0",
+      "limit": 800,
+      "side": "right"
+    },
+    "PipetteTransferDispenseLiquid-Sharpa-v1": {
+      "stage": 1,
+      "success": "stage >= 3",
+      "limit": 1100,
+      "side": "left"
+    },
+    "PipetteTransferLong-Sharpa-v1": {
+      "limit": 1600,
+      "geometry": [
+        "stand",
+        "pipette",
+        "cup",
+        "rack",
+        "tube"
+      ]
+    }
+  },
+  "archive_reader": "lyt",
+  "offline_archives_opened": true,
+  "archives": {
+    "movement": {
+      "file": "movement-witnesses-20261204.zip",
+      "bytes": 2636645,
+      "sha256": "49cc5c046e0d72e50bcecd9a68aa28e279bcf6f8252f2b38d8d995d6eceff718",
+      "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/movement-witnesses-20261204.zip"
+    },
+    "aspiration": {
+      "file": "five-471-real-handoffs-7552b07b8791.zip",
+      "bytes": 189431478,
+      "sha256": "10f2d08b44baa1b74cbcbfa87bfdbf0b1c0be23006c53890489d78b5e704771d",
+      "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/hand-off-471-7552b07b8791b6b7/all.zip"
+    },
+    "aspiration_cpu_supplement": {
+      "file": "five-471-last-cpu-a6c85098ffc7.zip",
+      "bytes": 702795,
+      "sha256": "9f8558a495489adb13b5a866ea44f945bdfd7ff0fd80b08b8b426cd11bd20ff7",
+      "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/five-471-last-cpu-a6c85098ffc7.zip"
+    },
+    "dispense": {
+      "file": "five-edge-native-d013687b5d9a.zip",
+      "bytes": 70387464,
+      "sha256": "03a0201a901be92959b8f844612935e44c83dfcc7c8af800758f78e00fb0dc59",
+      "team_path": "/mnt/ceph2/lyt/three-family-position-20261203/evidence/pipette/deliveries/position-boundary-20261204/five-edge-native-d013687b5d9a.zip"
+    }
+  },
+  "movement": {
+    "platform": "Cold Linux PhysX CPU, seed 1917, all five bodies on the same table, common frozen controls",
+    "command": "PIPETTE_REPO=<runtime checkout> python -B single-five-pair-witness/entry/single_five.py <plan_directory> <output> cpu 1917",
+    "representative_rows": [
+      {
+        "case": "default",
+        "registered_active_hand_dimension": 29,
+        "initial_movement_mm": {
+          "cup": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stand": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rack": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tube": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pipette": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "measured_dip": 150,
+        "measured_first_press": 168,
+        "asp": 312,
+        "actual_first_held_through": 352,
+        "registered_left_reset_flags_before_actual_restore": [
+          [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "actual_task_flags_at_handoff": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "tube_press": 667,
+        "disp": 1240,
+        "handoff_readback_max": 0.0,
+        "same_robot_initial_position_and_velocity": true,
+        "tube_stayed_in_original_rack": true,
+        "fixture": {
+          "right": {
+            "start_step": 312,
+            "end_step": 352,
+            "frames": 41,
+            "native_pose": {
+              "evaluation_tip_local_mm": [
+                11.686521478189336,
+                10.672345595206986,
+                7.42973591417001
+              ],
+              "collision_tip_local_mm": [
+                11.215194958562021,
+                10.345868030266503,
+                12.39675350136321
+              ],
+              "ring_axis_distances_mm": [
+                7.055407243472261,
+                3.280713830020649
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": true,
+              "direct_contact_Ns": 0.002360150683671236,
+              "seated": true
+            },
+            "final_pose": {
+              "evaluation_tip_local_mm": [
+                11.6865769136054,
+                10.681989756907496,
+                7.433941956579898
+              ],
+              "collision_tip_local_mm": [
+                11.21518591493794,
+                10.34593133848169,
+                12.400314401914663
+              ],
+              "ring_axis_distances_mm": [
+                6.944103491026004,
+                3.26911281493444
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": true,
+              "direct_contact_Ns": 0.0023436895571649075,
+              "seated": true
+            },
+            "support_min_Ns": 0.002283593639731407,
+            "support_max_Ns": 0.0024372804909944534,
+            "contact_frames": 41,
+            "lower_guide_frames": 41,
+            "upper_guide_frames": 41,
+            "cup_frames": 41,
+            "supported_and_inserted_frames": 41,
+            "confirmed_every_frame": true,
+            "definite_outside_frames": 0,
+            "unconfirmed_steps": []
+          },
+          "left": {
+            "start_step": 1240,
+            "end_step": 1307,
+            "frames": 68,
+            "native_pose": {
+              "evaluation_tip_local_mm": [
+                14.404904664753323,
+                -11.63170487898678,
+                48.74044426444438
+              ],
+              "collision_tip_local_mm": [
+                13.88634814064411,
+                -10.67974153775559,
+                53.621516372932
+              ],
+              "ring_axis_distances_mm": [
+                11.495812362653886,
+                11.231932236358523
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": false,
+              "direct_contact_Ns": 0.002607668749988079,
+              "seated": true
+            },
+            "final_pose": {
+              "evaluation_tip_local_mm": [
+                14.121017641716547,
+                -12.002573967311289,
+                48.79326229865208
+              ],
+              "collision_tip_local_mm": [
+                13.613739420960044,
+                -11.03589403952588,
+                53.67262688064048
+              ],
+              "ring_axis_distances_mm": [
+                11.427477542039956,
+                11.2070119662021
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": false,
+              "direct_contact_Ns": 0.0024974809493869543,
+              "seated": true
+            },
+            "support_min_Ns": 0.0024854238145053387,
+            "support_max_Ns": 0.0026399295311421156,
+            "contact_frames": 68,
+            "lower_guide_frames": 68,
+            "upper_guide_frames": 68,
+            "cup_frames": 0,
+            "supported_and_inserted_frames": 68,
+            "confirmed_every_frame": true,
+            "definite_outside_frames": 0,
+            "unconfirmed_steps": []
+          }
+        },
+        "parked_through_withdrawal": true,
+        "after_native_unparked_frames": [],
+        "controls_sha256": "f053119ede8297411d3074ef990df99581854e680fc2131b2ae9d0b5ed5575ea",
+        "actual_right_end_sha256": "99b4cb8e13c34a3fed2a4c827b344fb1d5171ae85ee0d8c15498f43d189eae48",
+        "raw_sha256": "aa5e0984fce149da900de1fc4e8ad1849994e6e185cf8e9ee8ace0acd5101dc6",
+        "sdk_sha256": "1e6c26c933e387609aff5d036f06620468f57880b1e997555e2dc4eaa6f38505",
+        "sdk_identity": "single-five-pair-witness/identity/149746-449f31d600785e2b.json",
+        "receipt": "single-five-pair-witness/runs/default/actual125/cpu1/receipt.json",
+        "raw": "single-five-pair-witness/runs/default/actual125/cpu1/physical.npz",
+        "actual_right": "single-five-pair-witness/runs/default/actual125/cpu1/true-right-end.npz"
+      },
+      {
+        "case": "cup-x-plus5",
+        "registered_active_hand_dimension": 29,
+        "initial_movement_mm": {
+          "cup": [
+            4.999995231628418,
+            0.0,
+            0.0
+          ],
+          "stand": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rack": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tube": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pipette": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "measured_dip": 150,
+        "measured_first_press": 170,
+        "asp": 312,
+        "actual_first_held_through": 352,
+        "registered_left_reset_flags_before_actual_restore": [
+          [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "actual_task_flags_at_handoff": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "tube_press": 665,
+        "disp": null,
+        "handoff_readback_max": 0.0,
+        "same_robot_initial_position_and_velocity": true,
+        "tube_stayed_in_original_rack": true,
+        "fixture": {
+          "right": {
+            "start_step": 312,
+            "end_step": 352,
+            "frames": 41,
+            "native_pose": {
+              "evaluation_tip_local_mm": [
+                10.822933234142509,
+                10.469917901276997,
+                7.425534255650263
+              ],
+              "collision_tip_local_mm": [
+                10.38204396743196,
+                10.112638540931425,
+                12.39322668908155
+              ],
+              "ring_axis_distances_mm": [
+                6.279149407824623,
+                3.27764370974704
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": true,
+              "direct_contact_Ns": 0.002234209794551134,
+              "seated": true
+            },
+            "final_pose": {
+              "evaluation_tip_local_mm": [
+                10.82208815097841,
+                10.47216198064226,
+                7.426083573739945
+              ],
+              "collision_tip_local_mm": [
+                10.382036234349949,
+                10.112555523300296,
+                12.393682340398698
+              ],
+              "ring_axis_distances_mm": [
+                6.260237879953541,
+                3.27281249489531
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": true,
+              "direct_contact_Ns": 0.002225674921646714,
+              "seated": true
+            },
+            "support_min_Ns": 0.002216815948486328,
+            "support_max_Ns": 0.0022473770659416914,
+            "contact_frames": 41,
+            "lower_guide_frames": 41,
+            "upper_guide_frames": 41,
+            "cup_frames": 41,
+            "supported_and_inserted_frames": 41,
+            "confirmed_every_frame": true,
+            "definite_outside_frames": 0,
+            "unconfirmed_steps": []
+          },
+          "left": null
+        },
+        "parked_through_withdrawal": false,
+        "after_native_unparked_frames": [],
+        "controls_sha256": "f053119ede8297411d3074ef990df99581854e680fc2131b2ae9d0b5ed5575ea",
+        "actual_right_end_sha256": "49db9b2751bece508875b78255584ba9b8cb7860969b76d1f79ee9555c4b8c58",
+        "raw_sha256": "150c670f249ecd02c75dbb2908d1b5fc161fe990a959b43e1909ffd8aeda98fe",
+        "sdk_sha256": "c1bec538ea7d011b8beed1764219934adaacafa5dc4c1b50e760b35b8a8f4af1",
+        "sdk_identity": "single-five-pair-witness/identity/149787-9f2a5f5ff7ec622a.json",
+        "receipt": "single-five-pair-witness/runs/cup-x-plus5/actual125/cpu1/receipt.json",
+        "raw": "single-five-pair-witness/runs/cup-x-plus5/actual125/cpu1/physical.npz",
+        "actual_right": "single-five-pair-witness/runs/cup-x-plus5/actual125/cpu1/true-right-end.npz"
+      },
+      {
+        "case": "rack-x-minus5",
+        "registered_active_hand_dimension": 29,
+        "initial_movement_mm": {
+          "cup": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stand": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rack": [
+            -4.999995231628418,
+            0.0,
+            0.0
+          ],
+          "tube": [
+            -4.999995231628418,
+            0.0,
+            0.0
+          ],
+          "pipette": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "measured_dip": 150,
+        "measured_first_press": 168,
+        "asp": 312,
+        "actual_first_held_through": 352,
+        "registered_left_reset_flags_before_actual_restore": [
+          [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "actual_task_flags_at_handoff": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "tube_press": 667,
+        "disp": 1239,
+        "handoff_readback_max": 0.0,
+        "same_robot_initial_position_and_velocity": true,
+        "tube_stayed_in_original_rack": true,
+        "fixture": {
+          "right": {
+            "start_step": 312,
+            "end_step": 352,
+            "frames": 41,
+            "native_pose": {
+              "evaluation_tip_local_mm": [
+                11.686521478189336,
+                10.672345595206986,
+                7.42973591417001
+              ],
+              "collision_tip_local_mm": [
+                11.215194958562021,
+                10.345868030266503,
+                12.39675350136321
+              ],
+              "ring_axis_distances_mm": [
+                7.055407243472261,
+                3.280713830020649
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": true,
+              "direct_contact_Ns": 0.002360150683671236,
+              "seated": true
+            },
+            "final_pose": {
+              "evaluation_tip_local_mm": [
+                11.6865769136054,
+                10.681989756907496,
+                7.433941956579898
+              ],
+              "collision_tip_local_mm": [
+                11.21518591493794,
+                10.34593133848169,
+                12.400314401914663
+              ],
+              "ring_axis_distances_mm": [
+                6.944103491026004,
+                3.26911281493444
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": true,
+              "direct_contact_Ns": 0.0023436895571649075,
+              "seated": true
+            },
+            "support_min_Ns": 0.002283593639731407,
+            "support_max_Ns": 0.0024372804909944534,
+            "contact_frames": 41,
+            "lower_guide_frames": 41,
+            "upper_guide_frames": 41,
+            "cup_frames": 41,
+            "supported_and_inserted_frames": 41,
+            "confirmed_every_frame": true,
+            "definite_outside_frames": 0,
+            "unconfirmed_steps": []
+          },
+          "left": {
+            "start_step": 1239,
+            "end_step": 1307,
+            "frames": 69,
+            "native_pose": {
+              "evaluation_tip_local_mm": [
+                12.45183474899137,
+                -14.458329783425281,
+                49.25513669964349
+              ],
+              "collision_tip_local_mm": [
+                11.972758786482677,
+                -13.406817881585917,
+                54.11978560192171
+              ],
+              "ring_axis_distances_mm": [
+                11.184511677785377,
+                10.612735753468357
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": false,
+              "direct_contact_Ns": 0.0025572595186531544,
+              "seated": true
+            },
+            "final_pose": {
+              "evaluation_tip_local_mm": [
+                10.902041006512972,
+                -16.094042496870603,
+                49.52124353932008
+              ],
+              "collision_tip_local_mm": [
+                10.50332167435861,
+                -14.955557211823331,
+                54.37354960447069
+              ],
+              "ring_axis_distances_mm": [
+                11.142553787579486,
+                11.090850625743858
+              ],
+              "shaft_reaches_planes": [
+                true,
+                true
+              ],
+              "axis_in_guide": [
+                true,
+                true
+              ],
+              "tip_in_cup": false,
+              "direct_contact_Ns": 0.001845259452238679,
+              "seated": true
+            },
+            "support_min_Ns": 0.001845259452238679,
+            "support_max_Ns": 0.005195437930524349,
+            "contact_frames": 69,
+            "lower_guide_frames": 69,
+            "upper_guide_frames": 69,
+            "cup_frames": 0,
+            "supported_and_inserted_frames": 69,
+            "confirmed_every_frame": true,
+            "definite_outside_frames": 0,
+            "unconfirmed_steps": []
+          }
+        },
+        "parked_through_withdrawal": false,
+        "after_native_unparked_frames": [
+          {
+            "step": 1294,
+            "gun_angular_rad_s": 0.250046968460083
+          },
+          {
+            "step": 1295,
+            "gun_angular_rad_s": 0.49064573645591736
+          },
+          {
+            "step": 1296,
+            "gun_angular_rad_s": 0.6666494011878967
+          }
+        ],
+        "controls_sha256": "f053119ede8297411d3074ef990df99581854e680fc2131b2ae9d0b5ed5575ea",
+        "actual_right_end_sha256": "3fed36e81ff7df83293bd32e54a7c93ad981e0bf4480fd48b6c4d1be0981dd9a",
+        "raw_sha256": "91bfb0ae783bc6ebe9502ccabc0aabb90455643c9d0f9d9c5e7863ea2863b9be",
+        "sdk_sha256": "4a59e21049c2ffb2b25ee2136f579d7f0e16c63eefe21ed4419fecd7cfc4a602",
+        "sdk_identity": "single-five-pair-witness/identity/149788-560e677e810bcd46.json",
+        "receipt": "single-five-pair-witness/runs/rack-x-minus5/actual125/cpu1/receipt.json",
+        "raw": "single-five-pair-witness/runs/rack-x-minus5/actual125/cpu1/physical.npz",
+        "actual_right": "single-five-pair-witness/runs/rack-x-minus5/actual125/cpu1/true-right-end.npz"
+      }
+    ],
+    "alternate_track": {
+      "fixture": {
+        "right": {
+          "start_step": 312,
+          "end_step": 352,
+          "frames": 41,
+          "native_pose": {
+            "evaluation_tip_local_mm": [
+              11.686521478189336,
+              10.672345595206986,
+              7.42973591417001
+            ],
+            "collision_tip_local_mm": [
+              11.215194958562021,
+              10.345868030266503,
+              12.39675350136321
+            ],
+            "ring_axis_distances_mm": [
+              7.055407243472261,
+              3.280713830020649
+            ],
+            "shaft_reaches_planes": [
+              true,
+              true
+            ],
+            "axis_in_guide": [
+              true,
+              true
+            ],
+            "tip_in_cup": true,
+            "direct_contact_Ns": 0.002360150683671236,
+            "seated": true
+          },
+          "final_pose": {
+            "evaluation_tip_local_mm": [
+              11.6865769136054,
+              10.681989756907496,
+              7.433941956579898
+            ],
+            "collision_tip_local_mm": [
+              11.21518591493794,
+              10.34593133848169,
+              12.400314401914663
+            ],
+            "ring_axis_distances_mm": [
+              6.944103491026004,
+              3.26911281493444
+            ],
+            "shaft_reaches_planes": [
+              true,
+              true
+            ],
+            "axis_in_guide": [
+              true,
+              true
+            ],
+            "tip_in_cup": true,
+            "direct_contact_Ns": 0.0023436895571649075,
+            "seated": true
+          },
+          "support_min_Ns": 0.002283593639731407,
+          "support_max_Ns": 0.0024372804909944534,
+          "contact_frames": 41,
+          "lower_guide_frames": 41,
+          "upper_guide_frames": 41,
+          "cup_frames": 41,
+          "supported_and_inserted_frames": 41,
+          "confirmed_every_frame": true,
+          "definite_outside_frames": 0,
+          "unconfirmed_steps": []
+        },
+        "left": {
+          "start_step": 1241,
+          "end_step": 1307,
+          "frames": 67,
+          "native_pose": {
+            "evaluation_tip_local_mm": [
+              8.308411049017174,
+              -18.498907726436197,
+              50.080628052102064
+            ],
+            "collision_tip_local_mm": [
+              7.861447240887044,
+              -17.278071745405008,
+              54.908648646677186
+            ],
+            "ring_axis_distances_mm": [
+              10.920287758610387,
+              10.814241088665836
+            ],
+            "shaft_reaches_planes": [
+              true,
+              true
+            ],
+            "axis_in_guide": [
+              true,
+              true
+            ],
+            "tip_in_cup": false,
+            "direct_contact_Ns": 0.002348263980820775,
+            "seated": true
+          },
+          "final_pose": {
+            "evaluation_tip_local_mm": [
+              8.256703291948222,
+              -18.515361069287312,
+              50.07515948042465
+            ],
+            "collision_tip_local_mm": [
+              7.812910798230549,
+              -17.293581955632728,
+              54.90323404695294
+            ],
+            "ring_axis_distances_mm": [
+              10.914129452117937,
+              10.8161159397083
+            ],
+            "shaft_reaches_planes": [
+              true,
+              true
+            ],
+            "axis_in_guide": [
+              true,
+              true
+            ],
+            "tip_in_cup": false,
+            "direct_contact_Ns": 0.001740221749059856,
+            "seated": true
+          },
+          "support_min_Ns": 0.0014189858920872211,
+          "support_max_Ns": 0.002941783983260393,
+          "contact_frames": 67,
+          "lower_guide_frames": 67,
+          "upper_guide_frames": 67,
+          "cup_frames": 0,
+          "supported_and_inserted_frames": 67,
+          "confirmed_every_frame": true,
+          "definite_outside_frames": 0,
+          "unconfirmed_steps": []
+        }
+      },
+      "controls_sha256": "eccb458b74535493fdeb5828d317bc47c44ba91f560271de3e0c2a368a3e1b78",
+      "raw_sha256": "3f6324399c136667a8b7f6925dd610f782256386167494bfeb3541effdb486f7",
+      "true_predecessor_sha256": "3fed36e81ff7df83293bd32e54a7c93ad981e0bf4480fd48b6c4d1be0981dd9a",
+      "tube_press": 667,
+      "disp": 1241,
+      "post_native_frames": 66,
+      "raw": "single-five-pair-witness/runs/rack-x-minus5/actual100/cpu1/physical.npz",
+      "parked_through_withdrawal": true
+    }
+  },
+  "fine": {
+    "groups": {
+      "aspirate": 84,
+      "dispense": 84
+    },
+    "native_aspiration": 471,
+    "native_dispense": 171,
+    "dispense_detail": {
+      "left_native_seated": 157,
+      "left_final_seated": 159,
+      "strong_physical_placement": 139,
+      "tube_remained_in_rack": 166
+    },
+    "dispense_slots": {
+      "cpu": 166,
+      "cuda": 5
+    },
+    "dispense_sdk_heads": {
+      "8f0490538e22313c01d233704b847df1620a9fa3": 93
+    },
+    "dispense_without_individual_sdk_readback": 78,
+    "open_groups": 0
+  },
+  "final_corner": {
+    "archive_member_prefix": "rack_-350.00000000_503.00000000_near_105",
+    "run": {
+      "case": "rack_-350.00000000_503.00000000_near_105",
+      "version": "vFEDGEPARK1",
+      "seed": 1917,
+      "slot": 0,
+      "backend": "cpu",
+      "asp": 415,
+      "dose": 899,
+      "disp": 1253,
+      "source": "71a1a3c5cff6b45cb8950a209c3564e19e0d1db7dabb1bf5da5383a8c2821566",
+      "raw": "b1b846093c86ca209012d90d658b01b2918b330f1ace474bf51e699691947bbc",
+      "right": "e13bce9f925c6affe5708a5d8d15e46a76030db24d151b049476faa6fd76c637",
+      "sdk": "124517424f38408377d9bef415b06e8a61f531a5ce9a20b416633d154ebaced1"
+    },
+    "layout": {
+      "stand": [
+        -0.341,
+        -0.189
+      ],
+      "cup": [
+        -0.35000000000000003,
+        0.05
+      ],
+      "rack": [
+        -0.35000000000000003,
+        0.503
+      ],
+      "stand_yaw_deg": 105
+    },
+    "readback": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "task_state": 0.0,
+      "registered_left_robot_vs_original_cold_reset": 0.0
+    },
+    "sdk": {
+      "head": "8f0490538e22313c01d233704b847df1620a9fa3",
+      "job": "155712",
+      "node": "lyg0318",
+      "physical_index": "0",
+      "model": "NVIDIA A100-SXM4-80GB",
+      "artifact_sha256": "a358fc3c5c4b78b96025ddc73feea28dd4e6b1f646e9f5139525264e77bbe265",
+      "wheel_sha256": "6f39b4afb860aae767f4f734108c17e579a3b04c0360d6fdb2cc85c11caeefe1",
+      "capabilities": {
+        "indexed_gpu_apply_patch_version": 1
+      },
+      "entry_sha256": "d7260ae6ba1733bf273092552e310439a5d54c84a988419cc884c2ede89ebce7",
+      "finished": true
+    },
+    "physical_quality": {
+      "case": "rack_-350.00000000_503.00000000_near_105",
+      "version": "vFEDGEPARK1",
+      "seed": 1917,
+      "asp": 415,
+      "dose": 899,
+      "disp": 1253,
+      "eligible_right_fixture": true,
+      "right_both_guides": true,
+      "left_native_parked": true,
+      "left_final_parked": true,
+      "left_terminal_return_maintained": false,
+      "tube_remained_in_rack": true,
+      "all_left_two_guides": false,
+      "from_native_to_terminal": 348,
+      "actual_support_frames": 347,
+      "lower_guide_frames": 348,
+      "upper_guide_frames": 348,
+      "native_ring_distances_mm": [
+        11.277274261262875,
+        5.528336774972822
+      ],
+      "terminal_ring_distances_mm": [
+        11.486359260988404,
+        2.796117544639697
+      ],
+      "native_collision_tip_z_mm": 36.065319006255784,
+      "terminal_collision_tip_z_mm": 12.61102166018549,
+      "native_support_impulse_Ns": 0.0024132293183356524,
+      "terminal_support_impulse_Ns": 0.0016985515831038356,
+      "strong_physical_placement": false,
+      "original_native_vote": true,
+      "raw": "b1b846093c86ca209012d90d658b01b2918b330f1ace474bf51e699691947bbc"
+    }
+  },
+  "closure": {
+    "observed_utc": "2026-12-04T08:12:48Z",
+    "node": "lyg0318",
+    "allocated_physical_cards_at_finish": [
+      0,
+      3
+    ],
+    "final_family_queue": [],
+    "final_signed_job": 155712,
+    "last_raw": "b1b846093c86ca209012d90d658b01b2918b330f1ace474bf51e699691947bbc",
+    "released_broad_jobs": [
+      "154776",
+      "154777",
+      "154778",
+      "154773",
+      "154775",
+      "154772",
+      "154177",
+      "154176",
+      "150515",
+      "150031",
+      "150027",
+      "149982",
+      "149980"
+    ],
+    "edge_atomic_cancelled": [
+      "154949",
+      "154950",
+      "154963",
+      "155041",
+      "155042"
+    ],
+    "edge_only_done": 168,
+    "open_xy": [],
+    "evidence": "Slurm live squeue, owner-scoped dispatch transition and atomic retirement receipts."
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "source": "f0bf13796f9bc4b5dd35dbd9509380ce65e68f16",
+  "tree": "f7949dae6b41d99f33d903941bfddc86b8ff6b94",
+  "backend": "cpu",
+  "runtime": {
+    "python": "3.10.20",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries pipette docs/variation/position_profiles/pipette/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 22.366,
+      "output": [
+        "Matched acceptance and readback 342 / 342"
+      ]
+    },
+    {
+      "tag": "faults",
+      "command": "python -m tools.variation.position_profiles.verify_faults pipette docs/variation/position_profiles/pipette/verification/final/faults.json",
+      "exit_code": 0,
+      "elapsed_s": 30.447,
+      "output": [
+        "AspirateLiquid/rectangular/joint/-/cup-rack 19.9 mm envelope Unknown profile fields: ['rack_uy']",
+        "Matched acceptance and readback 0 / 1",
+        "Independent point checker controls 9 / 9"
+      ]
+    },
+    {
+      "tag": "figures",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/pipette/verification/final",
+      "exit_code": 0,
+      "elapsed_s": 2.731,
+      "output": [
+        "Boundary sheets 16"
+      ]
+    },
+    {
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling pipette docs/variation/position_profiles/pipette/verification/final/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 11.045,
+      "output": [
+        "Partial request / fixed replay / rejection controls 8 / 8"
+      ]
+    },
+    {
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify pipette --output docs/variation/position_profiles/pipette/verification/final/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 10.75,
+      "output": [
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 6 / 6",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 5 / 5",
+        "Passed 22 / 22"
+      ]
+    },
+    {
+      "tag": "guides",
+      "command": "python -m tools.variation.position_profiles.verify_guided_transfer docs/variation/position_profiles/pipette/verification/final/guides.json",
+      "exit_code": 0,
+      "elapsed_s": 58.031,
+      "output": [
+        "Transfer controls 10/10"
+      ]
+    },
+    {
+      "tag": "collision-guides",
+      "command": "python -m tools.variation.position_profiles.verify_guide_collision docs/variation/position_profiles/pipette/verification/final/collision-guides.json",
+      "exit_code": 0,
+      "elapsed_s": 100.636,
+      "output": [
+        "PipetteTransferAspirateLiquidRectangular-Sharpa-v1 first native success 444 final True",
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 729 final True",
+        "Collision contrast and traced stages 16 / 16"
+      ]
+    },
+    {
+      "tag": "tube-exit",
+      "command": "python -m tools.variation.position_profiles.verify_tube_exit docs/variation/position_profiles/pipette/verification/final/tube-exit.json",
+      "exit_code": 0,
+      "elapsed_s": 11.032,
+      "output": [
+        "Final native success 1/1 executed stages",
+        "Met replay requirements 0/2",
+        "Out-of-guide negative control 1 / 1"
+      ]
+    },
+    {
+      "tag": "routes",
+      "command": "python -m tools.variation.position_profiles.verify_routes docs/variation/position_profiles/pipette/verification/final/routes.json",
+      "exit_code": 0,
+      "elapsed_s": 9.531,
+      "output": [
+        "DispenseLiquid opposite-corners True 0.0015715500172953814",
+        "DispenseLiquid inward True 0.0021345779194016316",
+        "Fixed profiles accepted 8 / 8 path probe passed 8 / 8 original workspace accepted 4 / 8"
+      ]
+    },
+    {
+      "tag": "repeated-action",
+      "command": "python -m tools.variation.position_profiles.verify_repeated_action docs/variation/position_profiles/pipette/verification/final/repeated-action.json",
+      "exit_code": 0,
+      "elapsed_s": 50.917,
+      "output": [
+        "Native/reset and terminal agreement 9 / 9"
+      ]
+    },
+    {
+      "tag": "overview-wide",
+      "command": "python -m tools.variation.position_profiles pipette wide overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.987,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "pipette",
+        "pipette_stand",
+        "sample_cup",
+        "test_tube",
+        "tube_rack"
+      ]
+    },
+    {
+      "tag": "overview-rectangular",
+      "command": "python -m tools.variation.position_profiles pipette rectangular overview --headless --count 3 --seed 17",
+      "exit_code": 0,
+      "elapsed_s": 3.789,
+      "output": [],
+      "draws": [
+        0,
+        1,
+        2
+      ],
+      "actors": [
+        "pipette",
+        "pipette_stand",
+        "sample_cup",
+        "test_tube",
+        "tube_rack"
+      ]
+    },
+    {
+      "tag": "test_pipette_appearance",
+      "command": "python -m unittest discover -s tests -p test_pipette_appearance.py",
+      "exit_code": 0,
+      "elapsed_s": 1.033,
+      "output": [
+        "----------------------------------------------------------------------",
+        "Ran 23 tests in 0.797s",
+        "OK"
+      ]
+    },
+    {
+      "tag": "static",
+      "command": "python tools/variation/check_static.py",
+      "exit_code": 0,
+      "elapsed_s": 0.182,
+      "output": [
+        "{\"status\": \"passed\", \"python_syntax_files\": 94, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+      ]
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case representative --output docs/variation/position_profiles/pipette/verification/final/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 16.141,
+      "output": [
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 506 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "tag": "wide-northwest-23-101",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case northwest-23-101 --output docs/variation/position_profiles/pipette/verification/final/wide-northwest-23-101.json",
+      "exit_code": 0,
+      "elapsed_s": 18.755,
+      "output": [
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 725 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "tag": "wide-northwest",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case northwest --output docs/variation/position_profiles/pipette/verification/final/wide-northwest.json",
+      "exit_code": 0,
+      "elapsed_s": 19.099,
+      "output": [
+        "PipetteTransferDispenseLiquidWide-Sharpa-v1 first native success 729 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case representative --output docs/variation/position_profiles/pipette/verification/final/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 16.2,
+      "output": [
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 506 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "tag": "rectangular-northwest-23-101",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case northwest-23-101 --output docs/variation/position_profiles/pipette/verification/final/rectangular-northwest-23-101.json",
+      "exit_code": 0,
+      "elapsed_s": 18.722,
+      "output": [
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 725 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    },
+    {
+      "tag": "rectangular-northwest",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case northwest --output docs/variation/position_profiles/pipette/verification/final/rectangular-northwest.json",
+      "exit_code": 0,
+      "elapsed_s": 19.249,
+      "output": [
+        "PipetteTransferDispenseLiquidRectangular-Sharpa-v1 first native success 729 final True",
+        "Final native success 2/2 executed stages",
+        "Met replay requirements 2/2"
+      ]
+    }
+  ]
+}

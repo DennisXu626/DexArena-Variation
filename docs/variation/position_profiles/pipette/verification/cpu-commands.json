@@ -1,0 +1,127 @@
+{
+  "sha": "a675bb7efbb492143723cbd0a313f38ea91fc299",
+  "tree": "aca91197d8bd25021b54f5d011f015dc9eaf7d02",
+  "main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "backend": "physx_cpu",
+  "runtime": {
+    "python": "3.10.20",
+    "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.39",
+    "torch": "2.12.0.dev20260407+cu128",
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "sdk_extension": "pysapien.cpython-310-x86_64-linux-gnu.so",
+    "sdk_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+    "indexed": 0,
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "runs": [
+    {
+      "tag": "points",
+      "command": "python -m tools.variation.position_profiles.verify_boundaries pipette docs/variation/position_profiles/pipette/verification",
+      "exit_code": 0,
+      "elapsed_s": 14.138
+    },
+    {
+      "tag": "charts",
+      "command": "python -m tools.variation.position_profiles.plot_boundaries docs/variation/position_profiles/pipette/verification",
+      "exit_code": 0,
+      "elapsed_s": 2.318
+    },
+    {
+      "tag": "sampling",
+      "command": "python -m tools.variation.position_profiles.verify_sampling pipette docs/variation/position_profiles/pipette/verification/sampling.json",
+      "exit_code": 0,
+      "elapsed_s": 14.839
+    },
+    {
+      "tag": "fixed",
+      "command": "python -m tools.variation.position_profiles.verify pipette --output docs/variation/position_profiles/pipette/verification/fixed.json",
+      "exit_code": 0,
+      "elapsed_s": 13.987
+    },
+    {
+      "tag": "tube-exit",
+      "command": "python -m tools.variation.position_profiles.verify_tube_exit docs/variation/position_profiles/pipette/verification/tube-exit.json",
+      "exit_code": 0,
+      "elapsed_s": 12.636
+    },
+    {
+      "tag": "routes",
+      "command": "python -m tools.variation.position_profiles.verify_routes docs/variation/position_profiles/pipette/verification/routes.json",
+      "exit_code": 0,
+      "elapsed_s": 14.038
+    },
+    {
+      "tag": "wide-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case representative --output docs/variation/position_profiles/pipette/verification/wide-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 18.494
+    },
+    {
+      "tag": "wide-northwest-23-101",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case northwest-23-101 --output docs/variation/position_profiles/pipette/verification/wide-northwest-23-101.json",
+      "exit_code": 0,
+      "elapsed_s": 20.552
+    },
+    {
+      "tag": "wide-northwest",
+      "command": "python -m tools.variation.position_profiles.replay pipette wide --case northwest --output docs/variation/position_profiles/pipette/verification/wide-northwest.json",
+      "exit_code": 0,
+      "elapsed_s": 20.649
+    },
+    {
+      "tag": "rectangular-representative",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case representative --output docs/variation/position_profiles/pipette/verification/rectangular-representative.json",
+      "exit_code": 0,
+      "elapsed_s": 18.4
+    },
+    {
+      "tag": "rectangular-northwest-23-101",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case northwest-23-101 --output docs/variation/position_profiles/pipette/verification/rectangular-northwest-23-101.json",
+      "exit_code": 0,
+      "elapsed_s": 21.251
+    },
+    {
+      "tag": "rectangular-northwest",
+      "command": "python -m tools.variation.position_profiles.replay pipette rectangular --case northwest --output docs/variation/position_profiles/pipette/verification/rectangular-northwest.json",
+      "exit_code": 0,
+      "elapsed_s": 19.747
+    },
+    {
+      "tag": "cli-partial",
+      "command": "python -m tools.variation.position_profiles pipette rectangular AspirateLiquid --point '{\"stand_yaw_deg\": 90}' --seed 17 --headless --count 3",
+      "exit_code": 0,
+      "elapsed_s": 4.523,
+      "draw_indices": [
+        0,
+        1,
+        2
+      ],
+      "distinct_actor_pose_sets": 3,
+      "native_seeds": [
+        17,
+        2787212839,
+        2960983579
+      ],
+      "assertion_passed": true
+    },
+    {
+      "tag": "cli-fixed",
+      "command": "python -m tools.variation.position_profiles pipette rectangular AspirateLiquid --case center --seed 17 --headless --count 3",
+      "exit_code": 0,
+      "elapsed_s": 7.376,
+      "draw_indices": [
+        0,
+        0,
+        0
+      ],
+      "distinct_actor_pose_sets": 1,
+      "native_seeds": [
+        17,
+        17,
+        17
+      ],
+      "assertion_passed": true
+    }
+  ]
+}

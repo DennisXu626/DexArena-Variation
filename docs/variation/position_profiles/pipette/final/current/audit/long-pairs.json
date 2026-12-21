@@ -1,0 +1,1528 @@
+[
+  {
+    "stage": "Long",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "stand_xy_m": [
+        -0.2,
+        0.008
+      ],
+      "cup_xy_m": [
+        -0.2565,
+        -0.504
+      ],
+      "stand_yaw_deg": 90.0,
+      "rack_yaw_deg": -3.0,
+      "tube_hole": 4,
+      "pipette_tip_offset_xy_m": [
+        0.0,
+        0.0
+      ],
+      "pipette_tilt_xy_deg": [
+        0.0,
+        0.0
+      ],
+      "rack_xy_m": [
+        -0.2728,
+        0.5195000000000001
+      ]
+    },
+    "active_actor": "tube_rack",
+    "before": [
+      -0.23649978637695312,
+      0.44966650009155273,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial": {
+      "0": {
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "1": {
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.23649978637695312,
+        0.44966650009155273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.23649999499320984,
+        0.44966650009155273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.2727999687194824,
+        0.5194997787475586,
+        0.0,
+        0.9996573328971863,
+        0.0,
+        0.0,
+        -0.026176948100328445
+      ],
+      [
+        -0.23649999499320984,
+        0.44966650009155273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "full_reset_reference": [
+      -0.2727999687194824,
+      0.5194997787475586,
+      0.0,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      -0.026176948100328445
+    ],
+    "actual": [
+      -0.2727999687194824,
+      0.5194997787475586,
+      0.0,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      -0.026176948100328445
+    ],
+    "pose_errors": {
+      "xy_m": 2.2345271007439712e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 4.7536900638078805e-08,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000031282965198,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 4.7536900638078805e-08,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/left_wrist_camera/rgb",
+      "camera/right_wrist_camera/rgb",
+      "controller/left_arm",
+      "controller/left_hand",
+      "controller/right_arm",
+      "controller/right_hand",
+      "elapsed",
+      "object/pipette",
+      "object/test_tube",
+      "object/tube_rack",
+      "state/actors/test_tube",
+      "state/actors/tube_rack",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base",
+      "state/articulations/pipette"
+    ],
+    "held_changes": [],
+    "held_channels": 23,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/sample_cup": "a681fdab00f3bb0df4aac3f898ec807988c0bacc879607311cc08ceb3ac56e0e",
+      "state/actors/test_tube": "2ffd47eac007974d0e511d6bf44462eb4dea06cc22482bf5ed8402ae47412999",
+      "state/actors/tube_rack": "0b3ccc29327240b045d8e391124a69bdaafd8fb730586f2a0958998aa56ee3d9",
+      "state/actors/pipette_stand": "c3eff33894e935c404eadb277b296c3d5ca182f0d557cf85963706ade73634b8",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "04d5c2020177181bd2db95c481538c51c6022f3c7829b83bace7133d9f0750cd",
+      "state/articulations/pipette": "c60b63c754533a36bb6113dd24ea888a754afebb95052b39cb98f12a8ad398f7",
+      "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "f56c07e6ea276383bcfc0bc232db204382a451042db269410d653a225cb46682",
+      "controller/right_arm": "be357008bed912d9ffbad5fdf06b5cec6031614638dc40f1691ff2567ce19030",
+      "controller/left_hand": "cf2fbda81d2a232c6b2410b7c0cd332fc213b9268baccd28dfb2523814639a69",
+      "controller/right_hand": "698dbf93089749e4765ff51215d00b31af3188becbc0aaa4401d23084e6aedbe",
+      "drive/position": "e69c77f195b238fa2faa39d8f01842f97baac81a665a2598f7a1a77c16e4305e",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "object/pipette_stand": "3359c0d0867d2a3202b5e603238dc157203ab24b9f4ba9a01c7422c505c4ebdc",
+      "object/pipette": "203c54f08a0fe39d291a966d36df0a30bf8c13c5f24317eb944b343313d4d983",
+      "object/sample_cup": "84a4d6868c13910c6c6cf9b2af5339bd6e089293af7e2265ba213380ee600538",
+      "object/tube_rack": "4e0da455d9967a9576b4c5de040b4116840407515678800697b17c6f65ffc4ad",
+      "object/test_tube": "d4afb11a00faa77b830f9c8de50781251c616e78485a510f892017a59ef2f702",
+      "camera/base_camera/rgb": "f4ebd5aee168fedfe12e87f5a9282a4e3eda8838fb74a2a5a977797e5a38eeb6",
+      "camera/left_wrist_camera/rgb": "92f1b4c1a1e782edd74281786dda2bdbc6eebe8a3f8142b8c78ce2be3d1abbcf",
+      "camera/right_wrist_camera/rgb": "375187da9ba9d190acc0bcd70fd2ad3e3f38df4a12b80a875d3856ef3b063a88"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/actors/sample_cup": "a681fdab00f3bb0df4aac3f898ec807988c0bacc879607311cc08ceb3ac56e0e",
+      "state/actors/test_tube": "2ffd47eac007974d0e511d6bf44462eb4dea06cc22482bf5ed8402ae47412999",
+      "state/actors/tube_rack": "0b3ccc29327240b045d8e391124a69bdaafd8fb730586f2a0958998aa56ee3d9",
+      "state/actors/pipette_stand": "c3eff33894e935c404eadb277b296c3d5ca182f0d557cf85963706ade73634b8",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "04d5c2020177181bd2db95c481538c51c6022f3c7829b83bace7133d9f0750cd",
+      "state/articulations/pipette": "c60b63c754533a36bb6113dd24ea888a754afebb95052b39cb98f12a8ad398f7",
+      "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "f56c07e6ea276383bcfc0bc232db204382a451042db269410d653a225cb46682",
+      "controller/right_arm": "be357008bed912d9ffbad5fdf06b5cec6031614638dc40f1691ff2567ce19030",
+      "controller/left_hand": "cf2fbda81d2a232c6b2410b7c0cd332fc213b9268baccd28dfb2523814639a69",
+      "controller/right_hand": "698dbf93089749e4765ff51215d00b31af3188becbc0aaa4401d23084e6aedbe",
+      "drive/position": "e69c77f195b238fa2faa39d8f01842f97baac81a665a2598f7a1a77c16e4305e",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "object/pipette_stand": "3359c0d0867d2a3202b5e603238dc157203ab24b9f4ba9a01c7422c505c4ebdc",
+      "object/pipette": "203c54f08a0fe39d291a966d36df0a30bf8c13c5f24317eb944b343313d4d983",
+      "object/sample_cup": "84a4d6868c13910c6c6cf9b2af5339bd6e089293af7e2265ba213380ee600538",
+      "object/tube_rack": "4e0da455d9967a9576b4c5de040b4116840407515678800697b17c6f65ffc4ad",
+      "object/test_tube": "d4afb11a00faa77b830f9c8de50781251c616e78485a510f892017a59ef2f702",
+      "camera/base_camera/rgb": "f4ebd5aee168fedfe12e87f5a9282a4e3eda8838fb74a2a5a977797e5a38eeb6",
+      "camera/left_wrist_camera/rgb": "92f1b4c1a1e782edd74281786dda2bdbc6eebe8a3f8142b8c78ce2be3d1abbcf",
+      "camera/right_wrist_camera/rgb": "375187da9ba9d190acc0bcd70fd2ad3e3f38df4a12b80a875d3856ef3b063a88"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "05d7380fae84c1e8517d5fd995da8e6b32ad9860d30bbeb78a155f9d9f7edc2a.png",
+        "after": "b8b9b23e8f611914036ad5f113eb5b00aa05fe3989fb2322295bf5f165de0c32.png",
+        "pixels": 28189,
+        "max_abs": 210
+      },
+      "base_camera/env1": {
+        "before": "f4ebd5aee168fedfe12e87f5a9282a4e3eda8838fb74a2a5a977797e5a38eeb6.png",
+        "after": "f4ebd5aee168fedfe12e87f5a9282a4e3eda8838fb74a2a5a977797e5a38eeb6.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "left_wrist_camera/env0": {
+        "before": "2194b732353ed8577091779665d7ae5538d36f4386f772e3fbd8bcc57df52256.png",
+        "after": "44669051687c5be25f9e90f8d25b10afefc1118483b559a36a9e3e91de78d5d3.png",
+        "pixels": 57052,
+        "max_abs": 192
+      },
+      "left_wrist_camera/env1": {
+        "before": "92f1b4c1a1e782edd74281786dda2bdbc6eebe8a3f8142b8c78ce2be3d1abbcf.png",
+        "after": "92f1b4c1a1e782edd74281786dda2bdbc6eebe8a3f8142b8c78ce2be3d1abbcf.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "right_wrist_camera/env0": {
+        "before": "c3693c52f468ec007d1d7e2b6489853e9c4631a6e0256fa1dab15e585f374119.png",
+        "after": "bd9588125b5658003a7412f96079d4a68d1904845c38bfbc2a07c85063b3077c.png",
+        "pixels": 53078,
+        "max_abs": 172
+      },
+      "right_wrist_camera/env1": {
+        "before": "375187da9ba9d190acc0bcd70fd2ad3e3f38df4a12b80a875d3856ef3b063a88.png",
+        "after": "375187da9ba9d190acc0bcd70fd2ad3e3f38df4a12b80a875d3856ef3b063a88.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "state_before": [
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "pipette_stand": [
+            -0.19999980926513672,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.2000136375427246,
+            0.007985115051269531,
+            0.23200032114982605,
+            0.9999999403953552,
+            3.237315104342997e-05,
+            -2.8927306630066596e-05,
+            -7.210180115180265e-07
+          ],
+          "sample_cup": [
+            -0.256500244140625,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.23649978637695312,
+            0.44966650009155273,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.23649978637695312,
+            0.44966650009155273,
+            -7.450580596923828e-09,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "pipette_stand": [
+            -0.20000001788139343,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.20001494884490967,
+            0.007985115051269531,
+            0.2320004254579544,
+            0.9999999403953552,
+            3.242162347305566e-05,
+            -3.183788066962734e-05,
+            -1.3506376035365975e-06
+          ],
+          "sample_cup": [
+            -0.2565000057220459,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.23649999499320984,
+            0.44966650009155273,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.23650005459785461,
+            0.44966650009155273,
+            -7.450580596923828e-09,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "state_after": [
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 0,
+        "poses": {
+          "pipette_stand": [
+            -0.19999980926513672,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.19999980926513672,
+            0.007999897003173828,
+            0.23899999260902405,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sample_cup": [
+            -0.256500244140625,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.2727999687194824,
+            0.5194997787475586,
+            0.0,
+            0.9996573328971863,
+            0.0,
+            0.0,
+            -0.026176948100328445
+          ],
+          "test_tube": [
+            -0.2727999687194824,
+            0.5194997787475586,
+            0.00299999862909317,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "pipette_stand": [
+            -0.20000001788139343,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.20001494884490967,
+            0.007985115051269531,
+            0.2320004254579544,
+            0.9999999403953552,
+            3.242162347305566e-05,
+            -3.183788066962734e-05,
+            -1.3506376035365975e-06
+          ],
+          "sample_cup": [
+            -0.2565000057220459,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.23649999499320984,
+            0.44966650009155273,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.23650005459785461,
+            0.44966650009155273,
+            -7.450580596923828e-09,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "full_state": {
+      "task_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed": 0,
+      "poses": {
+        "pipette_stand": [
+          -0.19999980926513672,
+          0.007999897003173828,
+          -1.862645149230957e-08,
+          0.7071069478988647,
+          -9.580104709527859e-09,
+          6.305901578684825e-09,
+          0.70710688829422
+        ],
+        "pipette": [
+          -0.19999980926513672,
+          0.007999897003173828,
+          0.23899999260902405,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sample_cup": [
+          -0.256500244140625,
+          -0.504000186920166,
+          0.0,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          -8.800355999483145e-10
+        ],
+        "tube_rack": [
+          -0.2727999687194824,
+          0.5194997787475586,
+          0.0,
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ],
+        "test_tube": [
+          -0.2727999687194824,
+          0.5194997787475586,
+          0.00299999862909317,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "all_selected_poses_match": true,
+    "selected_record": {
+      "profile": "rectangular",
+      "stage": "Long",
+      "mode": "fixed",
+      "seed": 17,
+      "draw_index": 0,
+      "attempts": 1,
+      "request": {
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": -3.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "rack_xy_m": [
+          -0.2728,
+          0.5195000000000001
+        ]
+      },
+      "coordinates": {
+        "component": "table",
+        "stand_uv": [
+          0.5405405405405406,
+          0.0
+        ],
+        "cup_uv": [
+          0.44092827004219404,
+          0.25820568927789933
+        ],
+        "rack_uv": [
+          0.3000000000000001,
+          0.5500000000000003
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": -3.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_m": {
+        "stand": [
+          [
+            -0.34,
+            0.008
+          ],
+          [
+            -0.081,
+            0.165
+          ]
+        ],
+        "cup": [
+          [
+            -0.361,
+            -0.622
+          ],
+          [
+            -0.124,
+            -0.165
+          ]
+        ],
+        "rack": [
+          [
+            -0.325,
+            0.36
+          ],
+          [
+            -0.151,
+            0.65
+          ]
+        ]
+      },
+      "layout": {
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": -3.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2728,
+          0.5195000000000001
+        ]
+      },
+      "poses_xyz_wxyz": {
+        "pipette_stand": [
+          -0.19999980926513672,
+          0.007999897003173828,
+          -1.862645149230957e-08,
+          0.7071069478988647,
+          -9.580104709527859e-09,
+          6.305901578684825e-09,
+          0.70710688829422
+        ],
+        "pipette": [
+          -0.19999980926513672,
+          0.007999897003173828,
+          0.23899999260902405,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sample_cup": [
+          -0.256500244140625,
+          -0.504000186920166,
+          0.0,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          -8.800355999483145e-10
+        ],
+        "tube_rack": [
+          -0.2727999687194824,
+          0.5194997787475586,
+          0.0,
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ],
+        "test_tube": [
+          -0.2727999687194824,
+          0.5194997787475586,
+          0.00299999862909317,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "partial_request": {
+      "stand_xy_m": [
+        -0.2,
+        0.008
+      ],
+      "cup_xy_m": [
+        -0.2565,
+        -0.504
+      ],
+      "stand_yaw_deg": 90.0,
+      "rack_yaw_deg": 0.0,
+      "tube_hole": 4,
+      "pipette_tip_offset_xy_m": [
+        0.0,
+        0.0
+      ],
+      "pipette_tilt_xy_deg": [
+        0.0,
+        0.0
+      ]
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "Long",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "stand_xy_m": [
+        -0.2,
+        0.008
+      ],
+      "cup_xy_m": [
+        -0.2565,
+        -0.504
+      ],
+      "stand_yaw_deg": 90.0,
+      "rack_yaw_deg": 3.0,
+      "tube_hole": 4,
+      "pipette_tip_offset_xy_m": [
+        0.0,
+        0.0
+      ],
+      "pipette_tilt_xy_deg": [
+        0.0,
+        0.0
+      ],
+      "rack_xy_m": [
+        -0.2032,
+        0.5195000000000001
+      ]
+    },
+    "active_actor": "tube_rack",
+    "before": [
+      -0.23649999499320984,
+      0.44966650009155273,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial": {
+      "0": {
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "1": {
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2365,
+          0.44966666666666666
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 0.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.23649978637695312,
+        0.44966650009155273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.23649999499320984,
+        0.44966650009155273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.23649978637695312,
+        0.44966650009155273,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.20319999754428864,
+        0.5194997787475586,
+        0.0,
+        0.9996573328971863,
+        0.0,
+        0.0,
+        0.026176948100328445
+      ]
+    ],
+    "full_reset_reference": [
+      -0.20319999754428864,
+      0.5194997787475586,
+      0.0,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      0.026176948100328445
+    ],
+    "actual": [
+      -0.20319999754428864,
+      0.5194997787475586,
+      0.0,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      0.026176948100328445
+    ],
+    "pose_errors": {
+      "xy_m": 2.2126606919887283e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 4.7536900638078805e-08,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000002458158996,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 4.7536900638078805e-08,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/left_wrist_camera/rgb",
+      "camera/right_wrist_camera/rgb",
+      "controller/left_arm",
+      "controller/left_hand",
+      "controller/right_arm",
+      "controller/right_hand",
+      "elapsed",
+      "object/pipette",
+      "object/test_tube",
+      "object/tube_rack",
+      "state/actors/test_tube",
+      "state/actors/tube_rack",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base",
+      "state/articulations/pipette"
+    ],
+    "held_changes": [],
+    "held_channels": 23,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0e8a566cf41ed523188e264cc310597dd8c6d232c65c73dc372f197ed0aab446",
+      "state/actors/sample_cup": "e64b041b2c01aa4dab5e9514e5c76437139208b78092b3b5cea1a7acf41b7859",
+      "state/actors/test_tube": "cef2ebb05f8825a3b2b37ad351abed1fe9ca6d705125522ef3fa3b539612d5ef",
+      "state/actors/tube_rack": "aeabd098937c3eb9cafb349a38bbedf5cfe8497b6f790e9cd27a43923aa5b91e",
+      "state/actors/pipette_stand": "a4187bcc7796d0162f34ae14f9f58341d03116826a78703784b9960e5c4496f2",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "2fb5c25e108ead2567dd47f7a18cf7d6469e720ce8e9b359f2b992e49d9f5e5a",
+      "state/articulations/pipette": "cc9589c1badac0d37a11185a7effddd4aaaaf00ec4744c5464877857a605802a",
+      "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "b9bc66d2219c5f65a69c4abf7f133a7ea63c5c5183c432cc5411b8405d7c1064",
+      "controller/right_arm": "4c68f76c7bb167437939ef08b048cfb01a4cf3c7d40cbd3a80a8526c0f151113",
+      "controller/left_hand": "13a2dd78f40427a86cc5db2d987d2a30bcafdc51c7480387ff420a9dbd630094",
+      "controller/right_hand": "32419409e0b5a6579073298a56828d9b243691539d0aae9cfb0004b2302b9c23",
+      "drive/position": "9d74147ebc8c1e821e7a8ea7c61c3854d812dc2fa66b7fb1293b894d765c4f55",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "object/pipette_stand": "2791c036d0cf6c0620c66c7cb32162e31ab33b9878798babac2bc9c6dd478d81",
+      "object/pipette": "1e0751f69596cd6cb1c78a3c03d2eef9e26f545b3e5d26a76a1427d853538a33",
+      "object/sample_cup": "fb3b0bd747fefcdf09096d94384d6f0f224327b99aacb1bea627892752ef0cb7",
+      "object/tube_rack": "89f6dfb5cfc779bb266e26951a729215ec288db5ad5dbfbcf1f6d8c3ca8c0136",
+      "object/test_tube": "be8ea88b1dc8ae94cc348e4bc7de4410e01bfd679a62ad3941df0ea5a256b99f",
+      "camera/base_camera/rgb": "3f50ba2ca33a2578a6fff4faa84283fac0f448ad5dcd376a4009450df6512e7d",
+      "camera/left_wrist_camera/rgb": "260c54f0e8c782e816a5adea25f2ce352b0c928f5663cbc3d4ea2b77850f7833",
+      "camera/right_wrist_camera/rgb": "aadc2712dff540eb01a515ba88eb901d269a918abfd124c0060a3344cc801ded"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0e8a566cf41ed523188e264cc310597dd8c6d232c65c73dc372f197ed0aab446",
+      "state/actors/sample_cup": "e64b041b2c01aa4dab5e9514e5c76437139208b78092b3b5cea1a7acf41b7859",
+      "state/actors/test_tube": "cef2ebb05f8825a3b2b37ad351abed1fe9ca6d705125522ef3fa3b539612d5ef",
+      "state/actors/tube_rack": "aeabd098937c3eb9cafb349a38bbedf5cfe8497b6f790e9cd27a43923aa5b91e",
+      "state/actors/pipette_stand": "a4187bcc7796d0162f34ae14f9f58341d03116826a78703784b9960e5c4496f2",
+      "state/articulations/panda_dual_sharpa_hand_angled_mobile_base": "2fb5c25e108ead2567dd47f7a18cf7d6469e720ce8e9b359f2b992e49d9f5e5a",
+      "state/articulations/pipette": "cc9589c1badac0d37a11185a7effddd4aaaaf00ec4744c5464877857a605802a",
+      "state/pipette_task_state": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/left_arm": "b9bc66d2219c5f65a69c4abf7f133a7ea63c5c5183c432cc5411b8405d7c1064",
+      "controller/right_arm": "4c68f76c7bb167437939ef08b048cfb01a4cf3c7d40cbd3a80a8526c0f151113",
+      "controller/left_hand": "13a2dd78f40427a86cc5db2d987d2a30bcafdc51c7480387ff420a9dbd630094",
+      "controller/right_hand": "32419409e0b5a6579073298a56828d9b243691539d0aae9cfb0004b2302b9c23",
+      "drive/position": "9d74147ebc8c1e821e7a8ea7c61c3854d812dc2fa66b7fb1293b894d765c4f55",
+      "drive/velocity": "c4fcd50d9f0c893c46288b57d8e62b18523145956b249b6ecd6c21718be49065",
+      "object/pipette_stand": "2791c036d0cf6c0620c66c7cb32162e31ab33b9878798babac2bc9c6dd478d81",
+      "object/pipette": "1e0751f69596cd6cb1c78a3c03d2eef9e26f545b3e5d26a76a1427d853538a33",
+      "object/sample_cup": "fb3b0bd747fefcdf09096d94384d6f0f224327b99aacb1bea627892752ef0cb7",
+      "object/tube_rack": "89f6dfb5cfc779bb266e26951a729215ec288db5ad5dbfbcf1f6d8c3ca8c0136",
+      "object/test_tube": "be8ea88b1dc8ae94cc348e4bc7de4410e01bfd679a62ad3941df0ea5a256b99f",
+      "camera/base_camera/rgb": "3f50ba2ca33a2578a6fff4faa84283fac0f448ad5dcd376a4009450df6512e7d",
+      "camera/left_wrist_camera/rgb": "260c54f0e8c782e816a5adea25f2ce352b0c928f5663cbc3d4ea2b77850f7833",
+      "camera/right_wrist_camera/rgb": "aadc2712dff540eb01a515ba88eb901d269a918abfd124c0060a3344cc801ded"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "3f50ba2ca33a2578a6fff4faa84283fac0f448ad5dcd376a4009450df6512e7d.png",
+        "after": "3f50ba2ca33a2578a6fff4faa84283fac0f448ad5dcd376a4009450df6512e7d.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "5d06c3f9cc5dea3abab46e0d2ad5a6650348b45f508e308f6eb2f0535d5799a5.png",
+        "after": "b9785ba9bbe4c520937967b9dab305e183479ae988001ea26feeab0bbf7e50f2.png",
+        "pixels": 35030,
+        "max_abs": 210
+      },
+      "left_wrist_camera/env0": {
+        "before": "260c54f0e8c782e816a5adea25f2ce352b0c928f5663cbc3d4ea2b77850f7833.png",
+        "after": "260c54f0e8c782e816a5adea25f2ce352b0c928f5663cbc3d4ea2b77850f7833.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "left_wrist_camera/env1": {
+        "before": "34793d62a942c5791856c5684c1f2cd9e4a70683fb9d9b53a8c182ff23428138.png",
+        "after": "c51b2e931ca05559c0c6d8f0cacccaea7e03372285d2a706ac6f0dd101078e74.png",
+        "pixels": 58373,
+        "max_abs": 184
+      },
+      "right_wrist_camera/env0": {
+        "before": "aadc2712dff540eb01a515ba88eb901d269a918abfd124c0060a3344cc801ded.png",
+        "after": "aadc2712dff540eb01a515ba88eb901d269a918abfd124c0060a3344cc801ded.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "right_wrist_camera/env1": {
+        "before": "a106dd8e9bb7aad8b03a0946a9a62513d8700a27bf2e9b2f554788a380b092b9.png",
+        "after": "b3fc514b21d3f263c42f440bce38de5ed3e47b1ff13258e2c4d4caa71a36febc.png",
+        "pixels": 46416,
+        "max_abs": 172
+      }
+    },
+    "passed": true,
+    "state_before": [
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "pipette_stand": [
+            -0.19999980926513672,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.2000136375427246,
+            0.007985115051269531,
+            0.23200032114982605,
+            0.9999999403953552,
+            3.237315104342997e-05,
+            -2.8927306630066596e-05,
+            -7.210180115180265e-07
+          ],
+          "sample_cup": [
+            -0.256500244140625,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.23649978637695312,
+            0.44966650009155273,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.23649978637695312,
+            0.44966650009155273,
+            -7.450580596923828e-09,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "pipette_stand": [
+            -0.20000001788139343,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.20001494884490967,
+            0.007985115051269531,
+            0.2320004254579544,
+            0.9999999403953552,
+            3.242162347305566e-05,
+            -3.183788066962734e-05,
+            -1.3506376035365975e-06
+          ],
+          "sample_cup": [
+            -0.2565000057220459,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.23649999499320984,
+            0.44966650009155273,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.23650005459785461,
+            0.44966650009155273,
+            -7.450580596923828e-09,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "state_after": [
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 1,
+        "poses": {
+          "pipette_stand": [
+            -0.19999980926513672,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.2000136375427246,
+            0.007985115051269531,
+            0.23200032114982605,
+            0.9999999403953552,
+            3.237315104342997e-05,
+            -2.8927306630066596e-05,
+            -7.210180115180265e-07
+          ],
+          "sample_cup": [
+            -0.256500244140625,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.23649978637695312,
+            0.44966650009155273,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.23649978637695312,
+            0.44966650009155273,
+            -7.450580596923828e-09,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "task_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed": 0,
+        "poses": {
+          "pipette_stand": [
+            -0.20000001788139343,
+            0.007999897003173828,
+            -1.862645149230957e-08,
+            0.7071069478988647,
+            -9.580104709527859e-09,
+            6.305901578684825e-09,
+            0.70710688829422
+          ],
+          "pipette": [
+            -0.20000000298023224,
+            0.007999897003173828,
+            0.23899999260902405,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sample_cup": [
+            -0.2565000057220459,
+            -0.504000186920166,
+            0.0,
+            0.9999999403953552,
+            0.0,
+            0.0,
+            -8.800355999483145e-10
+          ],
+          "tube_rack": [
+            -0.20319999754428864,
+            0.5194997787475586,
+            0.0,
+            0.9996573328971863,
+            0.0,
+            0.0,
+            0.026176948100328445
+          ],
+          "test_tube": [
+            -0.20319999754428864,
+            0.5194997787475586,
+            0.00299999862909317,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "full_state": {
+      "task_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed": 0,
+      "poses": {
+        "pipette_stand": [
+          -0.20000001788139343,
+          0.007999897003173828,
+          -1.862645149230957e-08,
+          0.7071069478988647,
+          -9.580104709527859e-09,
+          6.305901578684825e-09,
+          0.70710688829422
+        ],
+        "pipette": [
+          -0.20000000298023224,
+          0.007999897003173828,
+          0.23899999260902405,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sample_cup": [
+          -0.2565000057220459,
+          -0.504000186920166,
+          0.0,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          -8.800355999483145e-10
+        ],
+        "tube_rack": [
+          -0.20319999754428864,
+          0.5194997787475586,
+          0.0,
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ],
+        "test_tube": [
+          -0.20319999754428864,
+          0.5194997787475586,
+          0.00299999862909317,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "all_selected_poses_match": true,
+    "selected_record": {
+      "profile": "rectangular",
+      "stage": "Long",
+      "mode": "fixed",
+      "seed": 17,
+      "draw_index": 0,
+      "attempts": 1,
+      "request": {
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 3.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "rack_xy_m": [
+          -0.2032,
+          0.5195000000000001
+        ]
+      },
+      "coordinates": {
+        "component": "table",
+        "stand_uv": [
+          0.5405405405405406,
+          0.0
+        ],
+        "cup_uv": [
+          0.44092827004219404,
+          0.25820568927789933
+        ],
+        "rack_uv": [
+          0.7000000000000001,
+          0.5500000000000003
+        ],
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 3.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_m": {
+        "stand": [
+          [
+            -0.34,
+            0.008
+          ],
+          [
+            -0.081,
+            0.165
+          ]
+        ],
+        "cup": [
+          [
+            -0.361,
+            -0.622
+          ],
+          [
+            -0.124,
+            -0.165
+          ]
+        ],
+        "rack": [
+          [
+            -0.325,
+            0.36
+          ],
+          [
+            -0.151,
+            0.65
+          ]
+        ]
+      },
+      "layout": {
+        "stand_yaw_deg": 90.0,
+        "rack_yaw_deg": 3.0,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.0,
+          0.0
+        ],
+        "pipette_tilt_xy_deg": [
+          0.0,
+          0.0
+        ],
+        "stand_xy_m": [
+          -0.2,
+          0.008
+        ],
+        "cup_xy_m": [
+          -0.2565,
+          -0.504
+        ],
+        "rack_xy_m": [
+          -0.2032,
+          0.5195000000000001
+        ]
+      },
+      "poses_xyz_wxyz": {
+        "pipette_stand": [
+          -0.20000001788139343,
+          0.007999897003173828,
+          -1.862645149230957e-08,
+          0.7071069478988647,
+          -9.580104709527859e-09,
+          6.305901578684825e-09,
+          0.70710688829422
+        ],
+        "pipette": [
+          -0.20000000298023224,
+          0.007999897003173828,
+          0.23899999260902405,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sample_cup": [
+          -0.2565000057220459,
+          -0.504000186920166,
+          0.0,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          -8.800355999483145e-10
+        ],
+        "tube_rack": [
+          -0.20319999754428864,
+          0.5194997787475586,
+          0.0,
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ],
+        "test_tube": [
+          -0.20319999754428864,
+          0.5194997787475586,
+          0.00299999862909317,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "partial_request": {
+      "stand_xy_m": [
+        -0.2,
+        0.008
+      ],
+      "cup_xy_m": [
+        -0.2565,
+        -0.504
+      ],
+      "stand_yaw_deg": 90.0,
+      "rack_yaw_deg": 0.0,
+      "tube_hole": 4,
+      "pipette_tip_offset_xy_m": [
+        0.0,
+        0.0
+      ],
+      "pipette_tilt_xy_deg": [
+        0.0,
+        0.0
+      ]
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  }
+]

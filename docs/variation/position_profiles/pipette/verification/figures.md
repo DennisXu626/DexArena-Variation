@@ -1,0 +1,20 @@
+# Independent position boundaries
+
+Each sheet pairs the full tabletop with an equal-scale detail view. The CSV uses the same stage, profile, role and sample ID. [Printable atlas](final/boundaries.pdf) · [Pose and clearance ledger](final/points.csv)
+
+- [AspirateLiquid-rectangular-cup-xy](final/figures/AspirateLiquid-rectangular-cup-xy.png)
+- [AspirateLiquid-rectangular-rack-xy](final/figures/AspirateLiquid-rectangular-rack-xy.png)
+- [AspirateLiquid-rectangular-stand-xy](final/figures/AspirateLiquid-rectangular-stand-xy.png)
+- [AspirateLiquid-rectangular-stand-yaw](final/figures/AspirateLiquid-rectangular-stand-yaw.png)
+- [AspirateLiquid-wide-cup-xy](final/figures/AspirateLiquid-wide-cup-xy.png)
+- [AspirateLiquid-wide-rack-xy](final/figures/AspirateLiquid-wide-rack-xy.png)
+- [AspirateLiquid-wide-stand-xy](final/figures/AspirateLiquid-wide-stand-xy.png)
+- [AspirateLiquid-wide-stand-yaw](final/figures/AspirateLiquid-wide-stand-yaw.png)
+- [DispenseLiquid-rectangular-cup-xy](final/figures/DispenseLiquid-rectangular-cup-xy.png)
+- [DispenseLiquid-rectangular-rack-xy](final/figures/DispenseLiquid-rectangular-rack-xy.png)
+- [DispenseLiquid-rectangular-stand-xy](final/figures/DispenseLiquid-rectangular-stand-xy.png)
+- [DispenseLiquid-rectangular-stand-yaw](final/figures/DispenseLiquid-rectangular-stand-yaw.png)
+- [DispenseLiquid-wide-cup-xy](final/figures/DispenseLiquid-wide-cup-xy.png)
+- [DispenseLiquid-wide-rack-xy](final/figures/DispenseLiquid-wide-rack-xy.png)
+- [DispenseLiquid-wide-stand-xy](final/figures/DispenseLiquid-wide-stand-xy.png)
+- [DispenseLiquid-wide-stand-yaw](final/figures/DispenseLiquid-wide-stand-yaw.png)

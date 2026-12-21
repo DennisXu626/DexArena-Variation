@@ -1,0 +1,60 @@
+[
+  {
+    "profile": "wide",
+    "case": "completed-aspiration",
+    "native_success": true,
+    "donor_step": 597,
+    "observed": {
+      "stage": 1,
+      "first": true,
+      "second": false,
+      "parked": true,
+      "guided": true
+    },
+    "expected_accept": true,
+    "accepted": true,
+    "reason": "",
+    "receiver_unchanged": false,
+    "channel_errors": {
+      "actors/table-workspace": 0.0,
+      "actors/sample_cup_0": 0.0,
+      "actors/tube_rack_0": 0.0,
+      "actors/test_tube_0": 0.0,
+      "actors/pipette_stand_0": 0.0,
+      "actors/sample_cup": 0.0,
+      "actors/test_tube": 0.0,
+      "actors/tube_rack": 0.0,
+      "actors/pipette_stand": 0.0,
+      "articulations/pipette_0": 0.0,
+      "articulations/pipette": 0.0,
+      "pipette_task_state": 0.0
+    },
+    "passed": true,
+    "receiver": {
+      "step": 0,
+      "stage": 1,
+      "second_press": false,
+      "success": false
+    }
+  },
+  {
+    "profile": "wide",
+    "case": "already-dispensed",
+    "native_success": true,
+    "donor_step": 599,
+    "observed": {
+      "stage": 3,
+      "first": true,
+      "second": true,
+      "parked": true,
+      "guided": true
+    },
+    "expected_accept": false,
+    "accepted": false,
+    "reason": "Pipette transfer requires completed aspiration and no dispense press",
+    "receiver_unchanged": true,
+    "channel_errors": null,
+    "passed": true,
+    "native_tube_press": true
+  }
+]

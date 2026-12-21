@@ -1,0 +1,28 @@
+{
+  "pr": 44,
+  "name": "Pipette transfer",
+  "lead": "Five physical objects form three workstations. The two hands share the stand, sample cup and tube rack across aspiration and dispensing.",
+  "alt": "Simulated pipette table showing the stand, sample cup and rack position ranges.",
+  "stages": [
+    [
+      "AspirateLiquid",
+      "Right hand",
+      "Take the pipette from its stand, aspirate in the cup, then return it. The tube must fit both rack guides at handoff."
+    ],
+    [
+      "DispenseLiquid",
+      "Left hand",
+      "Receive the measured objects and evaluator channels. Dispense into the tube with the receiving arm's native start."
+    ]
+  ],
+  "wide": "The shared table layout is supplemented by cells common to the long task and both short-task route catalogues. Each cell has its own heading.",
+  "rect": "Pin the independent XY of stand, cup and rack and rotate the stand from 60\u00b0 to 120\u00b0. Station envelopes require 20 mm separation.",
+  "control_title": "Tube guidance at transfer",
+  "control_intro": "A direct transfer clips the tube collision wall to both guide slabs on the current frame. An upright offset of 2.35 mm fits. At 2.75 mm the wall extends 0.25 mm into the guide. The frozen replay checks every control frame.",
+  "limit": "Northwest dispensing at seed 1917 stayed within the 20 \u00b5m contact allowance for 739/739 frames including reset. Strict zero-overlap was 23/739, with a maximum overlap of 7.32 \u00b5m. Reusing one scene for three aspiration attempts gave success, failure, success in native and both profiles. Earlier cross-seed aspiration was 5/8.",
+  "examples": [
+    "cup-rack 19.9",
+    "cup-rack 20.1",
+    "shared-cell"
+  ]
+}

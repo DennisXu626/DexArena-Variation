@@ -1,0 +1,334 @@
+{
+  "passed": false,
+  "family": "pipette",
+  "profile": "rectangular",
+  "case": "northwest",
+  "trials": 2,
+  "rows": [
+    {
+      "stage": "AspirateLiquid",
+      "env_id": "PipetteTransferAspirateLiquidRectangular-Sharpa-v1",
+      "reset": {
+        "profile": "rectangular",
+        "stage": "AspirateLiquid",
+        "mode": "fixed",
+        "seed": 1917,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35000000000000003,
+            0.503
+          ],
+          "stand_yaw_deg": 105
+        },
+        "coordinates": {
+          "component": "table",
+          "stand_yaw_deg": 105.0,
+          "stand_uv": [
+            0.0,
+            1.0
+          ],
+          "cup_uv": [
+            0.037414965986394405,
+            1.0
+          ],
+          "rack_uv": [
+            0.0,
+            1.0
+          ]
+        },
+        "bounds_m": {
+          "stand": [
+            [
+              -0.341,
+              -0.313
+            ],
+            [
+              -0.149,
+              -0.189
+            ]
+          ],
+          "cup": [
+            [
+              -0.361,
+              -0.031
+            ],
+            [
+              -0.067,
+              0.05
+            ]
+          ],
+          "rack": [
+            [
+              -0.35,
+              0.189
+            ],
+            [
+              -0.029,
+              0.503
+            ]
+          ]
+        },
+        "layout": {
+          "stand_yaw_deg": 105.0,
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35,
+            0.503
+          ]
+        },
+        "native_reset_seed": 1917,
+        "poses_xyz_wxyz": {
+          "pipette_stand": [
+            -0.3409999907016754,
+            -0.1889999955892563,
+            0.0,
+            0.6087614297866821,
+            0.0,
+            0.0,
+            0.7933533787727356
+          ],
+          "pipette": [
+            -0.3409999907016754,
+            -0.1889999955892563,
+            0.23899999260902405,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sample_cup": [
+            -0.3499999940395355,
+            0.05000000074505806,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tube_rack": [
+            -0.3499999940395355,
+            0.503000020980835,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.3499999940395355,
+            0.503000020980835,
+            0.003000000026077032,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "reset_success": false,
+      "first_step": {
+        "pipette_returned": 1,
+        "tip_in_cup": 227,
+        "first_press": 235,
+        "success": 444
+      },
+      "guide_at_start": true,
+      "first_guide_failure_step": 100,
+      "tube_guide_frames": {
+        "axis_inside_both": 601,
+        "outer_wall_inside_both": 601
+      },
+      "duration": 602,
+      "native_success": true,
+      "final_success": true,
+      "guide_passed": false,
+      "passed": false
+    },
+    {
+      "stage": "DispenseLiquid",
+      "env_id": "PipetteTransferDispenseLiquidRectangular-Sharpa-v1",
+      "reset": {
+        "profile": "rectangular",
+        "stage": "DispenseLiquid",
+        "mode": "fixed",
+        "seed": 1917,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35000000000000003,
+            0.503
+          ],
+          "stand_yaw_deg": 105
+        },
+        "coordinates": {
+          "component": "table",
+          "stand_yaw_deg": 105.0,
+          "stand_uv": [
+            0.0,
+            1.0
+          ],
+          "cup_uv": [
+            0.037414965986394405,
+            1.0
+          ],
+          "rack_uv": [
+            0.0,
+            1.0
+          ]
+        },
+        "bounds_m": {
+          "stand": [
+            [
+              -0.341,
+              -0.313
+            ],
+            [
+              -0.149,
+              -0.189
+            ]
+          ],
+          "cup": [
+            [
+              -0.361,
+              -0.031
+            ],
+            [
+              -0.067,
+              0.05
+            ]
+          ],
+          "rack": [
+            [
+              -0.35,
+              0.189
+            ],
+            [
+              -0.029,
+              0.503
+            ]
+          ]
+        },
+        "layout": {
+          "stand_yaw_deg": 105.0,
+          "stand_xy_m": [
+            -0.341,
+            -0.189
+          ],
+          "cup_xy_m": [
+            -0.35000000000000003,
+            0.05
+          ],
+          "rack_xy_m": [
+            -0.35,
+            0.503
+          ]
+        },
+        "native_reset_seed": 1917,
+        "poses_xyz_wxyz": {
+          "pipette_stand": [
+            -0.3409999907016754,
+            -0.1889999955892563,
+            0.0,
+            0.6087614297866821,
+            0.0,
+            0.0,
+            0.7933533787727356
+          ],
+          "pipette": [
+            -0.3409999907016754,
+            -0.1889999955892563,
+            0.23899999260902405,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sample_cup": [
+            -0.3499999940395355,
+            0.05000000074505806,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tube_rack": [
+            -0.3499999940395355,
+            0.503000020980835,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "test_tube": [
+            -0.3499999940395355,
+            0.503000020980835,
+            0.003000000026077032,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "reset_success": false,
+      "first_step": {},
+      "blocked": "Previous stage did not meet its replay requirements"
+    }
+  ],
+  "actions_sha256": "b94f9fb77694a3398eecc82e1bfc26c0e6f8648b414e9715bf78a87294db7643",
+  "sapien": "3.0.3",
+  "torch": "2.12.0.dev20260407+cu128",
+  "sapien_binding_sha256": "bdb8967f4fb2a9cedd1bbfaed0993cd4847a0f664b83d429c937cd0aeca0347c",
+  "instrumented_guide_measurement": {
+    "before": [
+      -0.3499907851219177,
+      0.5030114650726318,
+      4.880130290985107e-06,
+      0.9995443224906921,
+      -0.010762277990579605,
+      -0.010296722874045372,
+      0.026256313547492027
+    ],
+    "displaced": [
+      -0.26999080181121826,
+      0.5030114650726318,
+      4.880130290985107e-06,
+      0.9995443224906921,
+      -0.010762277990579605,
+      -0.010296722874045372,
+      0.026256313547492027
+    ],
+    "axis_inside": false,
+    "outer_wall_inside": false
+  },
+  "cli_exit_code": 1,
+  "negative_control_passed": true
+}
