@@ -15,7 +15,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if args.check == "pairs":
         module = "verify"
-        flags = [args.family, "--paired", "--output", str(args.output / "pairs.json")]
+        flags = [args.family, "--paired", "--output", str(args.output / "pairs.json"),
+                 "--frames", str(args.output / "frames")]
     elif args.check == "points":
         module = "review_points"
         flags = [args.family, "--backend", "physx_cuda", "--output", str(args.output / "points.json")]

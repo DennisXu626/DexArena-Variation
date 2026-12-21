@@ -103,7 +103,57 @@ def without_location(point, role):
     return move
 
 
-def check_pairs(env, point):
+def capture_rows(base, obs, keep_rgb):
+    """Take one synchronized snapshot per row before the next simulator call."""
+    torch.cuda.synchronize()
+    rows = [snapshot(base, obs, i) for i in (0, 1)]
+    images = {}
+    if keep_rgb:
+        for camera, channels in obs["sensor_data"].items():
+            if "rgb" not in channels:
+                continue
+            for i in (0, 1):
+                pixels = channels["rgb"][i].detach().contiguous().cpu().numpy().copy()
+                if sha256(pixels.tobytes()).hexdigest() != rows[i][f"camera/{camera}/rgb"]:
+                    raise RuntimeError(f"Frame changed during capture: {camera} env{i}")
+                images[(camera, i)] = pixels
+        if not images:
+            raise RuntimeError("Expected RGB observations for paired resets")
+    return rows, images
+
+
+def save_pair(directory, before, after):
+    """Deduplicate raw RGB across rows and phases. Always save failing pairs too."""
+    from PIL import Image
+
+    directory.mkdir(exist_ok=True, parents=True)
+    if before.keys() != after.keys():
+        raise RuntimeError("Camera set changed during partial reset")
+
+    def store(rgb):
+        if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
+            raise ValueError("Expected uint8 RGB")
+        name = sha256(rgb.tobytes()).hexdigest() + ".png"
+        path = directory / name
+        if not path.exists():
+            Image.fromarray(rgb).save(path)
+        with Image.open(path) as image:
+            if not np.array_equal(rgb, np.asarray(image)):
+                raise RuntimeError(f"Invalid archived RGB: {path}")
+        return name
+
+    result = {}
+    for (camera, i), a in before.items():
+        b = after[camera, i]
+        if a.shape != b.shape:
+            raise RuntimeError("Image size changed during partial reset")
+        d = np.abs(a.astype(np.int16) - b.astype(np.int16))
+        result[f"{camera}/env{i}"] = dict(before=store(a), after=store(b),
+            pixels=int(np.any(d, axis=2).sum()), max_abs=int(d.max()))
+    return result
+
+
+def check_pairs(env, point, frame_dir=None):
     base = env.unwrapped
     if not base.gpu_sim_enabled:
         raise RuntimeError("Two-scene verification needs PhysX CUDA")
@@ -131,13 +181,13 @@ def check_pairs(env, point):
                                          for k, c in group.controllers.items()})
         action[:, group.action_mapping["arm"][0]] += action.new_tensor([.055, -.055])
         obs, _, _, _, _ = env.step(action)
-        before = [snapshot(base, obs, i) for i in (0, 1)]
+        before, rgb_before = capture_rows(base, obs, frame_dir is not None)
         poses_before = [actor_pose(base, i, actor).tolist() for i in (0, 1)]
         before_pose = np.asarray(poses_before[selected])
         held_record = deepcopy(base.profile_records[held])
         streams = dict(base._profile_streams)
         obs, info = env.reset(options={"env_idx": [selected], "profile_layout": {str(selected): move}})
-        after = [snapshot(base, obs, i) for i in (0, 1)]
+        after, rgb_after = capture_rows(base, obs, frame_dir is not None)
         changed = [sorted(k for k in (a.keys() | b.keys()) if a.get(k) != b.get(k)) for a, b in zip(before, after)]
         actual = actor_pose(base, selected, actor)
         errors = pose_errors(actual, xy, reference, base.stage, yaw)
@@ -162,6 +212,8 @@ def check_pairs(env, point):
                    held_channels=len(before[held]), held_hashes_before=before[held], held_hashes_after=after[held],
                    held_record_preserved=held_record == base.profile_records[held],
                    streams_preserved=streams == base._profile_streams, key_markers=marker)
+        if frame_dir is not None:
+            row["rgb"] = save_pair(frame_dir, rgb_before, rgb_after)
         row["passed"] = (errors["passed"] and not wrong_pose["passed"] and not changed[held] and
                          np.linalg.norm(actual[:2] - before_pose[:2]) > .001 and
                          any(k.startswith("camera/") and k.endswith("/rgb") for k in changed[selected]) and
@@ -215,7 +267,10 @@ def main():
     parser.add_argument("family", choices=families())
     parser.add_argument("--paired", action="store_true", help="Short tasks only, two PhysX CUDA scenes with RGB")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--frames", type=Path, help="Archive the exact before/after RGB of both rows")
     args = parser.parse_args()
+    if args.frames and not args.paired:
+        parser.error("--frames requires --paired")
     with (evidence_directory(args.family) / "operator_points.csv").open(encoding="utf-8", newline="") as f:
         points = list(csv.DictReader(f))
     all_rows = []
@@ -234,7 +289,7 @@ def main():
             with closing(gym.make(uid, num_envs=2 if args.paired else 1, control_mode="pd_joint_pos", reconfiguration_freq=0,
                                   sim_backend="physx_cuda" if args.paired else "physx_cpu", render_backend="gpu" if args.paired else "none",
                                   obs_mode="rgb" if args.paired else "state", **kw)) as env:
-                checks = (check_pairs(env, point)
+                checks = (check_pairs(env, point, args.frames)
                           if args.paired else check_resets(env, rows))
             all_rows.extend({"stage": stage, "profile": profile, **r} for r in checks)
             print(uid, sum(r["passed"] for r in checks), "/", len(checks), flush=True)
