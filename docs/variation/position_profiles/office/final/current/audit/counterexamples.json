@@ -1,0 +1,85 @@
+{
+  "case": "Long/all.center",
+  "change": "X +10 mm",
+  "baseline": "3a793b5409f133dad325135c56a0060b4ee0bb32",
+  "candidate": "c5b815637dbd2eff6323893bc364c3b6013e7cda",
+  "before": {
+    "original": {
+      "accepted": true,
+      "request_x": -0.20900000000000002,
+      "actual_x": -0.20900000631809235,
+      "reported_error": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 1.3828277634075903e-08
+      }
+    },
+    "pose_only": {
+      "accepted": false,
+      "request_x": -0.20900000000000002,
+      "actual_x": -0.19900000631809234,
+      "reported_error": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 0.009999993681907682
+      }
+    },
+    "resolved_and_pose": {
+      "accepted": true,
+      "request_x": -0.20900000000000002,
+      "actual_x": -0.19900000631809234,
+      "reported_error": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 1.3828277634075903e-08
+      }
+    },
+    "remove_actor": {
+      "accepted": true,
+      "request_x": -0.20900000000000002,
+      "actual_x": null,
+      "reported_error": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09
+      }
+    }
+  },
+  "after": {
+    "original": {
+      "accepted": true,
+      "request_x": -0.20900000000000002,
+      "actual_x": -0.20900000631809235,
+      "reported_error": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 1.3828277634075903e-08
+      },
+      "reason": null
+    },
+    "pose_only": {
+      "accepted": false,
+      "request_x": -0.20900000000000002,
+      "actual_x": -0.19900000631809234,
+      "reported_error": {
+        "laptop": 2.384185793236071e-09,
+        "keyboard": 5.841255201755047e-09,
+        "mouse": 0.009999993681907682
+      },
+      "reason": null
+    },
+    "resolved_and_pose": {
+      "accepted": false,
+      "request_x": -0.20900000000000002,
+      "actual_x": -0.19900000631809234,
+      "reported_error": null,
+      "reason": "Resolved mouse differs from request"
+    },
+    "remove_actor": {
+      "accepted": false,
+      "request_x": -0.20900000000000002,
+      "actual_x": null,
+      "reported_error": null,
+      "reason": "'mouse'"
+    }
+  }
+}

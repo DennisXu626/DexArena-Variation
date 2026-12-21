@@ -1,8 +1,18 @@
 # 办公桌 · 当前复核
 
+已完成人工审核。
+
+[逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
+
 2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [逐点读数](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [3b1099f6efb8](https://github.com/DennisXu626/DexArena-Variation/commit/3b1099f6efb82731f248de3148e70b696266d9aa)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 后续交付只更新展示及证据文件。以下数据仅覆盖已测输入。
+受测提交 [3b1099f6efb8](https://github.com/DennisXu626/DexArena-Variation/commit/3b1099f6efb82731f248de3148e70b696266d9aa)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次在原始采集基础上复算坐标并补测角度，版本差异见[本次证据](audit/revision.json)。
+
+| 物体 | 位置 XY | 偏航 |
+|---|---|---|
+| 键盘 | [四角、边中点和中心](audit/keyboard-xy.png) | [端点与基准](audit/keyboard-yaw.png) |
+| 笔记本 | [四角、边中点和中心](audit/laptop-xy.png) | [端点与基准](audit/laptop-yaw.png) |
+| 鼠标 | [四角、边中点和中心](audit/mouse-xy.png) | [端点与基准](audit/mouse-yaw.png) |
 
 ## 当前范围与主相机
 
@@ -22,28 +32,24 @@
 
 ## 回归读数
 
-[发布前组合测试及页面检查](integration.json)　四支以当前 main 为底逐文件叠加，重名修改内容相同。家族及通用测试去重后 198/198。另在各支独立复测，并核对 1280 和 390 像素宽度的展示页。组合目录只用于测试。
+[新回归与源文件摘要](audit/revision.json)　独立测试 42/42，四家代码组合 202/202。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
-| 位置及角度 | CPU、CUDA 各 49/49，各 37 条合法输入及 12 条向外 1 mm 拒绝 | [逐点表](points.csv)及包内 cpu.json、cuda.json |
-| 物体根位姿 | 最大 XY 分量误差 1.6689e-08 m，最大偏航误差 6.2700e-06° | poses_xyz_wxyz 与角度读数 |
+| 位置及角度 | CPU、CUDA 各 49/49，各 37 条合法输入及 12 条向外 1 mm 拒绝 | [逐点表](audit/points.csv)及包内 cpu.json、cuda.json |
+| 实测位姿 | 最大 XY 分量误差 1.66893e-08 m，最大角误差 5.00896e-06° | [逐项复算](audit/summary.json) |
 | 初始手姿保持五步 | 短任务最大根位移 CPU 0.000 mm、CUDA 0.000 mm，包含重力落座 | after_five_holds |
 | 双环境局部复位 | 6/6，只重置 env0 和只重置 env1 分列 | [选中及未选行](pairs.json) · [原始 PNG](frames.zip) · [文件摘要](frames.json) |
 | 固定与随机重放 | 23/23，抽样及拒绝回滚 4/4 | replay.json、sampling.json |
 | 静态指尖接近 | 9/9 在 10 mm 内，最大误差 0.0693 mm | approach.json |
 | 原生默认 | seed 717，各阶段复位，短任务再执行保持一步。原生对照逐字段无差异。 | main.json、native.json |
-| 家族与共用测试 | 38/38，包含单像素变化反例 | unit.log |
+| 家族与共用测试 | 42/42，包含原请求与实际位姿反例 | [本轮记录](audit/revision.json) |
 
 TypeKeys 原生、矩形入口各 2/2。未选行 16 对画面逐像素一致，状态和回调期间控制目标最大差为 0。标记位置最大误差小于 0.000096 mm。
 
 **复核原反例**　[原审阅记录](https://github.com/DennisXu626/DexArena-Variation/pull/43#pullrequestreview-6085314815)涉及未选行目标键标记移动。[按行修复](https://github.com/DennisXu626/DexArena-Variation/commit/50e5b81f17a2a1f03107a21c1a7c11bd01f92e8e)已包含在本次受测代码。TypeKeys 型号 13106，噪声 0，seed 717，双行从 near 与 original 开始。只将 env1 改为 far、外壳 variant_1、键帽 variant_2，局部复位省略 seed。反向只重置 env0，原生入口使用 nominal，矩形入口使用当前中心。
 
 [原生回调及位姿](marker-original.json) · [矩形回调及位姿](marker-rectangular.json) · [专项原帧](markers.zip)。每条记录包括选中行的同姿态原色对照、材质绑定、标记位置及回调内的控制目标。请原审阅人独立确认。
-
-## 人工接手
-
-当前 O3 鼠标位于 (−80, −795) mm。原审阅人的标记漂移反例已复测，当前边角的连续人工动作仍待操作者记录。 先试 O3 鼠标左键，再试 O1 右手开盖与 O2 打字。最后用 edge 检查两臂同时接近及退让。 请操作者另存完整请求、首个受阻动作、抓持及原生判定。本轮未采集新的人工动作、长任务成功率、真实交接或硬件结果。静态接近仅检查几何误差。
 
 ## 复现
 

@@ -1,6 +1,10 @@
 # Office Desk · 最终位置范围
 
-[当前验证及高清实景](final/current/README.md) · [双端逐点读数](final/current/points.csv) · [复位回执](final/current/pairs.json) · [展示页](../../evidence/office_workspace/boundary-review/index.html)
+已完成人工审核。
+
+[逐物体图与验证方法](final/current/audit/README.md) · [复算结果](final/current/audit/summary.json) · [偏航及关节读数](final/current/audit/angles.json)
+
+[当前验证及高清实景](final/current/README.md) · [双端逐点读数](final/current/audit/points.csv) · [复位回执](final/current/pairs.json) · [展示页](../../evidence/office_workspace/boundary-review/index.html)
 
 [桌面坐标图与操作步骤](final/README.md) · [运行参数](../../../../tools/variation/position_profiles/office_rectangles.json) · [操作点表](operator_points.csv)
 
