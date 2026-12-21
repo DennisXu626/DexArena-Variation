@@ -1,41 +1,36 @@
 {
-  "tested": "d70454792b07000cdf38c53f6a1cf17161114d10",
-  "prior": "3844709a7cdb2c0d8a0521ae12fe102d65f5cf26",
+  "tested": "33d8896b05c10e67593a28c4a771654e8ca26847",
+  "prior": "31fa14ec59bf997159f71deb407908e66260533a",
   "main": "15ab57fd821dbc448948de65617755fc7d3d3349",
   "branch_comparison": [
-    "docs/variation/position_profiles/furniture/final/current/audit/.gitattributes",
-    "docs/variation/position_profiles/furniture/final/current/audit/angles.json",
+    "docs/variation/evidence/furniture_workspace/boundary-review/README.md",
+    "docs/variation/evidence/furniture_workspace/boundary-review/native-review.html",
+    "docs/variation/position_profiles/furniture/final/current/audit/media.json",
     "docs/variation/position_profiles/furniture/final/current/audit/points.csv",
-    "docs/variation/position_profiles/furniture/final/current/audit/rack-xy.png",
-    "docs/variation/position_profiles/furniture/final/current/audit/rack-yaw.png",
-    "docs/variation/position_profiles/furniture/final/current/audit/rail-xy.png",
-    "docs/variation/position_profiles/furniture/final/current/audit/rail-yaw.png",
+    "docs/variation/position_profiles/furniture/final/current/audit/spatial_controls.json",
     "docs/variation/position_profiles/furniture/final/current/audit/summary.json",
-    "docs/variation/position_profiles/furniture/rectangular/receipts/framing/near-turn-final/.gitattributes",
-    "docs/variation/position_profiles/furniture/rectangular/receipts/framing/outer-turn-final/.gitattributes",
-    "docs/variation/position_profiles/furniture/rectangular/receipts/framing/rack-turn-final/.gitattributes",
-    "docs/variation/position_profiles/furniture/rectangular/receipts/framing/reverse-turn-final/.gitattributes",
+    "docs/variation/position_profiles/furniture/final/current/audit/support.json",
     "tests/test_position_review_oracle.py",
     "tools/variation/position_profiles/audit_readbacks.py",
     "tools/variation/position_profiles/request_audit.py",
-    "tools/variation/position_profiles/review_angles.py",
-    "tools/variation/position_profiles/review_maps.py",
-    "tools/variation/position_profiles/review_points.py"
+    "tools/variation/position_profiles/review_support.py",
+    "tools/variation/position_profiles/support_audit.py",
+    "tools/variation/position_profiles/verify_media.py"
   ],
   "integrated": {
     "trees": {
-      "42": "fbdff3f29a848b5447bc5a6c49b181d3d0eb8dc6",
-      "43": "eab4617678363c624aa12101a0e360a68168a268",
-      "44": "b232ca1384b85411b16aaf020a39d4bc1af2bc4e",
-      "45": "beb679899f24812391d780a7d4029724e8402085"
+      "42": "fc04831c15b2bc909e7da6508301bec559e098a8",
+      "43": "6c1b0c4c6c4509b264bc027aef21e31e14e1d8d0",
+      "44": "398e0246a50fb91f70a5b3fc3f58c7a789867a2b",
+      "45": "f36ba4a8909397fa396733ece3edc8e3e59a2611"
     },
     "main": "15ab57fd821dbc448948de65617755fc7d3d3349",
     "counts": {
-      "42": 71,
-      "43": 42,
-      "44": 41,
-      "45": 75,
-      "0": 202
+      "42": 75,
+      "43": 46,
+      "44": 45,
+      "45": 79,
+      "0": 206
     }
   },
   "hardware": "Windows CPU",
@@ -55,24 +50,28 @@
   "capture_source": "1e44bf5d4aa860274140be493400677d095b74c2",
   "reused_cuda": true,
   "scripts": {
-    "request_audit.py": "7ba1739b2b27e4138b0e7690594f8a706eaa4f0c729205ef89cc355902e24c75",
+    "request_audit.py": "76f2460283f05553e887045f92473fd0db525362cbb2ae4bf179757fe05d1447",
     "review_points.py": "857b7e0c24a5a9959c79b89ac0035ba0091d27c622b9e17d9243c875d0cb28ec",
-    "audit_readbacks.py": "ecca278cccda41c8492627351d3a3f1581dc111e7e8702c952a81643e6a28e13",
+    "audit_readbacks.py": "02cf3c71ffdc432fada4b7091fb2dfbae6581fe402bbf3ba08a1ff7f9e4a58bd",
     "review_angles.py": "198dbc7c140bd4fe0d4a09b8e6ea6df63b244aed0e67c2c96184816a44656f8c",
-    "review_maps.py": "69619bbb02b94acc5b3ef82593dec56f57c2c62e3e5f81bc972016eec970ba8d"
+    "review_maps.py": "69619bbb02b94acc5b3ef82593dec56f57c2c62e3e5f81bc972016eec970ba8d",
+    "verify_media.py": "d95a507833c861b57402c2ae8111f8444bf970b216b690c462a06d4b5e2957e6",
+    "review_support.py": "72d6767f99a18919ac3d8283ce1eb1c0786f672625e01a66ca34edbb342e2e9c",
+    "support_audit.py": "5c894ae4b13a5f61dd2b79092726d0421ba8239e10021181dde32d8f9d4af1db"
   },
   "static": [
     "python tools/variation/check_static.py"
   ],
   "invocation": [
-    "python -m tools.variation.position_profiles.review_angles furniture /OUTPUT/angles.json",
-    "python -m tools.variation.position_profiles.audit_readbacks furniture /OUTPUT --angles /OUTPUT/angles.json",
-    "python -m tools.variation.position_profiles.review_maps furniture /OUTPUT",
+    "python -m tools.variation.position_profiles.review_support furniture OUTPUT/support.json",
+    "python -m tools.variation.position_profiles.audit_readbacks furniture OUTPUT",
+    "python -m tools.variation.position_profiles.verify_media 15ab57fd821dbc448948de65617755fc7d3d3349",
+    "python -m tools.variation.position_profiles furniture rectangular Long --case rack-far-lean --headless",
     "python -m unittest -v test_furniture_appearance test_furniture_linux_capture test_furniture_linux_sdk_runner test_furniture_reset_scope test_furniture_stage test_furniture_validation test_position_review_contract test_position_review_frames test_position_review_oracle"
   ],
   "tests": {
-    "standalone": 71,
-    "combined": 202,
+    "standalone": 75,
+    "combined": 206,
     "method": "Union of changed source and test files on main. Shared paths identical. No merge commit."
   },
   "test_output_excerpts": {
@@ -145,10 +144,14 @@
       "test_short_reference_exists_and_can_be_moved (test_position_review_contract.OperatorInputs) ... ok",
       "test_lossless_channel_and_pixel (test_position_review_frames.FrameChecks) ... ok",
       "test_archives_and_negative_controls (test_position_review_oracle.FixedRequests) ... ok",
+      "test_collision_support_missing_or_modified (test_position_review_oracle.FixedRequests) ... ok",
+      "test_each_active_frame_and_quaternion_sign (test_position_review_oracle.FixedRequests) ... ok",
+      "test_embedded_and_nested_recordings (test_position_review_oracle.FixedRequests) ... ok",
       "test_every_active_stage_requires_all_target_actors (test_position_review_oracle.FixedRequests) ... ok",
+      "test_pose_and_support_controls (test_position_review_oracle.FixedRequests) ... ok",
       "test_uv_endpoints_and_invalid_inputs (test_position_review_oracle.FixedRequests) ... ok",
       "test_yaw_layout_and_pose_cannot_move_together (test_position_review_oracle.FixedRequests) ... ok",
-      "Ran 71 tests in 3.729s",
+      "Ran 75 tests in 3.308s",
       "OK"
     ],
     "combined": [
@@ -351,31 +354,41 @@
       "test_short_reference_exists_and_can_be_moved (test_position_review_contract.OperatorInputs) ... ok",
       "test_lossless_channel_and_pixel (test_position_review_frames.FrameChecks) ... ok",
       "test_archives_and_negative_controls (test_position_review_oracle.FixedRequests) ... ok",
+      "test_collision_support_missing_or_modified (test_position_review_oracle.FixedRequests) ... ok",
+      "test_each_active_frame_and_quaternion_sign (test_position_review_oracle.FixedRequests) ... ok",
+      "test_embedded_and_nested_recordings (test_position_review_oracle.FixedRequests) ... ok",
       "test_every_active_stage_requires_all_target_actors (test_position_review_oracle.FixedRequests) ... ok",
+      "test_pose_and_support_controls (test_position_review_oracle.FixedRequests) ... ok",
       "test_uv_endpoints_and_invalid_inputs (test_position_review_oracle.FixedRequests) ... ok",
       "test_yaw_layout_and_pose_cannot_move_together (test_position_review_oracle.FixedRequests) ... ok",
-      "Ran 202 tests in 5.553s",
+      "Ran 206 tests in 6.502s",
       "OK"
     ],
     "static": [
       "{\"status\": \"passed\", \"python_syntax_files\": 101, \"json_configs\": 10, \"relative_links\": 424, \"scope\": \"CPU static only; no environment import or physical verification\"}"
+    ],
+    "media": [
+      "543 changed files scanned"
     ]
   },
   "sha256": {
     "angles.json": "353bae57206735a8e3f0aa53dbc35a334366fa6f130c44e58c72bd2535bc5c44",
     "counterexamples.json": "f099b120a4815caaa48f5a7ba76c649649eb09548be1d99b2fad6d8afd6b9672",
-    "points.csv": "487bda2dcddca6cb36827ca806f4c4718b2fd145f08974f6147f188fe7eb0143",
+    "media.json": "b6b2399ec1f59f602ba9403442581879414662d7fd95f0b48e7f083b773d375c",
+    "points.csv": "215117c512d308f046d34955c39297920dba93ce20b4c14780566a10d66334fd",
     "rack-xy.png": "0bf8aaf056b09fc3fc6911d8dc3b9c4a70382f96511211c03e9b38222ad283e0",
     "rack-yaw.png": "5ba7fdac9ff03ccaf4b764d07f008d119c85f0f4ed5cd67f173f26d83f2e4346",
     "rail-xy.png": "cbc0315aa35a7d7336a341a7cc70cd908866a8a83ecf13f8232e4d1bc4a6d830",
     "rail-yaw.png": "e679b891bd4ca28d2e163eb39c1b7786149cf367db83f8154889df7d2e234a57",
-    "summary.json": "5798dec8c7e4966a3cd8795ffffa8d7164b9dd3223fbc002770d229785d80db5"
+    "spatial_controls.json": "c63150df232620a3bab137823f05d5252c012b283fd42a6d0d9eac74fb4e1fbf",
+    "summary.json": "95be689eccf7f269f4c0be870f95dc4d659fdda41d221fbb39bdc4b8c251a2ac",
+    "support.json": "20bd5aee4d3b46d6eff19fb1f1601ddaf9e6e9ecdf8f2293bb28c5dec852bcea"
   },
   "presentation": [
     {
       "n": "42",
       "width": 1280,
-      "height": 2241,
+      "height": 2582,
       "scrollWidth": 1280,
       "images": [
         [
@@ -397,7 +410,7 @@
     {
       "n": "42",
       "width": 390,
-      "height": 3282,
+      "height": 3812,
       "scrollWidth": 390,
       "images": [
         [
@@ -415,6 +428,124 @@
       ],
       "broken": 0,
       "title": "家具装配 · 矩形位置审核 | DexArena"
+    }
+  ],
+  "inherited": {
+    "angles_and_baseline": "d70454792b07000cdf38c53f6a1cf17161114d10",
+    "original_request_and_camera": "1e44bf5d4aa860274140be493400677d095b74c2",
+    "scope": "CPU yaw, native, subset reset, IK and CUDA evidence retained. New CPU geometry and joints at legal reset inputs only."
+  },
+  "reproduction": "Set PYTHONPATH to include tests and the repository root. The collector uses the constructor and input rows from cpu.json in the archived readbacks.zip. The archived support.json is the new CPU supplement.",
+  "scene_replay": {
+    "case": "rack-far-lean",
+    "seed": 717,
+    "fields_equal": [
+      "attempts",
+      "bounds_m",
+      "coordinates",
+      "draw_index",
+      "layout",
+      "mode",
+      "native_reset_seed",
+      "poses_xyz_wxyz",
+      "profile",
+      "request",
+      "seed",
+      "stage"
+    ]
+  },
+  "historical_presentation": [
+    {
+      "n": "42",
+      "width": 1280,
+      "height": 1748,
+      "scrollWidth": 1280,
+      "images": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "broken": 0,
+      "title": "家具装配 · 历史关键帧"
+    },
+    {
+      "n": "42",
+      "width": 390,
+      "height": 4262,
+      "scrollWidth": 390,
+      "images": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "broken": 0,
+      "title": "家具装配 · 历史关键帧"
     }
   ]
 }

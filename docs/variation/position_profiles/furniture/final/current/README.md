@@ -2,11 +2,13 @@
 
 已完成人工审核。
 
+[三维姿态及支撑](audit/README.md#三维姿态及支撑) · [CPU 支撑读数](audit/support.json) · [新旧反例](audit/spatial_controls.json)
+
 [逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
 
-2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [逐点读数](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
+2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [原采集点表](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [1e44bf5d4aa8](https://github.com/DennisXu626/DexArena-Variation/commit/1e44bf5d4aa860274140be493400677d095b74c2)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。另以 [42b8f282a0](https://github.com/DennisXu626/DexArena-Variation/commit/42b8f282a0cce3455963e5f28c395d4eb2cd6d1b) 补充单阶段对照，唯一增量为 `verify_furniture_rgb.py`。v7 点位复验和两版单阶段对照使用补充提交。 本次在原始采集基础上复算坐标并补测角度，版本差异见[本次证据](audit/revision.json)。
+受测提交 [1e44bf5d4aa8](https://github.com/DennisXu626/DexArena-Variation/commit/1e44bf5d4aa860274140be493400677d095b74c2)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。另以 [42b8f282a0](https://github.com/DennisXu626/DexArena-Variation/commit/42b8f282a0cce3455963e5f28c395d4eb2cd6d1b) 补充单阶段对照，唯一增量为 `verify_furniture_rgb.py`。v7 点位复验和两版单阶段对照使用补充提交。 本次复算双端三维位姿并补采 CPU 碰撞轮廓与关节，版本差异见[本次证据](audit/revision.json)。
 
 | 物体 | 位置 XY | 偏航 |
 |---|---|---|
@@ -30,7 +32,7 @@
 
 ## 回归读数
 
-[新回归与源文件摘要](audit/revision.json)　独立测试 71/71，四家代码组合 202/202。下表的双端数据来自原始回执重新计算。
+[新回归与源文件摘要](audit/revision.json)　独立测试 75/75，四家族代码组合 206/206。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
@@ -47,7 +49,7 @@
 
 **局部复位**　[两次 v7 检查及两版对照数据](readbacks.zip)各自单列。重放采用双环境 FastenScrew，seed 17，两个环境的机械臂第一关节指令分别加减 0.055，保持一步后只重置 env0，省略局部 seed。平板从 (−130, −60) mm、0° 移到 (−144, −56) mm、−3°。两路物理姿态分别与全复位参考和保留行比较。
 
-[v5 首次运行](pairs-v5.json)的未选行 base_camera 在 (248, 103) 的蓝通道由 90 变为 91。两个时刻的原 PNG 均在 [frames.zip](frames.zip)。本次同时执行同帧重读、同位置重置和移动重置，各两次，两版分别 6/6。主验证采用仓库提供的 v7，保留 v5 失败。逐像素隔离结论仅适用于本次 v7 输入。
+[v5 首次运行](pairs-v5.json)的未选行 base_camera 在 (248, 103) 的蓝通道由 90 变为 91。两个时刻的原 PNG 均在 [frames.zip](frames.zip)。原采集同时执行同帧重读、同位置重置和移动重置，各两次，两版分别 6/6。主验证采用仓库提供的 v7，保留 v5 失败。逐像素隔离结论仅适用于本次 v7 输入。
 
 ## 复现
 
