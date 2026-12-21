@@ -1,50 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pipette Transfer · Final ranges</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;padding:30px 4%;max-width:1260px;background:#f4f3ef;color:#1d3038;font:16px/1.55 system-ui,sans-serif}
-h1,h2,p,figure{margin:0}h1{font:normal clamp(38px,6vw,64px)/1.15 Georgia,serif;margin:8px 0}
-h2{font-size:22px;margin:24px 0 10px}p{max-width:95ch;margin:10px 0}
-small{font-size:13px;color:#874127;font-weight:bold;letter-spacing:.08em}
-a{color:#0a665e}img{display:block;width:100%;height:auto}figcaption{padding:12px 18px 16px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}
-figure,.table{background:white;border-radius:12px;overflow:auto;border:1px solid #d9dfdc}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
-th,td{padding:10px 15px;text-align:left;border-bottom:1px solid #e4ebea}thead{background:#e3ebe8}
-pre{overflow:auto;font-size:14px;background:#1d3038;color:#edf6f2;padding:14px 18px;border-radius:10px}
-</style></head><body>
-<small>RECTANGULAR · FINAL RANGES · PR 44</small>
-<h1>Pipette Transfer</h1>
-<p><strong>CPU</strong> · 48 / 48 reset checks　<a href="../../../position_profiles/pipette/final/README.md">Review guide</a>　<a href="../../../position_profiles/pipette/operator_points.csv">Operator sheet</a>　<a href="../../../position_profiles/pipette/final/points.csv">Original readbacks</a></p>
-<p>The VR review retained all three world XY ranges. The left arm’s farthest stand corner was checked offline only.
-Full motion qualification and continuous dual-arm handoffs remain open.</p>
-<figure><a href="../../../position_profiles/pipette/final/rectangles.svg"><img src="../../../position_profiles/pipette/final/rectangles.svg" alt="Final root positions and swept envelopes in world XY"></a>
-<figcaption>Solid rectangles show root positions. Outlines show swept collision envelopes. Dashed curves mark the 900 mm reach screen.</figcaption></figure>
-<p>All coordinates are in millimetres.</p>
-<div class="table"><table><thead><tr><th>Station</th><th>X (mm)</th><th>Y (mm)</th><th>Size X × Y (mm)</th><th>World yaw</th>
-<th>Anchor XY (mm)</th></tr></thead><tbody><tr><th style="color:#355caa">Tube rack</th><td>-325 … -151</td><td>360 … 650</td><td>174 × 290</td><td>−30° to +30°</td><td>-236.5, 449.667</td></tr><tr><th style="color:#af492c">Stand</th><td>-340 … -81</td><td>8 … 165</td><td>259 × 157</td><td>60° to 120°</td><td>-200, 8</td></tr><tr><th style="color:#087363">Sample cup</th><td>-361 … -124</td><td>-622 … -165</td><td>237 × 457</td><td>Fixed</td><td>-256.5, -504</td></tr></tbody></table></div>
-<h2>Original placement and reach checks</h2>
-<div class="grid"><figure><a href="stage/coarse.png"><img src="stage/coarse.png" alt="Coarse screen and swept collision envelopes"></a>
-<figcaption>Individual 5 mm cells precede the joint solve at 1 mm resolution. Constraints include table support
-(5 mm), camera visibility, initial hand clearance and 900 mm reach. The stand must serve both arms.</figcaption></figure>
-<figure><a href="stage/rectangles.png"><img src="stage/rectangles.png" alt="Current centre rectangles with the same swept envelopes"></a>
-<figcaption>The final rectangles retain the certified edges.
-Dashed envelopes include the stand and supported pipette, cup, and rack with every rotated tube position.</figcaption></figure></div>
-<p>Keep 20 mm between unrelated solids. Only the prescribed fits are allowed. The tube may approach its own rack feet and posts
-while both guides retain it. No penetration is allowed. Once clear of the guides the normal gap applies.</p>
-<h2>Native dual-arm resets</h2>
-<div class="grid"><figure><a href="stage/anchor.png"><img src="stage/anchor.png" alt="Both arms observing the three stations at the anchor"></a>
-<figcaption>Anchor · hole 4 · stand 90° · rack 0°</figcaption></figure>
-<figure><a href="stage/outer.png"><img src="stage/outer.png" alt="Tube placed in the rotated outer aperture"></a>
-<figcaption>Outer · hole 8 · stand 105° · rack −15°</figcaption></figure></div>
-<p>Both 1024 × 1024 main-camera frames are from step zero of Long, seed 717, PhysX CPU. Select a figure to open its original file.</p>
-<h2>Teleoperation checks</h2>
-<pre>python -m tools.variation.position_profiles pipette rectangular Long --case anchor</pre>
-<p>Use <code>--case outer</code> for the rotated rack or omit <code>--case</code> and press Space for another random layout.
-The viewer shows resets. Register the same environment in the operator client for control.
-The rack accepts holes 0–8, row-major in local XY at 35 mm pitch.</p>
-<p>Check right-hand lift through the lower guide and clearance from the crossbar. Confirm real support, plunger release and hand withdrawal
-before left-hand pickup. At an outer hole, verify the actual mouth position before pressing. Native success alone can miss these faults.</p>
-<p><a href="../../../position_profiles/pipette/README.md">Operator guide</a> · <a href="stage/resets.json">54 resets and 60 rejections</a> ·
-<a href="stage/frames.json">Camera records</a> · <a href="../../../position_profiles/pipette/screen/global-coarse/edge-coverage/reset-safe/certificate.json">Coarse certificate</a>
-· <a href="../../../position_profiles/pipette/RECOVERY.md">Recovery and limits</a></p></body></html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移液 · 矩形位置审核 | DexArena</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#172e37;background:#f5f6f3;font:16px/1.66 'Segoe UI','Microsoft YaHei',sans-serif}main{max-width:1216px;padding:0 36px;margin:auto}a{color:#006d63;text-underline-offset:4px;overflow-wrap:anywhere}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #c8d4d3;padding:22px 0;color:#375762;font:600 13px/1.6 Consolas,monospace;letter-spacing:.06em}header b{color:#00695e}article,section{padding:34px 0;border-bottom:1px solid #c8d4d3}.hero,.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}.hero{grid-template-columns:1fr 44%;align-items:center}.hero>* , .grid>*{min-width:0}h1,h2,h3{margin:0;line-height:1.3;letter-spacing:.01em}h1{font-size:clamp(30px,3.1vw,46px);margin:6px 0 18px}h2{font-size:25px;margin-bottom:18px}h3{font-size:18px;margin-bottom:10px}.eyebrow,figcaption,small{color:#476470;font-size:14px}.eyebrow{color:#007468;font-weight:bold}p{margin:10px 0 18px}figure{margin:0}figure>a{display:block;background:white;border:1px solid #cad7d6;border-radius:8px;overflow:hidden}img{width:100%;display:block}.maps img{aspect-ratio:2.20;object-fit:contain}figcaption{margin-top:9px}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:11px 8px;border-bottom:1px solid #d3dcda;white-space:nowrap}th{font-size:13px;color:#3b5e67;background:#e7efeb}td:first-child{font-weight:600}.scroller{overflow-x:auto;margin:20px 0}nav{display:flex;gap:12px 20px;flex-wrap:wrap}nav a{font-weight:600;font-size:15px}pre{padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere;background:#122e38;color:#eff8f5;border-radius:6px;font:14px/1.6 Consolas,monospace}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}dl div{border-left:3px solid #13816f;padding:0 16px}dt{font-size:14px;color:#46646a}dd{margin:0;font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}aside{border-left:3px solid #a46924;padding:12px 18px;background:#fff7e9;margin:15px 0}summary{cursor:pointer;font-weight:600}footer{border:0;font:14px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:0} @media(max-width:850px){main{padding:0 18px}.hero,.grid{grid-template-columns:1fr;gap:22px}article,section{padding:24px 0}dl{grid-template-columns:1fr 1fr}td,th{padding:9px 5px;font-size:13px}.hero figure{max-width:530px;justify-self:center}h2{font-size:22px}header{gap:4px;font-size:12px}body{font-size:15px}}</style></head>
+<body><main>
+<header><b>DEXARENA　 /　 POSITION VARIATION</b><span>PR #44　 /　 Pipette Transfer　 /　 2026.12.22</span></header>
+<article class="hero"><div><div class="eyebrow">RECTANGULAR　·　人工遥操审核</div>
+<h1>移液位置范围</h1><p>试管架偏航 −15°，使用 8 号孔。核对右手取枪和左手接枪时的空间。</p>
+<div class="scroller"><table aria-label="物体根位置边界"><thead><tr><th>物体</th><th>X（mm）</th><th>Y（mm）</th><th>偏航</th></tr></thead><tbody><tr><td>枪架</td><td>-340 ～ -81</td><td>8 ～ 165</td><td>60° – 120°</td></tr><tr><td>样品杯</td><td>-361 ～ -124</td><td>-622 ～ -165</td><td>固定</td></tr><tr><td>试管架</td><td>-325 ～ -151</td><td>360 ～ 650</td><td>±30°</td></tr></tbody></table></div>
+<p>枪架使用世界偏航，样品杯偏航固定。0–8 号孔随试管架旋转，孔距 35 mm，中心孔为 4。管在孔内与本架脚、柱的必要配合仍须无穿透，离孔后恢复 20 mm 净距。</p><nav><a href="../../../../../tasks/pipette_transfer/rectangular_bounds.json">运行配置</a><a href="../../../position_profiles/pipette/operator_points.csv">操作点表</a><a href="../../../position_profiles/pipette/final/current/README.md">当前验证</a><a href="../../../position_profiles/pipette/final/current/points.csv">逐点读数</a></nav></div>
+<figure><a href="../../../position_profiles/pipette/final/current/scene.png"><img src="../../../position_profiles/pipette/final/current/scene.png" width="1024" style="height:auto" alt="移液真实双臂任务初帧"></a>
+<figcaption>Long　/　outer　·　<a href="../../../position_profiles/pipette/final/current/scene.json">主相机与复位参数</a><br>当前布局第 0 步，1024 × 1024，垂直视场角 90°。</figcaption></figure></article>
+<section><h2>从粗筛到当前范围</h2><div class="grid maps">
+<figure><a href="../../../position_profiles/pipette/final/coarse.svg"><img src="../../../position_profiles/pipette/final/coarse.svg" alt="联合粗筛与包络"></a><figcaption>01　几何粗筛 · 初始联合范围</figcaption></figure>
+<figure><a href="../../../position_profiles/pipette/final/rectangles.svg"><img src="../../../position_profiles/pipette/final/rectangles.svg" alt="当前范围及扫掠包络"></a><figcaption>02　当前运行范围 · 与粗筛重合</figcaption></figure></div>
+<p><small>点击图片查看原图。世界坐标 +X 向前，+Y 向左。实色区域表示物体根位置，外轮廓为扫掠包络。接口使用米，图表使用毫米。</small></p></section>
+<section><h2>本次实测</h2><dl><div><dt>CPU 点位</dt><dd>48 / 48</dd></div><div><dt>CUDA 点位</dt><dd>48 / 48</dd></div><div><dt>局部复位 · v5</dt><dd>4 / 4</dd></div><div><dt>固定与随机重放</dt><dd>19 / 19</dd></div></dl>
+<p>每端含 36 条合法请求和 12 条越界拒绝。静态接近 8/8 在 10 mm 内。复位与静态接近无法证明全程无碰撞或动作成功。</p>
+<aside>逐孔取一个角度，九孔位置均正确，四个非法孔值均拒绝。P2 和枪架左手远角三个角度通过复位及五步保持检查。排液保持时枪体最大位移 7.274 mm，接枪前应重新读取实测姿态。</aside><nav><a href="../../../position_profiles/pipette/final/current/run.json">版本及校验值</a><a href="../../../position_profiles/pipette/final/current/readbacks.zip">回执包</a><a href="../../../position_profiles/pipette/final/current/pairs.json">双环境读数</a><a href="../../../position_profiles/pipette/final/current/frames.zip">复位原帧</a><a href="../../../position_profiles/pipette/final/current/holes.json">九孔与远角</a></nav></section>
+<section><h2>遥操审核</h2><div class="grid"><div><h3>复现当前场景</h3><pre>python -m tools.variation.position_profiles pipette rectangular Long --case outer</pre>
+<p>在仓库根目录运行。添加 --headless 只读复位数据。省略 --case 及其参数可随机布置，空格切换布局。双臂控制请按<a href="../../../position_profiles/pipette/README.md">操作指南</a>接入原生控制器。</p></div>
+<div><h3>操作者接手</h3><p>先试 P2 样品杯，再试枪架 (−81, 8) mm 的提起和归架。检查 P3、P4 的实际管口与排液，使用真实吸液后的交接状态。</p><p>此前七轮人工试用有两次原生成功，均为枪架操作。样品杯、试管架未记录到原生成功，P2 与枪架左手远角缺少人工确认。</p></div></div>
+<details><summary>历史布局与审核记录</summary><p>本轮沿用已审范围和点表，新增实际管口与旋转坐标对照。</p><p><a href="stage/coarse.png">原粗筛图</a> · <a href="stage/rectangles.png">参考图</a> · <a href="stage/anchor.png">基准画面</a> · <a href="stage/outer.png">外孔画面</a> · <a href="stage/resets.json">原始读回</a> · <a href="../../../position_profiles/pipette/final/run.json">原候选记录</a></p></details></section>
+<footer><span>受测版本　20c22e934f4c　 /　 对照 main　15ab57fd821d</span><a href="../../../position_profiles/pipette/final/README.md">完整参数与复现方法</a></footer>
+</main></body></html>

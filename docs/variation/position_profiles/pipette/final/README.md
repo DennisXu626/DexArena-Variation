@@ -1,5 +1,9 @@
 # 移液最终位置范围
 
+[当前验证及高清实景](current/README.md) · [双端逐点读数](current/points.csv) · [复位回执](current/pairs.json) · [展示页](../../../evidence/pipette_workspace/boundary-review/index.html)
+
+CPU 与 CUDA 各 48/48，短任务局部复位 4/4。逐孔取一个角度，九孔位置均正确，四个非法孔值均拒绝。P2 和枪架左手远角三个角度通过复位及五步保持检查。排液保持时枪体最大位移 7.274 mm，接枪前应重新读取实测姿态。
+
 [运行参数](../../../../../tasks/pipette_transfer/rectangular_bounds.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
 | 物体 | X（mm） | Y（mm） | 尺寸（mm） |
@@ -59,7 +63,7 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
 
 7 轮人工试用均未录影，部分试次出现手臂跟随受阻提示。原生任务成功共 2 次。单件可达性审核未覆盖连续双臂交接、完整长任务或全范围成功率。
 
-## 历史验证记录
+## 历史验证记录（仅供回溯）
 
 下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)对应审核前的候选范围。最终范围沿用相同数值。[原始场景及粗筛](../../../evidence/pipette_workspace/boundary-review/index.html)保留复位时的相机画面和碰撞包络。
 

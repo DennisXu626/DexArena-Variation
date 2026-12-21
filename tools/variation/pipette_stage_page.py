@@ -1,4 +1,4 @@
-"""Build the offline stage page from checked runtime bounds, collision geometry and native reset frames."""
+"""Build placement plots from checked runtime bounds, collision geometry and native reset frames."""
 from hashlib import sha256
 from itertools import product
 import json
@@ -17,7 +17,6 @@ DOC = SOURCE.parents[3]
 OUTPUT = DOC / "evidence/pipette_workspace/boundary-review"
 STAGE = OUTPUT / "stage"
 SCOPE = SOURCE.parent / "global-coarse/edge-coverage/reset-safe"
-LINK = "../../../position_profiles/pipette/"
 COLORS = {"stand":"#af492c", "cup":"#087363", "rack":"#355caa"}
 NAMES = {"stand":"Stand", "cup":"Sample cup", "rack":"Tube rack"}
 
@@ -137,7 +136,7 @@ def final_svg(spec, geometry):
     return "\n".join([*svg, "</svg>\n"])
 
 
-def build():
+def build(*, historical_plots=False):
     spec = current()
     certificate = read(SCOPE / "certificate.json")
     proof = read(SCOPE / "proof/review.json")
@@ -157,71 +156,16 @@ def build():
     for case in cases:
         if sha256((STAGE / (case+".png")).read_bytes()).hexdigest() != cases[case]["main_camera"]["sha256"]:
             raise ValueError("Image changed")
-    charts(spec, geometry)
-    (SOURCE.parents[1] / "final/rectangles.svg").write_bytes(final_svg(spec, geometry).encode())
-
-    def number(x):
-        return f"{x:.3f}".rstrip("0").rstrip(".")
-    rows = []
-    for role in ("rack","stand","cup"):
-        a,b,c,d = spec["rect_mm"][role]
-        x,y = spec["review_anchor_mm"][role]
-        yaw = {"stand":"60° to 120°", "rack":"−30° to +30°", "cup":"Fixed"}[role]
-        rows.append(f'<tr><th style="color:{COLORS[role]}">{NAMES[role]}</th><td>{a} … {c}</td>'
-                    f'<td>{b} … {d}</td><td>{c-a} × {d-b}</td><td>{yaw}</td><td>{number(x)}, {number(y)}</td></tr>')
-    html = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pipette Transfer · Final ranges</title>
-<style>
-*{{box-sizing:border-box}}body{{margin:auto;padding:30px 4%;max-width:1260px;background:#f4f3ef;color:#1d3038;font:16px/1.55 system-ui,sans-serif}}
-h1,h2,p,figure{{margin:0}}h1{{font:normal clamp(38px,6vw,64px)/1.15 Georgia,serif;margin:8px 0}}
-h2{{font-size:22px;margin:24px 0 10px}}p{{max-width:95ch;margin:10px 0}}
-small{{font-size:13px;color:#874127;font-weight:bold;letter-spacing:.08em}}
-a{{color:#0a665e}}img{{display:block;width:100%;height:auto}}figcaption{{padding:12px 18px 16px;font-size:14px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}}
-figure,.table{{background:white;border-radius:12px;overflow:auto;border:1px solid #d9dfdc}}
-table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}}
-th,td{{padding:10px 15px;text-align:left;border-bottom:1px solid #e4ebea}}thead{{background:#e3ebe8}}
-pre{{overflow:auto;font-size:14px;background:#1d3038;color:#edf6f2;padding:14px 18px;border-radius:10px}}
-</style></head><body>
-<small>RECTANGULAR · FINAL RANGES · PR 44</small>
-<h1>Pipette Transfer</h1>
-<p><strong>CPU</strong> · 48 / 48 reset checks　<a href="{LINK}final/README.md">Review guide</a>　<a href="{LINK}operator_points.csv">Operator sheet</a>　<a href="{LINK}final/points.csv">Original readbacks</a></p>
-<p>The VR review retained all three world XY ranges. The left arm’s farthest stand corner was checked offline only.
-Full motion qualification and continuous dual-arm handoffs remain open.</p>
-<figure><a href="{LINK}final/rectangles.svg"><img src="{LINK}final/rectangles.svg" alt="Final root positions and swept envelopes in world XY"></a>
-<figcaption>Solid rectangles show root positions. Outlines show swept collision envelopes. Dashed curves mark the 900 mm reach screen.</figcaption></figure>
-<p>All coordinates are in millimetres.</p>
-<div class="table"><table><thead><tr><th>Station</th><th>X (mm)</th><th>Y (mm)</th><th>Size X × Y (mm)</th><th>World yaw</th>
-<th>Anchor XY (mm)</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<h2>Original placement and reach checks</h2>
-<div class="grid"><figure><a href="stage/coarse.png"><img src="stage/coarse.png" alt="Coarse screen and swept collision envelopes"></a>
-<figcaption>Individual 5 mm cells precede the joint solve at 1 mm resolution. Constraints include table support
-({SUPPORT_MM:g} mm), camera visibility, initial hand clearance and 900 mm reach. The stand must serve both arms.</figcaption></figure>
-<figure><a href="stage/rectangles.png"><img src="stage/rectangles.png" alt="Current centre rectangles with the same swept envelopes"></a>
-<figcaption>The final rectangles retain the certified edges.
-Dashed envelopes include the stand and supported pipette, cup, and rack with every rotated tube position.</figcaption></figure></div>
-<p>Keep {GAP_MM:g} mm between unrelated solids. Only the prescribed fits are allowed. The tube may approach its own rack feet and posts
-while both guides retain it. No penetration is allowed. Once clear of the guides the normal gap applies.</p>
-<h2>Native dual-arm resets</h2>
-<div class="grid"><figure><a href="stage/anchor.png"><img src="stage/anchor.png" alt="Both arms observing the three stations at the anchor"></a>
-<figcaption>Anchor · hole 4 · stand 90° · rack 0°</figcaption></figure>
-<figure><a href="stage/outer.png"><img src="stage/outer.png" alt="Tube placed in the rotated outer aperture"></a>
-<figcaption>Outer · hole 8 · stand 105° · rack −15°</figcaption></figure></div>
-<p>Both 1024 × 1024 main-camera frames are from step zero of Long, seed 717, PhysX CPU. Select a figure to open its original file.</p>
-<h2>Teleoperation checks</h2>
-<pre>python -m tools.variation.position_profiles pipette rectangular Long --case anchor</pre>
-<p>Use <code>--case outer</code> for the rotated rack or omit <code>--case</code> and press Space for another random layout.
-The viewer shows resets. Register the same environment in the operator client for control.
-The rack accepts holes 0–8, row-major in local XY at 35 mm pitch.</p>
-<p>Check right-hand lift through the lower guide and clearance from the crossbar. Confirm real support, plunger release and hand withdrawal
-before left-hand pickup. At an outer hole, verify the actual mouth position before pressing. Native success alone can miss these faults.</p>
-<p><a href="{LINK}README.md">Operator guide</a> · <a href="stage/resets.json">54 resets and 60 rejections</a> ·
-<a href="stage/frames.json">Camera records</a> · <a href="{LINK}screen/global-coarse/edge-coverage/reset-safe/certificate.json">Coarse certificate</a>
-· <a href="{LINK}RECOVERY.md">Recovery and limits</a></p></body></html>
-"""
-    (OUTPUT / "index.html").write_bytes(html.encode())
+    # The current HTML includes measured evidence. Never replace it with a legacy template.
+    if historical_plots:
+        charts(spec, geometry)
+    for name in ("rectangles.svg", "coarse.svg"):
+        (SOURCE.parents[1] / "final" / name).write_bytes(final_svg(spec, geometry).encode())
 
 
 if __name__ == "__main__":
-    build()
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--historical-plots", action="store_true", help="Also rebuild the older PNG charts")
+    build(historical_plots=parser.parse_args().historical_plots)

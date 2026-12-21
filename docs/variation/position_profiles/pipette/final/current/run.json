@@ -1,0 +1,180 @@
+{
+  "family": "pipette",
+  "date": "2026-12-22",
+  "base": "15ab57fd821dbc448948de65617755fc7d3d3349",
+  "merge_base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "before": "fe76d06396ca15aeb81276038ec2a55a347aa624",
+  "tested": "20c22e934f4cd6a96cf9a762d7931eaf22990cc1",
+  "primary_revision": "20c22e934f4cd6a96cf9a762d7931eaf22990cc1",
+  "additional_diagnostics": null,
+  "checks": {
+    "unit": 37,
+    "native_default_differences": [],
+    "replay": 19,
+    "sampling": 3,
+    "approach": 8,
+    "max_approach_mm": 0.002191530428679142,
+    "cpu": {
+      "legal": 36,
+      "rejected": 12,
+      "passed": 48,
+      "max_xy_m": 2.6696556743033284e-08,
+      "max_yaw_deg": 7.69819439483399e-06,
+      "max_shift_mm": 7.260819662289224
+    },
+    "cuda": {
+      "legal": 36,
+      "rejected": 12,
+      "passed": 48,
+      "max_xy_m": 2.6696556743033284e-08,
+      "max_yaw_deg": 1.7357535909923172e-05,
+      "max_shift_mm": 7.273997761236269
+    },
+    "paired": {
+      "pairs": [
+        4,
+        4
+      ]
+    },
+    "tube": {
+      "holes": 9,
+      "invalid": 4,
+      "extra": 4,
+      "max_error_m": 2.9364792285070995e-08
+    }
+  },
+  "case": "outer",
+  "sdk": {
+    "points": {
+      "version": "3.0.3+dexarena.gpu1.wininterop5",
+      "artifact_sha256": "8a66fec98c16001264968b0888b81dcb4407e808eb66dacd9ccfe4a74fd2760a",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    },
+    "pairs": {
+      "version": "3.0.3+dexarena.gpu1.wininterop5",
+      "artifact_sha256": "8a66fec98c16001264968b0888b81dcb4407e808eb66dacd9ccfe4a74fd2760a",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    }
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "packages": {
+      "gymnasium": "0.29.1",
+      "mani_skill": "3.0.0b22",
+      "sapien": "3.0.3",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pillow": "12.3.0"
+    },
+    "cuda_device": "NVIDIA GeForce RTX 4070 Laptop GPU, 617.71, 8188 MiB"
+  },
+  "primary_sdk": [
+    "3.0.3+dexarena.gpu1.wininterop5",
+    "3.0.3+dexarena.gpu1.wininterop5"
+  ],
+  "paired_constructor": {
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0
+  },
+  "operator_sha256": "59393aeb4a64e36d95b7d57189efc04dfe1a41e65bca77a912f6ffbbfa836f92",
+  "asset_manifest_entries": 624,
+  "members": {
+    "approach.json": "65c113ea1226cfefc7733863a56393b1a8f8faaf7889be9ea5f7454820b4d70f",
+    "assets.json": "2e07cebd693d33721b6e4f2e5e3de93a52613f755a45c32f72caa7e65110ac04",
+    "cpu.json": "3e29cccea1c85630499519f9431a6678a090622620a2346b75e30df29344197a",
+    "cuda.json": "fd4234009ea1a246654d4d9fdd56a7837bef9f3d28cfc01bf93afae078dac5dc",
+    "holes.json": "f886df8e6b8b931d165c0b52afcccc2622783931ec12639bb8623f5c268c71ce",
+    "main.json": "f8e0321a9c35b18678e9fb504c199d53fac106f887dfbd5009c16f465ed0e55c",
+    "native.json": "f8e0321a9c35b18678e9fb504c199d53fac106f887dfbd5009c16f465ed0e55c",
+    "native_check.py": "f72de5ff942cff40d2738514305c672c78eb77fa6cd00e65193163a09d441437",
+    "operator_points.csv": "59393aeb4a64e36d95b7d57189efc04dfe1a41e65bca77a912f6ffbbfa836f92",
+    "pairs.json": "6708eb47be8bfb7c394024ed5b502c0971214765d9c52b5b6f56a0fd13a740ab",
+    "replay.json": "4aac739658e82b8aba56a8baa1ffdebb313f810d9b3b575ab2368e091a2d44e0",
+    "sampling.json": "2636d9732774d6336f0e3bc3c6d2f787b3b3c030bd01bb957d12d24b4395adec",
+    "sdk/pairs.json": "1af2e2363520c85e727352436dd215fb3afb973faacef2692a1bdec090592675",
+    "sdk/points.json": "1af2e2363520c85e727352436dd215fb3afb973faacef2692a1bdec090592675",
+    "unit.log": "4659fb881d4ced47cae524a37991e25c96c8035e11f6e4b4dae0854554f810d7"
+  },
+  "git_blobs": {
+    "docs/variation/position_profiles/pipette/operator_points.csv": "0690838d8eb97bb979580a68b51c67abb788f73d",
+    "tasks/pipette_transfer/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tasks/pipette_transfer/appearance.py": "cff55d11abace1120f91f2537d9578d6bfa5f62f",
+    "tasks/pipette_transfer/pipette_transfer_aspirate_liquid.py": "8da03185209b92215175846282a5b7be0d912456",
+    "tasks/pipette_transfer/pipette_transfer_dispense_liquid.py": "0b14399bed34102c232e7c9cc9792cce75619dfd",
+    "tasks/pipette_transfer/pipette_transfer_long.py": "39f7e9c459ddf5dd23372c5687d5bdbfb239c859",
+    "tasks/pipette_transfer/position_layout.py": "3bebfaf92af580e394d5d21cefe8f8200088af5c",
+    "tasks/pipette_transfer/position_workspace.py": "92b034e7dc2d00f2e068c93ccd2c839cd2580609",
+    "tasks/pipette_transfer/rectangular_bounds.json": "83b9ddd8edce6f809c5995796f6a877dba08f9e2",
+    "tasks/pipette_transfer/rectangular_changes.json": "c5d814c729e4de91b5446d5a6e72327aac9e6d45",
+    "tasks/pipette_transfer/rectangular_layout.py": "3e4cf57f8b4058e2ba3f4c2d3831a40036e7013b",
+    "tasks/pipette_transfer/rendering.py": "edc5789351534bf996e48d40e6e3db4a0c06628a",
+    "tasks/pipette_transfer/shared_table_bounds.json": "23e1d2ffadfb2f5adfadb1fbb40c18ccd1c3ccac",
+    "tasks/pipette_transfer/workspace_cells.json": "4de2e7bedfcfebd5a4c59f31f19c32d3cf46c72f",
+    "tests/test_pipette_appearance.py": "3c97de2216868a383fa5a2fce24cf0bee9ac29b5",
+    "tests/test_pipette_rectangular.py": "535236fd6006c69f3bf75cd4d89a8bd596537374",
+    "tests/test_pipette_shader_sources.py": "e03978a06b4effdb5224a37e1c9c361eef212cb4",
+    "tests/test_pipette_stage.py": "222f968222360156d53fc861e03dae3c6701ff22",
+    "tests/test_position_review_contract.py": "34faf3803360280df9d086f43235517b159e1695",
+    "tests/test_position_review_frames.py": "ec9b90925fb863dccfd3ce0ea098067fe41018b5",
+    "tools/variation/display_camera.py": "1ad0138462a0b1ecd3b245576d734c3bd17e28d1",
+    "tools/variation/position_profiles/__init__.py": "015ffa5f05668c2f8ffb9135f7c693f0ceacdff3",
+    "tools/variation/position_profiles/__main__.py": "81e22ae1204908bce303c7912ae7911b23e3fa15",
+    "tools/variation/position_profiles/check_cuda.py": "fe75d8590e9399dfc8f974c69f7974444b61764b",
+    "tools/variation/position_profiles/checkpoint.py": "6c525892a9c5f57f9c0a50c268fb1377a231e857",
+    "tools/variation/position_profiles/compare_steps.py": "a0767e478175e84e01c3c4f9a09f0aea6b2e0a54",
+    "tools/variation/position_profiles/geometry.py": "86891e8efc2d1eb26de0c52eaee4e5743b930483",
+    "tools/variation/position_profiles/handoff.py": "2a67b58459b7466a34679fa400285945b6bb3833",
+    "tools/variation/position_profiles/measure_reference.py": "6cfd7a43b5517e1356e1e2fc247056b20fcba21a",
+    "tools/variation/position_profiles/operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+    "tools/variation/position_profiles/pipette.py": "d9b703b4edde4a94c5989ff22a9e8a2b17caa14a",
+    "tools/variation/position_profiles/pipette_campaign.py": "5d3b2bcfd545a691185c92045176f8761b622391",
+    "tools/variation/position_profiles/pipette_candidate.py": "6457c45f7a77778bfdf649ddf423bf181e886890",
+    "tools/variation/position_profiles/pipette_guide.py": "65181bd71807123629e7f32316a6ea1b1a520986",
+    "tools/variation/position_profiles/pipette_hand_start.py": "073ed26714d745f47d44239940aa1b651a6e6e88",
+    "tools/variation/position_profiles/pipette_lanes.py": "fcb16013b960f065576940f6e6ab1d57974293c5",
+    "tools/variation/position_profiles/pipette_park.py": "398666fbe8a8a8d5fa088c06329a5d2539849532",
+    "tools/variation/position_profiles/pipette_screen.py": "4691c4315fec1be898fdbfe58f7ad685599bb222",
+    "tools/variation/position_profiles/pipette_trace.py": "d7e094b37e8ee0717b2f344d611a396f16ea2a5f",
+    "tools/variation/position_profiles/plot_boundaries.py": "c2e9193bbfaad103f3fa9c0634419d99db950699",
+    "tools/variation/position_profiles/receiving_probe.py": "f997a0590b6c81c0425c12f8a1df8f96315cf74a",
+    "tools/variation/position_profiles/reference.py": "825b17bc9eee955dcddd33501eb085b49bf4a574",
+    "tools/variation/position_profiles/reference_pipette.py": "c53466e4d44687319ce4e4bf086370be594b32db",
+    "tools/variation/position_profiles/replay.py": "8e072f496087b04c078e82c9ad40efecd9fd7908",
+    "tools/variation/position_profiles/review.py": "224ce16ca5f5a740585f8391f14b51bae607d992",
+    "tools/variation/position_profiles/review_approach.py": "ac67905b218fa6813a48792fbd7cec0dcb2dc936",
+    "tools/variation/position_profiles/review_frame.py": "a42808c4bf25e9a7b9f333818c25b55c89c82e30",
+    "tools/variation/position_profiles/review_points.py": "5044298be5ef5d79790f4ef0c2fc905286b11f88",
+    "tools/variation/position_profiles/runtime.py": "afa3b92e0de3edc97003055e1a1b6d91195f1c45",
+    "tools/variation/position_profiles/verify.py": "a8889bc034703bad14fbcbd86c0f5a826689e03d",
+    "tools/variation/position_profiles/verify_boundaries.py": "8e468c01d17184ab2999152ae6b3ccca0fb3f485",
+    "tools/variation/position_profiles/verify_checkpoint_inputs.py": "683d295a236671121be00970363122f14d17e8be",
+    "tools/variation/position_profiles/verify_faults.py": "bbc06fe6e58de2700950483b4ddbdb8451af98cb",
+    "tools/variation/position_profiles/verify_flat_state.py": "b91a8d7312b97ac6eb8cea8beb11b4c3dbeb7fc4",
+    "tools/variation/position_profiles/verify_guide_collision.py": "01f4289b0db754e9c36bdcc8e00e3e8c47221fdc",
+    "tools/variation/position_profiles/verify_guided_transfer.py": "52cd9279bbb3c2fa05336fd84e664513e8767f17",
+    "tools/variation/position_profiles/verify_parked_transfer.py": "afcf18f42a544fb5b50c0b28873ecb9cad75fda7",
+    "tools/variation/position_profiles/verify_repeated_action.py": "212008cdb1395b3f958165f7789d442ecfc8336a",
+    "tools/variation/position_profiles/verify_restore_rows.py": "38f51557af714730e6c62ef35d308136025da6d1",
+    "tools/variation/position_profiles/verify_routes.py": "0040d1cb614235198d3e628c3850555d91ca8db5",
+    "tools/variation/position_profiles/verify_sampling.py": "a37404dd2af39ab02de2131dfff1c34dc18dd6a8",
+    "tools/variation/position_profiles/verify_transfer_phase.py": "3ae66fe139ee17d116d9ccce9c67ecce85db2dc5",
+    "tools/variation/position_profiles/verify_tube_exit.py": "14d8e015ebf1f74e17720a703854f1390a156946",
+    "tools/variation/position_profiles/verify_tube_positions.py": "319b15c3848e27b9da088cd2e135df8d0e8c5443"
+  },
+  "files": {
+    "frames.json": "25b06c43b654261b011e7b4057053f982d4943d94c1ff582052a50522f7e1969",
+    "frames.zip": "62ef5efe85d7db0863371007ed63d2f3b68576ccb7f5900ad54b3263c593dba1",
+    "holes.json": "8a3f1f712456777fdefef8b7b314d88f965bf3cdb486e2968d1c983c66ca77d4",
+    "pairs.json": "043e23e079571d5086b1f3e84e0e4988a139ed11a7652a32afda5658311cbb76",
+    "points.csv": "e8f70a59a1e538d020316cb0148772497896826379c2a697e9eabb973227a8ac",
+    "readbacks.zip": "67582870746af86a17d9db7f40df0967e3e3957b2ccde3898de186ee0befe02d",
+    "scene.json": "d3ef2026729e275a14c3d77ea3a71f0eaa0a2ee9ab3eb026e00fb4e0c440b455",
+    "scene.png": "65400fa4c24e220b3ea531f6dce14560fec66bcf446a1d1232146d5d7871c347"
+  }
+}
