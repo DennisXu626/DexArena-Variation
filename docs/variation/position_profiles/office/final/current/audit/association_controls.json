@@ -1,0 +1,24 @@
+{
+  "previous": "25feca19115535bc4f13d63a3e41d886491bb3d1",
+  "case": "Long/all.center",
+  "before": {
+    "actor": "laptop",
+    "tests": {
+      "stale_seed": "accepted",
+      "offset_qpos": "accepted",
+      "unrelated_geometry": "accepted",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  },
+  "after": {
+    "actor": "laptop",
+    "tests": {
+      "stale_seed": "all.center",
+      "offset_qpos": "CPU reference mismatch for task",
+      "unrelated_geometry": "Detached collision footprint for laptop",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  }
+}

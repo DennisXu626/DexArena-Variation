@@ -1,0 +1,850 @@
+{
+  "family": "office",
+  "profile": "rectangular",
+  "control_period_seconds": 0.05,
+  "horizon_steps": 1400,
+  "cases": {
+    "outer-lid": {
+      "id": "outer-lid",
+      "seed": 40,
+      "point": {
+        "laptop_xy_m": [
+          -0.055,
+          0.39
+        ],
+        "laptop_yaw_deg": 30.0,
+        "keyboard_xy_m": [
+          -0.235,
+          -0.12
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.025,
+          -0.195
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "short_id": "OpenLaptop-edcb1917516d",
+      "selection": "Maximum X and maximum Y laptop corner at +30 degrees, with the original two neighbouring devices.",
+      "stress": {
+        "xmax_mm": -55,
+        "ymax_mm": 390,
+        "yaw_deg": 30
+      },
+      "supersedes_point": {
+        "laptop_xy_m": [
+          -0.04,
+          0.39
+        ],
+        "laptop_yaw_deg": 30.0,
+        "keyboard_xy_m": [
+          -0.235,
+          -0.12
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.025,
+          -0.195
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "exclusion": "Laptop X above the candidate upper bound.",
+      "uid": "OfficeDeskLongRectangular-Sharpa-v1",
+      "steps": 1026,
+      "reset": {
+        "profile": "rectangular",
+        "stage": "Long",
+        "mode": "fixed",
+        "seed": 40,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "laptop_xy_m": [
+            -0.055,
+            0.39
+          ],
+          "laptop_yaw_deg": 30.0,
+          "keyboard_xy_m": [
+            -0.235,
+            -0.12
+          ],
+          "keyboard_yaw_deg": 0.0,
+          "mouse_xy_m": [
+            0.025,
+            -0.195
+          ],
+          "mouse_yaw_deg": 0.0
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": 30.0,
+          "laptop_uv": [
+            1.0,
+            1.0
+          ],
+          "keyboard_yaw_deg": 0.0,
+          "keyboard_uv": [
+            0.10000000000000012,
+            1.0
+          ],
+          "mouse_yaw_deg": 0.0,
+          "mouse_uv": [
+            0.525,
+            0.5588235294117646
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.12,
+              0.31
+            ],
+            [
+              -0.055,
+              0.39
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              -0.27
+            ],
+            [
+              -0.19,
+              -0.12
+            ]
+          ],
+          "mouse": [
+            [
+              -0.08,
+              -0.29
+            ],
+            [
+              0.12,
+              -0.12
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            -0.05499999999999999,
+            0.39,
+            30.0
+          ],
+          "keyboard": [
+            -0.235,
+            -0.12,
+            0.0
+          ],
+          "mouse": [
+            0.02500000000000001,
+            -0.195,
+            0.0
+          ]
+        },
+        "native_reset_seed": 40,
+        "poses_xyz_wxyz": {
+          "laptop": [
+            -0.054999999701976776,
+            0.38999998569488525,
+            0.01322800014168024,
+            0.965925931930542,
+            0.0,
+            0.0,
+            0.2588190734386444
+          ],
+          "keyboard": [
+            -0.23499999940395355,
+            -0.11999999731779099,
+            0.014531664550304413,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mouse": [
+            0.02500000037252903,
+            -0.19499999284744263,
+            0.015476783737540245,
+            6.123234262925839e-17,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "config": {
+        "sim_backend": "physx_cpu",
+        "render_backend": "none",
+        "obs_mode": "state",
+        "control_mode": "pd_joint_pos",
+        "num_envs": 1,
+        "reconfiguration_freq": 0
+      },
+      "actions_and_states": "outer-lid.npz",
+      "trace_sha256": "4d6a628a7ba111019db2e3bef9c021af53c13997dec92f984e732991f30b16d9",
+      "action_sha256": "a29cdc0bdf1b936b41f128a38051c61bffab1107f5e8d3bd47c34642855a1aa6",
+      "events": "outer-lid-events.json.gz",
+      "events_sha256": "c83ff3a7dc6d0ea364781eb9d310c2a74deeee429ba9f89f7d5adf450801ab65",
+      "video": "outer-lid.mp4",
+      "film_receipt": "outer-lid-film.json",
+      "video_sha256": "df20e4ac1f332f7bfaae3324791d0d5c7563bb5c43605d711f834b4cfd803fac",
+      "stage_transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          264,
+          1
+        ],
+        [
+          485,
+          2
+        ],
+        [
+          585,
+          3
+        ],
+        [
+          656,
+          4
+        ],
+        [
+          732,
+          5
+        ],
+        [
+          854,
+          6
+        ],
+        [
+          1026,
+          7
+        ]
+      ]
+    },
+    "far-keyboard": {
+      "id": "far-keyboard",
+      "seed": 40,
+      "point": {
+        "keyboard_xy_m": [
+          -0.19,
+          -0.27
+        ],
+        "keyboard_yaw_deg": 30.0,
+        "laptop_xy_m": [
+          -0.085,
+          0.315
+        ],
+        "laptop_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.025,
+          -0.195
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "short_id": "TypeKeys-ee4a28de53de",
+      "selection": "Farthest keyboard centre from the measured left-arm root among the final corners, at a signed yaw limit. Ties use the slower measured shape of the two extreme headings.",
+      "stress": {
+        "root_to_keyboard_centre_m": 0.8381527774412191,
+        "short_steps": 553
+      },
+      "retains_original": true,
+      "uid": "OfficeDeskLongRectangular-Sharpa-v1",
+      "steps": 1116,
+      "reset": {
+        "profile": "rectangular",
+        "stage": "Long",
+        "mode": "fixed",
+        "seed": 40,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "keyboard_xy_m": [
+            -0.19,
+            -0.27
+          ],
+          "keyboard_yaw_deg": 30.0,
+          "laptop_xy_m": [
+            -0.085,
+            0.315
+          ],
+          "laptop_yaw_deg": 0.0,
+          "mouse_xy_m": [
+            0.025,
+            -0.195
+          ],
+          "mouse_yaw_deg": 0.0
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": 0.0,
+          "laptop_uv": [
+            0.5384615384615383,
+            0.06250000000000004
+          ],
+          "keyboard_yaw_deg": 30.0,
+          "keyboard_uv": [
+            1.0,
+            0.0
+          ],
+          "mouse_yaw_deg": 0.0,
+          "mouse_uv": [
+            0.525,
+            0.5588235294117646
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.12,
+              0.31
+            ],
+            [
+              -0.055,
+              0.39
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              -0.27
+            ],
+            [
+              -0.19,
+              -0.12
+            ]
+          ],
+          "mouse": [
+            [
+              -0.08,
+              -0.29
+            ],
+            [
+              0.12,
+              -0.12
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            -0.085,
+            0.315,
+            0.0
+          ],
+          "keyboard": [
+            -0.19,
+            -0.27,
+            30.0
+          ],
+          "mouse": [
+            0.02500000000000001,
+            -0.195,
+            0.0
+          ]
+        },
+        "native_reset_seed": 40,
+        "poses_xyz_wxyz": {
+          "laptop": [
+            -0.08500000089406967,
+            0.3149999976158142,
+            0.01322800014168024,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "keyboard": [
+            -0.1899999976158142,
+            -0.27000001072883606,
+            0.014531664550304413,
+            0.965925931930542,
+            0.0,
+            0.0,
+            0.2588190734386444
+          ],
+          "mouse": [
+            0.02500000037252903,
+            -0.19499999284744263,
+            0.015476783737540245,
+            6.123234262925839e-17,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "config": {
+        "sim_backend": "physx_cpu",
+        "render_backend": "none",
+        "obs_mode": "state",
+        "control_mode": "pd_joint_pos",
+        "num_envs": 1,
+        "reconfiguration_freq": 0
+      },
+      "actions_and_states": "far-keyboard.npz",
+      "trace_sha256": "139628ad1219fe8bfc3999411ddf533228d112af358cab6fc5a1b037f8023313",
+      "action_sha256": "a0614c22e7cfdb37ad37424dee40ba5a8e83a59babaa8e890791a142a49282f0",
+      "events": "far-keyboard-events.json.gz",
+      "events_sha256": "e28a2a9dd80f4a5414f2964ae7f8006e83a428b3f465a6c47c88d56f3b20eb9e",
+      "video": "far-keyboard.mp4",
+      "film_receipt": "far-keyboard-film.json",
+      "video_sha256": "453b61bddb22b4078f00bc4d76ec629a1cf56184fcf264b85cc01d58c30d2da9",
+      "stage_transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          184,
+          1
+        ],
+        [
+          442,
+          2
+        ],
+        [
+          541,
+          3
+        ],
+        [
+          615,
+          4
+        ],
+        [
+          690,
+          5
+        ],
+        [
+          852,
+          6
+        ],
+        [
+          1116,
+          7
+        ]
+      ]
+    },
+    "far-mouse": {
+      "id": "far-mouse",
+      "seed": 40,
+      "point": {
+        "laptop_xy_m": [
+          -0.085,
+          0.315
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.235,
+          -0.12
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.12,
+          -0.12
+        ],
+        "mouse_yaw_deg": -30.0
+      },
+      "short_id": "ClickMouse-93dfb6c09373",
+      "selection": "Farthest mouse centre from the right-arm root among the final corners at a signed yaw limit, with the longer formal click time breaking a tie.",
+      "stress": {
+        "root_to_mouse_centre_m": 0.9950378169488324,
+        "short_steps": 169
+      },
+      "retains_original": true,
+      "uid": "OfficeDeskLongRectangular-Sharpa-v1",
+      "steps": 1006,
+      "reset": {
+        "profile": "rectangular",
+        "stage": "Long",
+        "mode": "fixed",
+        "seed": 40,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "laptop_xy_m": [
+            -0.085,
+            0.315
+          ],
+          "laptop_yaw_deg": 0.0,
+          "keyboard_xy_m": [
+            -0.235,
+            -0.12
+          ],
+          "keyboard_yaw_deg": 0.0,
+          "mouse_xy_m": [
+            0.12,
+            -0.12
+          ],
+          "mouse_yaw_deg": -30.0
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": 0.0,
+          "laptop_uv": [
+            0.5384615384615383,
+            0.06250000000000004
+          ],
+          "keyboard_yaw_deg": 0.0,
+          "keyboard_uv": [
+            0.10000000000000012,
+            1.0
+          ],
+          "mouse_yaw_deg": -30.0,
+          "mouse_uv": [
+            1.0,
+            1.0
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.12,
+              0.31
+            ],
+            [
+              -0.055,
+              0.39
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              -0.27
+            ],
+            [
+              -0.19,
+              -0.12
+            ]
+          ],
+          "mouse": [
+            [
+              -0.08,
+              -0.29
+            ],
+            [
+              0.12,
+              -0.12
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            -0.085,
+            0.315,
+            0.0
+          ],
+          "keyboard": [
+            -0.235,
+            -0.12,
+            0.0
+          ],
+          "mouse": [
+            0.12000000000000001,
+            -0.12,
+            -30.0
+          ]
+        },
+        "native_reset_seed": 40,
+        "poses_xyz_wxyz": {
+          "laptop": [
+            -0.08500000089406967,
+            0.3149999976158142,
+            0.01322800014168024,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "keyboard": [
+            -0.23499999940395355,
+            -0.11999999731779099,
+            0.014531664550304413,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mouse": [
+            0.11999999731779099,
+            -0.11999999731779099,
+            0.015476783737540245,
+            0.2588190734386444,
+            0.0,
+            0.0,
+            0.965925931930542
+          ]
+        }
+      },
+      "config": {
+        "sim_backend": "physx_cpu",
+        "render_backend": "none",
+        "obs_mode": "state",
+        "control_mode": "pd_joint_pos",
+        "num_envs": 1,
+        "reconfiguration_freq": 0
+      },
+      "actions_and_states": "far-mouse.npz",
+      "trace_sha256": "fa4679ee2849ee62285297562addca3922d992a4b495aed4c66ff8f9d27820c4",
+      "action_sha256": "96d73aa1a7bd068751462cce4a00530c4c1fcb31e96b57a58f43510203325c7e",
+      "events": "far-mouse-events.json.gz",
+      "events_sha256": "bb7cbee346cfd17edda182ae64634d2dd63c97911af7373416f769e5226adecd",
+      "video": "far-mouse.mp4",
+      "film_receipt": "far-mouse-film.json",
+      "video_sha256": "e41a424f01dbf7a6b431aa976ce5c040df4ecf6320854d724f28c08b1c143b16",
+      "stage_transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          184,
+          1
+        ],
+        [
+          405,
+          2
+        ],
+        [
+          505,
+          3
+        ],
+        [
+          576,
+          4
+        ],
+        [
+          652,
+          5
+        ],
+        [
+          774,
+          6
+        ],
+        [
+          1006,
+          7
+        ]
+      ]
+    },
+    "minimum-gap": {
+      "id": "minimum-gap",
+      "seed": 40,
+      "point": {
+        "laptop_xy_m": [
+          -0.055,
+          0.39
+        ],
+        "laptop_yaw_deg": -15,
+        "keyboard_xy_m": [
+          -0.19,
+          -0.27
+        ],
+        "keyboard_yaw_deg": 15,
+        "mouse_xy_m": [
+          -0.08,
+          -0.12
+        ],
+        "mouse_yaw_deg": -15
+      },
+      "short_id": "ClickMouse-near-5f78ddd553ef",
+      "selection": "Smallest collision-outline clearance in the rebuilt set of predeclared close-device layouts.",
+      "stress": {
+        "nearest_pair_clearance_m": 0.0012440672914409508
+      },
+      "supersedes_point": {
+        "laptop_xy_m": [
+          -0.04,
+          0.39
+        ],
+        "laptop_yaw_deg": -15,
+        "keyboard_xy_m": [
+          -0.19,
+          -0.27
+        ],
+        "keyboard_yaw_deg": 15,
+        "mouse_xy_m": [
+          -0.08,
+          -0.12
+        ],
+        "mouse_yaw_deg": -15
+      },
+      "exclusion": "Laptop X above the candidate upper bound.",
+      "uid": "OfficeDeskLongRectangular-Sharpa-v1",
+      "steps": 1003,
+      "reset": {
+        "profile": "rectangular",
+        "stage": "Long",
+        "mode": "fixed",
+        "seed": 40,
+        "draw_index": 0,
+        "attempts": 1,
+        "request": {
+          "laptop_xy_m": [
+            -0.055,
+            0.39
+          ],
+          "laptop_yaw_deg": -15,
+          "keyboard_xy_m": [
+            -0.19,
+            -0.27
+          ],
+          "keyboard_yaw_deg": 15,
+          "mouse_xy_m": [
+            -0.08,
+            -0.12
+          ],
+          "mouse_yaw_deg": -15
+        },
+        "coordinates": {
+          "component": "desk",
+          "laptop_yaw_deg": -15.0,
+          "laptop_uv": [
+            1.0,
+            1.0
+          ],
+          "keyboard_yaw_deg": 15.0,
+          "keyboard_uv": [
+            1.0,
+            0.0
+          ],
+          "mouse_yaw_deg": -15.0,
+          "mouse_uv": [
+            0.0,
+            1.0
+          ]
+        },
+        "bounds_m": {
+          "laptop": [
+            [
+              -0.12,
+              0.31
+            ],
+            [
+              -0.055,
+              0.39
+            ]
+          ],
+          "keyboard": [
+            [
+              -0.24,
+              -0.27
+            ],
+            [
+              -0.19,
+              -0.12
+            ]
+          ],
+          "mouse": [
+            [
+              -0.08,
+              -0.29
+            ],
+            [
+              0.12,
+              -0.12
+            ]
+          ]
+        },
+        "layout": {
+          "laptop": [
+            -0.05499999999999999,
+            0.39,
+            -15.0
+          ],
+          "keyboard": [
+            -0.19,
+            -0.27,
+            15.0
+          ],
+          "mouse": [
+            -0.08,
+            -0.12,
+            -15.0
+          ]
+        },
+        "native_reset_seed": 40,
+        "poses_xyz_wxyz": {
+          "laptop": [
+            -0.054999999701976776,
+            0.38999998569488525,
+            0.01322800014168024,
+            0.9914448857307434,
+            0.0,
+            0.0,
+            -0.13052618503570557
+          ],
+          "keyboard": [
+            -0.1899999976158142,
+            -0.27000001072883606,
+            0.014531664550304413,
+            0.9914448857307434,
+            0.0,
+            0.0,
+            0.13052618503570557
+          ],
+          "mouse": [
+            -0.07999999821186066,
+            -0.11999999731779099,
+            0.015476783737540245,
+            0.13052618503570557,
+            0.0,
+            0.0,
+            0.9914448857307434
+          ]
+        }
+      },
+      "config": {
+        "sim_backend": "physx_cpu",
+        "render_backend": "none",
+        "obs_mode": "state",
+        "control_mode": "pd_joint_pos",
+        "num_envs": 1,
+        "reconfiguration_freq": 0
+      },
+      "actions_and_states": "minimum-gap.npz",
+      "trace_sha256": "5f505fde8b8434f29698ce9085a5d5ff0f882c962b71156a83208c96104f743f",
+      "action_sha256": "cef1dc9a2d4fc087304662630e254c6e1ec6d4a5d5c2cef1df52b2335d6f3544",
+      "events": "minimum-gap-events.json.gz",
+      "events_sha256": "00d5a8962bcc5507943d8d756f4a3a096a068ca088e8d2893d9a6e9a2675c6e8",
+      "video": "minimum-gap.mp4",
+      "film_receipt": "minimum-gap-film.json",
+      "video_sha256": "6e91afd32045fe9c3480399fa0ba041bc135eb1175cc4a4c25285ab473e331a1",
+      "stage_transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          196,
+          1
+        ],
+        [
+          454,
+          2
+        ],
+        [
+          553,
+          3
+        ],
+        [
+          627,
+          4
+        ],
+        [
+          703,
+          5
+        ],
+        [
+          802,
+          6
+        ],
+        [
+          1003,
+          7
+        ]
+      ]
+    }
+  }
+}

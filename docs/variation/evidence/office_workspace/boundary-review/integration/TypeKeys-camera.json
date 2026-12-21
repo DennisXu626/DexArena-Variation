@@ -1,0 +1,333 @@
+{
+  "task": "TypeKeys",
+  "make": {
+    "position_workspace": true,
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb+segmentation",
+    "render_mode": "rgb_array",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0,
+    "reward_mode": "sparse",
+    "robot_init_qpos_noise": 0,
+    "sim_config": {
+      "gpu_memory_config": {
+        "max_rigid_contact_count": 131072,
+        "max_rigid_patch_count": 65536,
+        "found_lost_pairs_capacity": 1048576
+      }
+    },
+    "model_id": "13106",
+    "show_guidance_markers": true,
+    "office_devices_appearance": {
+      "enabled": true,
+      "scheme_id": "original"
+    },
+    "office_keyboard_appearance": {
+      "enabled": true,
+      "scheme_id": "original"
+    }
+  },
+  "trials": [
+    {
+      "selected": 1,
+      "request": {
+        "env_idx": [
+          1
+        ],
+        "workspace_placement": {
+          "1": "far"
+        },
+        "office_devices_appearance": {
+          "scheme_id": "variant_1"
+        },
+        "office_keyboard_appearance": {
+          "scheme_id": "variant_2"
+        }
+      },
+      "held_changed_pixels": 0,
+      "selected_changed_pixels": 12453,
+      "before": [
+        {
+          "png": "initial-0.png",
+          "sha256": "7a87a5460c736c47a88ee3802a07ab4badfd30ea52366fde3909d9bb6af79c1c",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8079,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.15464694797992706,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.1546468734741211,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 7.450580596923828e-08
+          }
+        },
+        {
+          "png": "initial-1.png",
+          "sha256": "9c74e182ed74a11b93ae5ea2b6affa6ff919b266d5c8a6b566db9835d3c38bbb",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8079,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.15464675426483154,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.15464675426483154,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 5.960464477539063e-08
+          }
+        }
+      ],
+      "after": [
+        {
+          "png": "after-env1-0.png",
+          "sha256": "7a87a5460c736c47a88ee3802a07ab4badfd30ea52366fde3909d9bb6af79c1c",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8079,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.15464694797992706,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.1546468734741211,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 7.450580596923828e-08
+          }
+        },
+        {
+          "png": "after-env1-1.png",
+          "sha256": "4d6daeae2ef7152c1e90c50c3b4bde9be6951635bd862d355193b0eca31742c3",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 7566,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.06464672833681107,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.06464672833681107,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 5.960464477539063e-08
+          }
+        }
+      ]
+    },
+    {
+      "selected": 0,
+      "request": {
+        "env_idx": [
+          0
+        ],
+        "position_layout": {
+          "0": {}
+        },
+        "office_devices_appearance": {
+          "scheme_id": "variant_1"
+        },
+        "office_keyboard_appearance": {
+          "scheme_id": "variant_2"
+        }
+      },
+      "held_changed_pixels": 0,
+      "selected_changed_pixels": 15351,
+      "before": [
+        {
+          "png": "after-env1-0.png",
+          "sha256": "7a87a5460c736c47a88ee3802a07ab4badfd30ea52366fde3909d9bb6af79c1c",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 8079,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "original",
+            "office_keyboard_appearance": "original"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.15464694797992706,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.1546468734741211,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 7.450580596923828e-08
+          }
+        },
+        {
+          "png": "after-env1-1.png",
+          "sha256": "4d6daeae2ef7152c1e90c50c3b4bde9be6951635bd862d355193b0eca31742c3",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 7566,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.06464672833681107,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.06464672833681107,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 5.960464477539063e-08
+          }
+        }
+      ],
+      "after": [
+        {
+          "png": "after-env0-0.png",
+          "sha256": "14f02e77a06d6c8b03622b46196290c7a0eb64edaf185ef1fe4379b018350e0a",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 7250,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.2936468720436096,
+              -0.10502427816390991,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.29364681243896484,
+              -0.10502433776855469,
+              0.029572952538728714
+            ],
+            "max_error_m": 5.960464477539063e-08
+          }
+        },
+        {
+          "png": "after-env0-1.png",
+          "sha256": "4d6daeae2ef7152c1e90c50c3b4bde9be6951635bd862d355193b0eca31742c3",
+          "visible_pixels": {
+            "laptop": 12037,
+            "keyboard": 7566,
+            "mouse": 1545
+          },
+          "schemes": {
+            "office_devices_appearance": "variant_1",
+            "office_keyboard_appearance": "variant_2"
+          },
+          "marker": {
+            "target": "link_39",
+            "expected": [
+              -0.06464672833681107,
+              0.460975706577301,
+              0.029572952538728714
+            ],
+            "actual": [
+              -0.06464672833681107,
+              0.46097564697265625,
+              0.029572952538728714
+            ],
+            "max_error_m": 5.960464477539063e-08
+          }
+        }
+      ]
+    }
+  ],
+  "intrinsic_cv": [
+    [
+      384.0,
+      0.0,
+      384.0
+    ],
+    [
+      0.0,
+      384.0,
+      384.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "extrinsic_cv": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.09999999403953552
+    ],
+    [
+      -0.9396926164627075,
+      0.0,
+      -0.34202009439468384,
+      0.0024486780166625977
+    ],
+    [
+      0.34202009439468384,
+      0.0,
+      -0.9396926164627075,
+      1.1484206914901733
+    ]
+  ]
+}

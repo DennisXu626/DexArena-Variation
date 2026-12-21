@@ -1,0 +1,130 @@
+{
+  "physics_and_opt_in_scene_commit": "3f2f6b89cd1961f0a8edbf290f9846ba31f77638",
+  "target_main": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "runtime_sources_git_blob": {
+    "tasks/office_desk/devices_appearance.py": "388810497c8226c32a6c93d33d5b8c742fc8ddf3",
+    "tasks/office_desk/mouse_appearance.py": "804ea2f61bf82bbd7dbea0c3329e5d831b89bab6",
+    "tasks/office_desk/office_desk_click_mouse.py": "e70696a0beb6c14d140a22e4a2cf388c0ab03055",
+    "tasks/office_desk/office_desk_long.py": "901308d39b7da852b5412925d9eea351480b1828",
+    "tasks/office_desk/office_desk_open_laptop.py": "1e2baac3561d8e68ce091868b4e13d2d9ba5353c",
+    "tasks/office_desk/office_desk_type_keys.py": "d03dba1cfb577d1ba5ad705a8535c3d4cc16bd66",
+    "tasks/office_desk/position_layout.py": "89b4a543786768e4198fa4849b625f7b4ea19f79",
+    "tasks/office_desk/position_workspace.py": "fcf1ab408e35a24cbe3739238373a76e18f855ae",
+    "tasks/office_desk/reset_scope.py": "8e22fccf69caa36b47838c90b7f3fdb8ddf8707a",
+    "tasks/office_desk/workspace_neighbours.py": "7418c5d576af2e506b7992a57d617b26d3c1d257",
+    "tasks/office_desk/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tasks/office_desk/shared_desk_bounds.json": "8862dd66c7efbb795aaa88bb44c801c93fc28b65",
+    "tools/variation/office_workspace/review_shared_desk.py": "c9655cc2e78e83a395cf9451cdb754fe98104b33"
+  },
+  "python": {
+    "mani_skill": "3.0.0b22",
+    "torch": "2.6.0+cu124",
+    "sapien": "3.0.3+dexarena.gpu1.wininterop5"
+  },
+  "backend_platform": "Windows local PhysX CPU / CUDA; NVIDIA GeForce RTX 4070 Laptop GPU",
+  "commands": "review_shared_desk.py --data coarse-grid-20261203 --backend {physx_cpu,physx_cuda} --row <row> --output <json>; camera and appearance inputs in archive",
+  "scope": "Three short-task tapes and both indexed resets. RGB+segmentation readback uses the Office base camera and the archived R2 appearance requests.",
+  "results": {
+    "physx_cpu-OfficeDeskClickMouse-Sharpa-v1.json": {
+      "sha256": "2f0028e6adad2046ecfc8be6b23c6dc19ba51672bfdaeb9088d80146f2fe2916",
+      "row": "mouse_-109d1_-575d1_near_15__v0",
+      "first_native_step": [
+        99
+      ],
+      "selected_resets": []
+    },
+    "physx_cpu-OfficeDeskOpenLaptop-Sharpa-v1.json": {
+      "sha256": "27c101cdda442faf3655a897839659b9358043fafdd7537121d010a14e6b35d6",
+      "row": "laptop_145d1_-135d1_regular_0__v18",
+      "first_native_step": [
+        176
+      ],
+      "selected_resets": []
+    },
+    "physx_cpu-OfficeDeskTypeKeys-Sharpa-v1.json": {
+      "sha256": "c747afd34e2ded2b7d57db2b53905faa873569726728242dc51567f3eebe9df6",
+      "row": "keyboard_-60d1_777d1_regular_0__v16",
+      "first_native_step": [
+        637
+      ],
+      "selected_resets": []
+    },
+    "physx_cuda-OfficeDeskClickMouse-Sharpa-v1.json": {
+      "sha256": "0973e9ef3a5c4818d5e2dfddc99255564f87fcd099114f1e5a73628c19a5f9f6",
+      "row": "mouse_-109d1_-575d1_near_15__v0",
+      "first_native_step": [
+        99,
+        99
+      ],
+      "selected_resets": [
+        0,
+        1
+      ]
+    },
+    "physx_cuda-OfficeDeskOpenLaptop-Sharpa-v1.json": {
+      "sha256": "062c5f0237111b05e586848024f80187c207381770bdffb94de77665b83a9e58",
+      "row": "laptop_145d1_-135d1_regular_0__v18",
+      "first_native_step": [
+        176,
+        176
+      ],
+      "selected_resets": [
+        0,
+        1
+      ]
+    },
+    "physx_cuda-OfficeDeskTypeKeys-Sharpa-v1.json": {
+      "sha256": "f8bdf4331f9f6b50bb2ca784f1ba6f45c471f8938bfecc6daea35e56a7a30509",
+      "row": "keyboard_-60d1_777d1_regular_0__v16",
+      "first_native_step": [
+        637,
+        637
+      ],
+      "selected_resets": [
+        0,
+        1
+      ]
+    }
+  },
+  "camera": {
+    "ClickMouse": {
+      "rows": 2,
+      "held_changed_pixels": [
+        0,
+        0
+      ],
+      "source": "rgb/ClickMouse/readback.json",
+      "sha256": "1bb006fadbe4a16ce2553d08a3f020f1000bb8cf48789c8744ae50ff030a250a"
+    },
+    "OpenLaptop": {
+      "rows": 2,
+      "held_changed_pixels": [
+        0,
+        0
+      ],
+      "source": "rgb/OpenLaptop/readback.json",
+      "sha256": "b6e9bf52d06d2e3b9e6153ca7dc7213ba5893c1b0686eab9e1667da00cf85f7e"
+    },
+    "TypeKeys": {
+      "rows": 2,
+      "held_changed_pixels": [
+        0,
+        0
+      ],
+      "source": "rgb/TypeKeys/readback.json",
+      "sha256": "b3e9667a672ff6eaf414b2b484cfea70b4eb4c9846ef34e4a82d5509b6b0e70a"
+    }
+  },
+  "checks": {
+    "Office_unittests": 28,
+    "draws_per_task": 8192
+  },
+  "team_archive": {
+    "path": "/data/home/lyt/office-coarse-grid-20261203/human-review-20261204/office-desk-integration.zip",
+    "sha256": "1114a7d7b63d895ccbb986f63b0655f561d51b73cb39136d42c1adcb0eea9767",
+    "bytes": 8504593,
+    "files_checked": 38,
+    "reader": "lyt",
+    "mode": "0o444"
+  }
+}

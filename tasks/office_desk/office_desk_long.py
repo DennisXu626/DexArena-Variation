@@ -298,6 +298,7 @@ class OfficeDeskLongEnv(BaseEnv):
         render_height: int = 720,
         num_envs: int = 1,
         reconfiguration_freq=None,
+        position_workspace: bool = False,
         **kwargs,
     ):
         runtime_sim_config = kwargs.pop("sim_config", None)
@@ -314,6 +315,15 @@ class OfficeDeskLongEnv(BaseEnv):
                 f"Unsupported office robot {robot_uids!r}; expected one of "
                 f"{sorted(ROBOT_UIDS)}"
             )
+        if not isinstance(position_workspace, bool):
+            raise ValueError("Office position_workspace must be Boolean")
+        if position_workspace and (robot_uids != ROBOT_UID_SHARPA or target_finger_id != 1):
+            raise ValueError("Office rectangular placement requires the screened Sharpa and index fingertips")
+        self.position_workspace = None
+        if position_workspace:
+            from tasks.office_desk.position_workspace import OfficeWorkspace
+            self.position_workspace = OfficeWorkspace("laptop", num_envs)
+        self._workspace_scene = None
         self.show_guidance_markers = pop_guidance_marker_flag(kwargs)
         self.robot_init_qpos_noise = float(robot_init_qpos_noise)
         self.target_finger_id = int(target_finger_id)
@@ -395,7 +405,7 @@ class OfficeDeskLongEnv(BaseEnv):
         self._load_keyboard()
         self._load_mouse()
 
-    def _load_laptop(self):
+    def _load_laptop(self, scene_idx=0, name=None):
         cfg = LAPTOP_MODELS[LAPTOP_MODEL_ID]
         urdf_path = LAPTOP_ASSET_DIR / LAPTOP_MODEL_ID / "mobility.urdf"
         if not urdf_path.is_file():
@@ -412,9 +422,9 @@ class OfficeDeskLongEnv(BaseEnv):
             raise RuntimeError(f"No articulation parsed from {urdf_path}")
         builder = builders[0]
         _use_simplified_laptop_collisions(builder, float(cfg["scale"]), urdf_path)
-        builder.set_scene_idxs([0])
+        builder.set_scene_idxs([scene_idx])
         builder.initial_pose = sapien.Pose(p=[LAPTOP_X, 0.0, 0.0])
-        self.laptop = builder.build(name="laptop-0")
+        self.laptop = builder.build(name=name or "laptop-0")
         self.remove_from_state_dict_registry(self.laptop)
         _configure_task_articulation(self.laptop)
         apply_laptop_masses(self.laptop)
@@ -435,7 +445,7 @@ class OfficeDeskLongEnv(BaseEnv):
         self.laptop_cfg = cfg
         self.laptop_urdf_path = urdf_path
 
-    def _load_keyboard(self):
+    def _load_keyboard(self, scene_idx=0, name=None):
         cfg = KEYBOARD_MODELS["13106"]
         urdf_path = KEYBOARD_ASSET_DIR / "13106" / "mobility.urdf"
         if not urdf_path.is_file():
@@ -467,9 +477,9 @@ class OfficeDeskLongEnv(BaseEnv):
         builder.disable_self_collisions = True
         for lb in builder.link_builders:
             lb.collision_groups[2] |= 1 << 29
-        builder.set_scene_idxs([0])
+        builder.set_scene_idxs([scene_idx])
         builder.initial_pose = sapien.Pose(p=[KEYBOARD_X, 0.0, 0.0])
-        self.keyboard = builder.build(name="keyboard-0")
+        self.keyboard = builder.build(name=name or "keyboard-0")
         self.remove_from_state_dict_registry(self.keyboard)
         _configure_task_articulation(self.keyboard)
         self.add_to_state_dict_registry(self.keyboard)
@@ -501,7 +511,7 @@ class OfficeDeskLongEnv(BaseEnv):
         self.target_key_links = [self.keyboard.links_map[name] for name in TARGET_KEY_LINKS]
         self.target_key_indices = [joint_names.index(jn) for jn in TARGET_KEYS]
 
-    def _load_mouse(self):
+    def _load_mouse(self, scene_idx=0, name=None):
         cfg = MOUSE_MODEL
         urdf_path = MOUSE_ASSET_DIR / cfg["model_id"] / "mobility.urdf"
         if not urdf_path.is_file():
@@ -522,11 +532,11 @@ class OfficeDeskLongEnv(BaseEnv):
         builder.disable_self_collisions = True
         for lb in builder.link_builders:
             lb.collision_groups[2] |= 1 << 29
-        builder.set_scene_idxs([0])
+        builder.set_scene_idxs([scene_idx])
         yaw = float(cfg.get("yaw_offset", 0.0))
         mouse_q = [float(np.cos(0.5 * yaw)), 0.0, 0.0, float(np.sin(0.5 * yaw))]
         builder.initial_pose = sapien.Pose(p=[MOUSE_X, MOUSE_Y, 0.0], q=mouse_q)
-        self.mouse = builder.build(name="mouse-0")
+        self.mouse = builder.build(name=name or "mouse-0")
         self.remove_from_state_dict_registry(self.mouse)
         _configure_task_articulation(self.mouse)
         self.add_to_state_dict_registry(self.mouse)
@@ -692,19 +702,42 @@ class OfficeDeskLongEnv(BaseEnv):
     # Episode reset
     # ------------------------------------------------------------------
 
+    def reset(self, seed=None, options=None):
+        options = dict(options or {})
+        if self.position_workspace is None:
+            if "workspace_placement" in options:
+                raise ValueError("workspace_placement requires position_workspace=True")
+            return super().reset(seed=seed, options=options)
+        if options.get("env_idx") is not None and list(options["env_idx"]) != [0]:
+            raise ValueError("Native Office Long has one environment")
+        if "position_layout" in options:
+            raise ValueError("Use workspace_placement to place all three devices")
+        workspace = self.position_workspace
+        prepared, pending = workspace.prepare([0], seed, options)
+        self._workspace_scene = prepared.get("_workspace_devices", {}).get("0")
+        try:
+            result = super().reset(seed=seed, options=options)
+        finally:
+            self._workspace_scene = None
+        workspace.seeds, workspace.counts, workspace.episodes = pending
+        return result
+
+    def _initial_device_offsets(self, env_idx):
+        if self._workspace_scene is not None:
+            origins = {"laptop": (LAPTOP_X, 0.), "keyboard": (KEYBOARD_X, 0.), "mouse": (MOUSE_X, MOUSE_Y)}
+            return [(self._workspace_scene[name][0] - x, self._workspace_scene[name][1] - y,
+                     math.radians(self._workspace_scene[name][2])) for name, (x, y) in origins.items()]
+        rng = layout_rng(self, int(env_idx[0]))
+        return [uniform_offset(rng, limits[:2], limits[2])
+                for limits in (LONG_LAPTOP_RANDOM, LONG_KEYBOARD_RANDOM, LONG_MOUSE_RANDOM)]
+
     def _initialize_episode(self, env_idx: torch.Tensor, options: dict):
         with torch.device(self.device):
             self.table_scene.initialize(env_idx)
             # TableSceneBuilder.initialize restores its own stock pose.
             set_work_table_pose(self)
 
-            # Per-episode layout, from the episode RNG, with the SAME
-            # half-ranges the three subtasks use by default (laptop_xy_noise, keyboard_random_*,
-            # mouse_xy_noise: 20 mm / 5 deg). Draw order: laptop, keyboard, mouse.
-            rng = layout_rng(self, int(env_idx[0]))
-            ldx, ldy, lyaw = uniform_offset(rng, LONG_LAPTOP_RANDOM[:2], LONG_LAPTOP_RANDOM[2])
-            kdx, kdy, kyaw = uniform_offset(rng, LONG_KEYBOARD_RANDOM[:2], LONG_KEYBOARD_RANDOM[2])
-            mdx, mdy, myaw = uniform_offset(rng, LONG_MOUSE_RANDOM[:2], LONG_MOUSE_RANDOM[2])
+            (ldx, ldy, lyaw), (kdx, kdy, kyaw), (mdx, mdy, myaw) = self._initial_device_offsets(env_idx)
 
             start_angle = np.deg2rad(
                 0.5 * (self.laptop_cfg["start_angle_min_deg"] + self.laptop_cfg["start_angle_max_deg"])

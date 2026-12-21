@@ -1,0 +1,242 @@
+{
+  "scope": "Provisional rectangular resets only. No physical task votes.",
+  "original_mm": {
+    "laptop": [
+      -201,
+      -223,
+      219,
+      -22
+    ],
+    "keyboard": [
+      -242,
+      499,
+      -43,
+      760
+    ],
+    "mouse": [
+      -338,
+      -845,
+      5,
+      -601
+    ]
+  },
+  "approved_counts": {
+    "laptop/xmin": 0,
+    "laptop/ymin": 0,
+    "laptop/xmax": 3,
+    "laptop/ymax": 0,
+    "keyboard/xmin": 0,
+    "keyboard/ymin": 0,
+    "keyboard/xmax": 0,
+    "keyboard/ymax": 2,
+    "mouse/xmin": 0,
+    "mouse/ymin": 0,
+    "mouse/xmax": 5,
+    "mouse/ymax": 0
+  },
+  "reviewed_mm": {
+    "laptop": [
+      -201,
+      -223,
+      204.0,
+      -22
+    ],
+    "keyboard": [
+      -242,
+      499,
+      -43,
+      750.0
+    ],
+    "mouse": [
+      -338,
+      -845,
+      -20.0,
+      -601
+    ]
+  },
+  "preview_mm": {
+    "laptop": [
+      -201,
+      -223,
+      129,
+      -22
+    ],
+    "keyboard": [
+      -242,
+      499,
+      -43,
+      690
+    ],
+    "mouse": [
+      -338,
+      -845,
+      -30,
+      -601
+    ]
+  },
+  "coarse_clearances_mm": {
+    "laptop/keyboard": 29.696638255037676,
+    "laptop/mouse": 86.87068120487751,
+    "keyboard/mouse": 816.0211422359704
+  },
+  "registry_sha256": "9e073b266aedfc447025b7cf0d071ddc659fb9eff32970bf4e8ebce485578511",
+  "driver_sha256": "b37cf67a8db8eee032baf965a4e2678933ce910d61164c35e18c214ece9fbce9",
+  "entry_archive_sha256": "fdc5f508c344da99465bc2af311c43c8fbf1e0b7273796602a4a607402995220",
+  "geometry_git_lf_sha256": "97d1ba1f0418ebfb8a60e8ff57988bf6dd91be7f2fbdc6046a7b33ce454285f1",
+  "coarse_sha256": "3d48eb5bf2dd07873117fa5e6acb893d21a5d637c79365e23f8099791a32005f",
+  "resets_sha256": "cecae27f0c6d8ad607db9dad3b5b1c420dacf7f0900860bd891854dc91728241",
+  "rows": [
+    {
+      "backend": "physx_cpu",
+      "stage": "OpenLaptop",
+      "route": "native",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.1155362476664276e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "TypeKeys",
+      "route": "native",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.1155362476664276e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "ClickMouse",
+      "route": "native",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.1852223858929753e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "Long",
+      "route": "native",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.1155362476664276e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "OpenLaptop",
+      "route": "registered",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.0937575992700315e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "TypeKeys",
+      "route": "registered",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.0937575992700315e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "ClickMouse",
+      "route": "registered",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.1852223858929753e-07
+    },
+    {
+      "backend": "physx_cpu",
+      "stage": "Long",
+      "route": "registered",
+      "scenes": 1,
+      "checks": [
+        "random",
+        "reseed",
+        "boundary",
+        "interior",
+        "rejected",
+        "rejected",
+        "rejected"
+      ],
+      "partial_slots": [],
+      "unselected_native_state_fields": [],
+      "max_xy_error_m": 2.7980804451210872e-08,
+      "max_quaternion_error": 1.0937575992700315e-07
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "source": "a7a29ba2eb888c50dde324727f5f2238ec34ef01",
+  "family": "office",
+  "tree_role": "family",
+  "files": 3,
+  "executed": 28,
+  "skipped": 0,
+  "failed_suites": 0,
+  "runs": [
+    {
+      "file": "test_office_devices_appearance.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_devices_appearance.py",
+      "sha256": "110b11975b1204273a550edf05ad9069f60b6a979ba692ee6a3e62b2771a17e3",
+      "ran": 22,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 1.23,
+      "output": [
+        "test_only_integer_capacity_keys_pass_through_and_physics_stays_locked (test_office_devices_appearance.OfficeCapacityConfig) ... ok",
+        "test_reset_preflight_rejects_before_any_native_write (test_office_devices_appearance.OfficeCapacityConfig) ... ok",
+        "test_closed_triangle_support_includes_interior_touch_and_degenerate_faces (test_office_devices_appearance.OfficeExactUvSafety) ... ok",
+        "test_batched_marker_uses_own_actual_key_pose_and_native_reset_mask (test_office_devices_appearance.OfficeKeyMarkerScope) ... ok",
+        "test_keycap_material_keeps_atlas_sampler_uv_and_restores_original_pixels (test_office_devices_appearance.OfficePartPreparation) ... ok",
+        "test_only_proven_part_is_private_and_all_arrays_survive (test_office_devices_appearance.OfficePartPreparation) ... ok",
+        "test_triangle_partition_preserves_indices_attributes_and_texture_handle (test_office_devices_appearance.OfficePartPreparation) ... ok",
+        "test_explicit_and_render_read_do_not_draw_rng (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_independent_reproducible_per_environment_streams (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_invalid_indices_and_reset_only_fields (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_later_invalid_request_is_atomic_for_rng_materials_records (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_later_unbound_request_is_atomic (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_original_restores_actual_native_and_other_pbr (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_override_precedence_and_records (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_per_env_requires_canonical_keys_and_dictionary_requests (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_two_private_strips_upload_pixels_without_rebinding_or_changing_source (test_office_devices_appearance.OfficeSelections) ... ok",
+        "test_actual_public_ids_forward_with_all_four_precedence_levels (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "test_all_expansion_ids_forward_and_reject_late_typo (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "test_constructor_selection_with_unbound_adapter_and_state_restoration (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "test_disabled_defaults_ignore_selection_and_keep_constructor_only_controls (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "test_keycaps_and_device_channels_select_independently_before_native_reset (test_office_devices_appearance.PublicOfficeReset) ... ok",
+        "test_later_explicit_and_random_errors_do_not_enter_native_reset (test_office_devices_appearance.PublicOfficeReset) ... ok"
+      ]
+    },
+    {
+      "file": "test_office_linux_checks.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_linux_checks.py",
+      "sha256": "ccaf6887a149f8092b0d3d50c32dc29504e78b8f904ac87d3b576e10d02592f6",
+      "ran": 3,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.125,
+      "output": [
+        "test_linux_rejects_missing_capability_before_starting_any_task (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+        "test_linux_requires_native_gpu_and_indexed_capability (test_office_linux_checks.OfficeCheckerPlatforms) ... ok",
+        "test_windows_keeps_original_dll_setup (test_office_linux_checks.OfficeCheckerPlatforms) ... ok"
+      ]
+    },
+    {
+      "file": "test_office_position_workspace.py",
+      "command": "python -m unittest discover -v -s tests -p test_office_position_workspace.py",
+      "sha256": "1944863691036854543f4da42d64db20f28ccd2ffb0fa4fa268c8266fcb8c615",
+      "ran": 3,
+      "skipped": 0,
+      "exit_code": 0,
+      "elapsed_s": 0.112,
+      "output": [
+        "test_batches_are_atomic_and_layout_sequence_is_independent (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+        "test_invalid_numeric_and_conflicting_options (test_office_position_workspace.OfficeWorkspaceTests) ... ok",
+        "test_retained_rectangles_and_presets (test_office_position_workspace.OfficeWorkspaceTests) ... ok"
+      ]
+    }
+  ]
+}

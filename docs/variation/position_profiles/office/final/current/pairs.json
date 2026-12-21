@@ -1,0 +1,1552 @@
+[
+  {
+    "stage": "OpenLaptop",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "laptop_yaw_deg": -3.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0,
+      "laptop_xy_m": [
+        -0.117,
+        -0.11245
+      ]
+    },
+    "active_actor": "laptop",
+    "before": [
+      -0.06100010871887207,
+      -0.12249994277954102,
+      0.01322800014168024,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial": {
+      "0": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "1": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.06100010871887207,
+        -0.12249994277954102,
+        0.01322800014168024,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.061000000685453415,
+        -0.12249994277954102,
+        0.01322800014168024,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.11700010299682617,
+        -0.11245012283325195,
+        0.01322800014168024,
+        0.9996573328971863,
+        0.0,
+        0.0,
+        -0.026176949962973595
+      ],
+      [
+        -0.061000000685453415,
+        -0.12249994277954102,
+        0.01322800014168024,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "full_reset_reference": [
+      -0.11700010299682617,
+      -0.11245012283325195,
+      0.01322800014168024,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      -0.026176949962973595
+    ],
+    "actual": [
+      -0.11700010299682617,
+      -0.11245012283325195,
+      0.01322800014168024,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      -0.026176949962973595
+    ],
+    "pose_errors": {
+      "xy_m": 1.6030082341285365e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.009999897003928237,
+      "full_reset_xyz_m": 0.009999999999999995,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/laptop",
+      "state/articulations/laptop",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/articulations/workspace-keyboard",
+      "state/articulations/workspace-mouse",
+      "state/office_laptop_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 16,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "860b29251727d6a344536a96369daf3483ea1693396ef5e976c4531ba0330b75",
+      "state/articulations/laptop": "a76a641e484805d3ff63c7162c2b73a190d392855719df66bed6fc0837365d23",
+      "state/articulations/workspace-keyboard": "e911d96ae58f049322fb1e37658826e1b17f7a6a1a0bb6a3228f37e535ef728e",
+      "state/articulations/workspace-mouse": "5a11bd20b6b2f50546fddcfa74c4c1ecf2496465c724ee3ae7ed2403c2631f40",
+      "state/office_laptop_task_state": "dfb04ed25a133e6180adb9f470afa6d43318c81a3ca487925610bd5a75e91647",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "534a162f51b27bfb2f1e9c28a1a66c6f9662f6d6fa63eb357dee56d70771ac6d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/laptop": "f69e841cde0ec46fb5391c4739cb5e5d8f79d5ca64aa5bb3a30488a39741924e",
+      "object/keyboard": "11fe92f2062479bff7eb5a5ab23e154f1eae49a4904550b776b8d43ccbeefcaf",
+      "object/mouse": "80300bc9dfc57ab7d874d273e58a7bf30a5850f038214ff9ba1e9dd433f2a268",
+      "camera/base_camera/rgb": "31b9d9bddd7426c997eb215cb4c51306bb449b52cc48d78ba560fd76665353f6",
+      "camera/wrist_camera/rgb": "11dc01b9cd4c86150035e9ecb5725d07313da5db07001d93b9a0d4366e0fc606"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "860b29251727d6a344536a96369daf3483ea1693396ef5e976c4531ba0330b75",
+      "state/articulations/laptop": "a76a641e484805d3ff63c7162c2b73a190d392855719df66bed6fc0837365d23",
+      "state/articulations/workspace-keyboard": "e911d96ae58f049322fb1e37658826e1b17f7a6a1a0bb6a3228f37e535ef728e",
+      "state/articulations/workspace-mouse": "5a11bd20b6b2f50546fddcfa74c4c1ecf2496465c724ee3ae7ed2403c2631f40",
+      "state/office_laptop_task_state": "dfb04ed25a133e6180adb9f470afa6d43318c81a3ca487925610bd5a75e91647",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "534a162f51b27bfb2f1e9c28a1a66c6f9662f6d6fa63eb357dee56d70771ac6d",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/laptop": "f69e841cde0ec46fb5391c4739cb5e5d8f79d5ca64aa5bb3a30488a39741924e",
+      "object/keyboard": "11fe92f2062479bff7eb5a5ab23e154f1eae49a4904550b776b8d43ccbeefcaf",
+      "object/mouse": "80300bc9dfc57ab7d874d273e58a7bf30a5850f038214ff9ba1e9dd433f2a268",
+      "camera/base_camera/rgb": "31b9d9bddd7426c997eb215cb4c51306bb449b52cc48d78ba560fd76665353f6",
+      "camera/wrist_camera/rgb": "11dc01b9cd4c86150035e9ecb5725d07313da5db07001d93b9a0d4366e0fc606"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "ea4edf8d9c9fa0cdce46b07d9b41cda2f7b902370c50bca47bf6352f23cce0ea.png",
+        "after": "b6efcacdb6ef6e2a3234bfad8a64fc50b27726a1f27da506adba0a053cc713dd.png",
+        "pixels": 37493,
+        "max_abs": 186
+      },
+      "base_camera/env1": {
+        "before": "31b9d9bddd7426c997eb215cb4c51306bb449b52cc48d78ba560fd76665353f6.png",
+        "after": "31b9d9bddd7426c997eb215cb4c51306bb449b52cc48d78ba560fd76665353f6.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env0": {
+        "before": "603673fea95f99a1c23baccca024b7862ed6975a0fe16e30edef1e7370452e4a.png",
+        "after": "b96e7dcc301f93a497052a9c3da91bb5423c016e350dbc8b9c2f1e71b2437525.png",
+        "pixels": 61563,
+        "max_abs": 223
+      },
+      "wrist_camera/env1": {
+        "before": "11dc01b9cd4c86150035e9ecb5725d07313da5db07001d93b9a0d4366e0fc606.png",
+        "after": "11dc01b9cd4c86150035e9ecb5725d07313da5db07001d93b9a0d4366e0fc606.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "laptop_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "OpenLaptop",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "laptop_yaw_deg": 3.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0,
+      "laptop_xy_m": [
+        -0.0050000000000000044,
+        -0.11245
+      ]
+    },
+    "active_actor": "laptop",
+    "before": [
+      -0.061000000685453415,
+      -0.12249994277954102,
+      0.01322800014168024,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial": {
+      "0": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "1": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.06100010871887207,
+        -0.12249994277954102,
+        0.01322800014168024,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.061000000685453415,
+        -0.12249994277954102,
+        0.01322800014168024,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.06100010871887207,
+        -0.12249994277954102,
+        0.01322800014168024,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.004999999888241291,
+        -0.11245012283325195,
+        0.01322800014168024,
+        0.9996573328971863,
+        0.0,
+        0.0,
+        0.026176949962973595
+      ]
+    ],
+    "full_reset_reference": [
+      -0.004999999888241291,
+      -0.11245012283325195,
+      0.01322800014168024,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      0.026176949962973595
+    ],
+    "actual": [
+      -0.004999999888241291,
+      -0.11245012283325195,
+      0.01322800014168024,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      0.026176949962973595
+    ],
+    "pose_errors": {
+      "xy_m": 1.2283330280003277e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000000112513114,
+      "full_reset_xyz_m": 0.01,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/laptop",
+      "state/articulations/laptop",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/articulations/workspace-keyboard",
+      "state/articulations/workspace-mouse",
+      "state/office_laptop_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 16,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "3e18a724af02a8a6e40056564e5d701d7c7e78779d13766e54d7475d8640c663",
+      "state/articulations/laptop": "6dfae024a83c2ede9246e9feb7093156030e7513e2cfdf95f2c6c6dfc6a10293",
+      "state/articulations/workspace-keyboard": "62b194a74cd7768f12a488aa9881348dfd310ecfbd59cab08cc20cbbb34820fc",
+      "state/articulations/workspace-mouse": "2fd482802b574a35c557d112f712ce862b996f50689820a976e392daa06f00ee",
+      "state/office_laptop_task_state": "dfb04ed25a133e6180adb9f470afa6d43318c81a3ca487925610bd5a75e91647",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "5cc6605071aa7dfd30ce9fd9dbbefa86a9153773709685092e589622e8a9322a",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/laptop": "320d82bf99920c66115989cccacc7773226e7cd8d3d4e44dea450c7542e1ea00",
+      "object/keyboard": "514d2215ae63a2b980f354048d26317d73e6223a9aae6b68867eacf935d5b59c",
+      "object/mouse": "bc4e13db975b9d359cb5265a5238384252dfedda7d49dd8660960c4333508677",
+      "camera/base_camera/rgb": "ea4edf8d9c9fa0cdce46b07d9b41cda2f7b902370c50bca47bf6352f23cce0ea",
+      "camera/wrist_camera/rgb": "603673fea95f99a1c23baccca024b7862ed6975a0fe16e30edef1e7370452e4a"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "3e18a724af02a8a6e40056564e5d701d7c7e78779d13766e54d7475d8640c663",
+      "state/articulations/laptop": "6dfae024a83c2ede9246e9feb7093156030e7513e2cfdf95f2c6c6dfc6a10293",
+      "state/articulations/workspace-keyboard": "62b194a74cd7768f12a488aa9881348dfd310ecfbd59cab08cc20cbbb34820fc",
+      "state/articulations/workspace-mouse": "2fd482802b574a35c557d112f712ce862b996f50689820a976e392daa06f00ee",
+      "state/office_laptop_task_state": "dfb04ed25a133e6180adb9f470afa6d43318c81a3ca487925610bd5a75e91647",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "5cc6605071aa7dfd30ce9fd9dbbefa86a9153773709685092e589622e8a9322a",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/laptop": "320d82bf99920c66115989cccacc7773226e7cd8d3d4e44dea450c7542e1ea00",
+      "object/keyboard": "514d2215ae63a2b980f354048d26317d73e6223a9aae6b68867eacf935d5b59c",
+      "object/mouse": "bc4e13db975b9d359cb5265a5238384252dfedda7d49dd8660960c4333508677",
+      "camera/base_camera/rgb": "ea4edf8d9c9fa0cdce46b07d9b41cda2f7b902370c50bca47bf6352f23cce0ea",
+      "camera/wrist_camera/rgb": "603673fea95f99a1c23baccca024b7862ed6975a0fe16e30edef1e7370452e4a"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "ea4edf8d9c9fa0cdce46b07d9b41cda2f7b902370c50bca47bf6352f23cce0ea.png",
+        "after": "ea4edf8d9c9fa0cdce46b07d9b41cda2f7b902370c50bca47bf6352f23cce0ea.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "31b9d9bddd7426c997eb215cb4c51306bb449b52cc48d78ba560fd76665353f6.png",
+        "after": "9c3696848c0a1b8b63a6d6334f1b1945f49e044baad8517e01a49fcbe8e6ba9c.png",
+        "pixels": 42429,
+        "max_abs": 204
+      },
+      "wrist_camera/env0": {
+        "before": "603673fea95f99a1c23baccca024b7862ed6975a0fe16e30edef1e7370452e4a.png",
+        "after": "603673fea95f99a1c23baccca024b7862ed6975a0fe16e30edef1e7370452e4a.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env1": {
+        "before": "11dc01b9cd4c86150035e9ecb5725d07313da5db07001d93b9a0d4366e0fc606.png",
+        "after": "5cd231d7f995e80711864f31c7f34cc86a89dd44ac715bf3725600a5e3dda882.png",
+        "pixels": 55626,
+        "max_abs": 223
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "laptop_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "TypeKeys",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_yaw_deg": -3.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.19999999999999998,
+        0.5760000000000001
+      ]
+    },
+    "active_actor": "keyboard",
+    "before": [
+      -0.17199993133544922,
+      0.5690000057220459,
+      0.01453164592385292,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial": {
+      "0": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "1": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.17199993133544922,
+        0.5690000057220459,
+        0.01453164592385292,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.1720000058412552,
+        0.5690000057220459,
+        0.01453164592385292,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.20000004768371582,
+        0.5759999752044678,
+        0.01453164592385292,
+        0.9996573328971863,
+        0.0,
+        0.0,
+        -0.026176949962973595
+      ],
+      [
+        -0.1720000058412552,
+        0.5690000057220459,
+        0.01453164592385292,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "full_reset_reference": [
+      -0.20000004768371582,
+      0.5759999752044678,
+      0.01453164592385292,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      -0.026176949962973595
+    ],
+    "actual": [
+      -0.20000004768371582,
+      0.5759999752044678,
+      0.01453164592385292,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      -0.026176949962973595
+    ],
+    "pose_errors": {
+      "xy_m": 5.374528051621353e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.009999952316314913,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/external_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "marker/key_target_marker",
+      "object/keyboard",
+      "state/articulations/keyboard",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+      "state/articulations/workspace-laptop",
+      "state/articulations/workspace-mouse",
+      "state/office_keyboard_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 18,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "d04a1858ea9d97e995f28ea26007ccdd006dd37c1e03d691419db41acd950025",
+      "state/articulations/keyboard": "8b4f3b8c50fec022067b9f5a5c46919cec0b68d4c5bae9709f5c89b6eb0e5de9",
+      "state/articulations/workspace-laptop": "ae2ffea61f61535593dab22592b35ef59df434858f721d684baac0adab3bd03a",
+      "state/articulations/workspace-mouse": "5a11bd20b6b2f50546fddcfa74c4c1ecf2496465c724ee3ae7ed2403c2631f40",
+      "state/office_keyboard_task_state": "6f906bb453f1fa8f3ac72b5170e9bee1417502a33cf31baa902a9b475f8346bb",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "d325303b60e25cc4d0a0c3785642a80c9b7ef38eb41bd8a3b0ea14eaf5274ea0",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/key_target_marker": "028d96a329a6e09a0efc87b280510e8e6eb92ae3d898dd49532638309f888cda",
+      "object/keyboard": "d424fb5294feffdae9292f84734ab6786509a2bee35f2a4c68a79f63d0e37ee6",
+      "object/laptop": "5a3d7027414764f8dcff76f6e19d4ab1d6d62e2069207f0b49058e134af44b2c",
+      "object/mouse": "80300bc9dfc57ab7d874d273e58a7bf30a5850f038214ff9ba1e9dd433f2a268",
+      "camera/base_camera/rgb": "4841fc614586857e895d642904b8fe6265a034ae75e225bf2768a592ea255f91",
+      "camera/external_camera/rgb": "6d23072de1f16c355e860cc18d9e80dfebe77c75ba559d2f6c447502ff348335",
+      "camera/wrist_camera/rgb": "1c5c90e4efc21e6aed5711c94805f69829d4bcb2712886c9b66b711f0395ae22"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "d04a1858ea9d97e995f28ea26007ccdd006dd37c1e03d691419db41acd950025",
+      "state/articulations/keyboard": "8b4f3b8c50fec022067b9f5a5c46919cec0b68d4c5bae9709f5c89b6eb0e5de9",
+      "state/articulations/workspace-laptop": "ae2ffea61f61535593dab22592b35ef59df434858f721d684baac0adab3bd03a",
+      "state/articulations/workspace-mouse": "5a11bd20b6b2f50546fddcfa74c4c1ecf2496465c724ee3ae7ed2403c2631f40",
+      "state/office_keyboard_task_state": "6f906bb453f1fa8f3ac72b5170e9bee1417502a33cf31baa902a9b475f8346bb",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "d325303b60e25cc4d0a0c3785642a80c9b7ef38eb41bd8a3b0ea14eaf5274ea0",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/key_target_marker": "028d96a329a6e09a0efc87b280510e8e6eb92ae3d898dd49532638309f888cda",
+      "object/keyboard": "d424fb5294feffdae9292f84734ab6786509a2bee35f2a4c68a79f63d0e37ee6",
+      "object/laptop": "5a3d7027414764f8dcff76f6e19d4ab1d6d62e2069207f0b49058e134af44b2c",
+      "object/mouse": "80300bc9dfc57ab7d874d273e58a7bf30a5850f038214ff9ba1e9dd433f2a268",
+      "camera/base_camera/rgb": "4841fc614586857e895d642904b8fe6265a034ae75e225bf2768a592ea255f91",
+      "camera/external_camera/rgb": "6d23072de1f16c355e860cc18d9e80dfebe77c75ba559d2f6c447502ff348335",
+      "camera/wrist_camera/rgb": "1c5c90e4efc21e6aed5711c94805f69829d4bcb2712886c9b66b711f0395ae22"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [
+      {
+        "key": "link_39",
+        "slot": 0,
+        "expected_xyz_m": [
+          -0.2101369947195053,
+          0.47136667370796204,
+          0.029572946950793266
+        ],
+        "measured_xyz_m": [
+          -0.21013689041137695,
+          0.47136664390563965,
+          0.029572946950793266
+        ],
+        "error_m": 1.0848209096909341e-07
+      },
+      {
+        "key": "link_39",
+        "slot": 0,
+        "expected_xyz_m": [
+          -0.17664487659931183,
+          0.463975727558136,
+          0.029558854177594185
+        ],
+        "measured_xyz_m": [
+          -0.17664487659931183,
+          0.4639756679534912,
+          0.029558854177594185
+        ],
+        "error_m": 5.960464477539063e-08
+      }
+    ],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "ff5e625d0809c5947debfdb619b57fcaee4030e8a7e1c793395201fea8b0afb6.png",
+        "after": "5f8ed3b5b884875ca028a4e09379353800314f112c714c1b02cc74a22741f65c.png",
+        "pixels": 34231,
+        "max_abs": 197
+      },
+      "base_camera/env1": {
+        "before": "4841fc614586857e895d642904b8fe6265a034ae75e225bf2768a592ea255f91.png",
+        "after": "4841fc614586857e895d642904b8fe6265a034ae75e225bf2768a592ea255f91.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "external_camera/env0": {
+        "before": "528db7d9b082fce3570d69ecc37064ac24c250f992d146fc7505b833e0639461.png",
+        "after": "5e8db20d1c955c9334a05e7dd3944ca1c94b0527bac8d52ead72ef77dbda0a0e.png",
+        "pixels": 13782,
+        "max_abs": 216
+      },
+      "external_camera/env1": {
+        "before": "6d23072de1f16c355e860cc18d9e80dfebe77c75ba559d2f6c447502ff348335.png",
+        "after": "6d23072de1f16c355e860cc18d9e80dfebe77c75ba559d2f6c447502ff348335.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env0": {
+        "before": "258cd37e8f4fd8aa99198d8f7fc4647b8880a02a4d36132eb70dea48040de7d5.png",
+        "after": "5841e08638fff098a76fd3a844002cb085f6455b0d33feb844e2d6e97c772913.png",
+        "pixels": 63562,
+        "max_abs": 221
+      },
+      "wrist_camera/env1": {
+        "before": "1c5c90e4efc21e6aed5711c94805f69829d4bcb2712886c9b66b711f0395ae22.png",
+        "after": "1c5c90e4efc21e6aed5711c94805f69829d4bcb2712886c9b66b711f0395ae22.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_yaw_deg": 0.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "TypeKeys",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_yaw_deg": 3.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.144,
+        0.5760000000000001
+      ]
+    },
+    "active_actor": "keyboard",
+    "before": [
+      -0.1720000058412552,
+      0.5690000057220459,
+      0.01453164592385292,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial": {
+      "0": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "1": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.17199993133544922,
+        0.5690000057220459,
+        0.01453164592385292,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.1720000058412552,
+        0.5690000057220459,
+        0.01453164592385292,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.17199993133544922,
+        0.5690000057220459,
+        0.01453164592385292,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.14399999380111694,
+        0.5759999752044678,
+        0.01453164592385292,
+        0.9996573328971863,
+        0.0,
+        0.0,
+        0.026176949962973595
+      ]
+    ],
+    "full_reset_reference": [
+      -0.14399999380111694,
+      0.5759999752044678,
+      0.01453164592385292,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      0.026176949962973595
+    ],
+    "actual": [
+      -0.14399999380111694,
+      0.5759999752044678,
+      0.01453164592385292,
+      0.9996573328971863,
+      0.0,
+      0.0,
+      0.026176949962973595
+    ],
+    "pose_errors": {
+      "xy_m": 2.555864966622826e-08,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000006198913796,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6583337014708377e-07,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/external_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "marker/key_target_marker",
+      "object/keyboard",
+      "state/articulations/keyboard",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base",
+      "state/articulations/workspace-laptop",
+      "state/articulations/workspace-mouse",
+      "state/office_keyboard_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 18,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "51b6dd1b1601c1e7db70247e616673bc3427ce565198aba0bbf71d47514583d5",
+      "state/articulations/keyboard": "25b225b3fb3c5d25a5c80d2e60a4cbde017029be9dceae1928b3b874b787358e",
+      "state/articulations/workspace-laptop": "53077058ac33c24a3133b201613071026b0db91c8bf32ffa076bc29948b209b5",
+      "state/articulations/workspace-mouse": "2fd482802b574a35c557d112f712ce862b996f50689820a976e392daa06f00ee",
+      "state/office_keyboard_task_state": "6f906bb453f1fa8f3ac72b5170e9bee1417502a33cf31baa902a9b475f8346bb",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "01faf2902e8848c04a2f1194b86e28981970baf66e1aca89dbaa36f7785b497a",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/key_target_marker": "674ff78ea3241104b20dec60691ac660284414bcf9d388a076434835c8a484f1",
+      "object/keyboard": "214cc934f44af187402aca0b96063c1372768ba4847f0ac425c05df07c0667fb",
+      "object/laptop": "e40a459954a569de391db1a6be46cb150cd7a128e0eed910212c96d956fc2035",
+      "object/mouse": "bc4e13db975b9d359cb5265a5238384252dfedda7d49dd8660960c4333508677",
+      "camera/base_camera/rgb": "ff5e625d0809c5947debfdb619b57fcaee4030e8a7e1c793395201fea8b0afb6",
+      "camera/external_camera/rgb": "528db7d9b082fce3570d69ecc37064ac24c250f992d146fc7505b833e0639461",
+      "camera/wrist_camera/rgb": "258cd37e8f4fd8aa99198d8f7fc4647b8880a02a4d36132eb70dea48040de7d5"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/articulations/panda_sharpa_hand_left_angled_mobile_base": "51b6dd1b1601c1e7db70247e616673bc3427ce565198aba0bbf71d47514583d5",
+      "state/articulations/keyboard": "25b225b3fb3c5d25a5c80d2e60a4cbde017029be9dceae1928b3b874b787358e",
+      "state/articulations/workspace-laptop": "53077058ac33c24a3133b201613071026b0db91c8bf32ffa076bc29948b209b5",
+      "state/articulations/workspace-mouse": "2fd482802b574a35c557d112f712ce862b996f50689820a976e392daa06f00ee",
+      "state/office_keyboard_task_state": "6f906bb453f1fa8f3ac72b5170e9bee1417502a33cf31baa902a9b475f8346bb",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "01faf2902e8848c04a2f1194b86e28981970baf66e1aca89dbaa36f7785b497a",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "marker/key_target_marker": "674ff78ea3241104b20dec60691ac660284414bcf9d388a076434835c8a484f1",
+      "object/keyboard": "214cc934f44af187402aca0b96063c1372768ba4847f0ac425c05df07c0667fb",
+      "object/laptop": "e40a459954a569de391db1a6be46cb150cd7a128e0eed910212c96d956fc2035",
+      "object/mouse": "bc4e13db975b9d359cb5265a5238384252dfedda7d49dd8660960c4333508677",
+      "camera/base_camera/rgb": "ff5e625d0809c5947debfdb619b57fcaee4030e8a7e1c793395201fea8b0afb6",
+      "camera/external_camera/rgb": "528db7d9b082fce3570d69ecc37064ac24c250f992d146fc7505b833e0639461",
+      "camera/wrist_camera/rgb": "258cd37e8f4fd8aa99198d8f7fc4647b8880a02a4d36132eb70dea48040de7d5"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [
+      {
+        "key": "link_39",
+        "slot": 0,
+        "expected_xyz_m": [
+          -0.17664487659931183,
+          0.463975727558136,
+          0.029558854177594185
+        ],
+        "measured_xyz_m": [
+          -0.17664480209350586,
+          0.4639756679534912,
+          0.029558854177594185
+        ],
+        "error_m": 9.541398640621973e-08
+      },
+      {
+        "key": "link_39",
+        "slot": 0,
+        "expected_xyz_m": [
+          -0.14314383268356323,
+          0.4708802402019501,
+          0.029572956264019012
+        ],
+        "measured_xyz_m": [
+          -0.14314383268356323,
+          0.47088027000427246,
+          0.029572956264019012
+        ],
+        "error_m": 2.9802322387695312e-08
+      }
+    ],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "ff5e625d0809c5947debfdb619b57fcaee4030e8a7e1c793395201fea8b0afb6.png",
+        "after": "ff5e625d0809c5947debfdb619b57fcaee4030e8a7e1c793395201fea8b0afb6.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "4841fc614586857e895d642904b8fe6265a034ae75e225bf2768a592ea255f91.png",
+        "after": "524c369f47efa3944da3d587947f60181aef051821dad20e317352481f8c84f0.png",
+        "pixels": 35267,
+        "max_abs": 195
+      },
+      "external_camera/env0": {
+        "before": "528db7d9b082fce3570d69ecc37064ac24c250f992d146fc7505b833e0639461.png",
+        "after": "528db7d9b082fce3570d69ecc37064ac24c250f992d146fc7505b833e0639461.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "external_camera/env1": {
+        "before": "6d23072de1f16c355e860cc18d9e80dfebe77c75ba559d2f6c447502ff348335.png",
+        "after": "ec2e988a69e8b91f3215f8e174e8950ce46899efbc6e9f7c8b3b1e66c6596dfc.png",
+        "pixels": 15219,
+        "max_abs": 217
+      },
+      "wrist_camera/env0": {
+        "before": "258cd37e8f4fd8aa99198d8f7fc4647b8880a02a4d36132eb70dea48040de7d5.png",
+        "after": "258cd37e8f4fd8aa99198d8f7fc4647b8880a02a4d36132eb70dea48040de7d5.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env1": {
+        "before": "1c5c90e4efc21e6aed5711c94805f69829d4bcb2712886c9b66b711f0395ae22.png",
+        "after": "2ea944b62043261a0e10c6d7341d16384ba9e590ab8263ca5dade99d8afd592d.png",
+        "pixels": 40725,
+        "max_abs": 221
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_yaw_deg": 0.0,
+      "mouse_xy_m": [
+        -0.209,
+        -0.698
+      ],
+      "mouse_yaw_deg": 0.0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "ClickMouse",
+    "profile": "rectangular",
+    "selected": 0,
+    "held": 1,
+    "request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_yaw_deg": -3.0,
+      "mouse_xy_m": [
+        -0.26060000000000005,
+        -0.6883
+      ]
+    },
+    "active_actor": "mouse",
+    "before": [
+      -0.2090001106262207,
+      -0.6979999542236328,
+      0.015476773492991924,
+      -4.371138828673793e-08,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "initial": {
+      "0": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "1": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.2090001106262207,
+        -0.6979999542236328,
+        0.015476773492991924,
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        -0.20900000631809235,
+        -0.6979999542236328,
+        0.015476773492991924,
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.26060009002685547,
+        -0.6883001327514648,
+        0.015476773492991924,
+        0.026176877319812775,
+        0.0,
+        0.0,
+        0.9996573328971863
+      ],
+      [
+        -0.20900000631809235,
+        -0.6979999542236328,
+        0.015476773492991924,
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "full_reset_reference": [
+      -0.26060009002685547,
+      -0.6883001327514648,
+      0.015476773492991924,
+      0.026176877319812775,
+      0.0,
+      0.0,
+      0.9996573328971863
+    ],
+    "actual": [
+      -0.26060009002685547,
+      -0.6883001327514648,
+      0.015476773492991924,
+      0.026176877319812775,
+      0.0,
+      0.0,
+      0.9996573328971863
+    ],
+    "pose_errors": {
+      "xy_m": 1.603988344969422e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 8.155607105209128e-06,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.009999909974025748,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 8.155607105209128e-06,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/mouse",
+      "state/articulations/mouse",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/articulations/workspace-keyboard",
+      "state/articulations/workspace-laptop",
+      "state/office_mouse_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 16,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "adb3770a65a8b3a27e8722d6bcac2091b72e553234377918e7746b7f0bd85786",
+      "state/articulations/mouse": "40029d09c7ba6b07ee285f24c99d76625c385eaed3303e1bca5a717417d27bd9",
+      "state/articulations/workspace-laptop": "ae2ffea61f61535593dab22592b35ef59df434858f721d684baac0adab3bd03a",
+      "state/articulations/workspace-keyboard": "e911d96ae58f049322fb1e37658826e1b17f7a6a1a0bb6a3228f37e535ef728e",
+      "state/office_mouse_task_state": "70d2a80a41aa9d7f94c7ad4bfc6f6bf87c779d64ecc4c2d44fc76d542cbcd25d",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "a56e5757015c4618de77ec1d0fe8178ece8e769b1aa66a0c72b741edf9066dc8",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/mouse": "eeb464efb7ae5606964a3e8d845074b9554afa55969fb031af6bddddac70617e",
+      "object/laptop": "5a3d7027414764f8dcff76f6e19d4ab1d6d62e2069207f0b49058e134af44b2c",
+      "object/keyboard": "11fe92f2062479bff7eb5a5ab23e154f1eae49a4904550b776b8d43ccbeefcaf",
+      "camera/base_camera/rgb": "dad12eefe433bffe690d5b3d560b652627efb834647ef7a604c91ea9f14f160f",
+      "camera/wrist_camera/rgb": "d9ec2005588c8ce644b045fd5a60a99cb14642e9f8ae406aa69aac0ecb62900f"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "ea4b3a4847fd9c458260a0eec075c42894c4c5199c43d2f7c1a68398c5a79a93",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "adb3770a65a8b3a27e8722d6bcac2091b72e553234377918e7746b7f0bd85786",
+      "state/articulations/mouse": "40029d09c7ba6b07ee285f24c99d76625c385eaed3303e1bca5a717417d27bd9",
+      "state/articulations/workspace-laptop": "ae2ffea61f61535593dab22592b35ef59df434858f721d684baac0adab3bd03a",
+      "state/articulations/workspace-keyboard": "e911d96ae58f049322fb1e37658826e1b17f7a6a1a0bb6a3228f37e535ef728e",
+      "state/office_mouse_task_state": "70d2a80a41aa9d7f94c7ad4bfc6f6bf87c779d64ecc4c2d44fc76d542cbcd25d",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "a56e5757015c4618de77ec1d0fe8178ece8e769b1aa66a0c72b741edf9066dc8",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/mouse": "eeb464efb7ae5606964a3e8d845074b9554afa55969fb031af6bddddac70617e",
+      "object/laptop": "5a3d7027414764f8dcff76f6e19d4ab1d6d62e2069207f0b49058e134af44b2c",
+      "object/keyboard": "11fe92f2062479bff7eb5a5ab23e154f1eae49a4904550b776b8d43ccbeefcaf",
+      "camera/base_camera/rgb": "dad12eefe433bffe690d5b3d560b652627efb834647ef7a604c91ea9f14f160f",
+      "camera/wrist_camera/rgb": "d9ec2005588c8ce644b045fd5a60a99cb14642e9f8ae406aa69aac0ecb62900f"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "36b3e8b5254514c78967daa7b7ac714e5fd98fafa5ca3a7cf1e874947e9f101c.png",
+        "after": "be15f329e2052d8dae5749f4e9f9a7104a5940e0e3c0dfcda4b416b8df8eb943.png",
+        "pixels": 31102,
+        "max_abs": 195
+      },
+      "base_camera/env1": {
+        "before": "dad12eefe433bffe690d5b3d560b652627efb834647ef7a604c91ea9f14f160f.png",
+        "after": "dad12eefe433bffe690d5b3d560b652627efb834647ef7a604c91ea9f14f160f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env0": {
+        "before": "7fe0c32262c4ae8e07b4a259a5ba22380671c58fd6e55bbbb90f00aa223c912f.png",
+        "after": "8000a47ad97a5566df6b23a192cea5904b4b7d94050117de04561dca872c4669.png",
+        "pixels": 67097,
+        "max_abs": 224
+      },
+      "wrist_camera/env1": {
+        "before": "d9ec2005588c8ce644b045fd5a60a99cb14642e9f8ae406aa69aac0ecb62900f.png",
+        "after": "d9ec2005588c8ce644b045fd5a60a99cb14642e9f8ae406aa69aac0ecb62900f.png",
+        "pixels": 0,
+        "max_abs": 0
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_yaw_deg": 0.0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  },
+  {
+    "stage": "ClickMouse",
+    "profile": "rectangular",
+    "selected": 1,
+    "held": 0,
+    "request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_yaw_deg": 3.0,
+      "mouse_xy_m": [
+        -0.15740000000000004,
+        -0.6883
+      ]
+    },
+    "active_actor": "mouse",
+    "before": [
+      -0.20900000631809235,
+      -0.6979999542236328,
+      0.015476773492991924,
+      -4.371138828673793e-08,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "initial": {
+      "0": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "1": {
+        "laptop_xy_m": [
+          -0.061,
+          -0.1225
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.172,
+          0.569
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          -0.209,
+          -0.698
+        ],
+        "mouse_yaw_deg": 0.0
+      }
+    },
+    "seed": 17,
+    "local_seed": null,
+    "poses_before": [
+      [
+        -0.2090001106262207,
+        -0.6979999542236328,
+        0.015476773492991924,
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        -0.20900000631809235,
+        -0.6979999542236328,
+        0.015476773492991924,
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "poses_after": [
+      [
+        -0.2090001106262207,
+        -0.6979999542236328,
+        0.015476773492991924,
+        -4.371138828673793e-08,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        -0.1573999971151352,
+        -0.6883001327514648,
+        0.015476773492991924,
+        -0.02617696300148964,
+        0.0,
+        0.0,
+        0.9996573328971863
+      ]
+    ],
+    "full_reset_reference": [
+      -0.1573999971151352,
+      -0.6883001327514648,
+      0.015476773492991924,
+      -0.02617696300148964,
+      0.0,
+      0.0,
+      0.9996573328971863
+    ],
+    "actual": [
+      -0.1573999971151352,
+      -0.6883001327514648,
+      0.015476773492991924,
+      -0.02617696300148964,
+      0.0,
+      0.0,
+      0.9996573328971863
+    ],
+    "pose_errors": {
+      "xy_m": 1.3278280708458793e-07,
+      "full_reset_xyz_m": 0.0,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6594252656432218e-06,
+      "passed": true
+    },
+    "displaced_by_10mm": {
+      "xy_m": 0.010000002885746003,
+      "full_reset_xyz_m": 0.010000000000000009,
+      "full_reset_quaternion_l2": 0.0,
+      "yaw_deg": 1.6594252656432218e-06,
+      "passed": false
+    },
+    "selected_changes": [
+      "camera/base_camera/rgb",
+      "camera/wrist_camera/rgb",
+      "controller/arm",
+      "elapsed",
+      "object/mouse",
+      "state/articulations/mouse",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base",
+      "state/articulations/workspace-keyboard",
+      "state/articulations/workspace-laptop",
+      "state/office_mouse_task_state"
+    ],
+    "held_changes": [],
+    "held_channels": 16,
+    "held_hashes_before": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "fadd3db1dc1e46a675bc39076854093ae6c63ee5d4f71cee05de15cffdf8d389",
+      "state/articulations/mouse": "ff31deabaa91e80f308edae893a5cceb01ca2d70839f7aaf0777e15487568c29",
+      "state/articulations/workspace-laptop": "53077058ac33c24a3133b201613071026b0db91c8bf32ffa076bc29948b209b5",
+      "state/articulations/workspace-keyboard": "62b194a74cd7768f12a488aa9881348dfd310ecfbd59cab08cc20cbbb34820fc",
+      "state/office_mouse_task_state": "70d2a80a41aa9d7f94c7ad4bfc6f6bf87c779d64ecc4c2d44fc76d542cbcd25d",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "f3089db377cd81606c049f4dcc67beed927d66a86b723dca31614c481be26bf6",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/mouse": "c865547c932c766b21d00354eb94522f4d8bb981d90b5cb78b1eb243a9ecedae",
+      "object/laptop": "e40a459954a569de391db1a6be46cb150cd7a128e0eed910212c96d956fc2035",
+      "object/keyboard": "514d2215ae63a2b980f354048d26317d73e6223a9aae6b68867eacf935d5b59c",
+      "camera/base_camera/rgb": "36b3e8b5254514c78967daa7b7ac714e5fd98fafa5ca3a7cf1e874947e9f101c",
+      "camera/wrist_camera/rgb": "7fe0c32262c4ae8e07b4a259a5ba22380671c58fd6e55bbbb90f00aa223c912f"
+    },
+    "held_hashes_after": {
+      "state/actors/table-workspace": "0312da59a29db7216a1aae5f57c6331db4e7ef4613853734dd0f1df9cf5daea6",
+      "state/articulations/panda_sharpa_hand_right_angled_mobile_base": "fadd3db1dc1e46a675bc39076854093ae6c63ee5d4f71cee05de15cffdf8d389",
+      "state/articulations/mouse": "ff31deabaa91e80f308edae893a5cceb01ca2d70839f7aaf0777e15487568c29",
+      "state/articulations/workspace-laptop": "53077058ac33c24a3133b201613071026b0db91c8bf32ffa076bc29948b209b5",
+      "state/articulations/workspace-keyboard": "62b194a74cd7768f12a488aa9881348dfd310ecfbd59cab08cc20cbbb34820fc",
+      "state/office_mouse_task_state": "70d2a80a41aa9d7f94c7ad4bfc6f6bf87c779d64ecc4c2d44fc76d542cbcd25d",
+      "elapsed": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "controller/arm": "f3089db377cd81606c049f4dcc67beed927d66a86b723dca31614c481be26bf6",
+      "controller/hand": "10eef285deef7a4b7c82b22aa53589b7833df29de3814649c772bbd5c832f365",
+      "drive/position": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "drive/velocity": "5b517952cbe9c4c147bc3f3434f9d82409e76d09ea58905aefe7fb5415912d9a",
+      "object/mouse": "c865547c932c766b21d00354eb94522f4d8bb981d90b5cb78b1eb243a9ecedae",
+      "object/laptop": "e40a459954a569de391db1a6be46cb150cd7a128e0eed910212c96d956fc2035",
+      "object/keyboard": "514d2215ae63a2b980f354048d26317d73e6223a9aae6b68867eacf935d5b59c",
+      "camera/base_camera/rgb": "36b3e8b5254514c78967daa7b7ac714e5fd98fafa5ca3a7cf1e874947e9f101c",
+      "camera/wrist_camera/rgb": "7fe0c32262c4ae8e07b4a259a5ba22380671c58fd6e55bbbb90f00aa223c912f"
+    },
+    "held_record_preserved": true,
+    "streams_preserved": true,
+    "key_markers": [],
+    "rgb": {
+      "base_camera/env0": {
+        "before": "36b3e8b5254514c78967daa7b7ac714e5fd98fafa5ca3a7cf1e874947e9f101c.png",
+        "after": "36b3e8b5254514c78967daa7b7ac714e5fd98fafa5ca3a7cf1e874947e9f101c.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "base_camera/env1": {
+        "before": "dad12eefe433bffe690d5b3d560b652627efb834647ef7a604c91ea9f14f160f.png",
+        "after": "a89d15e85d6d185b37a4f71735a205e4cd71218da0ee385d1848e2a4a560ac00.png",
+        "pixels": 35295,
+        "max_abs": 211
+      },
+      "wrist_camera/env0": {
+        "before": "7fe0c32262c4ae8e07b4a259a5ba22380671c58fd6e55bbbb90f00aa223c912f.png",
+        "after": "7fe0c32262c4ae8e07b4a259a5ba22380671c58fd6e55bbbb90f00aa223c912f.png",
+        "pixels": 0,
+        "max_abs": 0
+      },
+      "wrist_camera/env1": {
+        "before": "d9ec2005588c8ce644b045fd5a60a99cb14642e9f8ae406aa69aac0ecb62900f.png",
+        "after": "7ee8efbe6807dd9d6a944ac8af515ba3f28d12e25cef68816b209233e1fe081a.png",
+        "pixels": 49458,
+        "max_abs": 223
+      }
+    },
+    "passed": true,
+    "partial_request": {
+      "laptop_xy_m": [
+        -0.061,
+        -0.1225
+      ],
+      "laptop_yaw_deg": 0.0,
+      "keyboard_xy_m": [
+        -0.172,
+        0.569
+      ],
+      "keyboard_yaw_deg": 0.0,
+      "mouse_yaw_deg": 0.0
+    },
+    "partial_draws": [
+      0,
+      1,
+      2
+    ],
+    "held_stream_preserved": true
+  }
+]

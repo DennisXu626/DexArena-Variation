@@ -1,0 +1,227 @@
+{
+  "code_head": "660d67ef01c03824d069f3918b2838c161b2b5f8",
+  "tested_tree": "6a00ab7e7c409e6d29b52e3a598fd4698b5ef64d",
+  "profile": "rectangular",
+  "uid": "OfficeDeskLongRectangular-Sharpa-v1",
+  "explicit_resets_per_case": 1,
+  "input_source_file_count": 623,
+  "input_source_sha256": "de5f8831abe62cd2e699dcbeb68bcfcba23e47f0aea15fc6668b7e115bd11b98",
+  "action_manifest_sha256": "b0aa58ab951bf89097326b9aaf8f6da352bdd5e1435cea9c217cf9396618cac6",
+  "cuda_runner_sha256": "54c091ee0b60c7fb568cf24da80584033ac128eea46874d812de179e4281e3ea",
+  "cuda_wheel_sha256": "6f39b4afb860aae767f4f734108c17e579a3b04c0360d6fdb2cc85c11caeefe1",
+  "comparison": "Single-scene PhysX CUDA replay of the exact PairPC CPU tapes, to the last recorded command.",
+  "counts": {
+    "planned": 4,
+    "completed": 4,
+    "cpu_native_success": 4,
+    "cuda_native_success": 0
+  },
+  "rows": {
+    "outer-lid": {
+      "job": "165677",
+      "steps": 1026,
+      "request": {
+        "laptop_xy_m": [
+          -0.055,
+          0.39
+        ],
+        "laptop_yaw_deg": 30.0,
+        "keyboard_xy_m": [
+          -0.235,
+          -0.12
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.025,
+          -0.195
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "seed": 40,
+      "cpu_first_native_success": 1026,
+      "cuda_first_native_success": null,
+      "cuda_final_native_stage": 0,
+      "cuda_hinge_peak_deg": 84.22774505615234,
+      "cpu_hinge_peak_deg": 90.95887756347656,
+      "cpu_lid_stage_step": 264,
+      "cuda_lid_stage_step": null,
+      "initial_shape_translation_error_m": {
+        "laptop": 0.0,
+        "keyboard": 1.862645149230957e-08,
+        "mouse": 7.450580596923828e-09
+      },
+      "initial_max_joint_error_rad": 0.0,
+      "first_joint_error_above_0_02_rad": 36,
+      "max_joint_error_rad": 1.7305783033370972,
+      "matched_action_sha256": "a29cdc0bdf1b936b41f128a38051c61bffab1107f5e8d3bd47c34642855a1aa6",
+      "trace_sha256": "acf5c687f2b71d194db9544555fd8dea860dc6e68c4ec2d3b72fecf4b1335910",
+      "cpu_trace_sha256": "4d6a628a7ba111019db2e3bef9c021af53c13997dec92f984e732991f30b16d9",
+      "cuda_receipt_sha256": "5eadbe529ca9ca1fe39cb9a19edc0fb947e2d569717188cca0721cbb41d297f5",
+      "sdk_receipt_sha256": "b77054051acf4623f7ea464e3927e82ca5c12b583a40c4c782fd4d250714dc07",
+      "matched_imported_repo_python_files": 130,
+      "model": "NVIDIA A800-SXM4-40GB",
+      "sdk_sha256": "a358fc3c5c4b78b96025ddc73feea28dd4e6b1f646e9f5139525264e77bbe265",
+      "scheduler_state": "COMPLETED",
+      "scheduler_exit": "0:0",
+      "allocated_shard_seconds": 5110,
+      "restarts": 0
+    },
+    "far-keyboard": {
+      "job": "165678",
+      "steps": 1116,
+      "request": {
+        "keyboard_xy_m": [
+          -0.19,
+          -0.27
+        ],
+        "keyboard_yaw_deg": 30.0,
+        "laptop_xy_m": [
+          -0.085,
+          0.315
+        ],
+        "laptop_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.025,
+          -0.195
+        ],
+        "mouse_yaw_deg": 0.0
+      },
+      "seed": 40,
+      "cpu_first_native_success": 1116,
+      "cuda_first_native_success": null,
+      "cuda_final_native_stage": 0,
+      "cuda_hinge_peak_deg": 68.13302612304688,
+      "cpu_hinge_peak_deg": 132.12001037597656,
+      "cpu_lid_stage_step": 184,
+      "cuda_lid_stage_step": null,
+      "initial_shape_translation_error_m": {
+        "laptop": 0.0,
+        "keyboard": 1.862645149230957e-08,
+        "mouse": 7.450580596923828e-09
+      },
+      "initial_max_joint_error_rad": 0.0,
+      "first_joint_error_above_0_02_rad": 35,
+      "max_joint_error_rad": 1.054423451423645,
+      "matched_action_sha256": "a0614c22e7cfdb37ad37424dee40ba5a8e83a59babaa8e890791a142a49282f0",
+      "trace_sha256": "705d3035b46282ed04ade498a510cc9a2271cd86355e150a1ac9f258b1c540fc",
+      "cpu_trace_sha256": "139628ad1219fe8bfc3999411ddf533228d112af358cab6fc5a1b037f8023313",
+      "cuda_receipt_sha256": "f87f9842ca677b68b63a9c96765676d3dd197876c208a74fdd7ca7675b2d282c",
+      "sdk_receipt_sha256": "6a3e29000db8e974f3a72ec0a9ac28ded31e768a8762a9f517fe99f9e33f54ea",
+      "matched_imported_repo_python_files": 130,
+      "model": "NVIDIA A800-SXM4-40GB",
+      "sdk_sha256": "a358fc3c5c4b78b96025ddc73feea28dd4e6b1f646e9f5139525264e77bbe265",
+      "scheduler_state": "COMPLETED",
+      "scheduler_exit": "0:0",
+      "allocated_shard_seconds": 6688,
+      "restarts": 0
+    },
+    "far-mouse": {
+      "job": "165679",
+      "steps": 1006,
+      "request": {
+        "laptop_xy_m": [
+          -0.085,
+          0.315
+        ],
+        "laptop_yaw_deg": 0.0,
+        "keyboard_xy_m": [
+          -0.235,
+          -0.12
+        ],
+        "keyboard_yaw_deg": 0.0,
+        "mouse_xy_m": [
+          0.12,
+          -0.12
+        ],
+        "mouse_yaw_deg": -30.0
+      },
+      "seed": 40,
+      "cpu_first_native_success": 1006,
+      "cuda_first_native_success": null,
+      "cuda_final_native_stage": 0,
+      "cuda_hinge_peak_deg": 68.13302612304688,
+      "cpu_hinge_peak_deg": 132.12001037597656,
+      "cpu_lid_stage_step": 184,
+      "cuda_lid_stage_step": null,
+      "initial_shape_translation_error_m": {
+        "laptop": 0.0,
+        "keyboard": 1.862645149230957e-08,
+        "mouse": 7.450580596923828e-09
+      },
+      "initial_max_joint_error_rad": 0.0,
+      "first_joint_error_above_0_02_rad": 35,
+      "max_joint_error_rad": 1.4180703163146973,
+      "matched_action_sha256": "96d73aa1a7bd068751462cce4a00530c4c1fcb31e96b57a58f43510203325c7e",
+      "trace_sha256": "8d6e63d4bf3116302a6b4a0e42407512343076a45a43837a8868403f15964302",
+      "cpu_trace_sha256": "fa4679ee2849ee62285297562addca3922d992a4b495aed4c66ff8f9d27820c4",
+      "cuda_receipt_sha256": "0f78f424a68d614fd751a104fc9bf7e3ee9df55c8d454850d66ec21b6050e3a4",
+      "sdk_receipt_sha256": "b28a152937ecf0caaa5f5d3e2f1d9314fd4c3ad9430919aaa73f74e44c9fd852",
+      "matched_imported_repo_python_files": 130,
+      "model": "NVIDIA A800-SXM4-40GB",
+      "sdk_sha256": "a358fc3c5c4b78b96025ddc73feea28dd4e6b1f646e9f5139525264e77bbe265",
+      "scheduler_state": null,
+      "scheduler_exit": null,
+      "allocated_shard_seconds": null,
+      "accounting_note": "The SDK and native trace completed. The controller entry expired before capture and sacct was unavailable."
+    },
+    "minimum-gap": {
+      "job": "165680",
+      "steps": 1003,
+      "request": {
+        "laptop_xy_m": [
+          -0.055,
+          0.39
+        ],
+        "laptop_yaw_deg": -15,
+        "keyboard_xy_m": [
+          -0.19,
+          -0.27
+        ],
+        "keyboard_yaw_deg": 15,
+        "mouse_xy_m": [
+          -0.08,
+          -0.12
+        ],
+        "mouse_yaw_deg": -15
+      },
+      "seed": 40,
+      "cpu_first_native_success": 1003,
+      "cuda_first_native_success": null,
+      "cuda_final_native_stage": 0,
+      "cuda_hinge_peak_deg": 45.0,
+      "cpu_hinge_peak_deg": 94.09013366699219,
+      "cpu_lid_stage_step": 196,
+      "cuda_lid_stage_step": null,
+      "initial_shape_translation_error_m": {
+        "laptop": 0.0,
+        "keyboard": 1.862645149230957e-08,
+        "mouse": 7.450580596923828e-09
+      },
+      "initial_max_joint_error_rad": 0.0,
+      "first_joint_error_above_0_02_rad": 38,
+      "max_joint_error_rad": 1.495071530342102,
+      "matched_action_sha256": "cef1dc9a2d4fc087304662630e254c6e1ec6d4a5d5c2cef1df52b2335d6f3544",
+      "trace_sha256": "be86eaed260431cbd93febe2d0eab4542b10a1f956e4078b45820978b41a9192",
+      "cpu_trace_sha256": "5f505fde8b8434f29698ce9085a5d5ff0f882c962b71156a83208c96104f743f",
+      "cuda_receipt_sha256": "0a4fdaf15ef2041228ef155f6b7403b5a75966659888f2a23d2517fa93df3763",
+      "sdk_receipt_sha256": "a618803be8498c67fce443c44dcc8e4a447be5f6ae74317feaa7ab2799655d7e",
+      "matched_imported_repo_python_files": 130,
+      "model": "NVIDIA A800-SXM4-40GB",
+      "sdk_sha256": "a358fc3c5c4b78b96025ddc73feea28dd4e6b1f646e9f5139525264e77bbe265",
+      "scheduler_state": null,
+      "scheduler_exit": null,
+      "allocated_shard_seconds": null,
+      "accounting_note": "The SDK and native trace completed. The controller entry expired before capture and sacct was unavailable."
+    }
+  },
+  "archive": {
+    "root": "/mnt/ceph2/DexArena/position-variation-20261208/pr-43/cross-backend",
+    "file": "office-long-cuda-raw.zip",
+    "sha256": "dfa4ca67487a1f5cb600f928be4f68729f679e16e831434c45f84335bd176e97",
+    "bytes": 2256713,
+    "reader": "lyt",
+    "group": "cephusers",
+    "mode": "440",
+    "reader_verified_sha256": "dfa4ca67487a1f5cb600f928be4f68729f679e16e831434c45f84335bd176e97"
+  }
+}
