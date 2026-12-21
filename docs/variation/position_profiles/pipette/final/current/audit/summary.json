@@ -1,0 +1,130 @@
+{
+  "family": "pipette",
+  "archive_sha256": "67582870746af86a17d9db7f40df0967e3e3957b2ccde3898de186ee0befe02d",
+  "backends": {
+    "cpu": {
+      "accepted": 36,
+      "refused": 12,
+      "max_xy_component_m": 2.6696556743033284e-08,
+      "max_angle_deg": 2.6137021507111058e-06
+    },
+    "cuda": {
+      "accepted": 36,
+      "refused": 12,
+      "max_xy_component_m": 2.6696556743033284e-08,
+      "max_angle_deg": 6.771657410808984e-06
+    }
+  },
+  "controls": {
+    "original": {
+      "expected_pass": true,
+      "accepted": true,
+      "actor": "sample_cup",
+      "observed_x_m": -0.24250000715255737,
+      "reason": null,
+      "xy_error_m": {
+        "sample_cup": 7.152557379708213e-09,
+        "pipette_stand": 3.516674049186541e-09,
+        "tube_rack": 5.4836273299940785e-09,
+        "test_tube": 5.4836273299940785e-09,
+        "pipette": 3.516674049186541e-09
+      },
+      "angle_error_deg": {
+        "sample_cup": 0.0,
+        "pipette_stand": 0.0,
+        "tube_rack": 0.0,
+        "test_tube": 0.0
+      }
+    },
+    "pose_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": -0.23250000715255736,
+      "reason": null,
+      "xy_error_m": {
+        "sample_cup": 0.00999999284744263,
+        "pipette_stand": 3.516674049186541e-09,
+        "tube_rack": 5.4836273299940785e-09,
+        "test_tube": 5.4836273299940785e-09,
+        "pipette": 3.516674049186541e-09
+      },
+      "angle_error_deg": {
+        "sample_cup": 0.0,
+        "pipette_stand": 0.0,
+        "tube_rack": 0.0,
+        "test_tube": 0.0
+      }
+    },
+    "resolved_and_pose": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": -0.23250000715255736,
+      "reason": "Resolved cup_xy_m differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "remove_actor": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": null,
+      "reason": "'sample_cup'",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "nonfinite": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": -0.24250000715255737,
+      "reason": "Invalid sample_cup pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "zero_quaternion": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": -0.24250000715255737,
+      "reason": "Invalid sample_cup pose",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    },
+    "bad_yaw": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": -0.24250000715255737,
+      "reason": null,
+      "xy_error_m": {
+        "sample_cup": 7.152557379708213e-09,
+        "pipette_stand": 3.516674049186541e-09,
+        "tube_rack": 5.4836273299940785e-09,
+        "test_tube": 5.4836273299940785e-09,
+        "pipette": 3.516674049186541e-09
+      },
+      "angle_error_deg": {
+        "sample_cup": 73.73979529168804,
+        "pipette_stand": 0.0,
+        "tube_rack": 0.0,
+        "test_tube": 0.0
+      }
+    },
+    "layout_only": {
+      "expected_pass": false,
+      "accepted": false,
+      "actor": "sample_cup",
+      "observed_x_m": -0.24250000715255737,
+      "reason": "Resolved cup_xy_m differs from request",
+      "xy_error_m": null,
+      "angle_error_deg": null
+    }
+  },
+  "yaw_cpu": {
+    "count": 5,
+    "sha256": "04ca55c10bda1af7f90d50385dbf85477d00e0985162e1611a166320d639d3e3"
+  },
+  "points_sha256": "a9cabbf075728a702de4f6f83e91cd8a7a4833f0dc36dfa19f9e6b8004b47e91"
+}
