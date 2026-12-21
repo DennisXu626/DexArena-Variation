@@ -65,6 +65,9 @@ TARGETS = {
 }
 
 
+LONG_TARGETS = {"pipette": ("rack", "tube_rack"), "nut_bolt": ("bolt", "bolt")}
+
+
 def pose_errors(pose, xy, reference, stage, yaw):
     quaternion = pose[3:]
     reference_q = reference[3:]
@@ -153,13 +156,26 @@ def save_pair(directory, before, after):
     return result
 
 
+def long_state(base):
+    """Keep both task vectors and named object poses alongside the physical hashes."""
+    key = "pipette_task_state" if base.family_spec.__name__.endswith(".pipette") else "screwing_task_state"
+    state = base.get_state_dict()[key].detach().cpu().tolist()
+    return [dict(task_state=state[i], elapsed=int(base.elapsed_steps[i]),
+                 poses={k: actor_pose(base, i, k).tolist() for k, (obj, _) in base.profile_objects(i).items()
+                        if obj is not None}) for i in (0, 1)]
+
+
 def check_pairs(env, point, frame_dir=None):
     base = env.unwrapped
     if not base.gpu_sim_enabled:
         raise RuntimeError("Two-scene verification needs PhysX CUDA")
     initial = {"0": point, "1": point}
     _, info = env.reset(seed=17, options={"profile_layout": initial})
-    role, actor = TARGETS[base.stage]
+    family = base.family_spec.__name__.split(".")[-1]
+    long = base.profile_stage == "Long"
+    role, actor = LONG_TARGETS[family] if long else TARGETS[base.stage]
+    # Long uses the same physical actor axes as its first placement stage.
+    frame = {"pipette": "DispenseLiquid", "nut_bolt": "PickBolt"}[family] if long else base.stage
     lo, hi = np.asarray(info["profile_layout"]["0"]["bounds_m"][role])
     results = []
     for selected in (0, 1):
@@ -174,26 +190,34 @@ def check_pairs(env, point, frame_dir=None):
         full = {**initial, str(selected): move}
         env.reset(seed=17, options={"profile_layout": full})
         reference = actor_pose(base, selected, actor).copy()
+        if long:
+            full_state = long_state(base)[selected]
 
         env.reset(seed=17, options={"profile_layout": initial})
         group = base.agent.controller
         action = group.from_action_dict({k: base.agent.robot.qpos[:, c.active_joint_indices].clone()
                                          for k, c in group.controllers.items()})
-        action[:, group.action_mapping["arm"][0]] += action.new_tensor([.055, -.055])
+        arms = [name for name in group.action_mapping if name.endswith("arm")]
+        if not arms:
+            raise ValueError(f"Missing arm controller in {list(group.action_mapping)}")
+        for arm in arms:
+            action[:, group.action_mapping[arm][0]] += action.new_tensor([.055, -.055])
         obs, _, _, _, _ = env.step(action)
         before, rgb_before = capture_rows(base, obs, frame_dir is not None)
         poses_before = [actor_pose(base, i, actor).tolist() for i in (0, 1)]
         before_pose = np.asarray(poses_before[selected])
+        if long:
+            state_before = long_state(base)
         held_record = deepcopy(base.profile_records[held])
         streams = dict(base._profile_streams)
         obs, info = env.reset(options={"env_idx": [selected], "profile_layout": {str(selected): move}})
         after, rgb_after = capture_rows(base, obs, frame_dir is not None)
         changed = [sorted(k for k in (a.keys() | b.keys()) if a.get(k) != b.get(k)) for a, b in zip(before, after)]
         actual = actor_pose(base, selected, actor)
-        errors = pose_errors(actual, xy, reference, base.stage, yaw)
+        errors = pose_errors(actual, xy, reference, frame, yaw)
         perturbed = actual.copy()
         perturbed[0] += .010
-        wrong_pose = pose_errors(perturbed, xy, reference, base.stage, yaw)
+        wrong_pose = pose_errors(perturbed, xy, reference, frame, yaw)
         marker = []
         if base.stage == "TypeKeys":
             from tasks.office_desk.office_desk_type_keys import _key_target_marker_pose
@@ -219,6 +243,22 @@ def check_pairs(env, point, frame_dir=None):
                          any(k.startswith("camera/") and k.endswith("/rgb") for k in changed[selected]) and
                          all(m and m["error_m"] < 2e-6 for m in marker) and
                          row["held_record_preserved"] and row["streams_preserved"])
+        if long:
+            state_after = long_state(base)
+            expected = full_state["poses"]
+            current = state_after[selected]["poses"]
+            agree = (expected.keys() == current.keys() and all(
+                np.linalg.norm(np.subtract(p[:3], expected[k][:3])) < 3e-5 and
+                min(np.linalg.norm(np.subtract(p[3:], expected[k][3:])),
+                    np.linalg.norm(np.add(p[3:], expected[k][3:]))) < 2e-5
+                for k, p in current.items()))
+            row.update(state_before=state_before, state_after=state_after, full_state=full_state,
+                       all_selected_poses_match=bool(agree), selected_record=info["profile_layout"][str(selected)])
+            row["passed"] &= (agree and state_before[held] == state_after[held]
+                              and state_after[selected]["task_state"] == full_state["task_state"]
+                              and state_after[selected]["elapsed"] == full_state["elapsed"] == 0
+                              and state_after[held]["elapsed"] == 1
+                              and row["selected_record"]["request"] == move)
         row["passed"] = bool(row["passed"])
         # Interleave a partially fixed draw on the selected row and retain the other stream.
         partial = without_location(point, role)
@@ -265,22 +305,30 @@ def check_resets(env, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("family", choices=families())
-    parser.add_argument("--paired", action="store_true", help="Short tasks only, two PhysX CUDA scenes with RGB")
+    parser.add_argument("--paired", action="store_true", help="Two PhysX CUDA scenes with RGB")
+    parser.add_argument("--long-only", action="store_true", help="Only the parallel Long entry")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--frames", type=Path, help="Archive the exact before/after RGB of both rows")
     args = parser.parse_args()
+    if args.long_only and (not args.paired or args.family not in LONG_TARGETS):
+        parser.error("--long-only requires --paired and a parallel Long entry")
     if args.frames and not args.paired:
         parser.error("--frames requires --paired")
     with (evidence_directory(args.family) / "operator_points.csv").open(encoding="utf-8", newline="") as f:
         points = list(csv.DictReader(f))
     all_rows = []
     for stage in dict.fromkeys(r["stage"] for r in points):
-        if args.paired and stage == "Long":
-            print("Long uses the separate episode checks. --paired covers short tasks only.")
+        if args.long_only and stage != "Long":
+            continue
+        if args.paired and stage == "Long" and args.family not in LONG_TARGETS:
             continue
         for profile in PROFILES:
             rows = [r for r in points if r["stage"] == stage and profile in r["profiles"].split()]
-            point = reference_point(stage, rows) if args.paired else None
+            if args.paired and stage == "Long":
+                label = "anchor" if args.family == "pipette" else "center"
+                point = json.loads(next(r["point_json"] for r in rows if r["case"] == label))
+            else:
+                point = reference_point(stage, rows) if args.paired else None
             kw = {"show_guidance_markers": True} if stage == "TypeKeys" else {}
             if args.paired and args.family == "office":
                 kw["sim_config"] = {"gpu_memory_config": {"max_rigid_contact_count": 2**17, "max_rigid_patch_count": 2**16,
@@ -297,7 +345,7 @@ def main():
         args.output.write_text(json.dumps(all_rows, indent=2) + "\n", encoding="utf-8")
     passed = sum(r["passed"] for r in all_rows)
     print("Passed", passed, "/", len(all_rows))
-    return int(passed != len(all_rows))
+    return int(not all_rows or passed != len(all_rows))
 
 
 if __name__ == "__main__":

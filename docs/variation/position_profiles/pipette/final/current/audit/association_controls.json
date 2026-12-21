@@ -1,0 +1,422 @@
+{
+  "previous": "895084747d43b3f6cd3897857257cdb7daa66d66",
+  "case": "Long/all.center",
+  "before": {
+    "actor": "sample_cup",
+    "tests": {
+      "stale_seed": "accepted",
+      "offset_qpos": "accepted",
+      "unrelated_geometry": "accepted",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  },
+  "after": {
+    "actor": "sample_cup",
+    "tests": {
+      "stale_seed": "all.center",
+      "offset_qpos": "CPU reference mismatch for robot",
+      "unrelated_geometry": "Detached collision footprint for sample_cup",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  },
+  "previous_tilt": [
+    {
+      "seed": 717,
+      "request": {
+        "stand_yaw_deg": 93.68312585089157,
+        "rack_yaw_deg": 27.393137329466988,
+        "tube_hole": 3,
+        "pipette_tip_offset_xy_m": [
+          0.011016974728611158,
+          0.011405883565411237
+        ],
+        "pipette_tilt_xy_deg": [
+          -3.0473342764218145,
+          -4.7249286224848674
+        ],
+        "stand_xy_m": [
+          -0.200644026335942,
+          0.07632189248214918
+        ],
+        "cup_xy_m": [
+          -0.24987542549491298,
+          -0.5611302890926975
+        ],
+        "rack_xy_m": [
+          -0.32300572812741696,
+          0.495889750981823
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.657578670446192,
+      "expected_rim": 18.657552487973128,
+      "delta": 2.6182473064295664e-05
+    },
+    {
+      "seed": 718,
+      "request": {
+        "stand_yaw_deg": 82.99219009953376,
+        "rack_yaw_deg": -25.60095078269304,
+        "tube_hole": 5,
+        "pipette_tip_offset_xy_m": [
+          0.005620349758314321,
+          -0.005229306169863719
+        ],
+        "pipette_tilt_xy_deg": [
+          -2.548940568167571,
+          0.8379839594756392
+        ],
+        "stand_xy_m": [
+          -0.2116589044892192,
+          0.15711662147586974
+        ],
+        "cup_xy_m": [
+          -0.24980747681340704,
+          -0.31410457063248926
+        ],
+        "rack_xy_m": [
+          -0.2565032059083471,
+          0.42205245989407136
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.83619180709417,
+      "expected_rim": 18.836176403354727,
+      "delta": 1.540373944308726e-05
+    },
+    {
+      "seed": 719,
+      "request": {
+        "stand_yaw_deg": 77.69967707868656,
+        "rack_yaw_deg": 9.193870852016111,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          -0.014244759804876777,
+          -0.01137240692602999
+        ],
+        "pipette_tilt_xy_deg": [
+          5.968937137540143,
+          4.591759200390065
+        ],
+        "stand_xy_m": [
+          -0.25942663519376474,
+          0.07335345195176896
+        ],
+        "cup_xy_m": [
+          -0.22119465622767248,
+          -0.19615532276226993
+        ],
+        "rack_xy_m": [
+          -0.19063327707622615,
+          0.49864390229904476
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.54256286583532,
+      "expected_rim": 18.542513236134702,
+      "delta": 4.96297006158386e-05
+    },
+    {
+      "seed": 720,
+      "request": {
+        "stand_yaw_deg": 70.91484603752748,
+        "rack_yaw_deg": -16.912765745108835,
+        "tube_hole": 2,
+        "pipette_tip_offset_xy_m": [
+          -0.0011057132803554519,
+          -0.002945405172348663
+        ],
+        "pipette_tilt_xy_deg": [
+          -0.7753846899775118,
+          1.0164809315658327
+        ],
+        "stand_xy_m": [
+          -0.25098985668776186,
+          0.12316306274975652
+        ],
+        "cup_xy_m": [
+          -0.2811606527794096,
+          -0.4616244501218394
+        ],
+        "rack_xy_m": [
+          -0.19442273254274364,
+          0.4958575004570593
+        ]
+      },
+      "passed": true,
+      "support": true,
+      "bottom": 18.92191638095096,
+      "expected_rim": 18.921915949250273,
+      "delta": 4.317006876419782e-07
+    },
+    {
+      "seed": 721,
+      "request": {
+        "stand_yaw_deg": 118.02566740748509,
+        "rack_yaw_deg": -24.365703994867143,
+        "tube_hole": 8,
+        "pipette_tip_offset_xy_m": [
+          -0.0034660832721364974,
+          -0.0044815215924740625
+        ],
+        "pipette_tilt_xy_deg": [
+          1.290595004795065,
+          1.2216265194245595
+        ],
+        "stand_xy_m": [
+          -0.2735194434798162,
+          0.10778143430652629
+        ],
+        "cup_xy_m": [
+          -0.26771876350136475,
+          -0.23045500640744465
+        ],
+        "rack_xy_m": [
+          -0.21667333455532373,
+          0.42744365454642685
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.891465417830517,
+      "expected_rim": 18.89147921339729,
+      "delta": 1.3795566772500933e-05
+    },
+    {
+      "seed": 722,
+      "request": {
+        "stand_yaw_deg": 73.3040997168936,
+        "rack_yaw_deg": 12.116758382618201,
+        "tube_hole": 5,
+        "pipette_tip_offset_xy_m": [
+          -0.018831634548392623,
+          0.004305848580427325
+        ],
+        "pipette_tilt_xy_deg": [
+          7.546465692518399,
+          -2.1755448691519326
+        ],
+        "stand_xy_m": [
+          -0.2567102979761785,
+          0.14119907057508485
+        ],
+        "cup_xy_m": [
+          -0.14573432757132657,
+          -0.3002963729649056
+        ],
+        "rack_xy_m": [
+          -0.25128784773971435,
+          0.5493358975373159
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.522206285119623,
+      "expected_rim": 18.52215792395966,
+      "delta": 4.836115996198487e-05
+    },
+    {
+      "seed": 723,
+      "request": {
+        "stand_yaw_deg": 95.02177764519473,
+        "rack_yaw_deg": 2.894324494392805,
+        "tube_hole": 4,
+        "pipette_tip_offset_xy_m": [
+          0.011571712404088486,
+          -0.008677219223774003
+        ],
+        "pipette_tilt_xy_deg": [
+          -3.58100142438244,
+          3.976029107240027
+        ],
+        "stand_xy_m": [
+          -0.13990225970642167,
+          0.14686233851144992
+        ],
+        "cup_xy_m": [
+          -0.2633455789671345,
+          -0.320884982431459
+        ],
+        "rack_xy_m": [
+          -0.28584253436489604,
+          0.42032965941387035
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.674192055661745,
+      "expected_rim": 18.674071967130597,
+      "delta": 0.00012008853114764406
+    },
+    {
+      "seed": 724,
+      "request": {
+        "stand_yaw_deg": 118.05602098057295,
+        "rack_yaw_deg": -27.008021506153842,
+        "tube_hole": 1,
+        "pipette_tip_offset_xy_m": [
+          -0.0008431956181453963,
+          0.01144746331914562
+        ],
+        "pipette_tilt_xy_deg": [
+          1.079407134910928,
+          -3.78619003866674
+        ],
+        "stand_xy_m": [
+          -0.30092173203356226,
+          0.16289716519719893
+        ],
+        "cup_xy_m": [
+          -0.3582781754296569,
+          -0.30929082754514875
+        ],
+        "rack_xy_m": [
+          -0.3038232813286109,
+          0.5397638996563769
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.759759142441865,
+      "expected_rim": 18.759740968825586,
+      "delta": 1.8173616279426597e-05
+    },
+    {
+      "seed": 725,
+      "request": {
+        "stand_yaw_deg": 69.6821738155828,
+        "rack_yaw_deg": 26.790907862468174,
+        "tube_hole": 0,
+        "pipette_tip_offset_xy_m": [
+          0.004852758350815915,
+          -0.0012824910569314866
+        ],
+        "pipette_tilt_xy_deg": [
+          -1.2221695652934648,
+          0.6896389319102193
+        ],
+        "stand_xy_m": [
+          -0.2801492588671418,
+          0.06740448600259868
+        ],
+        "cup_xy_m": [
+          -0.12491240390131814,
+          -0.4974676565052436
+        ],
+        "rack_xy_m": [
+          -0.3089075253943578,
+          0.5523356116881407
+        ]
+      },
+      "passed": true,
+      "support": true,
+      "bottom": 18.914292544034677,
+      "expected_rim": 18.91429105262298,
+      "delta": 1.4914116981401548e-06
+    },
+    {
+      "seed": 726,
+      "request": {
+        "stand_yaw_deg": 76.57366839973089,
+        "rack_yaw_deg": -11.424402338774936,
+        "tube_hole": 3,
+        "pipette_tip_offset_xy_m": [
+          -0.0038063812444427162,
+          0.018450960732106562
+        ],
+        "pipette_tilt_xy_deg": [
+          1.3723915070783523,
+          -6.003825607488842
+        ],
+        "stand_xy_m": [
+          -0.2606160662198411,
+          0.01787928024305787
+        ],
+        "cup_xy_m": [
+          -0.25282644756331074,
+          -0.5531596741438194
+        ],
+        "rack_xy_m": [
+          -0.18375587371703409,
+          0.4267057559077005
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.62464796510138,
+      "expected_rim": 18.624646712828792,
+      "delta": 1.2522725896246811e-06
+    },
+    {
+      "seed": 727,
+      "request": {
+        "stand_yaw_deg": 87.36927119556515,
+        "rack_yaw_deg": -24.49692698310948,
+        "tube_hole": 2,
+        "pipette_tip_offset_xy_m": [
+          -0.007667807199305264,
+          0.0017782468658323366
+        ],
+        "pipette_tilt_xy_deg": [
+          1.6763904006523127,
+          -0.9770027772279855
+        ],
+        "stand_xy_m": [
+          -0.09283892423409867,
+          0.05163219217623303
+        ],
+        "cup_xy_m": [
+          -0.2199669077418916,
+          -0.16762783506465556
+        ],
+        "rack_xy_m": [
+          -0.28395258477247975,
+          0.382205839481687
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.88151613197479,
+      "expected_rim": 18.881512736529782,
+      "delta": 3.395445009601872e-06
+    },
+    {
+      "seed": 728,
+      "request": {
+        "stand_yaw_deg": 66.1456097140962,
+        "rack_yaw_deg": -0.9978359675663064,
+        "tube_hole": 2,
+        "pipette_tip_offset_xy_m": [
+          -0.005255688646046357,
+          0.007516165292928015
+        ],
+        "pipette_tilt_xy_deg": [
+          1.2315166363493153,
+          -2.590199378135975
+        ],
+        "stand_xy_m": [
+          -0.2286788954574872,
+          0.04831407746916982
+        ],
+        "cup_xy_m": [
+          -0.3425394639251996,
+          -0.25171768885685675
+        ],
+        "rack_xy_m": [
+          -0.16801907287782147,
+          0.5449419613401303
+        ]
+      },
+      "passed": true,
+      "support": "Invalid collision height for pipette",
+      "bottom": 18.82496174108235,
+      "expected_rim": 18.824917273454794,
+      "delta": 4.446762755705436e-05
+    }
+  ]
+}
