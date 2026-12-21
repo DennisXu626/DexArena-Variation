@@ -1,5 +1,9 @@
 # 办公桌最终位置范围
 
+[当前验证及高清实景](current/README.md) · [双端逐点读数](current/points.csv) · [复位回执](current/pairs.json) · [展示页](../../../evidence/office_workspace/boundary-review/index.html)
+
+CPU 与 CUDA 各 49/49，短任务局部复位 6/6。TypeKeys 原生、矩形入口各 2/2。未选行 16 对画面逐像素一致，状态和回调期间控制目标最大差为 0。标记位置最大误差小于 0.000096 mm。 [标记专项原帧](current/markers.zip)。
+
 [运行参数](../../../../../tools/variation/position_profiles/office_rectangles.json) · [操作点表](../operator_points.csv) · [桌面坐标图](rectangles.svg)
 
 | 设备 | X（mm） | Y（mm） | 尺寸（mm） |
@@ -43,7 +47,7 @@ with closing(gym.make(uid, num_envs=1, sim_backend="physx_cpu", render_backend="
     print(info["profile_layout"]["0"])
 ```
 
-## 历史验证记录
+## 历史验证记录（仅供回溯）
 
 下文及[逐点读回](points.csv)、[版本](run.json)、[原件](readbacks.zip)对应[调整前的候选范围](../../../../../tools/variation/position_profiles/office_preview.json)。
 

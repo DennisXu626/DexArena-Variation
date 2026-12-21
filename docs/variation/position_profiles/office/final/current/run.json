@@ -1,0 +1,207 @@
+{
+  "family": "office",
+  "date": "2026-12-22",
+  "base": "15ab57fd821dbc448948de65617755fc7d3d3349",
+  "merge_base": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "before": "5ce279ce3f9477dcee6280b2959ad832fbc9867a",
+  "tested": "3b1099f6efb82731f248de3148e70b696266d9aa",
+  "primary_revision": "3b1099f6efb82731f248de3148e70b696266d9aa",
+  "additional_diagnostics": null,
+  "checks": {
+    "unit": 38,
+    "native_default_differences": [],
+    "replay": 23,
+    "sampling": 4,
+    "approach": 9,
+    "max_approach_mm": 0.069324559899772,
+    "cpu": {
+      "legal": 37,
+      "rejected": 12,
+      "passed": 49,
+      "max_xy_m": 1.6689300497141346e-08,
+      "max_yaw_deg": 6.270043058975716e-06,
+      "max_shift_mm": 0.0
+    },
+    "cuda": {
+      "legal": 37,
+      "rejected": 12,
+      "passed": 49,
+      "max_xy_m": 1.6689300497141346e-08,
+      "max_yaw_deg": 5.008956122765085e-06,
+      "max_shift_mm": 0.0
+    },
+    "paired": {
+      "pairs": [
+        6,
+        6
+      ]
+    },
+    "marker": {
+      "original": {
+        "passed": 2,
+        "held_pairs": 8,
+        "max_state": 0.0,
+        "max_target": 0.0,
+        "max_marker_m": 9.541398640621973e-08
+      },
+      "rectangular": {
+        "passed": 2,
+        "held_pairs": 8,
+        "max_state": 0.0,
+        "max_target": 0.0,
+        "max_marker_m": 9.541398640621973e-08
+      }
+    }
+  },
+  "case": "edge",
+  "sdk": {
+    "points": {
+      "version": "3.0.3+dexarena.gpu1.wininterop5",
+      "artifact_sha256": "8a66fec98c16001264968b0888b81dcb4407e808eb66dacd9ccfe4a74fd2760a",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    },
+    "pairsready": {
+      "version": "3.0.3+dexarena.gpu1.wininterop5",
+      "artifact_sha256": "8a66fec98c16001264968b0888b81dcb4407e808eb66dacd9ccfe4a74fd2760a",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    },
+    "originalready": {
+      "version": "3.0.3+dexarena.gpu1.wininterop5",
+      "artifact_sha256": "8a66fec98c16001264968b0888b81dcb4407e808eb66dacd9ccfe4a74fd2760a",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    },
+    "rectangularready": {
+      "version": "3.0.3+dexarena.gpu1.wininterop5",
+      "artifact_sha256": "8a66fec98c16001264968b0888b81dcb4407e808eb66dacd9ccfe4a74fd2760a",
+      "checker": "tools/variation/position_profiles/check_cuda.py"
+    }
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "packages": {
+      "gymnasium": "0.29.1",
+      "mani_skill": "3.0.0b22",
+      "sapien": "3.0.3",
+      "torch": "2.6.0+cu124",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pillow": "12.3.0"
+    },
+    "cuda_device": "NVIDIA GeForce RTX 4070 Laptop GPU, 617.71, 8188 MiB"
+  },
+  "primary_sdk": [
+    "3.0.3+dexarena.gpu1.wininterop5",
+    "3.0.3+dexarena.gpu1.wininterop5"
+  ],
+  "paired_constructor": {
+    "num_envs": 2,
+    "sim_backend": "physx_cuda",
+    "render_backend": "gpu",
+    "obs_mode": "rgb",
+    "control_mode": "pd_joint_pos",
+    "reconfiguration_freq": 0
+  },
+  "operator_sha256": "4d01dd21a7d17c2ff1c10557f82da5a386eec83f41de1f4e39c98175b0a231cf",
+  "asset_manifest_entries": 1083,
+  "members": {
+    "approach.json": "2f7ec749a8b3a501a8750d196fb71e85aaa68442684e22a885ff5817ad0fe556",
+    "assets.json": "c377e22d46dcb060d095ae9e714d4397a02e3a66219cce2d59d0fd165c524723",
+    "cpu.json": "ffc74797bc93ca5b8d10717b993e58f73699fe98f9f6a41b4443f950d68ac12a",
+    "cuda.json": "7323bd3dd9fc22f13c27db9ab11ff6598211c8ae78c252d5f6b561e39d5b3676",
+    "main.json": "76111fda965a3790279335c62489dacba944fc9725bd9526ff110cc780adeff2",
+    "marker-original.json": "a6237b7da19cdce569949278cdf3e0ac8a1300787f6e3c07914ec9db47b05843",
+    "marker-rectangular.json": "caa0f9f2794330ca1396364f48134fd64f53b0a5721430407d58c55fcfad7ff3",
+    "native.json": "76111fda965a3790279335c62489dacba944fc9725bd9526ff110cc780adeff2",
+    "native_check.py": "f72de5ff942cff40d2738514305c672c78eb77fa6cd00e65193163a09d441437",
+    "operator_points.csv": "4d01dd21a7d17c2ff1c10557f82da5a386eec83f41de1f4e39c98175b0a231cf",
+    "pairs.json": "0844fadce5755341c68adf6d947cde8ed79a511c5f8fa5c6c4b3132922d757f5",
+    "replay.json": "e9d7bb93e46f2a4894a8dd3e41219db15148fd3a9db736af7663dd811e0271e7",
+    "sampling.json": "dee1762a5c464192c4785b667b37925d32e1e24c1b9c9e28ed1e41c6f86d5c31",
+    "sdk/originalready.json": "1af2e2363520c85e727352436dd215fb3afb973faacef2692a1bdec090592675",
+    "sdk/pairsready.json": "1af2e2363520c85e727352436dd215fb3afb973faacef2692a1bdec090592675",
+    "sdk/points.json": "1af2e2363520c85e727352436dd215fb3afb973faacef2692a1bdec090592675",
+    "sdk/rectangularready.json": "1af2e2363520c85e727352436dd215fb3afb973faacef2692a1bdec090592675",
+    "unit.log": "540ce052f8a006c8121401c975c9b62a46b04550b1208880eae18bf5d415a251"
+  },
+  "git_blobs": {
+    "docs/variation/position_profiles/office/operator_points.csv": "8a1bd20f5cbe05b95c0299e00345844421079aee",
+    "tasks/office_desk/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tasks/office_desk/devices_appearance.py": "388810497c8226c32a6c93d33d5b8c742fc8ddf3",
+    "tasks/office_desk/mouse_appearance.py": "804ea2f61bf82bbd7dbea0c3329e5d831b89bab6",
+    "tasks/office_desk/office_desk_click_mouse.py": "e70696a0beb6c14d140a22e4a2cf388c0ab03055",
+    "tasks/office_desk/office_desk_long.py": "de5aa5556bf49d97ce84ff9bd047dc25eeb3b1b7",
+    "tasks/office_desk/office_desk_open_laptop.py": "1e2baac3561d8e68ce091868b4e13d2d9ba5353c",
+    "tasks/office_desk/office_desk_type_keys.py": "d03dba1cfb577d1ba5ad705a8535c3d4cc16bd66",
+    "tasks/office_desk/position_layout.py": "89b4a543786768e4198fa4849b625f7b4ea19f79",
+    "tasks/office_desk/position_workspace.py": "933d4ffeaa28c1d6075bb8c2393959c6388813cf",
+    "tasks/office_desk/reset_scope.py": "8e22fccf69caa36b47838c90b7f3fdb8ddf8707a",
+    "tasks/office_desk/shared_desk_bounds.json": "8862dd66c7efbb795aaa88bb44c801c93fc28b65",
+    "tasks/office_desk/workspace_neighbours.py": "4648d94014e3d724f7ca3d9eb16f815f2f1643c9",
+    "tests/test_office_devices_appearance.py": "c452e6e81889beda73243be9114100384a742f7e",
+    "tests/test_office_linux_checks.py": "0ddde5bd08d90da25a7168ab61a1110468ae39d6",
+    "tests/test_office_position_workspace.py": "b199e1f48b744019963dab457f6997ce769cff41",
+    "tests/test_office_preview.py": "9265a014d5fa09c289049fb6d7f095fe779d8729",
+    "tests/test_position_review_contract.py": "34faf3803360280df9d086f43235517b159e1695",
+    "tests/test_position_review_frames.py": "ec9b90925fb863dccfd3ce0ea098067fe41018b5",
+    "tools/variation/display_camera.py": "1ad0138462a0b1ecd3b245576d734c3bd17e28d1",
+    "tools/variation/position_profiles/__init__.py": "015ffa5f05668c2f8ffb9135f7c693f0ceacdff3",
+    "tools/variation/position_profiles/__main__.py": "81e22ae1204908bce303c7912ae7911b23e3fa15",
+    "tools/variation/position_profiles/check_cuda.py": "fe75d8590e9399dfc8f974c69f7974444b61764b",
+    "tools/variation/position_profiles/checkpoint.py": "6c525892a9c5f57f9c0a50c268fb1377a231e857",
+    "tools/variation/position_profiles/compare_steps.py": "a0767e478175e84e01c3c4f9a09f0aea6b2e0a54",
+    "tools/variation/position_profiles/geometry.py": "86891e8efc2d1eb26de0c52eaee4e5743b930483",
+    "tools/variation/position_profiles/handoff.py": "2a67b58459b7466a34679fa400285945b6bb3833",
+    "tools/variation/position_profiles/measure_reference.py": "6cfd7a43b5517e1356e1e2fc247056b20fcba21a",
+    "tools/variation/position_profiles/office.py": "e4318c57eaa46fabced9339137990c6f20b92515",
+    "tools/variation/position_profiles/office_approved.json": "b8554d3db2b30ab54c4370810e5e52c48a6adec2",
+    "tools/variation/position_profiles/office_entrypoints.py": "79c55297b4b9e9d6738769d4c694099816865307",
+    "tools/variation/position_profiles/office_figures.py": "4babfcc4dadb61a54a2ffc3f67a311935426b003",
+    "tools/variation/position_profiles/office_geometry.json": "4a24beda0bf56020c5784199aa2e50454dec7bb9",
+    "tools/variation/position_profiles/office_long_replay.py": "3f463434dd96f9085ec858855ff1d892fec09ad9",
+    "tools/variation/position_profiles/office_ordered_entries.py": "872ca52541903184be3475ef4d4bad19114b44e3",
+    "tools/variation/position_profiles/office_preview.json": "491378cce795602ae6d8d72c8c2f231613aaabf6",
+    "tools/variation/position_profiles/office_preview_review.py": "2fcd48110e40111d52971dca41bdfcb592dc1626",
+    "tools/variation/position_profiles/office_preview_stills.py": "7fb4696f92c66be8dd6de3b9b5e25c022ee84964",
+    "tools/variation/position_profiles/office_rectangles.json": "bfa5a53e26f6fec7ecb4df06e2c2925f9388431d",
+    "tools/variation/position_profiles/office_replay.py": "1c8240c42d2812e897fb917b3478eaadcef60734",
+    "tools/variation/position_profiles/office_screen.npz": "61b10bd0a76ae9d2828c76c4cbb7aff9df497bf0",
+    "tools/variation/position_profiles/office_screen.py": "9b695920b6ccfa9d2133003b9cb12ca9c19c66ab",
+    "tools/variation/position_profiles/operator.py": "911b35474a34e43267c6b6c38c9af7263edf6ed0",
+    "tools/variation/position_profiles/plot_boundaries.py": "c2e9193bbfaad103f3fa9c0634419d99db950699",
+    "tools/variation/position_profiles/position_grid.py": "d20d6c39f8dbd1cca9f62c7f071408650c742ae3",
+    "tools/variation/position_profiles/rectangles.py": "4e00fa66df002834b81598ba5cd89bcfe0510a1c",
+    "tools/variation/position_profiles/reference.py": "825b17bc9eee955dcddd33501eb085b49bf4a574",
+    "tools/variation/position_profiles/reference_office.py": "eba650aebeb42fac367fbe0a9b65b1ac7e063152",
+    "tools/variation/position_profiles/replay.py": "8e072f496087b04c078e82c9ad40efecd9fd7908",
+    "tools/variation/position_profiles/review.py": "224ce16ca5f5a740585f8391f14b51bae607d992",
+    "tools/variation/position_profiles/review_approach.py": "ac67905b218fa6813a48792fbd7cec0dcb2dc936",
+    "tools/variation/position_profiles/review_frame.py": "a42808c4bf25e9a7b9f333818c25b55c89c82e30",
+    "tools/variation/position_profiles/review_points.py": "5044298be5ef5d79790f4ef0c2fc905286b11f88",
+    "tools/variation/position_profiles/runtime.py": "afa3b92e0de3edc97003055e1a1b6d91195f1c45",
+    "tools/variation/position_profiles/verify.py": "a8889bc034703bad14fbcbd86c0f5a826689e03d",
+    "tools/variation/position_profiles/verify_boundaries.py": "8e468c01d17184ab2999152ae6b3ccca0fb3f485",
+    "tools/variation/position_profiles/verify_checkpoint_inputs.py": "683d295a236671121be00970363122f14d17e8be",
+    "tools/variation/position_profiles/verify_faults.py": "bbc06fe6e58de2700950483b4ddbdb8451af98cb",
+    "tools/variation/position_profiles/verify_flat_state.py": "b91a8d7312b97ac6eb8cea8beb11b4c3dbeb7fc4",
+    "tools/variation/position_profiles/verify_office_evidence.py": "e63486db813c891ed10ee20b6c5e38b10d95dad0",
+    "tools/variation/position_profiles/verify_office_neighbours.py": "471fb23fe25a8e7ee992f726a9e3b56dde2df2b1",
+    "tools/variation/position_profiles/verify_office_r2.py": "c049c4405c15c9fe385a3ad3a3cc12e985a284d8",
+    "tools/variation/position_profiles/verify_office_rows.py": "986a1aeb754871cd463151395849927a0040c41b",
+    "tools/variation/position_profiles/verify_outer_edge.py": "b157aafef745a30904af06e34bafd487e20a87c5",
+    "tools/variation/position_profiles/verify_restore_rows.py": "38f51557af714730e6c62ef35d308136025da6d1",
+    "tools/variation/position_profiles/verify_sampling.py": "a37404dd2af39ab02de2131dfff1c34dc18dd6a8"
+  },
+  "files": {
+    "frames.json": "72f89d250c0d84b3f832f20d7f95a8a039676f2e9401bfbcfcc420caa9b79f94",
+    "frames.zip": "ce89e060944b9308bda5fb59f88d724c573f85d2ca9e18e44d3f3a4c6ebe666c",
+    "marker-original.json": "19bbdacb0b5bf3e9616439fdfe2f237100d2d9affd8833dafd3a66006df7e683",
+    "marker-rectangular.json": "8367868b455a07a332579d504e0aa2d541a3b2a2ef1288bf3b47b58fad0ef2ad",
+    "markers.zip": "33fa4e7167ec4301e6c086d60d6d26856c90426b4845cb8ee0dc5b769fc06545",
+    "pairs.json": "e656867c64e856446dc3db612b6d79e6785b2bcbbd64238d903e6cf424ac9396",
+    "points.csv": "7bcbedcb548cdbb1c4f57d2eee71d3b4b4a9b32f8c2d8cf1b067f20a6719405e",
+    "readbacks.zip": "8cb2cb638dc776b2dd671c5ae1abfaa50a539812ef6cbe968322b3ed40fdaa40",
+    "scene.json": "131708c18591a6478b6a53fb4d953484bbbc909d645bb98bf684e26e63076f2d",
+    "scene.png": "291d90b935798b48882038ce2bd05aa00d02acc8cb8f09bc4e63491c36d5562c"
+  }
+}
