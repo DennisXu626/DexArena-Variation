@@ -18,9 +18,13 @@
 <section><h2>验证结果</h2><dl><div><dt>CPU 请求</dt><dd>36 / 36</dd></div><div><dt>CUDA 请求</dt><dd>36 / 36</dd></div><div><dt>局部复位 · v7</dt><dd>6 / 6</dd></div><div><dt>固定与随机重放</dt><dd>22 / 22</dd></div></dl>
 <p>每端含 28 条合法请求和 8 条越界拒绝。静态接近 8/8 在 10 mm 内。复位与静态接近无法证明全程无碰撞或动作成功。</p>
 <aside>重放 34 个实测角略超 ±30° 的交接样本及两个显式端点，36/36 姿态和布局一致。默认原生入口沿用 main 的计数时序。仅显式 shared_table 和 rectangular 按真实控制步计数，退出阈值仍为 5。载入时新回合时钟归零。</aside><nav><a href="final/current/run.json">采集版本及校验值</a><a href="final/current/readbacks.zip">原始回执</a><a href="final/current/pairs.json">双环境读数</a><a href="final/current/frames.zip">复位原帧</a><a href="final/current/donors.json">交接重放</a> <a href="final/current/audit/restore.json">计数恢复</a></nav></section>
+<section><h2>三维姿态与支撑</h2><p>横卧螺栓核对轴向与六角头自转。直立阶段按托台和螺母支撑面核对，接收自由螺母时保留交接高度与微倾。</p>
+<dl><div><dt>双端合法初态</dt><dd>56 / 56</dd></div><div><dt>CPU 支撑复核</dt><dd>28 / 28</dd></div><div><dt>最小桌边余量</dt><dd>5.352 mm</dd></div><div><dt>新增反例拒绝</dt><dd>10 / 10</dd></div></dl>
+<p>双端复算使用原始位姿。CPU 补采碰撞轮廓和关节，最低点相对原生支撑高度的最大偏差为 0.00001 mm。桌边余量与物体间净距分开核对。</p>
+<nav><a href="final/current/audit/points.csv">双端三维读数</a><a href="final/current/audit/support.json">碰撞体与关节</a><a href="final/current/audit/spatial_controls.json">新旧反例对照</a><a href="final/current/audit/summary.json">支撑与误差汇总</a></nav></section>
 <section><h2>使用与复现</h2><div class="grid"><div><h3>复现当前场景</h3><pre>python -m tools.variation.position_profiles nut_bolt rectangular Long --case opposite</pre>
 <p>在仓库根目录运行。添加 --headless 只读复位数据。省略 --case 及其参数可随机布置，空格切换布局。双臂控制请按<a href="./README.md">操作指南</a>接入原生控制器。</p></div>
-<div><h3>从原始请求核对位姿</h3><p>按固定配置换算坐标和朝向，分别检查解析布局和场景读回。7 组异常输入均被拒绝，原始对照通过。</p><nav><a href="final/current/audit/summary.json">反例与误差</a><a href="final/current/audit/angles.json">角度、关节与支撑</a><a href="final/current/audit/revision.json">版本及回归</a><a href="final/current/audit/README.md">复核方法</a></nav></div></div>
-<details><summary>历史范围与版本</summary><p>旧 N1 螺栓 (60, 750) mm 已调整为 (−5, 685) mm。</p><p><a href="final/geometry.json">放置圆净距</a> · <a href="final/current/audit/archive.json">历史归档索引</a> · <a href="final/run.json">原候选记录</a></p></details></section>
-<footer><span>复核代码　6f889b68d7b3　 /　 对照 main　15ab57fd821d</span><a href="final/README.md">完整参数与复现方法</a></footer>
+<div><h3>从原始请求核对位姿</h3><p>按固定配置换算坐标和朝向，分别检查解析布局和场景读回。原有 7 个反例及新增姿态和支撑反例全部拒绝，原始对照通过。</p><nav><a href="final/current/audit/summary.json">反例与误差</a><a href="final/current/audit/angles.json">角度、关节与支撑</a><a href="final/current/audit/revision.json">版本及回归</a><a href="final/current/audit/README.md">复核方法</a></nav></div></div>
+<details><summary>历史范围与版本</summary><nav><a href="../../evidence/nut_bolt_workspace/boundary-review/native-review.html">历史关键帧</a><a href="final/current/audit/media.json">页面与媒体摘要</a></nav><p>旧 N1 螺栓 (60, 750) mm 已调整为 (−5, 685) mm。</p><p><a href="final/geometry.json">放置圆净距</a> · <a href="final/current/audit/archive.json">历史归档索引</a> · <a href="final/run.json">原候选记录</a></p></details></section>
+<footer><span>复核代码　1b4cbf32003b　 /　 对照 main　15ab57fd821d</span><a href="final/README.md">完整参数与复现方法</a></footer>
 </main></body></html>

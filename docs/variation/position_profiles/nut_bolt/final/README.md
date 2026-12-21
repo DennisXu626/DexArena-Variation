@@ -2,6 +2,8 @@
 
 已完成人工审核。
 
+[三维姿态及支撑](current/audit/README.md#三维姿态及支撑) · [CPU 支撑读数](current/audit/support.json) · [新旧反例](current/audit/spatial_controls.json)
+
 [逐物体图与验证方法](current/audit/README.md) · [复算结果](current/audit/summary.json) · [偏航及关节读数](current/audit/angles.json)
 
 [当前验证及高清实景](current/README.md) · [双端逐点读数](current/audit/points.csv) · [复位回执](current/pairs.json) · [展示页](../index.html)
