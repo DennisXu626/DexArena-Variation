@@ -1,5 +1,5 @@
-# Office Desk 遥操作阶段
+[当前矩形与验证](index.html) · [历史关键帧](native-review.html) · [媒体归档摘要](../../../position_profiles/office/final/current/audit/media.json)
 
-[打开粗筛、阶段范围和主机位实景](index.html) · [实际请求与读回](preview/resets.json) · [启动与验证](../../../position_profiles/office/README.md)
+已完成人工审核。
 
-当前阶段矩形仅供遥操和布局验证，尚未通过最终物理验收。更早的位姿、动作和视频只对应原受测版本。
+原始页面与录像已归档。历史清单中的哈希对应原采集版本，当前静态页另列摘要。

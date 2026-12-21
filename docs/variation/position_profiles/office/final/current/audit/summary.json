@@ -6,13 +6,141 @@
       "accepted": 37,
       "refused": 12,
       "max_xy_component_m": 1.6689300497141346e-08,
-      "max_angle_deg": 5.008956122765085e-06
+      "max_angle_deg": 5.008956122765085e-06,
+      "max_support_z_m": 7.450580596923828e-09,
+      "max_rotation_deg": 5.0089561379918055e-06,
+      "max_tip_m": null
     },
     "cuda": {
       "accepted": 37,
       "refused": 12,
       "max_xy_component_m": 1.6689300497141346e-08,
-      "max_angle_deg": 5.008956122765085e-06
+      "max_angle_deg": 5.008956122765085e-06,
+      "max_support_z_m": 1.7695128917694092e-08,
+      "max_rotation_deg": 5.0089561379918055e-06,
+      "max_tip_m": null
+    }
+  },
+  "pose_controls": {
+    "positive": {
+      "case": "all.center",
+      "actor": "mouse",
+      "before": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.015476783737540245,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "after": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.015476783737540245,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected_pass": true,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.3828277634075903e-08,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.0,
+        "rotation_error_deg": 2.3204081834026243e-19
+      }
+    },
+    "raised": {
+      "case": "all.center",
+      "actor": "mouse",
+      "before": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.015476783737540245,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "after": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.06547678373754025,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.3828277634075903e-08,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.05,
+        "rotation_error_deg": 2.3204081834026243e-19
+      }
+    },
+    "sunk": {
+      "case": "all.center",
+      "actor": "mouse",
+      "before": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.015476783737540245,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "after": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        -0.03452321626245976,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.3828277634075903e-08,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.05,
+        "rotation_error_deg": 2.3204081834026243e-19
+      }
+    },
+    "local_roll": {
+      "case": "all.center",
+      "actor": "mouse",
+      "before": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.015476783737540245,
+        6.123234262925839e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "after": [
+        -0.20900000631809235,
+        -0.6980000138282776,
+        0.015476783737540245,
+        5.839832309954699e-17,
+        1.841292054585073e-17,
+        0.3007057995042731,
+        0.9537169507482269
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.3828277634075903e-08,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.0,
+        "rotation_error_deg": 35.0
+      }
     }
   },
   "controls": {
@@ -113,9 +241,1093 @@
       "angle_error_deg": null
     }
   },
+  "support_cpu": {
+    "count": 37,
+    "min_edge_mm": 5.377105712890625,
+    "max_bottom_error_mm": 9.179115295410156e-06,
+    "controls": {
+      "positive": {
+        "case": "center",
+        "actor": "laptop",
+        "accepted": true,
+        "reason": null
+      },
+      "raised_bottom": {
+        "case": "center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Invalid collision height for laptop"
+      },
+      "sunk_bottom": {
+        "case": "center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Invalid collision height for laptop"
+      },
+      "off_table": {
+        "case": "center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Invalid table support for laptop"
+      },
+      "missing_shape": {
+        "case": "center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Incomplete collision geometry or joints"
+      },
+      "missing_joint": {
+        "case": "center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Invalid joints for robot"
+      }
+    },
+    "rows": [
+      {
+        "stage": "OpenLaptop",
+        "case": "center",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "TypeKeys",
+        "case": "center",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "ClickMouse",
+        "case": "center",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 9.179115295410156e-06,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "center",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "OpenLaptop",
+        "case": "edge",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 317.033203125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.245208740234375e-06,
+            "table_edge_mm": 147.0946044921875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 3.933906555175781e-06,
+            "table_edge_mm": 268.5261993408203
+          }
+        }
+      },
+      {
+        "stage": "TypeKeys",
+        "case": "edge",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 317.033203125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.245208740234375e-06,
+            "table_edge_mm": 147.0946044921875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 3.933906555175781e-06,
+            "table_edge_mm": 268.5261993408203
+          }
+        }
+      },
+      {
+        "stage": "ClickMouse",
+        "case": "edge",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 317.033203125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.245208740234375e-06,
+            "table_edge_mm": 147.0946044921875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 268.5261993408203
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "edge",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 317.033203125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.245208740234375e-06,
+            "table_edge_mm": 147.0946044921875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 3.933906555175781e-06,
+            "table_edge_mm": 268.5261993408203
+          }
+        }
+      },
+      {
+        "stage": "OpenLaptop",
+        "case": "O1",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 360.9925003051758
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "TypeKeys",
+        "case": "O2",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.245208740234375e-06,
+            "table_edge_mm": 147.0946044921875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "ClickMouse",
+        "case": "O3",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 268.5261993408203
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "all.center",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.edge.xmin",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 80.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.corner.00",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 80.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.edge.xmax",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 360.9925003051758
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.corner.01",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 80.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.edge.ymin",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.corner.10",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 360.9925003051758
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.edge.ymax",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "laptop.corner.11",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 360.9925003051758
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.edge.xmin",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 96.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.corner.00",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 96.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.edge.xmax",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 236.80760192871094
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.corner.01",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 96.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.edge.ymin",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.corner.10",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 236.80760192871094
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.edge.ymax",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "keyboard.corner.11",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 236.80760192871094
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.edge.xmin",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 5.377105712890625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.corner.00",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 5.377105712890625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.edge.xmax",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 263.3769989013672
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.corner.01",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 5.377105712890625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.edge.ymin",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.corner.10",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 263.3769989013672
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.edge.ymax",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "mouse.corner.11",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 263.3769989013672
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "all.repeat",
+        "actors": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      }
+    ],
+    "sha256": "072978baf530c95e4257fab7f5cd4fd3be5f5fb627a2c10258f26c2b66c65efd"
+  },
   "yaw_cpu": {
     "count": 7,
-    "sha256": "ea1371c4061f673553fd4a00f3aa35aaeecfc475c3f2e504ceb2a290ee3aca74"
+    "sha256": "ea1371c4061f673553fd4a00f3aa35aaeecfc475c3f2e504ceb2a290ee3aca74",
+    "support": [
+      {
+        "case": "yaw.reference",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-06,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "case": "laptop.yaw.low",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 173.9687957763672
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 1.1920928955078125e-06,
+            "table_edge_mm": 173.9687957763672
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "case": "laptop.yaw.high",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 145.78118896484375
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 4.76837158203125e-07,
+            "table_edge_mm": 145.78118896484375
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "case": "keyboard.yaw.low",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.245208740234375e-06,
+            "table_edge_mm": 77.09451293945312
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-06,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 77.09451293945312
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "case": "keyboard.yaw.high",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 3.0040740966796875e-05,
+            "table_edge_mm": 75.705810546875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-06,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 2.4557113647460938e-05,
+            "table_edge_mm": 75.705810546875
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.1920928955078125e-07,
+            "table_edge_mm": 134.37701416015625
+          }
+        }
+      },
+      {
+        "case": "mouse.yaw.low",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 3.933906555175781e-06,
+            "table_edge_mm": 139.52621459960938
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-06,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 8.58306884765625e-06,
+            "table_edge_mm": 139.52621459960938
+          }
+        }
+      },
+      {
+        "case": "mouse.yaw.high",
+        "reset": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 5.960464477539062e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6689300537109375e-06,
+            "table_edge_mm": 139.69479370117188
+          }
+        },
+        "held": {
+          "laptop": {
+            "expected_bottom_mm": 4.0,
+            "bottom_error_mm": 2.384185791015625e-06,
+            "table_edge_mm": 220.99249267578125
+          },
+          "keyboard": {
+            "expected_bottom_mm": 2.0,
+            "bottom_error_mm": 2.384185791015625e-07,
+            "table_edge_mm": 166.80758666992188
+          },
+          "mouse": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 3.933906555175781e-06,
+            "table_edge_mm": 139.69479370117188
+          }
+        }
+      }
+    ]
   },
-  "points_sha256": "bfa8c17915de6ff2f5e172a2c3c1bf5ab2df159c00b13f851da880c28d754aa9"
+  "points_sha256": "7f046639b1b7fffc285163395c3febbc3c30fd6e26ace13b15a5791beeb75bf2"
 }
