@@ -2,11 +2,13 @@
 
 已完成人工审核。
 
+[三维姿态及支撑](audit/README.md#三维姿态及支撑) · [CPU 支撑读数](audit/support.json) · [新旧反例](audit/spatial_controls.json)
+
 [逐物体图与验证方法](audit/README.md) · [复算结果](audit/summary.json) · [偏航及关节读数](audit/angles.json)
 
-2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [逐点读数](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
+2026-12-22　[操作步骤](../README.md) · [世界坐标图](../rectangles.svg) · [当前点表](../../operator_points.csv) · [原采集点表](points.csv) · [版本与摘要](run.json) · [原始回执](readbacks.zip)
 
-受测提交 [20c22e934f4c](https://github.com/DennisXu626/DexArena-Variation/commit/20c22e934f4cd6a96cf9a762d7931eaf22990cc1)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次在原始采集基础上复算坐标并补测角度，版本差异见[本次证据](audit/revision.json)。
+受测提交 [20c22e934f4c](https://github.com/DennisXu626/DexArena-Variation/commit/20c22e934f4cd6a96cf9a762d7931eaf22990cc1)，对照 [main 15ab57fd821d](https://github.com/DennisXu626/DexArena-Variation/commit/15ab57fd821dbc448948de65617755fc7d3d3349)。 本次复算双端三维位姿并补采 CPU 碰撞轮廓与关节，版本差异见[本次证据](audit/revision.json)。
 
 | 物体 | 位置 XY | 偏航 |
 |---|---|---|
@@ -32,7 +34,7 @@
 
 ## 回归读数
 
-[新回归与源文件摘要](audit/revision.json)　独立测试 41/41，四家代码组合 202/202。下表的双端数据来自原始回执重新计算。
+[新回归与源文件摘要](audit/revision.json)　独立测试 45/45，四家族代码组合 206/206。下表的双端数据来自原始回执重新计算。
 
 | 检查 | 结果 | 对应原件 |
 |---|---|---|
