@@ -104,10 +104,14 @@ def validate_support(family, supplement, rows):
                 and all(r[k] == a[k] for k in ("uid", "stage", "env_idx", "case", "seed", "request", "legal")),
                 "Support input mismatch")
         require(audit(family, a["stage"], a["seed"], a["request"], r)["passed"], r["case"])
-        readings.append(dict(stage=r["stage"], case=r["case"], actors=check_support(family, r)))
+        readings.append(dict(stage=r["stage"], case=r["case"], actors=check_support(family, r, archived=True)))
     results = {}
-    for key in ("positive", "raised_bottom", "sunk_bottom", "off_table", "missing_shape", "missing_joint"):
-        r = deepcopy(checks[0])
+    names = ["positive", "raised_bottom", "sunk_bottom", "off_table", "missing_shape", "missing_joint",
+             "native_seed", "robot_offset", "detached_hull", "substituted_hull"]
+    if family != "nut_bolt":
+        names.append("task_offset")
+    for key in names:
+        r = deepcopy(keyed["Long", "all.center"])
         geo = r["reset_state"]["geometry"]
         actor = next(iter(geo))
         if key in ("raised_bottom", "sunk_bottom"):
@@ -118,8 +122,22 @@ def validate_support(family, supplement, rows):
             del geo[actor]
         if key == "missing_joint":
             r["reset_state"]["robot_qpos"].pop()
+        if key == "native_seed":
+            r["native_reset_seed"] += 66
+        if key == "robot_offset":
+            r["reset_state"]["robot_qpos"][0] += 1.
+        if key == "task_offset":
+            next(iter(r["reset_state"]["task_qpos"].values()))[0] += 1.
+        if key in ("detached_hull", "substituted_hull"):
+            from .verify_boundaries import TABLE
+            centre = np.asarray(r["poses_xyz_wxyz"][actor][:2]) * 1000
+            if key == "detached_hull":
+                centre = np.array([125., 125.])
+            xy = centre + np.array([[-25., -25.], [25., -25.], [25., 25.], [-25., 25.]])
+            geo[actor].update(footprint_mm=xy.tolist(), table_edge_mm=float(min(
+                np.min(xy - 1000 * TABLE[0]), np.min(1000 * TABLE[1] - xy))))
         try:
-            check_support(family, r)
+            check_support(family, r, archived=True)
             reason = None
         except ValueError as error:
             reason = str(error)
@@ -222,8 +240,8 @@ def validate(family, output, angles, support=None):
     require(supplement["family"] == family and len(cases) == len(supplement["checks"]), "Yaw case count")
     for (case, request), record in zip(cases, supplement["checks"]):
         require(case == record["case"] and audit(family, "Long", 717, request, record)["passed"], case)
-        observations.append(dict(case=case, reset=check_support(family, record),
-                                 held=check_support(family, record, held=True)))
+        observations.append(dict(case=case, reset=check_support(family, record, archived=True),
+                                 held=check_support(family, record, held=True, archived=True)))
     report["yaw_cpu"] = dict(count=len(cases), sha256=digest(angles.read_bytes()), support=observations)
     output.mkdir(parents=True, exist_ok=True)
     with (output / "points.csv").open("w", encoding="utf-8", newline="") as stream:

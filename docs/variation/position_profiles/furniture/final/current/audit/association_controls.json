@@ -1,0 +1,24 @@
+{
+  "previous": "2d4708e619fd407ba5c7d6438198adf1cb515626",
+  "case": "Long/all.center",
+  "before": {
+    "actor": "rack",
+    "tests": {
+      "stale_seed": "accepted",
+      "offset_qpos": "accepted",
+      "unrelated_geometry": "accepted",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  },
+  "after": {
+    "actor": "rack",
+    "tests": {
+      "stale_seed": "all.center",
+      "offset_qpos": "CPU reference mismatch for robot",
+      "unrelated_geometry": "Detached collision footprint for rack",
+      "changed_z": "all.center",
+      "missing_joint": "Invalid joints for robot"
+    }
+  }
+}

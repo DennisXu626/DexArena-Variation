@@ -2,6 +2,9 @@
 import math
 
 import numpy as np
+from scipy.spatial import ConvexHull, QhullError
+
+from .support_reference import compare
 
 from tools.variation.rectangular_audit import SUPPORT_MM
 from .verify_boundaries import TABLE
@@ -33,8 +36,12 @@ def bottoms(family, stage, request, held):
         return dict(laptop=4., keyboard=2., mouse=1.)
     if family == "pipette":
         # The guide carries the gun above the desk. The tube settles to the desk in its well.
+        # 19 mm is the axis centre of the parked end face. The lowest point
+        # of the 3.5 mm radius collision rim is lower by r * sin(inclination).
+        slope = np.linalg.norm(np.tan(np.deg2rad(request.get("pipette_tilt_xy_deg", [0., 0.]))))
+        rim = 19. - 3.5 * slope / math.hypot(1., slope)
         return dict(pipette_stand=0., tube_rack=0., sample_cup=0.,
-                    test_tube=0. if held else 3., pipette=12. if held else 19.)
+                    test_tube=0. if held else 3., pipette=12. if held else rim)
     if family == "nut_bolt":
         if stage in ("Long", "PickBolt"):
             clearance = 0. if held else 1.
@@ -48,7 +55,10 @@ def bottoms(family, stage, request, held):
     raise ValueError(family)
 
 
-def check_support(family, row, held=False):
+def check_support(family, row, held=False, *, archived=False):
+    if (type(row["seed"]) is not int or type(row.get("native_reset_seed")) is not int
+            or row["native_reset_seed"] != row["seed"]):
+        raise ValueError("Inconsistent native reset seed")
     state = row["held_state" if held else "reset_state"]
     geometry = state["geometry"]
     expected = bottoms(family, row["stage"], row["request"], held)
@@ -62,9 +72,17 @@ def check_support(family, row, held=False):
     for actor, target in expected.items():
         shape = geometry[actor]
         xy = np.asarray(shape["footprint_mm"], float)
-        if (shape["shape_count"] <= 0 or xy.ndim != 2 or xy.shape[1] != 2
+        if (type(shape["shape_count"]) is not int or shape["shape_count"] <= 0 or xy.ndim != 2 or xy.shape[1] != 2
                 or len(xy) < 3 or not np.isfinite(xy).all()):
             raise ValueError(f"Invalid collision footprint for {actor}")
+        pose = row["after_five_holds"][actor]["xyz_wxyz"] if held else row["poses_xyz_wxyz"][actor]
+        origin = np.asarray(pose[:2], float) * 1000
+        try:
+            planes = ConvexHull(xy).equations
+        except QhullError as exc:
+            raise ValueError(f"Degenerate footprint for {actor}") from exc
+        if (not np.isfinite(origin).all() or np.max(planes[:, :2] @ origin + planes[:, 2]) > .001):
+            raise ValueError(f"Detached collision footprint for {actor}")
         edge = float(min(np.min(xy - 1000 * TABLE[0]), np.min(1000 * TABLE[1] - xy)))
         # Archived hulls use 0.0001 mm precision. The rectangular support inset is 5 mm.
         if edge < SUPPORT_MM or not math.isclose(edge, shape["table_edge_mm"], abs_tol=.001):
@@ -73,4 +91,5 @@ def check_support(family, row, held=False):
         if not error < BOTTOM_TOLERANCE_MM:
             raise ValueError(f"Invalid collision height for {actor}")
         result[actor] = dict(expected_bottom_mm=target, bottom_error_mm=error, table_edge_mm=edge)
+    compare(family, row, held, archived)
     return result
