@@ -1,6 +1,12 @@
+[当前矩形与验证](../../../position_profiles/nut_bolt/index.html) · [历史关键帧](native-review.html) · [媒体归档摘要](../../../position_profiles/nut_bolt/final/current/audit/media.json)
+
+已完成人工审核。
+
+原始页面与录像已归档。历史清单中的哈希对应原采集版本，当前静态页另列摘要。
+
 # Nut & Bolt · 共桌位置边界
 
-The latest tested code is `cc89ca43a0bc`. [State and transfer review](../../../position_profiles/nut_bolt/verification/restore/README.md) · [Interactive evidence](index.html#review)
+The tested code for this archive is `cc89ca43a0bc`. [State and transfer review](../../../position_profiles/nut_bolt/verification/restore/README.md) · [Interactive evidence](index.html#review)
 
 ## Current position profiles
 
@@ -18,7 +24,7 @@ PickBolt、SeatNut、TurnNut。躺栓、自由螺母及装配轴的位置和接�
 
 SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary 第 685 步完成，另外三个公开起姿分别于 222、160 和 93 步成功。
 
-[打开离线展示](native-review.html) · [媒体来源与校验](sources.json)
+[历史关键帧](native-review.html) · [媒体来源与校验](sources.json)
 
 ![共桌主相机起姿](range.jpg)
 
@@ -36,7 +42,7 @@ SeatNut 共桌入口按原始交接记录恢复松螺母状态。公开 boundary
 
 Windows PhysX CPU · seed 717 · 装配轴西北 axis004。依次记录锁栓、啮合及真实交接。
 
-[回放及关键帧](native-review.html#replay)
+[历史关键帧](native-review.html#replay)
 
 ## 验证与证据
 

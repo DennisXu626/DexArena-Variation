@@ -6,13 +6,201 @@
       "accepted": 28,
       "refused": 8,
       "max_xy_component_m": 1.4305114759416426e-08,
-      "max_angle_deg": 3.6562066156875517e-06
+      "max_angle_deg": 3.6562066156875517e-06,
+      "max_support_z_m": 3.6954879711892374e-09,
+      "max_rotation_deg": 4.399246580018637e-06,
+      "max_tip_m": null
     },
     "cuda": {
       "accepted": 28,
       "refused": 8,
       "max_xy_component_m": 1.4305114759416426e-08,
-      "max_angle_deg": 1.8025976942226407e-05
+      "max_angle_deg": 1.8025976942226407e-05,
+      "max_support_z_m": 4.232447739505041e-09,
+      "max_rotation_deg": 1.8479767653584627e-05,
+      "max_tip_m": null
+    }
+  },
+  "pose_controls": {
+    "positive": {
+      "case": "all.center",
+      "actor": "nut",
+      "before": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.008999999612569809,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.008999999612569809,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": true,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 8.821487429422348e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 3.8743019209475094e-10,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "raised": {
+      "case": "all.center",
+      "actor": "nut",
+      "before": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.008999999612569809,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.05899999961256981,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 8.821487429422348e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.04999999961256981,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "sunk": {
+      "case": "all.center",
+      "actor": "nut",
+      "before": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.008999999612569809,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        -0.041000000387430194,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 8.821487429422348e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.050000000387430195,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "local_roll": {
+      "case": "all.center",
+      "actor": "nut",
+      "before": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.008999999612569809,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.21699999272823334,
+        -0.4404999911785126,
+        0.008999999612569809,
+        0.9537169507482269,
+        0.3007057995042731,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 8.821487429422348e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 3.8743019209475094e-10,
+        "rotation_error_deg": 35.0
+      }
+    },
+    "upright": {
+      "case": "all.center",
+      "actor": "bolt",
+      "before": [
+        -0.18850000202655792,
+        0.4230000078678131,
+        0.02178460918366909,
+        0.6830126643180847,
+        0.1830126941204071,
+        0.6830126643180847,
+        0.1830126941204071
+      ],
+      "after": [
+        -0.18850000202655792,
+        0.4230000078678131,
+        0.02178460918366909,
+        0.9999619230641713,
+        0.0,
+        0.008726535498373935,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 7.867813067718998e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 5.071574410431268e-10,
+        "rotation_error_deg": 92.90637036513901
+      }
+    },
+    "axial_spin": {
+      "case": "all.center",
+      "actor": "bolt",
+      "before": [
+        -0.18850000202655792,
+        0.4230000078678131,
+        0.02178460918366909,
+        0.6830126643180847,
+        0.1830126941204071,
+        0.6830126643180847,
+        0.1830126941204071
+      ],
+      "after": [
+        -0.18850000202655792,
+        0.4230000078678131,
+        0.02178460918366909,
+        0.6123724345868408,
+        0.3535533925140381,
+        0.6123724345868408,
+        0.3535533925140381
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 7.867813067718998e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 5.071574410431268e-10,
+        "rotation_error_deg": 30.000000359427325
+      }
     }
   },
   "controls": {
@@ -107,9 +295,665 @@
       "angle_error_deg": null
     }
   },
+  "support_cpu": {
+    "count": 28,
+    "min_edge_mm": 5.351898193359375,
+    "max_bottom_error_mm": 6.5565107787435295e-06,
+    "controls": {
+      "positive": {
+        "case": "center",
+        "actor": "bolt",
+        "accepted": true,
+        "reason": null
+      },
+      "raised_bottom": {
+        "case": "center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Invalid collision height for bolt"
+      },
+      "sunk_bottom": {
+        "case": "center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Invalid collision height for bolt"
+      },
+      "off_table": {
+        "case": "center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Invalid table support for bolt"
+      },
+      "missing_shape": {
+        "case": "center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Incomplete collision geometry or joints"
+      },
+      "missing_joint": {
+        "case": "center",
+        "actor": "bolt",
+        "accepted": false,
+        "reason": "Invalid joints for robot"
+      }
+    },
+    "rows": [
+      {
+        "stage": "PickBolt",
+        "case": "center",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "SeatNut",
+        "case": "center",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 6.5565107787435295e-06,
+            "table_edge_mm": 282.40520000000004
+          },
+          "platform": {
+            "expected_bottom_mm": 54.0,
+            "bottom_error_mm": 3.2149255559943413e-06,
+            "table_edge_mm": 280.5
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 182.35189819335938
+          }
+        }
+      },
+      {
+        "stage": "TurnNut",
+        "case": "center",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 6.5565107787435295e-06,
+            "table_edge_mm": 281.0007
+          },
+          "platform": {
+            "expected_bottom_mm": 54.0,
+            "bottom_error_mm": 3.2149255559943413e-06,
+            "table_edge_mm": 280.5
+          },
+          "threaded_nut": {
+            "expected_bottom_mm": 60.0,
+            "bottom_error_mm": 3.814697265625e-06,
+            "table_edge_mm": 279.6436004638672
+          }
+        }
+      },
+      {
+        "stage": "PickBolt",
+        "case": "far-bolt",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 2.0265579223632812e-06,
+            "table_edge_mm": 7.651299999999992
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "TurnNut",
+        "case": "axis-rim",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 6.5565107787435295e-06,
+            "table_edge_mm": 360.7154
+          },
+          "platform": {
+            "expected_bottom_mm": 54.0,
+            "bottom_error_mm": 3.2149255559943413e-06,
+            "table_edge_mm": 357.5
+          },
+          "threaded_nut": {
+            "expected_bottom_mm": 60.0,
+            "bottom_error_mm": 3.814697265625e-06,
+            "table_edge_mm": 359.1071014404297
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "center",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "PickBolt",
+        "case": "N1",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 372.859
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "SeatNut",
+        "case": "N2",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 6.5565107787435295e-06,
+            "table_edge_mm": 282.40520000000004
+          },
+          "platform": {
+            "expected_bottom_mm": 54.0,
+            "bottom_error_mm": 3.2149255559943413e-06,
+            "table_edge_mm": 280.5
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 359.3518981933594
+          }
+        }
+      },
+      {
+        "stage": "SeatNut",
+        "case": "N3",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 6.5565107787435295e-06,
+            "table_edge_mm": 282.40520000000004
+          },
+          "platform": {
+            "expected_bottom_mm": 54.0,
+            "bottom_error_mm": 3.2149255559943413e-06,
+            "table_edge_mm": 280.5
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.0,
+            "table_edge_mm": 5.351898193359375
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "opposite",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 372.859
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 362.4473991394043
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "all.center",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.edge.xmin",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 12.5
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.corner.00",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 12.5
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.edge.xmax",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 379.5
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.corner.01",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 12.5
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.edge.ymin",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.corner.10",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 379.5
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.edge.ymax",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "bolt.corner.11",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 379.5
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.edge.xmin",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 8.4473876953125
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.corner.00",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 8.4473876953125
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.edge.xmax",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 362.4473991394043
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.corner.01",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 8.4473876953125
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.edge.ymin",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.corner.10",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 362.4473991394043
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.edge.ymax",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "nut.corner.11",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 362.4473991394043
+          }
+        }
+      },
+      {
+        "stage": "Long",
+        "case": "all.repeat",
+        "actors": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        }
+      }
+    ],
+    "sha256": "724946cf750b306d993691def4654a3266575f92b62544c71cb54bdc07f97755"
+  },
   "yaw_cpu": {
     "count": 5,
-    "sha256": "6451d7179e9f97203fa44e2c459ede6fa330c9304db4f950b185929f3c3fa985"
+    "sha256": "6451d7179e9f97203fa44e2c459ede6fa330c9304db4f950b185929f3c3fa985",
+    "support": [
+      {
+        "case": "yaw.reference",
+        "reset": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        },
+        "held": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.031756800776050476,
+            "table_edge_mm": 196.511
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 9.313225746154785e-07,
+            "table_edge_mm": 185.4384002685547
+          }
+        }
+      },
+      {
+        "case": "bolt.yaw.low",
+        "reset": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 3.56137752532959e-06,
+            "table_edge_mm": 189.359
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        },
+        "held": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.03163223909943835,
+            "table_edge_mm": 190.077
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 9.313225746154785e-07,
+            "table_edge_mm": 185.4384002685547
+          }
+        }
+      },
+      {
+        "case": "bolt.yaw.high",
+        "reset": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 189.359
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 185.44740295410156
+          }
+        },
+        "held": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.03165316320243028,
+            "table_edge_mm": 191.2355
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 9.313225746154785e-07,
+            "table_edge_mm": 185.4384002685547
+          }
+        }
+      },
+      {
+        "case": "nut.yaw.low",
+        "reset": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 182.35189819335938
+          }
+        },
+        "held": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.031756800776050476,
+            "table_edge_mm": 196.511
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 5.587935447692871e-06,
+            "table_edge_mm": 182.3459930419922
+          }
+        }
+      },
+      {
+        "case": "nut.yaw.high",
+        "reset": {
+          "bolt": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 1.6987323760986328e-06,
+            "table_edge_mm": 196.0
+          },
+          "nut": {
+            "expected_bottom_mm": 1.0,
+            "bottom_error_mm": 7.748603820800781e-07,
+            "table_edge_mm": 182.35189819335938
+          }
+        },
+        "held": {
+          "bolt": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 0.031756800776050476,
+            "table_edge_mm": 196.511
+          },
+          "nut": {
+            "expected_bottom_mm": 0.0,
+            "bottom_error_mm": 1.1175870895385742e-05,
+            "table_edge_mm": 182.3424072265625
+          }
+        }
+      }
+    ]
   },
-  "points_sha256": "6547d045209c6b8e2dfd763431874c0ca77a031e20fc42a677f24513306faeec"
+  "points_sha256": "803b67967371bb914187532fe9fca059ab9858b82634b2195e770abd93eb447e"
 }

@@ -9,7 +9,11 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+import numpy as np
+from scipy.spatial.transform import Rotation
+
 from . import families
+from .support_audit import check_support
 from .request_audit import audit, outside, rectangles
 from .review import evidence_directory
 from .review_points import boundaries, check
@@ -53,6 +57,79 @@ def controls(family, original):
     return results
 
 
+def spatial_controls(family, rows, check_pose=check):
+    """Mutate observed data alone. Keep each actual request and layout unchanged."""
+    actor = dict(furniture="rack", office="mouse", pipette="sample_cup", nut_bolt="nut")[family]
+    results = {}
+    names = ["positive", "raised", "sunk", "local_roll"]
+    names += dict(furniture=["panel_pitch"], office=[], pipette=["lost_tilt"],
+                  nut_bolt=["upright", "axial_spin"])[family]
+    for name in names:
+        r = deepcopy(rows["Long", "outer" if name == "lost_tilt" else "all.center"])
+        who = dict(panel_pitch="panel", lost_tilt="pipette", upright="bolt", axial_spin="bolt").get(name, actor)
+        p = r["poses_xyz_wxyz"][who]
+        before = p.copy()
+        rot = Rotation.from_quat(np.roll(p[3:], -1))
+        if name in ("raised", "sunk"):
+            p[2] += .050 if name == "raised" else -.050
+        if name == "local_roll":
+            rot = rot * Rotation.from_euler("x", 35, degrees=True)
+        if name == "panel_pitch":
+            rot = Rotation.from_euler("xyz", [90, 45, 0], degrees=True)
+        if name == "lost_tilt":
+            rot = Rotation.identity()
+        if name == "upright":
+            rot = Rotation.from_euler("y", 1, degrees=True)
+        if name == "axial_spin":
+            rot = rot * Rotation.from_euler("z", 30, degrees=True)
+        if name not in ("raised", "sunk", "positive"):
+            p[3:] = np.roll(rot.as_quat(), 1).tolist()
+        outcome = check_pose(Reply(r), family, "Long", r["case"], r["seed"], r["request"])
+        results[name] = dict(case=r["case"], actor=who, before=before, after=p,
+                             expected_pass=name == "positive", accepted=outcome["passed"],
+                             errors={k: v[who] for k, v in outcome.items() if "_error_" in k and who in v})
+    return results
+
+
+def validate_support(family, supplement, rows):
+    expected = [r for r in rows if r["backend"] == "cpu" and r["legal"]]
+    checks = supplement["checks"]
+    require(supplement["family"] == family and len(checks) == len(expected), "Support case count")
+    readings = []
+    keyed = {(r["stage"], r["case"]): r for r in checks}
+    require(len(keyed) == len(checks), "Duplicate support case")
+    for a in expected:
+        r = keyed[a["stage"], a["case"]]
+        require(supplement["constructor"] == a["constructor"]
+                and all(r[k] == a[k] for k in ("uid", "stage", "env_idx", "case", "seed", "request", "legal")),
+                "Support input mismatch")
+        require(audit(family, a["stage"], a["seed"], a["request"], r)["passed"], r["case"])
+        readings.append(dict(stage=r["stage"], case=r["case"], actors=check_support(family, r)))
+    results = {}
+    for key in ("positive", "raised_bottom", "sunk_bottom", "off_table", "missing_shape", "missing_joint"):
+        r = deepcopy(checks[0])
+        geo = r["reset_state"]["geometry"]
+        actor = next(iter(geo))
+        if key in ("raised_bottom", "sunk_bottom"):
+            geo[actor]["bottom_z_mm"] += 50 if key == "raised_bottom" else -50
+        if key == "off_table":
+            geo[actor]["footprint_mm"][0][0] = -500.
+        if key == "missing_shape":
+            del geo[actor]
+        if key == "missing_joint":
+            r["reset_state"]["robot_qpos"].pop()
+        try:
+            check_support(family, r)
+            reason = None
+        except ValueError as error:
+            reason = str(error)
+        require((reason is None) == (key == "positive"), key)
+        results[key] = dict(case=r["case"], actor=actor, accepted=reason is None, reason=reason)
+    values = [v for item in readings for v in item["actors"].values()]
+    return dict(count=len(readings), min_edge_mm=min(v["table_edge_mm"] for v in values),
+                max_bottom_error_mm=max(v["bottom_error_mm"] for v in values), controls=results, rows=readings)
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -65,7 +142,7 @@ def expected_inputs(family, sheet):
     return entries
 
 
-def validate(family, output, angles):
+def validate(family, output, angles, support=None):
     current = evidence_directory(family) / "final/current"
     metadata = json.loads((current / "run.json").read_bytes())
     digest = lambda data: hashlib.sha256(data).hexdigest()
@@ -119,27 +196,35 @@ def validate(family, output, angles):
                              request=request, layout=row.get("layout"), poses_xyz_wxyz=row.get("poses_xyz_wxyz"),
                              after_five_holds=row.get("after_five_holds"), rejection=row.get("refusal"),
                              xy_component_error_m=result.get("xy_component_error_m"),
-                             yaw_error_deg=result.get("yaw_error_deg"), passed=result["passed"]))
+                             yaw_error_deg=result.get("yaw_error_deg"), support_z_error_m=result.get("support_z_error_m"),
+                             rotation_error_deg=result.get("rotation_error_deg"), tip_error_m=result.get("tip_error_m"),
+                             passed=result["passed"]))
         good = [r for r in rows if r["backend"] == backend and r["legal"]]
         report["backends"][backend] = dict(accepted=len(good), refused=len(expected)-len(good),
             max_xy_component_m=max(max(r["xy_component_error_m"].values()) for r in good),
-            max_angle_deg=max(max(r["yaw_error_deg"].values()) for r in good))
+            max_angle_deg=max(max(r["yaw_error_deg"].values()) for r in good),
+            max_support_z_m=max(max(r["support_z_error_m"].values()) for r in good),
+            max_rotation_deg=max(max(r["rotation_error_deg"].values()) for r in good),
+            max_tip_m=max((v for r in good for v in r["tip_error_m"].values()), default=None))
         if backend == "cpu":
+            report["pose_controls"] = spatial_controls(family, seen)
+            for name, test in report["pose_controls"].items():
+                require(test["accepted"] == test["expected_pass"], name)
             report["controls"] = controls(family, seen["Long", "all.center"])
             for name, control in report["controls"].items():
                 require(control["accepted"] == control["expected_pass"], name)
+    support = support or current / "audit/support.json"
+    report["support_cpu"] = validate_support(family, json.loads(support.read_bytes()), rows)
+    report["support_cpu"]["sha256"] = digest(support.read_bytes())
     supplement = json.loads(angles.read_bytes())
+    observations = []
     cases = list(probes(family))
     require(supplement["family"] == family and len(cases) == len(supplement["checks"]), "Yaw case count")
     for (case, request), record in zip(cases, supplement["checks"]):
         require(case == record["case"] and audit(family, "Long", 717, request, record)["passed"], case)
-        for key in ("reset_state", "held_state"):
-            state = record[key]
-            require(state["geometry"] and all(g and g["table_edge_mm"] >= 0
-                    for g in state["geometry"].values()), (case, key, "table support"))
-            require(all(math.isfinite(v) for values in [state["robot_qpos"], *state["task_qpos"].values()]
-                        for v in values), (case, key, "joint state"))
-    report["yaw_cpu"] = dict(count=len(cases), sha256=digest(angles.read_bytes()))
+        observations.append(dict(case=case, reset=check_support(family, record),
+                                 held=check_support(family, record, held=True)))
+    report["yaw_cpu"] = dict(count=len(cases), sha256=digest(angles.read_bytes()), support=observations)
     output.mkdir(parents=True, exist_ok=True)
     with (output / "points.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
@@ -157,6 +242,7 @@ if __name__ == "__main__":
     parser.add_argument("family", choices=families())
     parser.add_argument("output", type=Path)
     parser.add_argument("--angles", type=Path)
+    parser.add_argument("--support", type=Path)
     args = parser.parse_args()
     angles = args.angles or evidence_directory(args.family) / "final/current/audit/angles.json"
-    print(validate(args.family, args.output, angles)["backends"])
+    print(validate(args.family, args.output, angles, args.support)["backends"])
