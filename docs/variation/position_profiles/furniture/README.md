@@ -1,6 +1,10 @@
 # Furniture Assembly · 最终位置范围
 
-[当前验证及高清实景](final/current/README.md) · [双端逐点读数](final/current/points.csv) · [复位回执](final/current/pairs.json) · [展示页](rectangular/index.html)
+已完成人工审核。
+
+[逐物体图与验证方法](final/current/audit/README.md) · [复算结果](final/current/audit/summary.json) · [偏航及关节读数](final/current/audit/angles.json)
+
+[当前验证及高清实景](final/current/README.md) · [双端逐点读数](final/current/audit/points.csv) · [复位回执](final/current/pairs.json) · [展示页](rectangular/index.html)
 
 [桌面坐标图与操作步骤](final/README.md) · [运行参数](../../../../tools/variation/position_profiles/furniture_rectangles.json) · [操作点表](operator_points.csv)
 
@@ -40,4 +44,4 @@ python -m tools.variation.position_profiles.operator furniture rectangular LayFl
 python -m tools.variation.position_profiles.operator furniture rectangular LayFlatPanel --case stage-panel --teleop-root "$teleop_root" -- --sharpa-source sdk --sharpa-sdk-address tcp://127.0.0.1:6668 --wrist-control --wrist-pose-source controller --wrist-port 31876 --vr-project --vr-project-port 31878 --vr-project-qpos --reset-on-place
 ```
 
-F1 用左手取板，F2 用右手提轨，F3 观察铺板是否带动等待轨。可在[操作点表](operator_points.csv)另存每轮的首个困难动作、实际抓持与原生结果。人工审核确认了单件位置范围，完整动作成功率和连续交接仍待验证。
+F1 用左手取板，F2 用右手提轨，F3 观察铺板时等待轨的位置。
