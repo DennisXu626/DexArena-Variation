@@ -1,6 +1,12 @@
+[当前矩形与验证](../../../position_profiles/furniture/rectangular/index.html) · [历史关键帧](native-review.html) · [媒体归档摘要](../../../position_profiles/furniture/final/current/audit/media.json)
+
+已完成人工审核。
+
+原始页面与录像已归档。历史清单中的哈希对应原采集版本，当前静态页另列摘要。
+
 # Furniture Assembly · 共桌位置边界
 
-The latest tested code is `3db74feaafb2`. [State and transfer review](../../../position_profiles/furniture/verification/restore/README.md) · [Interactive evidence](index.html#review)
+The tested code for this archive is `3db74feaafb2`. [State and transfer review](../../../position_profiles/furniture/verification/restore/README.md) · [Interactive evidence](index.html#review)
 
 ## Current position profiles
 
@@ -16,7 +22,7 @@ LayFlatPanel、InsertRail、FastenScrew。板架、板件及散轨的阶段条�
 
 公开 reference 和 far 的十字槽插轨冷启动分别在第 484 和 511 步成功。通过正常 reset 初始化，随后仅回放冻结机器人动作。
 
-[打开离线展示](native-review.html) · [媒体来源与校验](sources.json)
+[历史关键帧](native-review.html) · [媒体来源与校验](sources.json)
 
 ![共桌主相机起姿](range.jpg)
 
@@ -33,7 +39,7 @@ LayFlatPanel、InsertRail、FastenScrew。板架、板件及散轨的阶段条�
 
 Windows PhysX CPU · seed 717 · l24-30 冻结布局同步录像。插轨与紧钉录像使用归档翼钉场景。
 
-[回放及关键帧](native-review.html#replay)
+[历史关键帧](native-review.html#replay)
 
 ## 验证与证据
 

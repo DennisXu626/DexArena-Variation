@@ -1,0 +1,299 @@
+{
+  "previous": "31fa14ec59bf997159f71deb407908e66260533a",
+  "backend": "cpu",
+  "stage": "Long",
+  "before": {
+    "positive": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": true,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0
+      }
+    },
+    "raised": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0
+      }
+    },
+    "sunk": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        -0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0
+      }
+    },
+    "local_roll": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        0.9537169507482269,
+        0.3007057995042731,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0
+      }
+    },
+    "panel_pitch": {
+      "case": "all.center",
+      "actor": "panel",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.11050000041723251,
+        0.7071067690849304,
+        0.7071067690849304,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.11050000041723251,
+        0.6532814824381883,
+        0.6532814824381882,
+        0.2705980500730985,
+        -0.27059805007309845
+      ],
+      "expected_pass": false,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0
+      }
+    }
+  },
+  "after": {
+    "positive": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": true,
+      "accepted": true,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.0,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "raised": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.05,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "sunk": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        -0.05,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.05,
+        "rotation_error_deg": 0.0
+      }
+    },
+    "local_roll": {
+      "case": "all.center",
+      "actor": "rack",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.0,
+        0.9537169507482269,
+        0.3007057995042731,
+        0.0,
+        0.0
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 0.0,
+        "rotation_error_deg": 35.0
+      }
+    },
+    "panel_pitch": {
+      "case": "all.center",
+      "actor": "panel",
+      "before": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.11050000041723251,
+        0.7071067690849304,
+        0.7071067690849304,
+        0.0,
+        0.0
+      ],
+      "after": [
+        -0.05050000175833702,
+        0.4675000011920929,
+        0.11050000041723251,
+        0.6532814824381883,
+        0.6532814824381882,
+        0.2705980500730985,
+        -0.27059805007309845
+      ],
+      "expected_pass": false,
+      "accepted": false,
+      "errors": {
+        "xy_component_error_m": 1.7583370176543767e-09,
+        "yaw_error_deg": 0.0,
+        "support_z_error_m": 4.1723251242853365e-10,
+        "rotation_error_deg": 45.0
+      }
+    }
+  }
+}
