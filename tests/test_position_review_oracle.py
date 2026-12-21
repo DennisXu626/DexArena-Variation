@@ -1,5 +1,7 @@
 """Replay the actual negative controls without simulation or writing to the archive."""
 from copy import deepcopy
+import csv
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -21,7 +23,22 @@ class FixedRequests(unittest.TestCase):
                 result = validate(family, output, source / "angles.json")
                 for name, test in result["controls"].items():
                     self.assertEqual(test["accepted"], name == "original", name)
-                self.assertEqual((output / "points.csv").read_bytes(), (source / "points.csv").read_bytes())
+                # Verify original bytes separately. Last digits of rotation math
+                # can vary across BLAS and libm implementations.
+                original = (source / "points.csv").read_bytes()
+                digest = json.loads((source / "summary.json").read_bytes())["points_sha256"]
+                self.assertEqual(hashlib.sha256(original).hexdigest(), digest)
+                with (output / "points.csv").open(encoding="utf-8", newline="") as stream:
+                    actual = list(csv.DictReader(stream))
+                saved = list(csv.DictReader(original.decode("utf-8").splitlines(keepends=True)))
+                self.assertEqual(len(saved), len(actual))
+                for left, right in zip(saved, actual):
+                    for column in ("xy_component_error_m", "yaw_error_deg"):
+                        a, b = (json.loads(row.pop(column) or "{}") for row in (left, right))
+                        self.assertEqual(a.keys(), b.keys())
+                        for actor in a:
+                            self.assertAlmostEqual(a[actor], b[actor], delta=1e-10)
+                    self.assertEqual(left, right)
 
     def test_every_active_stage_requires_all_target_actors(self):
         for family in families():
