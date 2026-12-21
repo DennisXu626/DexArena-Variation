@@ -247,40 +247,70 @@
     "max_bottom_error_mm": 9.179115295410156e-06,
     "controls": {
       "positive": {
-        "case": "center",
+        "case": "all.center",
         "actor": "laptop",
         "accepted": true,
         "reason": null
       },
       "raised_bottom": {
-        "case": "center",
+        "case": "all.center",
         "actor": "laptop",
         "accepted": false,
         "reason": "Invalid collision height for laptop"
       },
       "sunk_bottom": {
-        "case": "center",
+        "case": "all.center",
         "actor": "laptop",
         "accepted": false,
         "reason": "Invalid collision height for laptop"
       },
       "off_table": {
-        "case": "center",
+        "case": "all.center",
         "actor": "laptop",
         "accepted": false,
         "reason": "Invalid table support for laptop"
       },
       "missing_shape": {
-        "case": "center",
+        "case": "all.center",
         "actor": "laptop",
         "accepted": false,
         "reason": "Incomplete collision geometry or joints"
       },
       "missing_joint": {
-        "case": "center",
+        "case": "all.center",
         "actor": "laptop",
         "accepted": false,
         "reason": "Invalid joints for robot"
+      },
+      "native_seed": {
+        "case": "all.center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Inconsistent native reset seed"
+      },
+      "robot_offset": {
+        "case": "all.center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "CPU reference mismatch for robot"
+      },
+      "detached_hull": {
+        "case": "all.center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "Detached collision footprint for laptop"
+      },
+      "substituted_hull": {
+        "case": "all.center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "CPU reference mismatch for shapes"
+      },
+      "task_offset": {
+        "case": "all.center",
+        "actor": "laptop",
+        "accepted": false,
+        "reason": "CPU reference mismatch for task"
       }
     },
     "rows": [

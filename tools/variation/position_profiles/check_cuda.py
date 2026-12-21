@@ -9,14 +9,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--physx-gpu-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("check", choices=("pairs", "original", "rectangular", "points"))
+    parser.add_argument("check", choices=("pairs", "long-pairs", "original", "rectangular", "points"))
     parser.add_argument("family")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    if args.check == "pairs":
+    if args.check in ("pairs", "long-pairs"):
         module = "verify"
         flags = [args.family, "--paired", "--output", str(args.output / "pairs.json"),
                  "--frames", str(args.output / "frames")]
+        if args.check == "long-pairs":
+            flags.append("--long-only")
     elif args.check == "points":
         module = "review_points"
         flags = [args.family, "--backend", "physx_cuda", "--output", str(args.output / "points.json")]
