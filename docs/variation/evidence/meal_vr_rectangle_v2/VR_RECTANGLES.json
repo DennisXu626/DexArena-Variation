@@ -1,0 +1,278 @@
+{
+  "version": "meal_preparation_vr_rectangle_v2",
+  "date_local": "2026-12-11",
+  "status": "approved_candidate_pending_vr_validation",
+  "units": "m",
+  "extra_initial_yaw_rad": 0,
+  "objects": {
+    "box": {
+      "frame": "world",
+      "condition": "N0",
+      "rectangle": {
+        "x": [
+          -0.25,
+          -0.08
+        ],
+        "y": [
+          0.075,
+          0.22
+        ],
+        "vertices": [
+          [
+            -0.25,
+            0.075
+          ],
+          [
+            -0.08,
+            0.075
+          ],
+          [
+            -0.08,
+            0.22
+          ],
+          [
+            -0.25,
+            0.22
+          ]
+        ]
+      },
+      "area_cm2": 246.5,
+      "area_ratio_to_v1_polygon": 2.738888888888889,
+      "initial_geometry_diagnostic": {
+        "table_margin_cm": 2.5000011750456608,
+        "minimum_external_3d_aabb_distance_cm": 1.7999995667487383
+      }
+    },
+    "plate": {
+      "frame": "world",
+      "condition": "N0",
+      "rectangle": {
+        "x": [
+          -0.24,
+          0.02
+        ],
+        "y": [
+          -0.7,
+          -0.52
+        ],
+        "vertices": [
+          [
+            -0.24,
+            -0.7
+          ],
+          [
+            0.02,
+            -0.7
+          ],
+          [
+            0.02,
+            -0.52
+          ],
+          [
+            -0.24,
+            -0.52
+          ]
+        ]
+      },
+      "area_cm2": 468.0,
+      "area_ratio_to_v1_polygon": 2.1272727272727274,
+      "initial_geometry_diagnostic": {
+        "table_margin_cm": 3.033601518672299,
+        "minimum_external_3d_aabb_distance_cm": 2.2999995667487383
+      }
+    },
+    "bread": {
+      "frame": "world",
+      "condition": "T1",
+      "rectangle": {
+        "x": [
+          -0.35,
+          -0.14
+        ],
+        "y": [
+          -0.17,
+          -0.06
+        ],
+        "vertices": [
+          [
+            -0.35,
+            -0.17
+          ],
+          [
+            -0.14,
+            -0.17
+          ],
+          [
+            -0.14,
+            -0.06
+          ],
+          [
+            -0.35,
+            -0.06
+          ]
+        ]
+      },
+      "area_cm2": 231.0,
+      "area_ratio_to_v1_polygon": 7.7,
+      "initial_geometry_diagnostic": {
+        "table_margin_cm": 2.4465785252082384,
+        "minimum_external_3d_aabb_distance_cm": 2.493968774392272
+      }
+    },
+    "spoon": {
+      "frame": "world",
+      "condition": "N0",
+      "rectangle": {
+        "x": [
+          -0.22,
+          0.0
+        ],
+        "y": [
+          -0.325,
+          -0.245
+        ],
+        "vertices": [
+          [
+            -0.22,
+            -0.325
+          ],
+          [
+            0.0,
+            -0.325
+          ],
+          [
+            0.0,
+            -0.245
+          ],
+          [
+            -0.22,
+            -0.245
+          ]
+        ]
+      },
+      "area_cm2": 176.0,
+      "area_ratio_to_v1_polygon": 2.011428571428573,
+      "initial_geometry_diagnostic": {
+        "table_margin_cm": 2.150000003292419,
+        "minimum_external_3d_aabb_distance_cm": 1.4939687743922718
+      }
+    },
+    "ball_local": {
+      "frame": "box_local",
+      "condition": "N0",
+      "rectangle": {
+        "x": [
+          -0.06,
+          0.06
+        ],
+        "y": [
+          -0.06,
+          0.06
+        ],
+        "vertices": [
+          [
+            -0.06,
+            -0.06
+          ],
+          [
+            0.06,
+            -0.06
+          ],
+          [
+            0.06,
+            0.06
+          ],
+          [
+            -0.06,
+            0.06
+          ]
+        ]
+      },
+      "area_cm2": 144.0,
+      "area_ratio_to_v1_polygon": 1.92,
+      "initial_geometry_diagnostic": {
+        "table_margin_cm": 6.500001175045661,
+        "minimum_external_3d_aabb_distance_cm": 2.2999995667487383
+      }
+    }
+  },
+  "native_reference_xy_m": {
+    "box": [
+      -0.21,
+      0.08
+    ],
+    "plate": [
+      -0.1,
+      -0.55
+    ],
+    "bread": [
+      -0.25,
+      -0.12
+    ],
+    "spoon": [
+      -0.08800000000000001,
+      -0.26
+    ],
+    "ball_local": [
+      0.0,
+      0.0
+    ]
+  },
+  "bread_T1_anchor_xy_m": {
+    "box": [
+      -0.21,
+      0.16
+    ],
+    "plate": [
+      -0.1,
+      -0.55
+    ],
+    "bread": [
+      -0.25,
+      -0.12
+    ],
+    "spoon": [
+      -0.08800000000000001,
+      -0.305
+    ],
+    "ball_local": [
+      0.0,
+      0.0
+    ]
+  },
+  "composition": "Conditional domains, NOT an independent Cartesian product. Bread uses T1; other domains use N0.",
+  "source_sha256_lf": "16401105378106139723b65a91a001e11ad9ff21bc141d712b9d12e3bf653ece",
+  "generator_sha256_lf": "3cef850e23237f3f38c44bd618ae67f388545bc19e3ffe7fc4235f122a21b596",
+  "prior_finite_replay_counts": {
+    "short": 201,
+    "long": 52,
+    "joint_long_tested": 9,
+    "joint_long_verified": 2
+  },
+  "limits": [
+    "No new simulation or reachability measurements",
+    "Box sweep contains only five diagnostic poses, including beyond-limit angles; not a continuous sweep certificate",
+    "Old evidence varies a single object with all other initial positions canonical",
+    "Cooked bounding geometry does not establish dynamic stability, visual clearance, grasp space or task success",
+    "New rectangles and T1 have no new replay or VR evidence.",
+    "Old bread evidence uses N0, not T1; inclusion of XY coordinates does not transfer that evidence.",
+    "Checks cover translated INITIAL cooked AABBs, not closed-lid tomato 3D clearance, lid sweep, robot collision or success.",
+    "Tomato wall check is an XY diagnostic at nominal height, not settled containment or the native predicate."
+  ],
+  "bread_N0_alternative_m": {
+    "x": [
+      -0.35,
+      -0.14
+    ],
+    "y": [
+      -0.135,
+      -0.11
+    ],
+    "condition": "N0",
+    "initial_geometry_diagnostic": {
+      "table_margin_cm": 2.4465785252082384,
+      "minimum_external_3d_aabb_distance_cm": 1.2999995667487383
+    }
+  },
+  "tomato_minimum_xy_wall_margin_cm": 2.2583243476449812
+}

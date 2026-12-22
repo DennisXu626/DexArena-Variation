@@ -1,0 +1,1637 @@
+{
+  "status": "frozen_prior_cpu_cooked_initial_geometry_and_finite_replay_evidence",
+  "units": "m except prior_short_points_cm",
+  "source_base_commit": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+  "prior_regions": {
+    "status": "conditional_single_object_short_and_long_verified_teleoperation_pending",
+    "units": "m",
+    "initial_yaw_offset_rad": 0,
+    "validation_seed": 7,
+    "num_envs": 1,
+    "backend": "physx_cpu",
+    "composition": "single-object regions keep all other initial object XY canonical; no independent Cartesian-product guarantee",
+    "tomato_world_transform": "box_xy + ball_local_xy at fixed initial box yaw",
+    "scope": "finite simulation witnesses in the tested envelope, not a global maximum or continuum guarantee",
+    "objects": {
+      "box": {
+        "frame": "world",
+        "polygon": [
+          [
+            -0.24,
+            0.08
+          ],
+          [
+            -0.12,
+            0.08
+          ],
+          [
+            -0.12,
+            0.155
+          ],
+          [
+            -0.24,
+            0.155
+          ]
+        ],
+        "rectangle": {
+          "vertices": [
+            [
+              -0.235,
+              0.085
+            ],
+            [
+              -0.125,
+              0.085
+            ],
+            [
+              -0.125,
+              0.15
+            ],
+            [
+              -0.235,
+              0.15
+            ]
+          ],
+          "boundary_margin_m": 0.005,
+          "min_xy": [
+            -0.235,
+            0.085
+          ],
+          "max_xy": [
+            -0.125,
+            0.15
+          ],
+          "width_m": 0.10999999999999999,
+          "height_m": 0.06499999999999999
+        },
+        "nominal_xy": [
+          -0.21,
+          0.08
+        ],
+        "polygon_area_m2": 0.009,
+        "polygon_edges": 4,
+        "formal_layouts": 21,
+        "continuous_long": {
+          "passed": 10,
+          "independently_verified": 10,
+          "expected": 10
+        }
+      },
+      "plate": {
+        "frame": "world",
+        "polygon": [
+          [
+            -0.225,
+            -0.65
+          ],
+          [
+            -0.025,
+            -0.65
+          ],
+          [
+            -0.025,
+            -0.54
+          ],
+          [
+            -0.225,
+            -0.54
+          ]
+        ],
+        "rectangle": {
+          "vertices": [
+            [
+              -0.22,
+              -0.645
+            ],
+            [
+              -0.03,
+              -0.645
+            ],
+            [
+              -0.03,
+              -0.545
+            ],
+            [
+              -0.22,
+              -0.545
+            ]
+          ],
+          "boundary_margin_m": 0.005,
+          "min_xy": [
+            -0.22,
+            -0.645
+          ],
+          "max_xy": [
+            -0.03,
+            -0.545
+          ],
+          "width_m": 0.19,
+          "height_m": 0.09999999999999998
+        },
+        "nominal_xy": [
+          -0.1,
+          -0.55
+        ],
+        "polygon_area_m2": 0.022,
+        "polygon_edges": 4,
+        "formal_layouts": 36,
+        "continuous_long": {
+          "passed": 10,
+          "independently_verified": 10,
+          "expected": 10
+        }
+      },
+      "bread": {
+        "frame": "world",
+        "polygon": [
+          [
+            -0.34,
+            -0.13
+          ],
+          [
+            -0.19,
+            -0.13
+          ],
+          [
+            -0.19,
+            -0.11
+          ],
+          [
+            -0.34,
+            -0.11
+          ]
+        ],
+        "rectangle": {
+          "vertices": [
+            [
+              -0.335,
+              -0.125
+            ],
+            [
+              -0.195,
+              -0.125
+            ],
+            [
+              -0.195,
+              -0.115
+            ],
+            [
+              -0.335,
+              -0.115
+            ]
+          ],
+          "boundary_margin_m": 0.005,
+          "min_xy": [
+            -0.335,
+            -0.125
+          ],
+          "max_xy": [
+            -0.195,
+            -0.115
+          ],
+          "width_m": 0.14,
+          "height_m": 0.009999999999999995
+        },
+        "nominal_xy": [
+          -0.25,
+          -0.12
+        ],
+        "polygon_area_m2": 0.003,
+        "polygon_edges": 4,
+        "formal_layouts": 18,
+        "continuous_long": {
+          "passed": 10,
+          "independently_verified": 10,
+          "expected": 10
+        }
+      },
+      "spoon": {
+        "frame": "world",
+        "polygon": [
+          [
+            -0.188,
+            -0.32
+          ],
+          [
+            -0.08800000000000001,
+            -0.32
+          ],
+          [
+            -0.08800000000000001,
+            -0.3
+          ],
+          [
+            -0.038,
+            -0.3
+          ],
+          [
+            -0.038,
+            -0.255
+          ],
+          [
+            -0.188,
+            -0.255
+          ]
+        ],
+        "rectangle": {
+          "vertices": [
+            [
+              -0.183,
+              -0.315
+            ],
+            [
+              -0.09300000000000001,
+              -0.315
+            ],
+            [
+              -0.09300000000000001,
+              -0.26
+            ],
+            [
+              -0.183,
+              -0.26
+            ]
+          ],
+          "boundary_margin_m": 0.005,
+          "min_xy": [
+            -0.183,
+            -0.315
+          ],
+          "max_xy": [
+            -0.09300000000000001,
+            -0.26
+          ],
+          "width_m": 0.08999999999999998,
+          "height_m": 0.05499999999999999
+        },
+        "nominal_xy": [
+          -0.08800000000000001,
+          -0.26
+        ],
+        "polygon_area_m2": 0.008749999999999994,
+        "polygon_edges": 6,
+        "formal_layouts": 26,
+        "continuous_long": {
+          "passed": 12,
+          "independently_verified": 12,
+          "expected": 12
+        }
+      },
+      "ball_local": {
+        "frame": "box_local",
+        "polygon": [
+          [
+            -0.05,
+            -0.025
+          ],
+          [
+            0.05,
+            -0.025
+          ],
+          [
+            0.05,
+            0.05
+          ],
+          [
+            -0.05,
+            0.05
+          ]
+        ],
+        "rectangle": {
+          "vertices": [
+            [
+              -0.045,
+              -0.02
+            ],
+            [
+              0.045,
+              -0.02
+            ],
+            [
+              0.045,
+              0.045
+            ],
+            [
+              -0.045,
+              0.045
+            ]
+          ],
+          "boundary_margin_m": 0.005,
+          "min_xy": [
+            -0.045,
+            -0.02
+          ],
+          "max_xy": [
+            0.045,
+            0.045
+          ],
+          "width_m": 0.09,
+          "height_m": 0.065
+        },
+        "nominal_xy": [
+          0.0,
+          0.0
+        ],
+        "polygon_area_m2": 0.0075,
+        "polygon_edges": 4,
+        "formal_layouts": 22,
+        "continuous_long": {
+          "passed": 10,
+          "independently_verified": 10,
+          "expected": 10
+        }
+      }
+    },
+    "joint_compatibility": {
+      "status": "independent_composition_not_verified",
+      "full_long_tested": 9,
+      "full_long_passed": 2,
+      "full_long_verified": 2
+    },
+    "source_sha256": {
+      "tasks/config/__init__.py": "c00706d46b5c4da7e791e890e01729177f641ffdf2b4602b411ebec888aab4a7",
+      "tasks/config/code_fingerprint.py": "4066b9b78e60d95707f9ff0544f34f3eb1c6dd053de5cb0aacb7e1ace37a4d70",
+      "tasks/config/collection_targets.py": "43cd589b2fbb1904bcebbf9ea9befbad54e2cb62419c25aeffa8ae5f903c6ebf",
+      "tasks/config/contact_materials.py": "7b164cd063ce4353532ac510805c11b08512d19859aad672a4efbb7e05b386fa",
+      "tasks/config/energy_fence.py": "fb9344827b372b491daf5fe32e27acd49a2f40393faef1e437f98c4a2b6b3099",
+      "tasks/config/fingerprint_lineage.py": "a6a6c0ef474afbb42c4cc270187acc1dee9497ecc67c963e161d71af3d63c122",
+      "tasks/config/guidance_markers.py": "299f963e4834986fcbcf2b07a7477e75ebab4ddbc5f18ccc11e99001e264b95a",
+      "tasks/config/hands.py": "28ee1c670a80bfb73eeead124e1f9ad4c65f501386048e64b8d4a911a9b1e97c",
+      "tasks/config/layout_randomization.py": "4fd1e3caed613ecd4b595ed630260db1af7954c70c1b92cd528b8a68fcb305db",
+      "tasks/config/mass_properties.py": "91e7db6c781a2fd9366e0e645128621b2eadeedd718e70c69df12024fcff777c",
+      "tasks/config/object_materials.py": "49a9b2050ec27aea1c2bf68966f8e5f58765708713787abe52a5e329315ab9c3",
+      "tasks/config/sim_profiles.py": "cc91fd1985f72574a159b3e79cad38a44ef59a1c4abdeba43a3d619da1546191",
+      "tasks/config/task_state.py": "54663ace9db8c13899ecec5bf46be5b28c2352dc10b053d7253e80eecff8e711",
+      "tasks/config/workspace_rig.py": "4ef72264517d9500b995dbebb52c5c07e8b18e238b3aaf36c67b6f50bc93977f",
+      "tasks/meal_preparation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tasks/meal_preparation/appearance.py": "50161c719ee3058343fc709f33175d9498ea38faa2c4a3a162f7dc42ecb768e9",
+      "tasks/meal_preparation/appearance_textures.py": "e4f3044f202c504f22c152f4356f9423347a47c5f842d915b2d4c50008a5089f",
+      "tasks/meal_preparation/meal_preparation_long.py": "aa58d386310b873423ab579a5ca6536848c2b4b3c91f62719ea7774a74e90b81",
+      "tasks/meal_preparation/meal_preparation_open_lunch_box.py": "8a298497da1c4001767b2f654a7e790a2ce2fcc0801d50864615caa7ddc67cb0",
+      "tasks/meal_preparation/meal_preparation_place_bread.py": "b71c20aa1f7e298afbc3bbd19d6a1faf7b7b3b7997bc15ef263b6f38fca389cc",
+      "tasks/meal_preparation/meal_preparation_scoop_tomato.py": "d6c1d6218e37fce19e90610bed2bbf2e5354295725800f6955fbe5b195f3d8f8",
+      "tasks/robots/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tasks/robots/angled_mount.py": "3e7c463f4423f17d8e1421e6282e058f8c04822dc717417ea89a8871a0ea4740",
+      "tasks/robots/dual_arm_impedance_mixin.py": "65c982b84f6b8ade0d88e553e1eb0e798a19cc973cc510195f28cc515d7d8faa",
+      "tasks/robots/franka_joint_impedance_controller.py": "d705c01ea58d7109b737bd2dee5689b164e16f5dfc88a5ac5251192248238e89",
+      "tasks/robots/hand_controller_gains.py": "0d0b0bba6d2e1cc2f809a370cfecb3ca0a6dee96aa354bce05c37fbc0d06f0e0",
+      "tasks/robots/panda_base.py": "9bde96f2badc3a66b3c735201041b5faa38bf1fbd0681761bf4aa9297d3bb657",
+      "tasks/robots/panda_dual_gripper_mobile_base.py": "91c34337e8760885392dcf4d0e9715d71509fe7500f2adc84f238fd70af6acf2",
+      "tasks/robots/panda_dual_sharpa_hand.py": "19fba9459affa6668954561f7071acc6ef7ff2b0ccf862e861dd7eb41483bc82",
+      "tasks/robots/panda_dual_sharpa_hand_mobile_base.py": "00bf92e1851e8d153096218afc8c02af2798049f29b2ee452f397161f36fbda3",
+      "tasks/robots/panda_dual_wuji_hand.py": "9dcacce39f71b1d92e14518424369c39e51d4db6edc9340cf1a8e97e6b9d0e0f",
+      "tasks/robots/panda_dual_wuji_hand_mobile_base.py": "9ced25ed1ead4adcd518cce3b099415e588817d1d23dda74c07055af42af2e77",
+      "tasks/robots/panda_dual_xhand_hand.py": "9573f9ffbf8fe525ac809a22827bc3900e0ab005ebbe4285d65729903aed994c",
+      "tasks/robots/panda_dual_xhand_hand_mobile_base.py": "14c062fee161493e4db75f766363d5c8f16033cbdc1f732753405e017592fae1",
+      "tasks/robots/panda_gripper_left_mobile_base.py": "7ee19e81356442dfe6e86200628eea08d6a143085dbe96f67290b5574275d208",
+      "tasks/robots/panda_gripper_right_mobile_base.py": "f070dce37009835a83d6ac9e0057f1d3ec757d22e8ef62b7dc5e9eeea9971722",
+      "tasks/robots/panda_impedance.py": "99c42520e9a3161d4984e4d7d87e4dd773d25fb883f408bec6be361addd200d8",
+      "tasks/robots/panda_sharpa_hand_left_mobile_base.py": "3333aa65cd0b0c1bb0302acdc5146ac499d364d4099e689b493ba271bdd9f56a",
+      "tasks/robots/panda_sharpa_hand_right.py": "533b821942a7b834efcba3449f695b17494d73ee6b4e44393f72be4caf7d5801",
+      "tasks/robots/panda_sharpa_hand_right_mobile_base.py": "d36a5b7fb10e5c6c13f5b369e704959a135d7e23539331e9a633979b76cd4592",
+      "tasks/robots/panda_wuji_hand_left_mobile_base.py": "c3253ec752e611a7e85ff1874438dfc33409b7b7ccf2192e1a5562a063c29b83",
+      "tasks/robots/panda_wuji_hand_right.py": "b779fa8c4361964f11608c3564d5e68d67d69fcfb7ed9f0634d8ea3c14057f5b",
+      "tasks/robots/panda_wuji_hand_right_mobile_base.py": "3e82f5e13233abc9ce5b9f4aaadf53b976a519174e2ddf3d06ab416ae0ea5755",
+      "tasks/robots/panda_xhand_hand_left_mobile_base.py": "cc0ec17c811e19b297556c3460c543ff11a1030e28e147d8bcf94748b738c9c6",
+      "tasks/robots/panda_xhand_hand_right.py": "6c8b2b11baaaec32a79abd1404ce5df304b2be50b7d122b4569b9e0c488672a0",
+      "tasks/robots/panda_xhand_hand_right_mobile_base.py": "b5186a6eb14a8b2ab00f796d14bf9bf0c2ed18d8764d48a1defb9c840828ed22"
+    }
+  },
+  "prior_short_points_cm": {
+    "box": [
+      [
+        -24.0,
+        8.0
+      ],
+      [
+        -21.0,
+        8.0
+      ],
+      [
+        -18.0,
+        8.0
+      ],
+      [
+        -15.0,
+        8.0
+      ],
+      [
+        -12.0,
+        8.0
+      ],
+      [
+        -12.0,
+        10.5
+      ],
+      [
+        -12.0,
+        13.0
+      ],
+      [
+        -12.0,
+        15.5
+      ],
+      [
+        -15.0,
+        15.5
+      ],
+      [
+        -18.0,
+        15.5
+      ],
+      [
+        -21.0,
+        15.5
+      ],
+      [
+        -24.0,
+        15.5
+      ],
+      [
+        -24.0,
+        13.0
+      ],
+      [
+        -24.0,
+        10.5
+      ],
+      [
+        -21.5,
+        10.5
+      ],
+      [
+        -16.5,
+        10.5
+      ],
+      [
+        -23.5,
+        8.5
+      ],
+      [
+        -12.5,
+        8.5
+      ],
+      [
+        -12.5,
+        15.0
+      ],
+      [
+        -23.5,
+        15.0
+      ],
+      [
+        -18.0,
+        11.75
+      ]
+    ],
+    "plate": [
+      [
+        -22.5,
+        -65.0
+      ],
+      [
+        -19.6428571,
+        -65.0
+      ],
+      [
+        -16.7857143,
+        -65.0
+      ],
+      [
+        -13.928571400000001,
+        -65.0
+      ],
+      [
+        -11.0714286,
+        -65.0
+      ],
+      [
+        -8.2142857,
+        -65.0
+      ],
+      [
+        -5.3571429,
+        -65.0
+      ],
+      [
+        -2.5,
+        -65.0
+      ],
+      [
+        -2.5,
+        -62.25000000000001
+      ],
+      [
+        -2.5,
+        -59.5
+      ],
+      [
+        -2.5,
+        -56.75
+      ],
+      [
+        -2.5,
+        -54.0
+      ],
+      [
+        -5.3571429,
+        -54.0
+      ],
+      [
+        -8.2142857,
+        -54.0
+      ],
+      [
+        -11.0714286,
+        -54.0
+      ],
+      [
+        -13.928571400000001,
+        -54.0
+      ],
+      [
+        -16.7857143,
+        -54.0
+      ],
+      [
+        -19.6428571,
+        -54.0
+      ],
+      [
+        -22.5,
+        -54.0
+      ],
+      [
+        -22.5,
+        -56.75
+      ],
+      [
+        -22.5,
+        -59.5
+      ],
+      [
+        -22.5,
+        -62.25000000000001
+      ],
+      [
+        -20.0,
+        -62.5
+      ],
+      [
+        -20.0,
+        -57.49999999999999
+      ],
+      [
+        -15.0,
+        -62.5
+      ],
+      [
+        -15.0,
+        -57.49999999999999
+      ],
+      [
+        -10.0,
+        -62.5
+      ],
+      [
+        -10.0,
+        -57.49999999999999
+      ],
+      [
+        -5.0,
+        -62.5
+      ],
+      [
+        -5.0,
+        -57.49999999999999
+      ],
+      [
+        -22.0,
+        -64.5
+      ],
+      [
+        -3.0,
+        -64.5
+      ],
+      [
+        -3.0,
+        -54.50000000000001
+      ],
+      [
+        -22.0,
+        -54.50000000000001
+      ],
+      [
+        -12.5,
+        -59.5
+      ],
+      [
+        -10.0,
+        -55.00000000000001
+      ]
+    ],
+    "bread": [
+      [
+        -34.0,
+        -13.0
+      ],
+      [
+        -31.0,
+        -13.0
+      ],
+      [
+        -28.000000000000004,
+        -13.0
+      ],
+      [
+        -25.0,
+        -13.0
+      ],
+      [
+        -22.0,
+        -13.0
+      ],
+      [
+        -19.0,
+        -13.0
+      ],
+      [
+        -19.0,
+        -11.0
+      ],
+      [
+        -22.0,
+        -11.0
+      ],
+      [
+        -25.0,
+        -11.0
+      ],
+      [
+        -28.000000000000004,
+        -11.0
+      ],
+      [
+        -31.0,
+        -11.0
+      ],
+      [
+        -34.0,
+        -11.0
+      ],
+      [
+        -33.5,
+        -12.5
+      ],
+      [
+        -19.5,
+        -12.5
+      ],
+      [
+        -19.5,
+        -11.5
+      ],
+      [
+        -33.5,
+        -11.5
+      ],
+      [
+        -26.5,
+        -12.0
+      ],
+      [
+        -25.0,
+        -12.0
+      ]
+    ],
+    "spoon": [
+      [
+        -18.8,
+        -32.0
+      ],
+      [
+        -16.3,
+        -32.0
+      ],
+      [
+        -13.8,
+        -32.0
+      ],
+      [
+        -11.3,
+        -32.0
+      ],
+      [
+        -8.8,
+        -32.0
+      ],
+      [
+        -8.8,
+        -30.0
+      ],
+      [
+        -6.3,
+        -30.0
+      ],
+      [
+        -3.8,
+        -30.0
+      ],
+      [
+        -3.8,
+        -27.750000000000004
+      ],
+      [
+        -3.8,
+        -25.5
+      ],
+      [
+        -6.800000000000001,
+        -25.5
+      ],
+      [
+        -9.8,
+        -25.5
+      ],
+      [
+        -12.8,
+        -25.5
+      ],
+      [
+        -15.8,
+        -25.5
+      ],
+      [
+        -18.8,
+        -25.5
+      ],
+      [
+        -18.8,
+        -27.666666699999997
+      ],
+      [
+        -18.8,
+        -29.8333333
+      ],
+      [
+        -16.3,
+        -29.5
+      ],
+      [
+        -11.3,
+        -29.5
+      ],
+      [
+        -6.3,
+        -29.5
+      ],
+      [
+        -18.3,
+        -31.5
+      ],
+      [
+        -9.3,
+        -31.5
+      ],
+      [
+        -9.3,
+        -26.0
+      ],
+      [
+        -18.3,
+        -26.0
+      ],
+      [
+        -13.8,
+        -28.749999999999996
+      ],
+      [
+        -8.8,
+        -26.0
+      ]
+    ],
+    "ball_local": [
+      [
+        -5.0,
+        -2.5
+      ],
+      [
+        -2.5,
+        -2.5
+      ],
+      [
+        0.0,
+        -2.5
+      ],
+      [
+        2.5,
+        -2.5
+      ],
+      [
+        5.0,
+        -2.5
+      ],
+      [
+        5.0,
+        0.0
+      ],
+      [
+        5.0,
+        2.5
+      ],
+      [
+        5.0,
+        5.0
+      ],
+      [
+        2.5,
+        5.0
+      ],
+      [
+        0.0,
+        5.0
+      ],
+      [
+        -2.5,
+        5.0
+      ],
+      [
+        -5.0,
+        5.0
+      ],
+      [
+        -5.0,
+        2.5
+      ],
+      [
+        -5.0,
+        0.0
+      ],
+      [
+        -2.5,
+        0.0
+      ],
+      [
+        2.5,
+        0.0
+      ],
+      [
+        -4.5,
+        -2.0
+      ],
+      [
+        4.5,
+        -2.0
+      ],
+      [
+        4.5,
+        4.5
+      ],
+      [
+        -4.5,
+        4.5
+      ],
+      [
+        0.0,
+        1.25
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "prior_replay_counts": {
+    "short": 201,
+    "long": 52,
+    "joint_long_tested": 9,
+    "joint_long_verified": 2
+  },
+  "native": {
+    "id": "native",
+    "status": "completed",
+    "requested": {
+      "case_id": "native",
+      "units": "m",
+      "frame": "world except ball_local_xy in fixed-yaw box frame",
+      "box_xy": [
+        -0.20999999344348907,
+        0.07999999821186066
+      ],
+      "plate_xy": [
+        -0.10000000149011612,
+        -0.550000011920929
+      ],
+      "bread_xy": [
+        -0.25,
+        -0.11999999731779099
+      ],
+      "spoon_xy": [
+        -0.08799999952316284,
+        -0.25999999046325684
+      ],
+      "ball_local_xy": [
+        0.0,
+        0.0
+      ],
+      "yaw_offset_rad": 0,
+      "status": "explicit_layout_not_feasibility_certificate"
+    },
+    "initial": {
+      "actors": {
+        "plate": [
+          -0.10000000149011612,
+          -0.550000011920929,
+          0.023655399680137634,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bread": [
+          -0.25,
+          -0.11999999731779099,
+          0.020780157297849655,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ball_food": [
+          -0.20999999344348907,
+          0.07999999821186066,
+          0.04542941227555275,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spoon": [
+          -0.08799999952316284,
+          -0.25999999046325684,
+          0.030132748186588287,
+          -0.5,
+          0.5,
+          0.5,
+          -0.5
+        ]
+      },
+      "box": {
+        "root": [
+          -0.20999999344348907,
+          0.07999999821186066,
+          3.725290298461914e-09,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qpos": [
+          0.05999999865889549
+        ]
+      },
+      "robot_qpos": [
+        [
+          -0.5,
+          -0.5,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          -2.5999999046325684,
+          -2.5999999046325684,
+          0.0,
+          0.0,
+          2.4000000953674316,
+          2.4000000953674316,
+          0.7853981852531433,
+          0.7853981852531433,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "robot_roots": [
+        [
+          -0.8700000047683716,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "table": [
+        0.18000000715255737,
+        0.0,
+        -0.9196429252624512,
+        0.7071067690849304,
+        0.0,
+        0.0,
+        0.7071067690849304
+      ],
+      "box_asset_source": "procedural",
+      "stage_spawn_noise": 0.0,
+      "layout_noise": 0.0,
+      "plate_noise": 0.0
+    },
+    "cooked_bounds": {
+      "plate": {
+        "min": [
+          -0.25416399555045466,
+          -0.7036895157575103,
+          0.0030000002827823558
+        ],
+        "max": [
+          0.05369655471199408,
+          -0.3963109639760507,
+          0.044287227615662506
+        ],
+        "shape_types": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "vertices": 761
+      },
+      "bread": {
+        "min": [
+          -0.30003422399497914,
+          -0.17624999955296516,
+          0.0030419621616601944
+        ],
+        "max": [
+          -0.19996250370989266,
+          -0.0637499950826168,
+          0.03856031410396099
+        ],
+        "shape_types": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "vertices": 852
+      },
+      "ball_food": {
+        "min": [
+          -0.23091674996703926,
+          0.05908516237308503,
+          0.026730861272334927
+        ],
+        "max": [
+          -0.1890832369199389,
+          0.10091675473541084,
+          0.06412515764528393
+        ],
+        "shape_types": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh"
+        ],
+        "vertices": 1457
+      },
+      "spoon": {
+        "min": [
+          -0.2710000087373002,
+          -0.31333240200837187,
+          0.000499998648450628
+        ],
+        "max": [
+          0.044505287574005514,
+          -0.20618968044235375,
+          0.0671327468007803
+        ],
+        "shape_types": [
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeConvexMesh",
+          "PhysxCollisionShapeCapsule"
+        ],
+        "vertices": 380
+      },
+      "table": {
+        "min": [
+          -0.42450000924706155,
+          -1.208999970725778,
+          -0.9196429252624512
+        ],
+        "max": [
+          0.7845000235521763,
+          1.208999970725778,
+          0.0
+        ],
+        "shape_types": [
+          "PhysxCollisionShapeBox"
+        ],
+        "vertices": 8
+      }
+    },
+    "box_geometry_sweep": [
+      {
+        "qpos": 0.05999999865889549,
+        "links": {
+          "box_base": {
+            "min": [
+              -0.3307499955408275,
+              -0.04075000388547778,
+              3.725290298461914e-09
+            ],
+            "max": [
+              -0.08924999134615064,
+              0.2007500003091991,
+              0.12015000102110207
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox"
+            ],
+            "vertices": 56
+          },
+          "box_lid": {
+            "min": [
+              -0.359499990940094,
+              -0.1030015675158773,
+              0.11617070113759204
+            ],
+            "max": [
+              -0.060499995946884155,
+              0.20249896236643203,
+              0.14282089986653046
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeCylinder"
+            ],
+            "vertices": 24
+          }
+        }
+      },
+      {
+        "qpos": 0.5,
+        "links": {
+          "box_base": {
+            "min": [
+              -0.3307499955408275,
+              -0.04075000388547778,
+              3.725290298461914e-09
+            ],
+            "max": [
+              -0.08924999134615064,
+              0.2007500003091991,
+              0.12015000102110207
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox"
+            ],
+            "vertices": 56
+          },
+          "box_lid": {
+            "min": [
+              -0.359499990940094,
+              -0.0717605545993572,
+              0.11755782287959281
+            ],
+            "max": [
+              -0.060499995946884155,
+              0.20429206864768346,
+              0.26696138803369385
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeCylinder"
+            ],
+            "vertices": 24
+          }
+        }
+      },
+      {
+        "qpos": 1.0,
+        "links": {
+          "box_base": {
+            "min": [
+              -0.3307499955408275,
+              -0.04075000388547778,
+              3.725290298461914e-09
+            ],
+            "max": [
+              -0.08924999134615064,
+              0.2007500003091991,
+              0.12015000102110207
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox"
+            ],
+            "vertices": 56
+          },
+          "box_lid": {
+            "min": [
+              -0.359499990940094,
+              0.0249227847565357,
+              0.11935938248456693
+            ],
+            "max": [
+              -0.060499995946884155,
+              0.20444068958936953,
+              0.37676450328073763
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeCylinder"
+            ],
+            "vertices": 24
+          }
+        }
+      },
+      {
+        "qpos": 1.6,
+        "links": {
+          "box_base": {
+            "min": [
+              -0.3307499955408275,
+              -0.04075000388547778,
+              3.725290298461914e-09
+            ],
+            "max": [
+              -0.08924999134615064,
+              0.2007500003091991,
+              0.12015000102110207
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox"
+            ],
+            "vertices": 56
+          },
+          "box_lid": {
+            "min": [
+              -0.359499990940094,
+              0.18465490725282074,
+              0.12147736738138978
+            ],
+            "max": [
+              -0.060499995946884155,
+              0.20353752351822083,
+              0.4268583301646058
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeCylinder"
+            ],
+            "vertices": 24
+          }
+        }
+      },
+      {
+        "qpos": 2.2,
+        "links": {
+          "box_base": {
+            "min": [
+              -0.3307499955408275,
+              -0.04075000388547778,
+              3.725290298461914e-09
+            ],
+            "max": [
+              -0.08924999134615064,
+              0.2007500003091991,
+              0.12015000102110207
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox"
+            ],
+            "vertices": 56
+          },
+          "box_lid": {
+            "min": [
+              -0.359499990940094,
+              0.18685229760130448,
+              0.1192679492140022
+            ],
+            "max": [
+              -0.060499995946884155,
+              0.36839272870701056,
+              0.3761580745796608
+            ],
+            "shape_types": [
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeBox",
+              "PhysxCollisionShapeCylinder"
+            ],
+            "vertices": 24
+          }
+        }
+      }
+    ],
+    "plate_floor_geometry": [
+      -0.007562823127955198,
+      0.09671677768230441
+    ],
+    "settled": {
+      "actors": {
+        "plate": [
+          -0.10000000149011612,
+          -0.550000011920929,
+          0.023655399680137634,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bread": [
+          -0.25045615434646606,
+          -0.12014727294445038,
+          0.01727181486785412,
+          0.9999446868896484,
+          0.002370963804423809,
+          -0.010236077010631561,
+          -0.0006712112808600068
+        ],
+        "ball_food": [
+          -0.20918482542037964,
+          0.08298273384571075,
+          0.03301328420639038,
+          0.9965117573738098,
+          -0.0802936777472496,
+          0.022635653614997864,
+          -0.0022461756598204374
+        ],
+        "spoon": [
+          -0.08809302002191544,
+          -0.2610621452331543,
+          0.017785569652915,
+          -0.49589774012565613,
+          0.5049194693565369,
+          0.5489556789398193,
+          -0.4447352886199951
+        ]
+      },
+      "box": {
+        "root": [
+          -0.20999999344348907,
+          0.07999999821186066,
+          3.725290298461914e-09,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "qpos": [
+          0.008709045127034187
+        ]
+      },
+      "robot_qpos": [
+        [
+          -0.5,
+          -0.5,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          -2.5999999046325684,
+          -2.5999999046325684,
+          0.0,
+          0.0,
+          2.4000000953674316,
+          2.4000000953674316,
+          0.7853981852531433,
+          0.7853981852531433,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "robot_roots": [
+        [
+          -0.8700000047683716,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "table": [
+        0.18000000715255737,
+        0.0,
+        -0.9196429252624512,
+        0.7071068286895752,
+        0.0,
+        0.0,
+        0.7071068286895752
+      ],
+      "box_asset_source": "procedural",
+      "stage_spawn_noise": 0.0,
+      "layout_noise": 0.0,
+      "plate_noise": 0.0
+    },
+    "settled_ball_in_box": false
+  },
+  "box_inner_half_width_m": 0.1035,
+  "legacy_layout_hook_local_limit_m": 0.0635,
+  "source_hashes": {
+    "INITIALIZATION.json": "c1ab56d28cbcf9cb8a49b1f7545dea31b2b4c065b0b19efa73d0afdd7c6d66d3",
+    "REGIONS.json": "a29ae2cc351ec3f466a0a8f2f333d01a6580ac0cacf75720b382b4bd649c0942",
+    "SHORT_POINTS.csv": "d5ba5f407f20476f316e864830daaf3318d110e16df96db341d39e2ddbefc6df",
+    "LONG_POINTS.csv": "266dd413d7fd5f4bb33c12c74c036fad4fdc02b5d74490ff9e22704d3877dd4e",
+    "JOINT_COMPATIBILITY.json": "0a6ca4ad81fb3944ff84fb1ebba26689c1a30d82189b0668a4cc555edbbe42df",
+    "ACCEPTANCE_AUDIT.json": "5f26c77504498e2681b2958efafcf1d6861302886e9951370b07b44816f045da"
+  },
+  "limits": [
+    "No new simulation or reachability measurements",
+    "Box sweep contains only five diagnostic poses, including beyond-limit angles; not a continuous sweep certificate",
+    "Old evidence varies a single object with all other initial positions canonical",
+    "Cooked bounding geometry does not establish dynamic stability, visual clearance, grasp space or task success"
+  ]
+}
