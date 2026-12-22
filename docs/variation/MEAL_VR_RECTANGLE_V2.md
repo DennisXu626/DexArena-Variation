@@ -1,80 +1,62 @@
-# Meal Preparation XY：扩大遥操候选矩形 v2
+# Meal Preparation XY candidate rectangles v2
 
-2026-12-11。**用户已确认候选方案，待 VR 遥操验证。** 本轮交付范围、对照图和测试清单，并按用户授权 commit / push / PR；不改原生任务初始化、物理参数或成功判据，不实现 RL 随机采样。候选方案获批不代表任务成功验证已完成。
+This is the historical proposal dated 2026-12-11. The current operator-reviewed ranges and validation evidence are in [the v3 report](MEAL_POSITION_VR_RECTANGLE_V3.md). The v2 records below retain their original candidate status and geometry assumptions.
 
-## 本次建议的范围
+## Historical candidate bounds
 
-单位 **cm**，均表示根位置域，不是实体轮廓。餐盒、餐盘、面包、勺子为 world XY，番茄为餐盒 local XY。保留原生初始朝向及对应任务的高度，额外 yaw 为 0；移动餐盒时番茄随盒移动，当前固定盒 yaw 下 `tomato_world_xy = box_world_xy + tomato_local_xy`。JSON 中坐标用 **m**。
+Units are centimetres. These are object-root position domains. Box, plate, bread, and spoon use world XY. Tomato uses box-root-local XY and translates with the box at its fixed native yaw. JSON coordinates use metres. Native orientations and heights are retained.
 
-| 对象 | 旧仿真多边形的 X / Y 包络 | 新 X | 新 Y | 新尺寸 | 面积 / 旧多边形 | 测试条件 |
-|---|---|---|---|---|---|---|
-| 餐盒 | −24～−12 / 8～15.5 | **−25～−8** | **7.5～22** | 17 × 14.5 | 2.74 倍 | N0，其它初始根位置参考值 |
-| 餐盘 | −22.5～−2.5 / −65～−54 | **−24～2** | **−70～−52** | 26 × 18 | 2.13 倍 | N0，其它初始根位置参考值 |
-| 面包 | −34～−19 / −13～−11 | **−35～−14** | **−17～−6** | 21 × 11 | 7.70 倍 | **T1，餐盒与勺子另行摆放** |
-| 勺子 | −18.8～−3.8 / −32～−25.5，六边形 | **−22～0** | **−32.5～−24.5** | 22 × 8 | 2.01 倍 | N0，其它初始根位置参考值 |
-| 番茄 local | −5～5 / −2.5～5 | **−6～6** | **−6～6** | 12 × 12 | 1.92 倍 | N0，其它初始根位置参考值 |
+| Object | Prior X / Y envelope | v2 X | v2 Y | Width x height | Area / prior polygon | Condition |
+| --- | --- | --- | --- | --- | --- | --- |
+| Box | -24 to -12 / 8 to 15.5 | -25 to -8 | 7.5 to 22 | 17 x 14.5 | 2.74 | N0 |
+| Plate | -22.5 to -2.5 / -65 to -54 | -24 to 2 | -70 to -52 | 26 x 18 | 2.13 | N0 |
+| Bread | -34 to -19 / -13 to -11 | -35 to -14 | -17 to -6 | 21 x 11 | 7.70 | T1 |
+| Spoon | -18.8 to -3.8 / -32 to -25.5 | -22 to 0 | -32.5 to -24.5 | 22 x 8 | 2.01 | N0 |
+| Tomato local | -5 to 5 / -2.5 to 5 | -6 to 6 | -6 to 6 | 12 x 12 | 1.92 | N0 |
 
-面积比与旧多边形实体面积比较，不与旧内接矩形比较。新勺子矩形填补了旧六边形未覆盖的角落，该角落并没有新增成功证据。所有主候选矩形均包含对应旧多边形的 XY 坐标，但面包的条件布局变化使旧成功证据不能直接转移到 T1。
+Area ratios compare actual polygon areas. The candidate rectangles had no VR completion evidence when proposed. Prior success evidence does not transfer to the added corners or changed reference layouts.
 
-![新旧范围对照](evidence/meal_vr_rectangle_v2/REGIONS_COMPARISON.png)
+![Historical v2 region comparison](evidence/meal_vr_rectangle_v2/REGIONS_COMPARISON.png)
 
-蓝色多边形与蓝点来自旧的条件仿真证据，橙色为这次待遥操探索的矩形；不是声称整块橙色区域已经可达、可完成任务或具有确定成功率。
+## Reference layouts
 
-## 面包为什么需要单独的测试布局
+N0 uses box (-21, 8), plate (-10, -55), bread (-25, -12), spoon (-8.8, -26), and tomato-local (0, 0). The larger bread rectangle uses T1, moving the box to (-21, 16) and spoon to (-8.8, -30.5). Other anchor positions remain the same. The N0 bread alternative uses X=-35 to -14 and Y=-13.5 to -11.
 
-同一 world 坐标总览如下。番茄 local 范围仅按 N0 餐盒位置换算显示，随餐盒移动；其它色块表示各自的条件根位置域，不表示可任意组合。生成此图运行 `python tools/variation/plot_meal_vr_world_overview.py`；中文字体使用 Windows 微软雅黑。
+![Historical world overview](evidence/meal_vr_rectangle_v2/WORLD_OVERVIEW.png)
 
-![同一桌面坐标下的候选范围](evidence/meal_vr_rectangle_v2/WORLD_OVERVIEW.png)
+The bread layout accounts for initial object envelopes that could overlap when the wider bread Y interval is used with N0. Each rectangle has its own reference layout and cannot be combined arbitrarily with the others. The tomato domain moves with the box.
 
-原参考布局中，面包在餐盒与勺子之间。固定其它物体时直接将面包 Y 扩至 −17～−6 cm，整域的初始包络会与餐盒本体、勺子的包络相交。不能仅因为旧轨迹没有通过就裁边，也不能忽略真实尺寸直接画大矩形。
+![Bread reference layouts](evidence/meal_vr_rectangle_v2/BREAD_LAYOUT_CONDITION.png)
 
-用户确认的主方案为 T1 大面包范围，另保留 N0 备选供对照：
+These figures show initial axis-aligned body envelopes. Lid sweep, robot collision, reachability, grasp space, visibility, and dynamic stability require separate measurements.
 
-- **主方案 T1**：采用上表的大矩形；先将餐盒从 `(−21, 8)` 移到 **`(−21, 16)` cm**，勺子从 `(−8.8, −26)` 移到 **`(−8.8, −30.5)` cm**，盘仍为 `(−10, −55)` cm，番茄 local 仍为 `(0, 0)`。T1 的盒位置超过旧仿真范围 Y 上沿 0.5 cm，尚无新任务验证。需先在面包参考点完成 T1 的 Short 和 Long，再探索面包边界。
-- **N0 备选**：如果希望其它物体全部保持原位，面包用 **X = −35～−14、Y = −13.5～−11 cm**，尺寸 21 × 2.5 cm。此方案也待遥操测试；图中斜线区表示它，不能把它当成已验证区。
+## Historical evidence
 
-这不是把旧区域放大就获得了原条件下的面包大范围，而是明确提出一个新的布局条件。T1 只用于大面包区域；测试其它四个对象时仍回到 N0。不要把 T1 的盒/勺子位置静默套用到所有旧蓝色区域。
+The frozen prior records reference `00cc8e0469207afa03e49981fa65aa5cb2d144fe`, Sharpa, one environment, PhysX CPU, seed 7, and disabled initial-position noise. They report 201 Short replay checks across 123 points and 52 representative Long replay checks. Their denominators describe checks, which may reuse layouts. Successful stored-control replay provides finite-point evidence. It does not establish continuous-domain success or a common policy.
 
-![面包布局条件](evidence/meal_vr_rectangle_v2/BREAD_LAYOUT_CONDITION.png)
+The earlier combined-layout study recorded 2 successful Long replays out of 9 layouts. The remaining 7 were unsolved in that study. The v2 proposal did not rerun those trajectories. Its geometry calculations use the saved cooked collision bounds in the source snapshot.
 
-图中展示的是餐盒本体和其它实体的初始轴对齐包络；没有画出机器人或连续盒盖扫掠，包络重叠本身也不是精细接触检测。
+| Domain / condition | Minimum table margin (cm) | Minimum external 3D AABB separation (cm) |
+| --- | --- | --- |
+| Box / N0 | 2.50 | 1.80 |
+| Plate / N0 | 3.03 | 2.30 |
+| Bread / T1 | 2.45 | 2.49 |
+| Spoon / N0 | 2.15 | 1.49 |
+| Tomato local / N0 | 6.50 | 2.30 |
 
-## 旧证据与新几何检查的区别
+The historical tomato XY wall clearance was approximately 2.26 cm. The experimental layout hook limited local coordinates to +/-6.35 cm. This initial XY geometry check does not establish the native settled `ball_in_box` flag or closed-lid 3D clearance. The older five-angle lid diagnostic includes angles beyond the actual joint limits and cannot serve as continuous-sweep evidence. The initial closed-state calculation uses its first angle, about 0.06 radians.
 
-旧 Meal v1 的源记录基于 `00cc8e0469207afa03e49981fa65aa5cb2d144fe`，使用 Sharpa、单环境、`physx_cpu`、seed 7、关闭位置与机器人初态噪声。共有 123 个对象点位的 **201 项 Short 检查**以及 **52 项 Long 代表检查**通过保存控制的独立重放。不同对象计划存在相同场景，不能将检查总数当成相同数量的独立布局，也不能视作连续域证明。
+## Historical checklist and current workflow
 
-“独立重放”指在新建并 reset 的环境里，仅重放保存的关节控制，核对初态、原生过程标记、最终成功条件及文件散列；不在重放检查时调用教师轨迹、IK 或中间状态恢复。旧成功控制经过轨迹迁移与修复，证明有限点存在可执行控制，未证明统一策略成功率。
+[VR_POINTS.csv](evidence/meal_vr_rectangle_v2/VR_POINTS.csv) preserves the original 51-layout proposal, including references, corners, edge midpoints, and centers. The current operator workflow uses corners only. Its editable records and additional user points are captured in [the v2 corner snapshot](evidence/meal_vr_rectangle_v2/VR_CORNERS.csv) and [the current v3 CSV](evidence/meal_vr_rectangle_v3/VR_CORNERS.csv).
 
-旧联合布局只在 9 个布局中获得 **2 个完整 Long 通过并独立重放**，另外 7 个未解，不能等同于物理不可达。因此新五个矩形仍是**有条件的单物体候选**，不能直接发布为任意组合的范围。尤其在盒、盘、面包、勺子同时靠向相邻边界时，仍可能互相干涉；番茄虽然用 local 表达，也会与盒的位移共同改变取放动作。
+Short tasks preserve their native preceding-stage states. ScoopTomato starts with bread on the plate. OpenLunchBox uses its simplified scene. Long requires the continuous sequence with no intermediate object reset. Each observation should identify point ID, layout condition, task, outcome, earliest failure stage, and any video or trajectory reference.
 
-本轮没有跑新的仿真。检查以旧初始化记录中的实际 cooked 碰撞包络为输入，保留固定朝向与 Z，计算各单物体矩形全域的平移包络；盒和番茄随动，番茄与盒的嵌套不当成外部碰撞。按部件对整个平移域取包络后检查间距，不只检查四角的点对点间距。
+## Sources and reproduction
 
-| 新候选及相应条件 | 最小桌边余量 / cm | 最小外部 3D AABB 间距 / cm |
-|---|---:|---:|
-| 餐盒，N0 | 2.50 | 1.80 |
-| 餐盘，N0 | 3.03 | 2.30 |
-| 面包，T1 | 2.45 | 2.49 |
-| 勺子，N0 | 2.15 | 1.49 |
-| 番茄 local，N0 | 6.50 | 2.30 |
+- [VR_RECTANGLES.json](evidence/meal_vr_rectangle_v2/VR_RECTANGLES.json) contains the historical metre-coordinate domains and geometry diagnostics.
+- [SOURCE_SNAPSHOT.json](evidence/meal_vr_rectangle_v2/SOURCE_SNAPSHOT.json) preserves prior regions, points, initialization geometry, replay counts, and source hashes.
+- Run `python tools/variation/design_meal_vr_rectangle_v2.py` for the historical geometry checks and comparison plots using NumPy and Matplotlib.
+- Run `python tools/variation/plot_meal_vr_world_overview.py` for the historical world overview.
 
-番茄的初始实体 XY 到程序化盒内壁至少约 **2.26 cm**，并保留旧实验布局钩子要求的 local 限制（每轴绝对值不超过 6.35 cm）。该 XY 诊断不能证明沉降后仍满足原生 `_ball_in_box`，也不能证明关闭盒盖时的 3D 间隙；旧参考布局就存在注册包围盒与 cooked 实体判断不一致的记录，不修改原生成功判据来消除它。
-
-几何检查只涉及初始摆放，不证明抓取空间、机器人及底座碰撞、完整开盖扫掠、视觉范围、动态稳定性或任务成功。旧记录的五个盒盖诊断角度包含超实际限位的角度；本次没有将它们包装成连续扫掠证据，检查闭合初态使用其第一项约 0.06 rad。
-
-## 遥操测试清单与回传
-
-[VR_POINTS.csv](evidence/meal_vr_rectangle_v2/VR_POINTS.csv) 共 **51 个待测试布局**：N0、T1，五个主候选各四角、四边中点、中心共 45 点，以及面包 N0 备选四角 4 点。它是人工测试清单，不是 RL 采样策略，也没有覆盖所有内部点或多物体组合。
-
-1. 核对原生参考布局 N0：盒 `(−21, 8)`、盘 `(−10, −55)`、面包 `(−25, −12)`、勺子 `(−8.8, −26)`、番茄盒局部 `(0, 0)`，单位 cm。关闭额外位置噪声；保留每个 Short 对应的原生前序状态。
-2. 先确认 N0 完整操作，再确认 T1。其它四对象按 N0 逐个变化；大面包范围按 T1 逐个变化。移动盒时同步移动盒内番茄；ScoopTomato 的面包已在盘上，不能为匹配 Long 初态而强行移回桌上。OpenLunchBox 使用其原生简化场景，缺失对象忽略。
-3. 先测中心、边中点，再测四角；番茄局部负 Y 和勺子新补齐的角落需明确覆盖。遇到失败记录最早失败阶段，必要时补测邻点，不因一次动作失败直接把整条边删掉。
-4. 单物体测试之后，选实际可操作的联合布局做连续 Long：左手开盒并扶盖，右手放面包、持勺舀番茄并放到盘上。中途不重置物体或跳过阶段。新的联合布局需要独立记录，51 点清单不保证它们成功。
-5. 回传点 ID、实际 XY/yaw、手型与任务、成功/失败、最早失败阶段、碰撞/够不到/抓持或接触困难的观察，以及视频或轨迹路径。明确采用 N0 还是 T1；用这些反馈定版人工可行范围。
-
-## 文件及复现
-
-- [VR_RECTANGLES.json](evidence/meal_vr_rectangle_v2/VR_RECTANGLES.json)：米制矩形、参考布局、条件标签、余量指标和限制。
-- [SOURCE_SNAPSHOT.json](evidence/meal_vr_rectangle_v2/SOURCE_SNAPSHOT.json)：冻结旧区域、123 个正式 Short 点、原生初始化/cooked 几何、旧检查计数及原报告哈希。旧 Meal 工作成果尚未提交，本提案不改写或搬走它；该快照保存本次画图和几何重算所需输入，不声称包含旧控制轨迹或完整审验包。
-- [生成脚本](../../tools/variation/design_meal_vr_rectangle_v2.py)：仓库根目录运行 `python tools/variation/design_meal_vr_rectangle_v2.py`，依赖 NumPy、Matplotlib；不启动 SAPIEN/GPU 作业。文本哈希按 LF 规范化，避免 Windows checkout 换行影响来源核对。
-
-完成范围：本地几何断言、图表生成及人工目视检查；未做新控制迁移、CPU/GPU 物理重放、遥操或工程运行时接入。用户已授权提交注明“待遥操验证”的 PR。
+The v2 proposal changed documentation and review tools. It did not change task physics, initialization, success conditions, or RL sampling.
