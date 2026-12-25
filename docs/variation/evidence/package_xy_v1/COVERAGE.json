@@ -1,0 +1,119 @@
+{
+  "boundary": {
+    "summary": {
+      "status": "verified",
+      "stages": {
+        "open": {
+          "expected": 32,
+          "passed": 32,
+          "report_sha256": "0270351f70590c2db78f8b48b368c6bf3103556a3377ac5f27139723c1a7f773"
+        },
+        "extract": {
+          "expected": 99,
+          "passed": 99,
+          "report_sha256": "e715aac971d47af0f339321374008fe283337a64759a9ef3bfcda8bb4cf8baa7"
+        },
+        "long": {
+          "expected": 35,
+          "passed": 35,
+          "report_sha256": "039acfdfe0f0df5c52a3d226cac0bb110cfbf3846124793548717dec651b34a1"
+        }
+      },
+      "failures": [],
+      "plan_sha256": "2c59bc42573cda8a414beae7499f4e2b231b553e8ce729f2f95c5bccf3f44eb7",
+      "scope": "All finite planned Short points; only explicitly selected Long representatives. Not a continuum or teleoperation proof."
+    },
+    "repairs": [
+      {
+        "stage": "extract",
+        "id": "plate_validation_052",
+        "report": "point-repair-results-150040/0/extract/report.json",
+        "sha256": "3dec3462e2e7099289a308489b08bff3178dbfcb9b400ffe1a5b127e3a42f323",
+        "repair": true,
+        "replaces_report": "boundary-results-149973/0/extract/report.json",
+        "replaces_sha256": "29eb062729584204d10770d70b2a626b65c0d7d2c00c17e47255559ea5fd027f",
+        "original_steps": 203,
+        "repaired_steps": 223,
+        "prefix_bitwise_identical": true,
+        "prefix_max_difference_rad": 0.0
+      }
+    ],
+    "checker_sha256": "6a28c8aa904c73cb55de5947f255d330164d49ccd45e12b379daecf222d3e11d",
+    "plan": "refinement-results-149932/regions-candidate/VALIDATION_PLAN.json",
+    "plan_sha256": "2c59bc42573cda8a414beae7499f4e2b231b553e8ce729f2f95c5bccf3f44eb7"
+  },
+  "joint": {
+    "summary": {
+      "status": "verified",
+      "stages": {
+        "open": {
+          "expected": 11,
+          "passed": 11,
+          "report_sha256": "9bee340ee3bea6e279bf7bfe4380da697ddcd6938fdaa8f9e78d16cd22ba23a5"
+        },
+        "extract": {
+          "expected": 28,
+          "passed": 28,
+          "report_sha256": "6c6b74af0e405bea3c90be54280c28973b846865a341ab94104dedfa8fc2f878"
+        },
+        "long": {
+          "expected": 28,
+          "passed": 28,
+          "report_sha256": "3d4f2ede474efb238aa75360fcc184f2bb66c114f764cc45024c94e60ac3fe5f"
+        }
+      },
+      "failures": [],
+      "plan_sha256": "1c7f4d3442de59a6eab3f73f717e7ac48924aa6460497f4080011665da5fe5bb",
+      "scope": "All finite planned Short points; only explicitly selected Long representatives. Not a continuum or teleoperation proof."
+    },
+    "repairs": [
+      {
+        "stage": "extract",
+        "id": "joint_polygon_extreme_022",
+        "report": "joint-repair-results-150072/0/extract/report.json",
+        "sha256": "9082e246d69e2e3bf847215318de6c05075856ebfadc016512e9843ceaa4025b",
+        "repair": true,
+        "replaces_report": "joint-results-150001/0/extract/report.json",
+        "replaces_sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "original_steps": 203,
+        "repaired_steps": 223,
+        "prefix_bitwise_identical": true,
+        "prefix_max_difference_rad": 0.0
+      },
+      {
+        "stage": "extract",
+        "id": "joint_polygon_extreme_019",
+        "report": "ranked-grasp-results-150164/2/0/extract/report.json",
+        "sha256": "18b0c593fb274d3710885fbfbd3d9387f9518b8b6aac41c852fb186dbd657598",
+        "repair": true,
+        "replaces_report": "joint-results-150001/0/extract/report.json",
+        "replaces_sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "original_steps": 203,
+        "repaired_steps": 275,
+        "prefix_bitwise_identical": false,
+        "prefix_max_difference_rad": 2.052705764770508
+      },
+      {
+        "stage": "long",
+        "id": "joint_polygon_extreme_022",
+        "report": "joint-repair-results-150072/0/long/report.json",
+        "sha256": "dccd2d300929e4494be5f811dc140c17bd616dad876ba242cc6589308f7511ee",
+        "repair": true,
+        "replaces_report": "joint-results-150001/0/long/report.json",
+        "replaces_sha256": "563ba423b2d4b427771ddb5f6afc5c9cb118bf4dd4a5566e86b3a18ee49c8355"
+      },
+      {
+        "stage": "long",
+        "id": "joint_polygon_extreme_019",
+        "report": "ranked-grasp-results-150164/2/0/long/report.json",
+        "sha256": "f6a02c2c2a2cf500fef4e7d94aaddb2e9e13e6b684945a8cb68ba7172d6d5320",
+        "repair": true,
+        "replaces_report": "joint-results-150001/0/long/report.json",
+        "replaces_sha256": "563ba423b2d4b427771ddb5f6afc5c9cb118bf4dd4a5566e86b3a18ee49c8355"
+      }
+    ],
+    "checker_sha256": "6a28c8aa904c73cb55de5947f255d330164d49ccd45e12b379daecf222d3e11d",
+    "plan": "joint-plan.json",
+    "plan_sha256": "1c7f4d3442de59a6eab3f73f717e7ac48924aa6460497f4080011665da5fe5bb"
+  }
+}

@@ -1,0 +1,5572 @@
+{
+  "job": "150001",
+  "backend": "physx_cpu",
+  "status": "completed",
+  "stage": "extract",
+  "source": "/mnt/ceph2/DexArena/data/sharpa/PackageOpeningExtractApple-Sharpa-v1/replay/source_bad4e1ea7e9c884",
+  "demo_index": 0,
+  "source_meta": {
+    "contract": "teleop-pending-lerobot-replay-v2",
+    "git_sha": "b12caf48f056099c44101edfab36f57fabaadc2b",
+    "git_dirty": false,
+    "git_diff_sha256": null,
+    "code_fingerprint": "bd112c9cd4c60a64036a0e2167baa3859b79425e2dd2464155213be993d029ec",
+    "auto_success_hold_frames": 8,
+    "auto_success_tail_steps": 20,
+    "env_id": "PackageOpeningExtractApple-Sharpa-v1",
+    "task": "tasks.package_opening.package_opening_extract_apple",
+    "robot_uids": "panda_sharpa_hand_right_angled_mobile_base",
+    "control_mode": "pd_joint_pos",
+    "obs_mode": "state",
+    "reward_mode": "normalized_dense",
+    "env_kwargs": "{\"human_render_camera_configs\":{\"height\":720,\"width\":1280},\"robot_uids\":\"panda_sharpa_hand_right_angled_mobile_base\"}",
+    "control_freq": 20,
+    "episode_seed": 92,
+    "state_order": "recorder_sorted_numeric_leaves_v1",
+    "action_order": "exact_flat_env_step_vector_v1",
+    "observation_shape": [
+      85
+    ],
+    "image_schema": {},
+    "action_dim": 29,
+    "action_encoding": {
+      "kind": "array",
+      "shape": [
+        29
+      ],
+      "source_dtype": "float32"
+    },
+    "action_names": [
+      "action_0",
+      "action_1",
+      "action_2",
+      "action_3",
+      "action_4",
+      "action_5",
+      "action_6",
+      "action_7",
+      "action_8",
+      "action_9",
+      "action_10",
+      "action_11",
+      "action_12",
+      "action_13",
+      "action_14",
+      "action_15",
+      "action_16",
+      "action_17",
+      "action_18",
+      "action_19",
+      "action_20",
+      "action_21",
+      "action_22",
+      "action_23",
+      "action_24",
+      "action_25",
+      "action_26",
+      "action_27",
+      "action_28"
+    ],
+    "recorded_as": {
+      "env_id": "SharpaPackageOpeningExtractAndPlaceApple-v1",
+      "task": "package_opening_extract_apple",
+      "obj_id": 0,
+      "code_fingerprint": "c47c0f6268b91a16b098ed1135c7f5d6d9e257eee4ce706cd5bf4e3ff895a703",
+      "git_sha": "5693b1e8da6ccf65e1ad9f8d7855246e452b50be",
+      "git_dirty": false,
+      "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "checker_sha256": "3da21aabea54f866b9cb128721d06688c296c618fe48b8c29dc9e9f0ad47ba42",
+  "points": [
+    {
+      "id": "source",
+      "object": null,
+      "offset_cm": [
+        0.0,
+        0.0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "demo_frame_zero",
+      "fit_grid": true,
+      "long_validate": true,
+      "layout_overrides_cm": null,
+      "actual_initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.04100799560546875,
+      "max_pose_ik_error_m": 0.0,
+      "action_sha256": "0923f602be3c81715bdeaa3d59f6ddd5b93fcf7ea76270fa7147f3bddc14b8cf",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.5542408227920532,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203324049711227
+      ],
+      "final_apple_xyz": [
+        -0.16049093008041382,
+        0.29635047912597656,
+        0.044705476611852646
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          239
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7418075203895569
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007875476032495499
+        ],
+        "apple_rim_clearance": [
+          -0.15685777366161346
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.014888288453221321
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9108536243438721
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_000",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.29000000000000004,
+          -0.21,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          23.5
+        ],
+        "apple_local_xy": [
+          -2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.28999999165534973,
+          -0.20999999344348907,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 0.0028311408859146145,
+      "action_sha256": "4ffa512444310dde4dd7c18766e47b94c869604a1dd4ec8ad5e19aedf49e1243",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.495724244043231,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.12168769538402557
+      ],
+      "final_apple_xyz": [
+        -0.26232630014419556,
+        0.252254456281662,
+        0.04393346607685089
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.8439889550209045
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007103465497493744
+        ],
+        "apple_rim_clearance": [
+          -0.15762978792190552
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.028492329642176628
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8893347978591919
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_001",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.21,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          23.5
+        ],
+        "apple_local_xy": [
+          2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.20999999344348907,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.4960338722047936e-07,
+      "action_sha256": "f074cca7135c14ecf3d5352b98f594c07da4c406176d13aae850180d723675a7",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.5308735612779856,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.134809210896492,
+        0.23418307304382324,
+        0.044803183525800705
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.8048596382141113
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007973182946443558
+        ],
+        "apple_rim_clearance": [
+          -0.1567600667476654
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.02275281399488449
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9010522365570068
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_002",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.19,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.1899999976158142,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 8.669753767478738e-07,
+      "action_sha256": "42d53758f2e1d06439232ff1d59e2ca6b4004a4446babaf44dfcf7d8767ae5b5",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.5939685218036175,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.1312044858932495,
+        0.36829766631126404,
+        0.044464077800512314
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.919403612613678
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007634077221155167
+        ],
+        "apple_rim_clearance": [
+          -0.1570991724729538
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.041390206664800644
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8814135789871216
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_003",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.29000000000000004,
+          -0.19,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          -2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.28999999165534973,
+          -0.1899999976158142,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 0.0066945891767205045,
+      "action_sha256": "3f16cc464a5515e349d618082a63355049b7aad441f8f00d19ad1a4082263959",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 182,
+      "steps": 203,
+      "wall_seconds": 3.4335906207561493,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.2867588698863983,
+        0.3771612346172333,
+        0.044683653861284256
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.8842315673828125
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007853653281927109
+        ],
+        "apple_rim_clearance": [
+          -0.15687958896160126
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.02789427526295185
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          61
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8946347832679749
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_004",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.19,
+          -0.21,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          23.5
+        ],
+        "apple_local_xy": [
+          2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1899999976158142,
+          -0.20999999344348907,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 8.853438646350057e-08,
+      "action_sha256": "136b85721c38e14141e5f7985296d062bf298a01f6c5dfd2c395d18493547027",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 182,
+      "steps": 203,
+      "wall_seconds": 3.5582835227251053,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.261653333902359,
+        0.22306275367736816,
+        0.04439938813447952
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7101420164108276
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.0075693875551223755
+        ],
+        "apple_rim_clearance": [
+          -0.1571638584136963
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.02622145041823387
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          61
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8946190476417542
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_005",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.19,
+          -0.19,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          23.5
+        ],
+        "apple_local_xy": [
+          2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1899999976158142,
+          -0.1899999976158142,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.1015560781552829e-07,
+      "action_sha256": "199759f1d0798da8c2db50ca347da2ba3ca44b0d2af0120aa65090110ebc95bc",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.5758573468774557,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.1139494851231575,
+        0.20899724960327148,
+        0.04337865114212036
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7154324054718018
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.006548650562763214
+        ],
+        "apple_rim_clearance": [
+          -0.15818458795547485
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.02607050910592079
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8884021639823914
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_006",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.24,
+          -0.19,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          -2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.1899999976158142,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 8.669753771501324e-07,
+      "action_sha256": "42d53758f2e1d06439232ff1d59e2ca6b4004a4446babaf44dfcf7d8767ae5b5",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 203,
+      "wall_seconds": 3.627782018855214,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.12693451344966888,
+        0.366807758808136,
+        0.044670961797237396
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.9193876385688782
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007840961217880249
+        ],
+        "apple_rim_clearance": [
+          -0.15689228475093842
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.04098254814743996
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          59
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8830130100250244
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_007",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.215,
+          0.10383625
+        ],
+        "apple": [
+          -0.24,
+          -0.21,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -21.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          -2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.2150000035762787,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.20999999344348907,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 7.693583432571877e-08,
+      "action_sha256": "ede47d6d083d1e5f211ed08213445062d1ab0b42f61cd495b8556adf6dff4639",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 182,
+      "steps": 203,
+      "wall_seconds": 3.5772238075733185,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.1120070368051529
+      ],
+      "final_apple_xyz": [
+        -0.28009364008903503,
+        0.3640996217727661,
+        0.04388362914323807
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.8863125443458557
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.00705362856388092
+        ],
+        "apple_rim_clearance": [
+          -0.15767961740493774
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.041193608194589615
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          61
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.877933144569397
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_008",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.19,
+          -0.1,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          23.5
+        ],
+        "apple_local_xy": [
+          2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1899999976158142,
+          -0.10000000149011612,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 4.48225860129869e-07,
+      "action_sha256": "42910a4e4abffe91666ff1858804cc562b123c460c5c4b33edf01b1742ce07ce",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 189,
+      "steps": 203,
+      "wall_seconds": 3.517964690923691,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.26862862706184387,
+        0.25950005650520325,
+        0.04483139142394066
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.6372960805892944
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.008001390844583511
+        ],
+        "apple_rim_clearance": [
+          -0.15673185884952545
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.029466498643159866
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          54
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8939706683158875
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_009",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.24,
+          -0.1,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          23.5
+        ],
+        "apple_local_xy": [
+          -2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.10000000149011612,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 2.0080456171979555e-07,
+      "action_sha256": "260841d636a3c683f1d827b788d078068480b060ee19ec6c6b06a52c40f5ed97",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 179,
+      "steps": 203,
+      "wall_seconds": 3.5919236801564693,
+      "final_box_qpos": [
+        -0.6528027057647705,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.11658291518688202,
+        0.26692309975624084,
+        0.044734008610248566
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7064545154571533
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007904008030891418
+        ],
+        "apple_rim_clearance": [
+          -0.15682923793792725
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.0322403647005558
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          64
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8907092809677124
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_010",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.24,
+          -0.12,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          -2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.11999999731779099,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 8.946629727424834e-07,
+      "action_sha256": "76023e35a7eec651b70bc3c5ed32122a9f67ab6b75e51c71dcb6fa986cd9c3bc",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 193,
+      "steps": 203,
+      "wall_seconds": 3.6872753091156483,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.11941362172365189,
+        0.3656407594680786,
+        0.04466456174850464
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7844172716140747
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007834561169147491
+        ],
+        "apple_rim_clearance": [
+          -0.15689867734909058
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.04003826901316643
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          50
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8836934566497803
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_011",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.215,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.19,
+          -0.12,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -21.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.2150000035762787,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1899999976158142,
+          -0.11999999731779099,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.217064603714432e-06,
+      "action_sha256": "92419402603520bca74c40e231fdc7918ca9158e47a2609aba0cb6172eccbf72",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.5420680325478315,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.2654745578765869,
+        0.37899449467658997,
+        0.04468725994229317
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7831553816795349
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.00785725936293602
+        ],
+        "apple_rim_clearance": [
+          -0.15687598288059235
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.03251967206597328
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8901598453521729
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_012",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.29000000000000004,
+          -0.1,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          23.5
+        ],
+        "apple_local_xy": [
+          -2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.28999999165534973,
+          -0.10000000149011612,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 0.015698816243769564,
+      "action_sha256": "679b43ba47a1848ffe4dfd62c4f84582041d2b03d08da7ccc5b74cf1b52f914f",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 182,
+      "steps": 203,
+      "wall_seconds": 3.5825270116329193,
+      "final_box_qpos": [
+        -0.5350087285041809,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.271283894777298,
+        0.2564610242843628,
+        0.04602990671992302
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7828770875930786
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.009199906140565872
+        ],
+        "apple_rim_clearance": [
+          -0.1555333435535431
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.02546972781419754
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          61
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9056265354156494
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_013",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.29000000000000004,
+          -0.12,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.235,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          23.5
+        ],
+        "apple_local_xy": [
+          -2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.28999999165534973,
+          -0.11999999731779099,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.23499999940395355,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 0.014515199097744139,
+      "action_sha256": "881ab0316a717e37f5005bf3476faf8fc87403a0a6702ec696b97129653071a2",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 173,
+      "steps": 203,
+      "wall_seconds": 3.5647281166166067,
+      "final_box_qpos": [
+        -0.2347344607114792,
+        -0.07456502318382263
+      ],
+      "final_apple_xyz": [
+        -0.12648609280586243,
+        0.20627626776695251,
+        0.03877280279994011
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7928264737129211
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.001942802220582962
+        ],
+        "apple_rim_clearance": [
+          -0.162790447473526
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.0321379154920578
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          70
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8535465002059937
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_014",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.12,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11207106781186543,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -11.207106781186543,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          2.5,
+          0.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.11999999731779099,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.11207106709480286,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 8.946629723362251e-07,
+      "action_sha256": "c49ce399e63c125259fdde8057ec6e29a6112fce644624d69f052378f929af4a",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 203,
+      "wall_seconds": 3.6395454555749893,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.127829909324646,
+        0.3756675124168396,
+        0.044684551656246185
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7900448441505432
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007854551076889038
+        ],
+        "apple_rim_clearance": [
+          -0.15687869489192963
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.03329768776893616
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          59
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8894355297088623
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_015",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.265,
+          -0.125,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.1,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.2849999999999999,
+          0.4049999999999999,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -26.5,
+          -12.5
+        ],
+        "plate_xy": [
+          -28.49999999999999,
+          40.49999999999999
+        ],
+        "apple_local_xy": [
+          2.5,
+          2.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.26499998569488525,
+          -0.125,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.10000000149011612,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.2849999964237213,
+          0.4050000011920929,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 2.0080456208144037e-07,
+      "action_sha256": "e8c7410c18709d16d073472f2b1da8c9ae496b83bf8d78859c3dc63a18b6f4b1",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.611822661012411,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.26875776052474976,
+        0.3735947608947754,
+        0.04436897486448288
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7348712086677551
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007538974285125732
+        ],
+        "apple_rim_clearance": [
+          -0.15719427168369293
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.03535674512386322
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8856531977653503
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_rectangle_centers_016",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.24,
+          -0.17,
+          0.10383625
+        ],
+        "apple": [
+          -0.24,
+          -0.15500000000000003,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.19853553390593265,
+          0.32,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -24.0,
+          -17.0
+        ],
+        "plate_xy": [
+          -19.853553390593266,
+          32.0
+        ],
+        "apple_local_xy": [
+          0.0,
+          1.5
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.23999999463558197,
+          -0.17000000178813934,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.1550000011920929,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.19853553175926208,
+          0.3199999928474426,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 2.772018013884678e-06,
+      "action_sha256": "467dab710e4847480432ff227fbc32249799791b5d816cc1b16919b6f56592df",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.584635380655527,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.19265881180763245,
+        0.30633944272994995,
+        0.04470164701342583
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.792739987373352
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.00787164643406868
+        ],
+        "apple_rim_clearance": [
+          -0.15686160326004028
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.014870994724333286
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9108553528785706
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_native_017",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.175,
+          -0.14,
+          0.10383625
+        ],
+        "apple": [
+          -0.175,
+          -0.14,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.175,
+          0.32,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -17.5,
+          -14.0
+        ],
+        "plate_xy": [
+          -17.5,
+          32.0
+        ],
+        "apple_local_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.17499999701976776,
+          -0.14000000059604645,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.17499999701976776,
+          -0.14000000059604645,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.17499999701976776,
+          0.3199999928474426,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 7.295504229885291e-07,
+      "action_sha256": "a2400151bdceddf08fcff0df6e414620b8654200e336a0d2277a060cc2a1ea9d",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 183,
+      "steps": 203,
+      "wall_seconds": 3.5699821393936872,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.158756822347641,
+        0.3024972379207611,
+        0.04469277709722519
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.740307629108429
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007862776517868042
+        ],
+        "apple_rim_clearance": [
+          -0.15687046945095062
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.023878592997789383
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          60
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8990530967712402
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_018",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.30000000000000004,
+          -0.27,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.02,
+          0.23,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -2.0,
+          23.0
+        ],
+        "apple_local_xy": [
+          -3.0,
+          0.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.30000001192092896,
+          -0.27000001072883606,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.019999999552965164,
+          0.23000000417232513,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 4.805413270414614e-07,
+      "action_sha256": "66e05e28f91b1f0e349a7df3107df8c809dd4bf23b63cf8ee9a3901afed83cda",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 184,
+      "steps": 203,
+      "wall_seconds": 3.745824286714196,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.15051907300949097
+      ],
+      "final_apple_xyz": [
+        -0.05658358335494995,
+        0.20645155012607574,
+        0.0458417572081089
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.9190505146980286
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.009011756628751755
+        ],
+        "apple_rim_clearance": [
+          -0.1557214856147766
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.04350733757019043
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          59
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8884756565093994
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_019",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.18202519416809082,
+          -0.1537923663854599,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.17935964465141296,
+          -0.1525925099849701,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.015973545610904694,
+          0.040341757237911224,
+          0.004390873946249485
+        ],
+        "plate": [
+          -0.18317724764347076,
+          0.33298957347869873,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.15,
+          -0.17,
+          0.10383625
+        ],
+        "apple": [
+          -0.12,
+          -0.17,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.29,
+          0.23,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -15.0,
+          -17.0
+        ],
+        "plate_xy": [
+          -29.0,
+          23.0
+        ],
+        "apple_local_xy": [
+          3.0,
+          0.0
+        ]
+      },
+      "transfer_progress_reference": "recorded apple motion",
+      "actual_initial_poses": {
+        "box": [
+          -0.15000000596046448,
+          -0.17000000178813934,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.11999999731779099,
+          -0.17000000178813934,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.28999999165534973,
+          0.23000000417232513,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.181563404407336e-07,
+      "action_sha256": "724e9dee018abc68387bfda1b3aaae9d92f84b67778ab76dca52b65b5dfc4313",
+      "progress_step": 251,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 239,
+      "steps": 275,
+      "wall_seconds": 4.710733845829964,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11202787607908249
+      ],
+      "final_apple_xyz": [
+        -0.29336029291152954,
+        0.22141824662685394,
+        0.04633750766515732
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          275
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7516803741455078
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.009507507085800171
+        ],
+        "apple_rim_clearance": [
+          -0.1552257388830185
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.009216191247105598
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          76
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9302798509597778
+        ]
+      },
+      "evidence_origin": {
+        "report": "ranked-grasp-results-150164/2/0/extract/report.json",
+        "sha256": "18b0c593fb274d3710885fbfbd3d9387f9518b8b6aac41c852fb186dbd657598",
+        "repair": true,
+        "replaces_report": "joint-results-150001/0/extract/report.json",
+        "replaces_sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199"
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_020",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.24000000000000002,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11,
+          0.41,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -11.0,
+          41.0
+        ],
+        "apple_local_xy": [
+          3.0,
+          3.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.23999999463558197,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.10999999940395355,
+          0.4099999964237213,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 6.851174354827741e-07,
+      "action_sha256": "baa12ba3f0bf01d0faa87ee9a2351b6637d88da3731cad82864d470443d721b7",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 191,
+      "steps": 203,
+      "wall_seconds": 3.6403064876794815,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.09787756949663162,
+        0.3821866810321808,
+        0.04386969283223152
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.9664169549942017
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007039692252874374
+        ],
+        "apple_rim_clearance": [
+          -0.157693549990654
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.030340300872921944
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          52
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8871046304702759
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_021",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.15,
+          -0.12,
+          0.10383625
+        ],
+        "apple": [
+          -0.18,
+          -0.09,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.29,
+          0.23,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -15.0,
+          -12.0
+        ],
+        "plate_xy": [
+          -29.0,
+          23.0
+        ],
+        "apple_local_xy": [
+          -3.0,
+          3.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.15000000596046448,
+          -0.11999999731779099,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.18000000715255737,
+          -0.09000000357627869,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.28999999165534973,
+          0.23000000417232513,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.1448567992968576e-07,
+      "action_sha256": "96c986ea43b83ea4a9db7f15ce838abe81902a43351bed3520d892af3415f65c",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 190,
+      "steps": 203,
+      "wall_seconds": 3.545638697221875,
+      "final_box_qpos": [
+        -0.29097533226013184,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.2649295926094055,
+        0.2298136204481125,
+        0.04472563788294792
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.6097449660301208
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007895637303590775
+        ],
+        "apple_rim_clearance": [
+          -0.1568376123905182
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.025071091949939728
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          53
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8979146480560303
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_022",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.30000000000000004,
+          -0.27,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.02,
+          0.32,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -2.0,
+          32.0
+        ],
+        "apple_local_xy": [
+          -3.0,
+          0.0
+        ]
+      },
+      "transfer_progress_reference": "reference palm projection",
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.30000001192092896,
+          -0.27000001072883606,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.019999999552965164,
+          0.3199999928474426,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 1.298864001744768e-06,
+      "action_sha256": "7e240b3a44f3be8a65b9f18c6d4dfae99b3cfdcf6b5a682e51108823639ebdd4",
+      "progress_step": 201,
+      "ever_success": false,
+      "final_success": true,
+      "first_success_step": 204,
+      "steps": 223,
+      "wall_seconds": 3.869822161272168,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.15051311254501343
+      ],
+      "final_apple_xyz": [
+        -0.026423122733831406,
+        0.30531394481658936,
+        0.043895173817873
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          223
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          1.0233333110809326
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007065173238515854
+        ],
+        "apple_rim_clearance": [
+          -0.1576680690050125
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.01602924056351185
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          59
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9041248559951782
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-repair-results-150072/0/extract/report.json",
+        "sha256": "9082e246d69e2e3bf847215318de6c05075856ebfadc016512e9843ceaa4025b",
+        "repair": true,
+        "replaces_report": "joint-results-150001/0/extract/report.json",
+        "replaces_sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199"
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_023",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.12,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.12,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.02,
+          0.23,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -12.0
+        ],
+        "plate_xy": [
+          -2.0,
+          23.0
+        ],
+        "apple_local_xy": [
+          3.0,
+          0.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.11999999731779099,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.11999999731779099,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.019999999552965164,
+          0.23000000417232513,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 8.539753933404487e-07,
+      "action_sha256": "aca8ac51b27fa54f0ad087f603d763fe593211ccf3f082fb35728ec18164a79d",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 175,
+      "steps": 203,
+      "wall_seconds": 3.654852259904146,
+      "final_box_qpos": [
+        -1.0356112718582153,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.02581733465194702,
+        0.23039308190345764,
+        0.04339275509119034
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.7341959476470947
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.006562754511833191
+        ],
+        "apple_rim_clearance": [
+          -0.15817049145698547
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.0058305999264121056
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          68
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.9182754755020142
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_polygon_extreme_024",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.24,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.21,
+          -0.24000000000000002,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.29,
+          0.41,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -24.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -29.0,
+          41.0
+        ],
+        "apple_local_xy": [
+          3.0,
+          3.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.23999999463558197,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.20999999344348907,
+          -0.23999999463558197,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.28999999165534973,
+          0.4099999964237213,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 7.858384610344495e-08,
+      "action_sha256": "e909a482852732a3f7f4b15bdad08f1ba49355a9bd1b64fb138bc518f63b29d5",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 182,
+      "steps": 203,
+      "wall_seconds": 3.712310776114464,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.27462390065193176,
+        0.3710077404975891,
+        0.04473426192998886
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.8831173181533813
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007904261350631714
+        ],
+        "apple_rim_clearance": [
+          -0.15682898461818695
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.0419144406914711
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          61
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8827121257781982
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_longest_transfer_025",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.30000000000000004,
+          -0.27,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11,
+          0.41,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -11.0,
+          41.0
+        ],
+        "apple_local_xy": [
+          -3.0,
+          0.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.30000001192092896,
+          -0.27000001072883606,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.10999999940395355,
+          0.4099999964237213,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 3.2939631708428217e-07,
+      "action_sha256": "89a47340ff8d0a361d7459c28caae297ffb55e76ccc14542a087fa24bff63cf9",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 192,
+      "steps": 203,
+      "wall_seconds": 3.636948863044381,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.15051907300949097
+      ],
+      "final_apple_xyz": [
+        -0.10507450252771378,
+        0.383323609828949,
+        0.043879229575395584
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          1.0365465879440308
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007049228996038437
+        ],
+        "apple_rim_clearance": [
+          -0.15768401324748993
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.02712729386985302
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          51
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8904050588607788
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_longest_transfer_026",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.24000000000000002,
+          -0.27,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11,
+          0.41,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -11.0,
+          41.0
+        ],
+        "apple_local_xy": [
+          3.0,
+          0.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.23999999463558197,
+          -0.27000001072883606,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.10999999940395355,
+          0.4099999964237213,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 4.054874018138759e-07,
+      "action_sha256": "34f5f189485496e31371254c4eef5bd7448abcb6364313813280806df1b72424",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 189,
+      "steps": 203,
+      "wall_seconds": 3.6189862340688705,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.10487788170576096,
+        0.3892202079296112,
+        0.043884582817554474
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.9844854474067688
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.007054582238197327
+        ],
+        "apple_rim_clearance": [
+          -0.15767866373062134
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.021401768550276756
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          54
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8969364762306213
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    },
+    {
+      "id": "joint_longest_transfer_027",
+      "object": "layout",
+      "offset_cm": [
+        0,
+        0
+      ],
+      "initial_poses": {
+        "box": [
+          -0.19594764709472656,
+          -0.13697777688503265,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.1932821124792099,
+          -0.13577796518802643,
+          0.09849052131175995,
+          0.9990485906600952,
+          -0.01597362942993641,
+          0.04034166783094406,
+          0.004391130991280079
+        ],
+        "plate": [
+          -0.17103974521160126,
+          0.30685684084892273,
+          0.012000000104308128,
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "requested_xyz_m": {
+        "box": [
+          -0.27,
+          -0.27,
+          0.10383625
+        ],
+        "apple": [
+          -0.30000000000000004,
+          -0.24000000000000002,
+          0.10121550000000001
+        ],
+        "plate": [
+          -0.11,
+          0.41,
+          0.012
+        ]
+      },
+      "status": "completed",
+      "task_success": true,
+      "start_mode": "native_reset",
+      "fit_grid": false,
+      "long_validate": true,
+      "layout_overrides_cm": {
+        "box_xy": [
+          -27.0,
+          -27.0
+        ],
+        "plate_xy": [
+          -11.0,
+          41.0
+        ],
+        "apple_local_xy": [
+          -3.0,
+          3.0
+        ]
+      },
+      "actual_initial_poses": {
+        "box": [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          0.10383625328540802,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apple": [
+          -0.30000001192092896,
+          -0.23999999463558197,
+          0.10121549665927887,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plate": [
+          -0.10999999940395355,
+          0.4099999964237213,
+          0.012000000104308128,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "robot_recording_vs_reset_maxdiff_rad": 0.0,
+      "max_pose_ik_error_m": 0.002829070222681231,
+      "action_sha256": "382031492b7f89c57e4598421f93f8c748953598e860121495fed59eeb7bbf4d",
+      "progress_step": 201,
+      "ever_success": true,
+      "final_success": true,
+      "first_success_step": 189,
+      "steps": 203,
+      "wall_seconds": 3.70051890052855,
+      "final_box_qpos": [
+        -0.306390643119812,
+        -0.11203860491514206
+      ],
+      "final_apple_xyz": [
+        -0.12331032752990723,
+        0.36931154131889343,
+        0.04590834304690361
+      ],
+      "final_predicates": {
+        "elapsed_steps": [
+          203
+        ],
+        "apple_task_completed": [
+          true
+        ],
+        "tcp_apple_dist": [
+          0.9805842041969299
+        ],
+        "apple_lifted": [
+          false
+        ],
+        "apple_grasped": [
+          false
+        ],
+        "apple_bottom_z": [
+          0.009078342467546463
+        ],
+        "apple_rim_clearance": [
+          -0.1556549072265625
+        ],
+        "apple_extracted": [
+          false
+        ],
+        "apple_picked_now": [
+          false
+        ],
+        "apple_pick_completed": [
+          true
+        ],
+        "plate_xy_dist": [
+          0.04281022399663925
+        ],
+        "apple_height_correct": [
+          true
+        ],
+        "apple_stable": [
+          true
+        ],
+        "apple_rest_steps": [
+          54
+        ],
+        "apple_released": [
+          true
+        ],
+        "apple_in_plate": [
+          true
+        ],
+        "success": [
+          true
+        ],
+        "stage": [
+          2
+        ],
+        "target_stage": [
+          1
+        ],
+        "subtask_progress": [
+          0.8893938660621643
+        ]
+      },
+      "evidence_origin": {
+        "report": "joint-results-150001/0/extract/report.json",
+        "sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+        "repair": false
+      }
+    }
+  ],
+  "start_mode": "recorded frame zero with explicitly relocated objects; not reset-start",
+  "limitations": [
+    "No feasibility shrink from one failed migrated trajectory",
+    "No collision certificate from IK; actual rollout recorded separately",
+    "Stage-dependent source/target translation is a motion proposal, not an optimal controller"
+  ],
+  "open_extension_deg": 0.0,
+  "open_extension_strategy": "rotate late contact segment about the flap hinge before release",
+  "native_reset_start_requested": true,
+  "grasp_approach_yaw_deg": 0.0,
+  "retarget_reference": "recorded achieved pose plus original joint tracking offset",
+  "fresh_scene_per_native_point": true,
+  "runtime": {
+    "SLURM_JOB_GPUS": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURMD_NODENAME": "lyg0295"
+  },
+  "software": {
+    "sapien": "3.0.3",
+    "mani_skill": "3.0.0b22",
+    "torch": "2.12.0.dev20260408+cu128",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "current_source_sha256": {
+    "tasks/package_opening/appearance.py": "7a0830d87bbd546c35e828b0a982163a893426ced6f65f753e8e4ba1431d4b70",
+    "tasks/package_opening/package_opening_extract_apple.py": "dc8d2577c3e693ac372ee4cc1590306619833b889a2003da93c49dbc105b97c1",
+    "tasks/package_opening/package_opening_long.py": "78af2124115a20f475294553cdf61f1640768438a277d279004d4789fd72d971",
+    "tasks/package_opening/package_opening_open_package.py": "316830470eed9eba9f87737660a2cb1f66a60ab4810f7a9656c0fbe0a460ba49",
+    "tasks/package_opening/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tasks/config/code_fingerprint.py": "4066b9b78e60d95707f9ff0544f34f3eb1c6dd053de5cb0aacb7e1ace37a4d70",
+    "tasks/config/collection_targets.py": "43cd589b2fbb1904bcebbf9ea9befbad54e2cb62419c25aeffa8ae5f903c6ebf",
+    "tasks/config/contact_materials.py": "7b164cd063ce4353532ac510805c11b08512d19859aad672a4efbb7e05b386fa",
+    "tasks/config/energy_fence.py": "fb9344827b372b491daf5fe32e27acd49a2f40393faef1e437f98c4a2b6b3099",
+    "tasks/config/fingerprint_lineage.py": "a6a6c0ef474afbb42c4cc270187acc1dee9497ecc67c963e161d71af3d63c122",
+    "tasks/config/guidance_markers.py": "299f963e4834986fcbcf2b07a7477e75ebab4ddbc5f18ccc11e99001e264b95a",
+    "tasks/config/hands.py": "28ee1c670a80bfb73eeead124e1f9ad4c65f501386048e64b8d4a911a9b1e97c",
+    "tasks/config/layout_randomization.py": "4fd1e3caed613ecd4b595ed630260db1af7954c70c1b92cd528b8a68fcb305db",
+    "tasks/config/mass_properties.py": "91e7db6c781a2fd9366e0e645128621b2eadeedd718e70c69df12024fcff777c",
+    "tasks/config/object_materials.py": "49a9b2050ec27aea1c2bf68966f8e5f58765708713787abe52a5e329315ab9c3",
+    "tasks/config/sim_profiles.py": "cc91fd1985f72574a159b3e79cad38a44ef59a1c4abdeba43a3d619da1546191",
+    "tasks/config/task_state.py": "54663ace9db8c13899ecec5bf46be5b28c2352dc10b053d7253e80eecff8e711",
+    "tasks/config/workspace_rig.py": "4ef72264517d9500b995dbebb52c5c07e8b18e238b3aaf36c67b6f50bc93977f",
+    "tasks/config/__init__.py": "c00706d46b5c4da7e791e890e01729177f641ffdf2b4602b411ebec888aab4a7",
+    "tasks/robots/angled_mount.py": "3e7c463f4423f17d8e1421e6282e058f8c04822dc717417ea89a8871a0ea4740",
+    "tasks/robots/dual_arm_impedance_mixin.py": "65c982b84f6b8ade0d88e553e1eb0e798a19cc973cc510195f28cc515d7d8faa",
+    "tasks/robots/franka_joint_impedance_controller.py": "d705c01ea58d7109b737bd2dee5689b164e16f5dfc88a5ac5251192248238e89",
+    "tasks/robots/hand_controller_gains.py": "0d0b0bba6d2e1cc2f809a370cfecb3ca0a6dee96aa354bce05c37fbc0d06f0e0",
+    "tasks/robots/panda_base.py": "9bde96f2badc3a66b3c735201041b5faa38bf1fbd0681761bf4aa9297d3bb657",
+    "tasks/robots/panda_dual_gripper_mobile_base.py": "91c34337e8760885392dcf4d0e9715d71509fe7500f2adc84f238fd70af6acf2",
+    "tasks/robots/panda_dual_sharpa_hand.py": "19fba9459affa6668954561f7071acc6ef7ff2b0ccf862e861dd7eb41483bc82",
+    "tasks/robots/panda_dual_sharpa_hand_mobile_base.py": "00bf92e1851e8d153096218afc8c02af2798049f29b2ee452f397161f36fbda3",
+    "tasks/robots/panda_dual_wuji_hand.py": "9dcacce39f71b1d92e14518424369c39e51d4db6edc9340cf1a8e97e6b9d0e0f",
+    "tasks/robots/panda_dual_wuji_hand_mobile_base.py": "9ced25ed1ead4adcd518cce3b099415e588817d1d23dda74c07055af42af2e77",
+    "tasks/robots/panda_dual_xhand_hand.py": "9573f9ffbf8fe525ac809a22827bc3900e0ab005ebbe4285d65729903aed994c",
+    "tasks/robots/panda_dual_xhand_hand_mobile_base.py": "14c062fee161493e4db75f766363d5c8f16033cbdc1f732753405e017592fae1",
+    "tasks/robots/panda_gripper_left_mobile_base.py": "7ee19e81356442dfe6e86200628eea08d6a143085dbe96f67290b5574275d208",
+    "tasks/robots/panda_gripper_right_mobile_base.py": "f070dce37009835a83d6ac9e0057f1d3ec757d22e8ef62b7dc5e9eeea9971722",
+    "tasks/robots/panda_impedance.py": "99c42520e9a3161d4984e4d7d87e4dd773d25fb883f408bec6be361addd200d8",
+    "tasks/robots/panda_sharpa_hand_left_mobile_base.py": "3333aa65cd0b0c1bb0302acdc5146ac499d364d4099e689b493ba271bdd9f56a",
+    "tasks/robots/panda_sharpa_hand_right.py": "533b821942a7b834efcba3449f695b17494d73ee6b4e44393f72be4caf7d5801",
+    "tasks/robots/panda_sharpa_hand_right_mobile_base.py": "d36a5b7fb10e5c6c13f5b369e704959a135d7e23539331e9a633979b76cd4592",
+    "tasks/robots/panda_wuji_hand_left_mobile_base.py": "c3253ec752e611a7e85ff1874438dfc33409b7b7ccf2192e1a5562a063c29b83",
+    "tasks/robots/panda_wuji_hand_right.py": "b779fa8c4361964f11608c3564d5e68d67d69fcfb7ed9f0634d8ea3c14057f5b",
+    "tasks/robots/panda_wuji_hand_right_mobile_base.py": "3e82f5e13233abc9ce5b9f4aaadf53b976a519174e2ddf3d06ab416ae0ea5755",
+    "tasks/robots/panda_xhand_hand_left_mobile_base.py": "cc0ec17c811e19b297556c3460c543ff11a1030e28e147d8bcf94748b738c9c6",
+    "tasks/robots/panda_xhand_hand_right.py": "6c8b2b11baaaec32a79abd1404ce5df304b2be50b7d122b4569b9e0c488672a0",
+    "tasks/robots/panda_xhand_hand_right_mobile_base.py": "b5186a6eb14a8b2ab00f796d14bf9bf0c2ed18d8764d48a1defb9c840828ed22",
+    "tasks/robots/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "plan_sha256": "1c7f4d3442de59a6eab3f73f717e7ac48924aa6460497f4080011665da5fe5bb",
+  "merge_note": "Verification view only; immutable original and repair reports retained with hashes"
+}

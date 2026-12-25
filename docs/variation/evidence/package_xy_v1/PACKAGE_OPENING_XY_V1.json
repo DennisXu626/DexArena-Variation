@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "version": "package_opening_xy_v1",
+  "status": "simulation_verified_pending_teleoperation",
+  "units": "m",
+  "scope": {
+    "sim_backend": "physx_cpu",
+    "num_envs": 1,
+    "robot_init_qpos_noise": 0,
+    "object_yaw_offset_rad": 0,
+    "z_policy": "original task heights, no height variation",
+    "robot_uids": {
+      "open": "panda_dual_sharpa_hand_angled_mobile_base",
+      "extract": "panda_sharpa_hand_right_angled_mobile_base",
+      "long": "panda_dual_sharpa_hand_angled_mobile_base"
+    },
+    "sampling_policy": "not supplied; finite validation point plans are not a sampling strategy"
+  },
+  "objects": {
+    "box": {
+      "frame": "world",
+      "nominal_xy": [
+        -0.175,
+        -0.14
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.27,
+            -0.27
+          ],
+          [
+            -0.24,
+            -0.27
+          ],
+          [
+            -0.24,
+            -0.22
+          ],
+          [
+            -0.21,
+            -0.22
+          ],
+          [
+            -0.21,
+            -0.17
+          ],
+          [
+            -0.15,
+            -0.17
+          ],
+          [
+            -0.15,
+            -0.12
+          ],
+          [
+            -0.27,
+            -0.12
+          ]
+        ],
+        "edge_count": 8,
+        "area_m2": 0.0105,
+        "shape_kind": "orthogonal_simple"
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.265,
+            -0.215
+          ],
+          [
+            -0.215,
+            -0.215
+          ],
+          [
+            -0.215,
+            -0.125
+          ],
+          [
+            -0.265,
+            -0.125
+          ]
+        ],
+        "x": [
+          -0.265,
+          -0.215
+        ],
+        "y": [
+          -0.215,
+          -0.125
+        ],
+        "area_m2": 0.0045,
+        "inward_margin_m": 0.005,
+        "margin_metric": "L_inf"
+      }
+    },
+    "plate": {
+      "frame": "world",
+      "nominal_xy": [
+        -0.175,
+        0.32
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.29,
+            0.23
+          ],
+          [
+            -0.02,
+            0.23
+          ],
+          [
+            -0.02,
+            0.32
+          ],
+          [
+            -0.11,
+            0.41
+          ],
+          [
+            -0.29,
+            0.41
+          ]
+        ],
+        "edge_count": 5,
+        "area_m2": 0.04455,
+        "shape_kind": "convex"
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.2849999999999999,
+            0.235
+          ],
+          [
+            -0.11207106781186543,
+            0.235
+          ],
+          [
+            -0.11207106781186543,
+            0.4049999999999999
+          ],
+          [
+            -0.2849999999999999,
+            0.4049999999999999
+          ]
+        ],
+        "x": [
+          -0.2849999999999999,
+          -0.11207106781186543
+        ],
+        "y": [
+          0.235,
+          0.4049999999999999
+        ],
+        "area_m2": 0.029397918471982847,
+        "inward_margin_m": 0.005,
+        "margin_metric": "Euclidean halfplane distance"
+      },
+      "pose_quality_guard": {
+        "excluded_corner_xy": [
+          -0.02,
+          0.41
+        ],
+        "pose_error_m": 0.027251417169709906,
+        "reason": "conservative pose-quality guard; excluded corner did succeed at the native task predicate"
+      }
+    },
+    "apple_local": {
+      "frame": "box_root_local",
+      "nominal_xy": [
+        0.0,
+        0.0
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.03,
+            0.0
+          ],
+          [
+            0.03,
+            0.0
+          ],
+          [
+            0.03,
+            0.03
+          ],
+          [
+            -0.03,
+            0.03
+          ]
+        ],
+        "edge_count": 4,
+        "area_m2": 0.0018,
+        "shape_kind": "orthogonal_simple"
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.025,
+            0.005
+          ],
+          [
+            0.025,
+            0.005
+          ],
+          [
+            0.025,
+            0.025
+          ],
+          [
+            -0.025,
+            0.025
+          ]
+        ],
+        "x": [
+          -0.025,
+          0.025
+        ],
+        "y": [
+          0.005,
+          0.025
+        ],
+        "area_m2": 0.001,
+        "inward_margin_m": 0.005,
+        "margin_metric": "L_inf"
+      }
+    }
+  },
+  "limits": [
+    "Finite simulation evidence, not a global physical maximum or continuum proof",
+    "Real operability requires teleoperation; other robot builds/backends need their own validation"
+  ],
+  "parent_child_rule": "apple world XY = box world XY + apple_local XY; fixed object yaw offset is zero",
+  "evidence": {
+    "coverage": {
+      "boundary": {
+        "summary": {
+          "status": "verified",
+          "stages": {
+            "open": {
+              "expected": 32,
+              "passed": 32,
+              "report_sha256": "0270351f70590c2db78f8b48b368c6bf3103556a3377ac5f27139723c1a7f773"
+            },
+            "extract": {
+              "expected": 99,
+              "passed": 99,
+              "report_sha256": "e715aac971d47af0f339321374008fe283337a64759a9ef3bfcda8bb4cf8baa7"
+            },
+            "long": {
+              "expected": 35,
+              "passed": 35,
+              "report_sha256": "039acfdfe0f0df5c52a3d226cac0bb110cfbf3846124793548717dec651b34a1"
+            }
+          },
+          "failures": [],
+          "plan_sha256": "2c59bc42573cda8a414beae7499f4e2b231b553e8ce729f2f95c5bccf3f44eb7",
+          "scope": "All finite planned Short points; only explicitly selected Long representatives. Not a continuum or teleoperation proof."
+        },
+        "repairs": [
+          {
+            "stage": "extract",
+            "id": "plate_validation_052",
+            "report": "point-repair-results-150040/0/extract/report.json",
+            "sha256": "3dec3462e2e7099289a308489b08bff3178dbfcb9b400ffe1a5b127e3a42f323",
+            "repair": true,
+            "replaces_report": "boundary-results-149973/0/extract/report.json",
+            "replaces_sha256": "29eb062729584204d10770d70b2a626b65c0d7d2c00c17e47255559ea5fd027f",
+            "original_steps": 203,
+            "repaired_steps": 223,
+            "prefix_bitwise_identical": true,
+            "prefix_max_difference_rad": 0.0
+          }
+        ],
+        "checker_sha256": "6a28c8aa904c73cb55de5947f255d330164d49ccd45e12b379daecf222d3e11d",
+        "plan": "refinement-results-149932/regions-candidate/VALIDATION_PLAN.json",
+        "plan_sha256": "2c59bc42573cda8a414beae7499f4e2b231b553e8ce729f2f95c5bccf3f44eb7"
+      },
+      "joint": {
+        "summary": {
+          "status": "verified",
+          "stages": {
+            "open": {
+              "expected": 11,
+              "passed": 11,
+              "report_sha256": "9bee340ee3bea6e279bf7bfe4380da697ddcd6938fdaa8f9e78d16cd22ba23a5"
+            },
+            "extract": {
+              "expected": 28,
+              "passed": 28,
+              "report_sha256": "6c6b74af0e405bea3c90be54280c28973b846865a341ab94104dedfa8fc2f878"
+            },
+            "long": {
+              "expected": 28,
+              "passed": 28,
+              "report_sha256": "3d4f2ede474efb238aa75360fcc184f2bb66c114f764cc45024c94e60ac3fe5f"
+            }
+          },
+          "failures": [],
+          "plan_sha256": "1c7f4d3442de59a6eab3f73f717e7ac48924aa6460497f4080011665da5fe5bb",
+          "scope": "All finite planned Short points; only explicitly selected Long representatives. Not a continuum or teleoperation proof."
+        },
+        "repairs": [
+          {
+            "stage": "extract",
+            "id": "joint_polygon_extreme_022",
+            "report": "joint-repair-results-150072/0/extract/report.json",
+            "sha256": "9082e246d69e2e3bf847215318de6c05075856ebfadc016512e9843ceaa4025b",
+            "repair": true,
+            "replaces_report": "joint-results-150001/0/extract/report.json",
+            "replaces_sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+            "original_steps": 203,
+            "repaired_steps": 223,
+            "prefix_bitwise_identical": true,
+            "prefix_max_difference_rad": 0.0
+          },
+          {
+            "stage": "extract",
+            "id": "joint_polygon_extreme_019",
+            "report": "ranked-grasp-results-150164/2/0/extract/report.json",
+            "sha256": "18b0c593fb274d3710885fbfbd3d9387f9518b8b6aac41c852fb186dbd657598",
+            "repair": true,
+            "replaces_report": "joint-results-150001/0/extract/report.json",
+            "replaces_sha256": "14dc30f32c389dc4a030b72b53980ce6ed13e9ecd334c65549fc43334a167199",
+            "original_steps": 203,
+            "repaired_steps": 275,
+            "prefix_bitwise_identical": false,
+            "prefix_max_difference_rad": 2.052705764770508
+          },
+          {
+            "stage": "long",
+            "id": "joint_polygon_extreme_022",
+            "report": "joint-repair-results-150072/0/long/report.json",
+            "sha256": "dccd2d300929e4494be5f811dc140c17bd616dad876ba242cc6589308f7511ee",
+            "repair": true,
+            "replaces_report": "joint-results-150001/0/long/report.json",
+            "replaces_sha256": "563ba423b2d4b427771ddb5f6afc5c9cb118bf4dd4a5566e86b3a18ee49c8355"
+          },
+          {
+            "stage": "long",
+            "id": "joint_polygon_extreme_019",
+            "report": "ranked-grasp-results-150164/2/0/long/report.json",
+            "sha256": "f6a02c2c2a2cf500fef4e7d94aaddb2e9e13e6b684945a8cb68ba7172d6d5320",
+            "repair": true,
+            "replaces_report": "joint-results-150001/0/long/report.json",
+            "replaces_sha256": "563ba423b2d4b427771ddb5f6afc5c9cb118bf4dd4a5566e86b3a18ee49c8355"
+          }
+        ],
+        "checker_sha256": "6a28c8aa904c73cb55de5947f255d330164d49ccd45e12b379daecf222d3e11d",
+        "plan": "joint-plan.json",
+        "plan_sha256": "1c7f4d3442de59a6eab3f73f717e7ac48924aa6460497f4080011665da5fe5bb"
+      }
+    },
+    "candidate_sha256": "5d82ee5a0c4d17dacc09ce2f727ec9397bd25901ef3c146487757132caa6f737",
+    "geometry_sha256": "cb00693a22ca25a6be32953a54e250662d5470b2f692f0c7496304f4e2f4d740",
+    "runtime_asset_identity_sha256": "f6aa63627482cbdd4eac89f2828dd849709d5af4e875f221a278e98d70da90bb",
+    "assembler_sha256": "247f9d99b34c3e810ea1f629d7a35866a16c7e69ec5a5742a487a713a35805cc"
+  }
+}
