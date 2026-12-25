@@ -1,5 +1,7 @@
 # Meal Preparation position variation v3 after VR corner review
 
+> **本页为原 XY 位置范围及初态回读记录。** 新增的 T1 式“位置＋角度”候选、单独角度范围图及新旧对比图见 [MEAL_ANGLE_RANGE_V1.md](MEAL_ANGLE_RANGE_V1.md)。本页旧图、N0 alternative 历史记录和角点均保留。
+
 The operator reported completing the VR testing round and supplied the revised spoon, bread, box, and tomato bounds below. The v3 result incorporates that feedback and the measured initial-pose checks. Testing covers selected corners in their reference layouts. Interior points, edge midpoints, arbitrary combinations, and dataset recording fidelity have no new validation claim here.
 
 ![Meal Preparation v2 and v3 position ranges](evidence/meal_vr_rectangle_v3/REGIONS_COMPARISON.png)
