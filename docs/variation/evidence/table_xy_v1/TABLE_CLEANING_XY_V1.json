@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "version": "table_cleaning_xy_v1",
+  "units": "m",
+  "status": "finite_simulation_verified_pending_teleoperation",
+  "scope": {
+    "base_commit": "00cc8e0469207afa03e49981fa65aa5cb2d144fe",
+    "sim_backend": "physx_cpu",
+    "num_envs": 1,
+    "robot_uids": "panda_sharpa_hand_right_angled_mobile_base",
+    "robot_init_qpos_noise": 0,
+    "initial_yaw_offset_rad": 0,
+    "height": "native task heights",
+    "random_sampling_policy": "not supplied",
+    "independent_continuous_sampling_guarantee": false
+  },
+  "objects": {
+    "pan": {
+      "frame": "world",
+      "applies_to": [
+        "pick",
+        "dump",
+        "long"
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.065,
+            -0.52
+          ],
+          [
+            -0.065,
+            -0.47
+          ],
+          [
+            -0.16499999999999995,
+            -0.47
+          ],
+          [
+            -0.265,
+            -0.57
+          ],
+          [
+            -0.265,
+            -0.62
+          ],
+          [
+            -0.165,
+            -0.62
+          ]
+        ],
+        "edge_count": 6,
+        "shape_kind": "convex",
+        "area_m2": 0.019999999999999993
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.19896446609406723,
+            -0.5789644660940673
+          ],
+          [
+            -0.1310355339059327,
+            -0.5789644660940673
+          ],
+          [
+            -0.1310355339059327,
+            -0.5110355339059328
+          ],
+          [
+            -0.19896446609406723,
+            -0.5110355339059328
+          ]
+        ],
+        "x": [
+          -0.19896446609406723,
+          -0.1310355339059327
+        ],
+        "y": [
+          -0.5789644660940673,
+          -0.5110355339059328
+        ],
+        "area_m2": 0.004614339828220178,
+        "inward_margin_m": 0.005
+      }
+    },
+    "bin": {
+      "frame": "world",
+      "applies_to": [
+        "pick",
+        "dump",
+        "long"
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.27,
+            0.02
+          ],
+          [
+            -0.02,
+            0.02
+          ],
+          [
+            -0.02,
+            0.17
+          ],
+          [
+            -0.07,
+            0.17
+          ],
+          [
+            -0.07,
+            0.22
+          ],
+          [
+            -0.27,
+            0.22
+          ]
+        ],
+        "edge_count": 6,
+        "shape_kind": "orthogonal_simple",
+        "area_m2": 0.0475
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.265,
+            0.025
+          ],
+          [
+            -0.075,
+            0.025
+          ],
+          [
+            -0.075,
+            0.215
+          ],
+          [
+            -0.265,
+            0.215
+          ]
+        ],
+        "x": [
+          -0.265,
+          -0.075
+        ],
+        "y": [
+          0.025,
+          0.215
+        ],
+        "area_m2": 0.0361,
+        "inward_margin_m": 0.005
+      }
+    },
+    "debris_1": {
+      "frame": "world",
+      "applies_to": [
+        "pick",
+        "long"
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.316,
+            -0.345
+          ],
+          [
+            -0.266,
+            -0.345
+          ],
+          [
+            -0.266,
+            -0.37
+          ],
+          [
+            -0.11599999999999999,
+            -0.37
+          ],
+          [
+            -0.11599999999999999,
+            -0.32
+          ],
+          [
+            -0.316,
+            -0.32
+          ]
+        ],
+        "edge_count": 6,
+        "shape_kind": "orthogonal_simple",
+        "area_m2": 0.00875
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.261,
+            -0.365
+          ],
+          [
+            -0.121,
+            -0.365
+          ],
+          [
+            -0.121,
+            -0.325
+          ],
+          [
+            -0.261,
+            -0.325
+          ]
+        ],
+        "x": [
+          -0.261,
+          -0.121
+        ],
+        "y": [
+          -0.365,
+          -0.325
+        ],
+        "area_m2": 0.005600000000000001,
+        "inward_margin_m": 0.005
+      }
+    },
+    "debris_2": {
+      "frame": "world",
+      "applies_to": [
+        "pick",
+        "long"
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.075,
+            -0.33
+          ],
+          [
+            -0.025,
+            -0.33
+          ],
+          [
+            -0.025,
+            -0.28
+          ],
+          [
+            0.025,
+            -0.28
+          ],
+          [
+            0.025,
+            -0.13
+          ],
+          [
+            -0.075,
+            -0.13
+          ]
+        ],
+        "edge_count": 6,
+        "shape_kind": "orthogonal_simple",
+        "area_m2": 0.0175
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.07,
+            -0.275
+          ],
+          [
+            0.02,
+            -0.275
+          ],
+          [
+            0.02,
+            -0.135
+          ],
+          [
+            -0.07,
+            -0.135
+          ]
+        ],
+        "x": [
+          -0.07,
+          0.02
+        ],
+        "y": [
+          -0.275,
+          -0.135
+        ],
+        "area_m2": 0.0126,
+        "inward_margin_m": 0.005
+      }
+    },
+    "debris_3": {
+      "frame": "world",
+      "applies_to": [
+        "pick",
+        "long"
+      ],
+      "polygon": {
+        "vertices": [
+          [
+            -0.23,
+            -0.28
+          ],
+          [
+            -0.13,
+            -0.28
+          ],
+          [
+            -0.13,
+            -0.18
+          ],
+          [
+            -0.18,
+            -0.18
+          ],
+          [
+            -0.18,
+            -0.23
+          ],
+          [
+            -0.23,
+            -0.23
+          ]
+        ],
+        "edge_count": 6,
+        "shape_kind": "orthogonal_simple",
+        "area_m2": 0.0075
+      },
+      "rectangle": {
+        "vertices": [
+          [
+            -0.225,
+            -0.275
+          ],
+          [
+            -0.135,
+            -0.275
+          ],
+          [
+            -0.135,
+            -0.235
+          ],
+          [
+            -0.225,
+            -0.235
+          ]
+        ],
+        "x": [
+          -0.225,
+          -0.135
+        ],
+        "y": [
+          -0.275,
+          -0.235
+        ],
+        "area_m2": 0.0036,
+        "inward_margin_m": 0.005
+      }
+    }
+  },
+  "reference_layout": {
+    "pan_xy": [
+      -0.12,
+      -0.52
+    ],
+    "bin_xy": [
+      -0.12,
+      0.04
+    ],
+    "debris_xy": [
+      [
+        -0.1333441436290741,
+        -0.33055880665779114
+      ],
+      [
+        -0.07150023430585861,
+        -0.27891695499420166
+      ],
+      [
+        -0.13613316416740417,
+        -0.28534629940986633
+      ]
+    ]
+  },
+  "limits": [
+    "Single-object tests hold other objects at the reference layout",
+    "Native loaded debris in Dump follow the pan; loose debris domains do not apply to that loaded state",
+    "Finite joint tests do not prove the continuous Cartesian product or real-robot operability",
+    "No global maximum feasibility or cross-seed robustness claim",
+    "Native Pick volume success does not certify actual support contacts; supplementary floor XY checks are proxies only"
+  ],
+  "evidence": {
+    "single_object": {
+      "status": "verified",
+      "plan_sha256": "4d7109cdb3f51205838f235babf18cf0045fb4e43a3d190219a4e5d5ad9dcb6e",
+      "scope": "finite planned Short points and explicitly selected continuous Long points, not a continuum proof",
+      "stages": {
+        "pick": {
+          "expected": 177,
+          "passed": 177,
+          "report_sha256": "d17c710185de946aa9246c30532e2fbc055db7b1bb27323203e4379195bd68cb"
+        },
+        "dump": {
+          "expected": 93,
+          "passed": 93,
+          "report_sha256": "64c8b2d7eecc7f014400b690911da602a943f7d88a6e490cde8452f5dc49dc6b"
+        },
+        "long": {
+          "expected": 65,
+          "passed": 65,
+          "report_sha256": "836864ae3ec4f5cd11b158cd38da09f93a2801f35ece98d8c27e3a9b2518152c"
+        }
+      },
+      "failures": []
+    },
+    "joint": {
+      "status": "verified",
+      "plan_sha256": "2ba45853c9c31455d90804def6634c27d4dc05d3b47e3221ec88cc2e981debbf",
+      "scope": "finite planned Short points and explicitly selected continuous Long points, not a continuum proof",
+      "stages": {
+        "pick": {
+          "expected": 23,
+          "passed": 23,
+          "report_sha256": "e66f47fa18601e736fd7a82b02e853390e17953dcd0b1a66a5b91cc8ee417af4"
+        },
+        "dump": {
+          "expected": 23,
+          "passed": 23,
+          "report_sha256": "87793c96c6d88456a88de7f05fd35fad96d159f55180e308f399af249d48d7b9"
+        },
+        "long": {
+          "expected": 23,
+          "passed": 23,
+          "report_sha256": "64ee64659f62afd3d5fd453c1cddabecb1ec8aa892a28e12bd5581efe5cb55c3"
+        }
+      },
+      "failures": []
+    },
+    "candidate_sha256": "42f7b40b5f5e0a87599dad9b62c95ff7c0474f1d57e73a1fb99b694989461b8c",
+    "single_summary_sha256": "67fd8a96b27ab181731427121beacf1fbb615851babbd1932b28b2afa4fae86c"
+  },
+  "supplementary_floor_xy_audits": [
+    {
+      "scope": "XY centre-footprint proxy with 1mm tolerance, not support contacts or trajectory success",
+      "expected": 177,
+      "audited": 177,
+      "all_over_floor_xy": 160,
+      "sha256": "80cb7e1ed61c91a0f98cdf65408a7403e181cb38e1ba623a656da92ee5c8c300",
+      "flagged_ids": [
+        "pan_validation_010",
+        "pan_validation_012",
+        "pan_validation_013",
+        "pan_validation_014",
+        "pan_validation_015",
+        "pan_validation_016",
+        "pan_validation_035",
+        "debris_1_validation_102",
+        "debris_1_validation_116",
+        "debris_2_validation_131",
+        "debris_2_validation_132",
+        "debris_2_validation_133",
+        "debris_2_validation_145",
+        "debris_2_validation_147",
+        "debris_2_validation_149",
+        "debris_2_validation_150",
+        "debris_3_validation_157"
+      ],
+      "flagged_with_successful_continuous_long": 17
+    },
+    {
+      "scope": "XY centre-footprint proxy with 1mm tolerance, not support contacts or trajectory success",
+      "expected": 23,
+      "audited": 23,
+      "all_over_floor_xy": 19,
+      "sha256": "1af1372b27b2ff93bcd4b887caeceb91127d68e4112a7eda92a252ca4c29fbf1",
+      "flagged_ids": [
+        "joint_rectangle_004",
+        "joint_rectangle_006",
+        "joint_rectangle_007",
+        "joint_rectangle_015"
+      ],
+      "flagged_with_successful_continuous_long": 4
+    }
+  ]
+}
