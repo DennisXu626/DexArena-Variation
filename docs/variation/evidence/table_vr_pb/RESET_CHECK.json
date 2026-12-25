@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08",
+  "operator": "pb",
+  "github": "jaychou6266-wq",
+  "pr_head": "414e7eb1aaaebdd1a3557bbc031b1f40eb210342",
+  "scope": "Headless initial-state readbacks and entrypoint dry runs",
+  "plan_sha256": "2df85bcefabcb4162e1103a9a3a67146b3c98f1a47e4fed02d940f5602a3b526",
+  "robot_uid": "panda_sharpa_hand_right_angled_mobile_base",
+  "sim_backend": "physx_cpu",
+  "render_backend": "none",
+  "seed": 7,
+  "layout_count": 24,
+  "cases": {
+    "pick": 20,
+    "dump": 11,
+    "long": 3
+  },
+  "matching_cases": 34,
+  "reset_readbacks": 68,
+  "matching_repeated_resets": 34,
+  "max_requested_xy_error_m": 1.86210862833859e-08,
+  "min_measured_tabletop_debris_gap_m": 0.0350000262260437,
+  "dump_native_load_count_each": 3,
+  "max_dump_pan_local_xyz_delta_from_N0_m": 3.0719530773294423e-08,
+  "raw_summary": "outputs/table_vr_trials/_checks/check_20261208T110348+0800_478aac0c/summary.json",
+  "dry_runs": [
+    {
+      "stage": "pick",
+      "point_id": "N0",
+      "role": "mirror",
+      "recorder_preflight": false,
+      "output_dir": "outputs/table_vr_trials/_checks/mirror_20261208T110430+0800_a3598ea1/pick/N0/mirror_20261208T110432+0800_e8bc24c2",
+      "log": ".local/teleop/final_pick_mirror.log"
+    },
+    {
+      "stage": "pick",
+      "point_id": "N0",
+      "role": "teleop",
+      "recorder_preflight": true,
+      "output_dir": "outputs/table_vr_trials/_checks/teleop_20261208T110430+0800_b166a306/pick/N0/teleop_20261208T110432+0800_c0d0cabc",
+      "log": ".local/teleop/final_pick_teleop.log"
+    },
+    {
+      "stage": "dump",
+      "point_id": "J_NEAR",
+      "role": "mirror",
+      "recorder_preflight": false,
+      "output_dir": "outputs/table_vr_trials/_checks/mirror_20261208T110430+0800_6e1567d1/dump/J_NEAR/mirror_20261208T110432+0800_5baf511a",
+      "log": ".local/teleop/final_dump_mirror.log"
+    },
+    {
+      "stage": "long",
+      "point_id": "J_FAR",
+      "role": "teleop",
+      "recorder_preflight": true,
+      "output_dir": "outputs/table_vr_trials/_checks/teleop_20261208T110430+0800_0ec47077/long/J_FAR/teleop_20261208T110432+0800_6ec37764",
+      "log": ".local/teleop/final_long_teleop.log"
+    }
+  ],
+  "human_vr_attempts_at_setup": 0
+}

@@ -1,0 +1,23 @@
+stage,point_id,base_point_id,pan_x_cm,pan_y_cm,bin_x_cm,bin_y_cm,debris_1_x_cm,debris_1_y_cm,debris_2_x_cm,debris_2_y_cm,debris_3_x_cm,debris_3_y_cm,seed,initial_yaw_offset_deg,notes
+pick,pan_c1_right,N0,-26.5,-75,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"robot-view right maps to world -Y; provisional 5 cm step"
+dump,pan_c1_right,N0,-26.5,-75,-12,4,,,,,,,7,0,"same pan adjustment for dump"
+pick,pan_c2_down,N0,-1.5,-70,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"vr_pass: Pick; near current usable limit for pan corner 2"
+dump,pan_c2_down,N0,-1.5,-70,-12,4,,,,,,,7,0,"vr_pass: Dump; same pan position is near current usable limit for corner 2"
+pick,pan_c3_down,N0,-1.5,-47,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"vr_pass: near current usable limit for pan corner 3"
+pick,pan_c4_down,N0,-31.5,-47,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"move 5 cm toward robot along world -X"
+
+
+
+pick,debris_1_c2_inward,N0,-12,-52,-12,4,-10.6,-33,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"shift 5 cm left in robot view, away from pan-side contact"
+pick,debris_2_c2_lower,N0,-12,-52,-12,4,-13.334414,-33.055881,2.5,-36,-13.613316,-28.534630,7,0,"vr_pass: lower corner 2 point successfully picked"
+pick,debris_2_c3_lower,N0,-12,-52,-12,4,-13.334414,-33.055881,2.5,-12,-13.613316,-28.534630,7,0,"vr_pass: lower corner 3 point successfully picked"
+pick,debris_3_c1_lower,N0,-12,-52,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-31,-29,7,0,"corner 1 passed; move 5 cm down in robot view along world -X"
+pick,debris_3_c4_lower,N0,-12,-52,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-31,-15,7,0,"corner 4 passed; move 5 cm down in robot view along world -X"
+dump,bin_c3_right,N0,-12,-52,5,13.75,,,,,,,7,0,"vr_pass: successful dump at this right-shifted bin position"
+dump,bin_c4_right,N0,-12,-52,-27.5,-3.75,,,,,,,7,0,"vr_pass: successful dump at this right-shifted bin position"
+
+
+
+pick,pan_c1_rightdown,N0,-30,-75,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"vr_pass: operator-reported reasonable boundary point"
+pick,pan_c4_leftdown,N0,-30,-47,-12,4,-13.334414,-33.055881,-7.150023,-27.891695,-13.613316,-28.534630,7,0,"vr_pass: operator-reported reasonable boundary point; coordinates change X only from pan corner 4, verify left label against intended direction"
+long,feasible_boundary_long,N0,-1.5,-70,5,13.75,-38.5,-36,-38.5,-24,-38.5,-12,7,0,"vr_pass: integrated Long trial passed; debris along shared feasible area's near-table edge with 3 cm surface clearance; pan at Pick range robot-view upper-right; bin at Dump range robot-view upper-left"

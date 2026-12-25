@@ -1,0 +1,45 @@
+{
+  "status": "frozen_pan_local_geometry_only",
+  "source": "origin/pr59:docs/variation/evidence/table_vr_rectangle_v2/GEOMETRY_SOURCE.json",
+  "source_sha256": "17779bc7f4b1d4d519705c2fcbb92f59c41c7977faddf9c9057af00c6c4a97fa",
+  "cube_circumscribed_radius_cm": 1.4066503095316474,
+  "native_center_inset_cm": 2.2,
+  "candidate_center_inset_cm": 2.5,
+  "floor_raw_local_cm": {
+    "x": [
+      -2.076182436876684,
+      12.092059914783881
+    ],
+    "y": [
+      -6.102454474044006,
+      6.101990995143414
+    ]
+  },
+  "candidate_center_local_cm": {
+    "x": [
+      0.4238175631233161,
+      5.007938738953599,
+      9.592059914783881
+    ],
+    "y_each": [
+      -2.7018408555330042,
+      2.7014932463575603
+    ]
+  },
+  "minimum_wall_gap_cm": 1.0933496904683526,
+  "minimum_x_wall_gap_cm": 1.0933496904683526,
+  "minimum_y_wall_gap_cm": 1.993847439254206,
+  "minimum_pair_footprint_gap_cm": 1.7708205567669877,
+  "target_wall_gap_cm": 1.0,
+  "target_loaded_pair_gap_cm": 1.5,
+  "targets_met": true,
+  "raw_floor_x_width_cm": 14.168242351660565,
+  "width_needed_for_3cm_pair_gaps_with_nonnegative_wall_cm": 14.439901857189884,
+  "three_cm_pair_goal_fits_inline": false,
+  "transform": "world_xy = pan_world_xy + R(pan_world_yaw) @ local_xy; cube_world_yaw = pan_world_yaw + cube_relative_yaw",
+  "limits": [
+    "Pan floor is inferred from the PR59 cooked snapshot and its native 2.2 cm centre inset",
+    "Loaded cubes deliberately contact the pan floor; 3 cm tabletop separation is not applied",
+    "No 3D contact or dynamic stability conclusion"
+  ]
+}
