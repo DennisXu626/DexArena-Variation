@@ -1,6 +1,6 @@
 # Package Opening: VR-supported pose ranges and inscribed rectangles
 
-> **XY-only historical range and operator record.** Initial yaw variation was zero in this campaign. The new position-plus-yaw candidate, its standalone angle figure, and an old/new comparison are in [PACKAGE_ANGLE_RANGE_V1.md](PACKAGE_ANGLE_RANGE_V1.md). This page and its existing figures remain the XY version.
+> **XY-only historical range and operator record.** The published XY rectangles use zero native yaw randomization; separate N0 single-point yaw quick checks remain documented below. The new position-plus-yaw candidate, its standalone angle figure, and an old/new comparison are in [PACKAGE_ANGLE_RANGE_V1.md](PACKAGE_ANGLE_RANGE_V1.md). This page and its existing figures remain the XY version.
 
 The enlarged plate rectangle proposed in PR58 contains layouts where the operator could lift the apple but could not complete placement. This update retains the operator-supported envelope, extracts its maximum-area axis-aligned rectangle, and preserves successful, failed, drop-only and unreported cases for future teleoperation work.
 
