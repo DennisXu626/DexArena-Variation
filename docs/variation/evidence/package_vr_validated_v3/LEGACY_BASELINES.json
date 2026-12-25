@@ -1,0 +1,369 @@
+{
+  "units": "m",
+  "native": {
+    "source_file": "tasks/package_opening/package_opening_long.py",
+    "source_sha256": "1753852566acba98965ee3a4e7ace4121674b261534ffa4c627ae9f659aaabf1",
+    "source_head": "ec92651b623e6f0e5efac560fdb025f6fe7cd1f1",
+    "basis": "Configuration read from the tested source, not an empirical sampling histogram.",
+    "box": {
+      "frame": "world",
+      "center_xy": [
+        -0.175,
+        -0.14
+      ],
+      "half_range_xy": [
+        0.03,
+        0.03
+      ],
+      "yaw_half_range_deg": 0.0
+    },
+    "plate": {
+      "frame": "world",
+      "center_xy": [
+        -0.175,
+        0.32
+      ],
+      "half_range_xy": [
+        0.02,
+        0.02
+      ],
+      "yaw_half_range_deg": 0.0
+    },
+    "apple_local": {
+      "frame": "box_root_local",
+      "fixed_xy": [
+        0.0,
+        0.0
+      ],
+      "independent_xy_variation": false,
+      "yaw_half_range_deg": 0.0
+    }
+  },
+  "simulation_v1": {
+    "source_file": "docs/variation/evidence/package_xy_v1/PACKAGE_OPENING_XY_V1.json",
+    "source_sha256": "5270d408f247159de3d7d5dfbdda4b9b6e49009607084c7fc7bd9fb3a2d176f8",
+    "evidence_kind": "archived_finite_simulation_evidence",
+    "objects": {
+      "box": {
+        "frame": "world",
+        "nominal_xy": [
+          -0.175,
+          -0.14
+        ],
+        "polygon": {
+          "vertices": [
+            [
+              -0.27,
+              -0.27
+            ],
+            [
+              -0.24,
+              -0.27
+            ],
+            [
+              -0.24,
+              -0.22
+            ],
+            [
+              -0.21,
+              -0.22
+            ],
+            [
+              -0.21,
+              -0.17
+            ],
+            [
+              -0.15,
+              -0.17
+            ],
+            [
+              -0.15,
+              -0.12
+            ],
+            [
+              -0.27,
+              -0.12
+            ]
+          ],
+          "edge_count": 8,
+          "area_m2": 0.0105,
+          "shape_kind": "orthogonal_simple"
+        },
+        "rectangle": {
+          "vertices": [
+            [
+              -0.265,
+              -0.215
+            ],
+            [
+              -0.215,
+              -0.215
+            ],
+            [
+              -0.215,
+              -0.125
+            ],
+            [
+              -0.265,
+              -0.125
+            ]
+          ],
+          "x": [
+            -0.265,
+            -0.215
+          ],
+          "y": [
+            -0.215,
+            -0.125
+          ],
+          "area_m2": 0.0045,
+          "inward_margin_m": 0.005,
+          "margin_metric": "L_inf"
+        }
+      },
+      "plate": {
+        "frame": "world",
+        "nominal_xy": [
+          -0.175,
+          0.32
+        ],
+        "polygon": {
+          "vertices": [
+            [
+              -0.29,
+              0.23
+            ],
+            [
+              -0.02,
+              0.23
+            ],
+            [
+              -0.02,
+              0.32
+            ],
+            [
+              -0.11,
+              0.41
+            ],
+            [
+              -0.29,
+              0.41
+            ]
+          ],
+          "edge_count": 5,
+          "area_m2": 0.04455,
+          "shape_kind": "convex"
+        },
+        "rectangle": {
+          "vertices": [
+            [
+              -0.2849999999999999,
+              0.235
+            ],
+            [
+              -0.11207106781186543,
+              0.235
+            ],
+            [
+              -0.11207106781186543,
+              0.4049999999999999
+            ],
+            [
+              -0.2849999999999999,
+              0.4049999999999999
+            ]
+          ],
+          "x": [
+            -0.2849999999999999,
+            -0.11207106781186543
+          ],
+          "y": [
+            0.235,
+            0.4049999999999999
+          ],
+          "area_m2": 0.029397918471982847,
+          "inward_margin_m": 0.005,
+          "margin_metric": "Euclidean halfplane distance"
+        },
+        "pose_quality_guard": {
+          "excluded_corner_xy": [
+            -0.02,
+            0.41
+          ],
+          "pose_error_m": 0.027251417169709906,
+          "reason": "conservative pose-quality guard; excluded corner did succeed at the native task predicate"
+        }
+      },
+      "apple_local": {
+        "frame": "box_root_local",
+        "nominal_xy": [
+          0.0,
+          0.0
+        ],
+        "polygon": {
+          "vertices": [
+            [
+              -0.03,
+              0.0
+            ],
+            [
+              0.03,
+              0.0
+            ],
+            [
+              0.03,
+              0.03
+            ],
+            [
+              -0.03,
+              0.03
+            ]
+          ],
+          "edge_count": 4,
+          "area_m2": 0.0018,
+          "shape_kind": "orthogonal_simple"
+        },
+        "rectangle": {
+          "vertices": [
+            [
+              -0.025,
+              0.005
+            ],
+            [
+              0.025,
+              0.005
+            ],
+            [
+              0.025,
+              0.025
+            ],
+            [
+              -0.025,
+              0.025
+            ]
+          ],
+          "x": [
+            -0.025,
+            0.025
+          ],
+          "y": [
+            0.005,
+            0.025
+          ],
+          "area_m2": 0.001,
+          "inward_margin_m": 0.005,
+          "margin_metric": "L_inf"
+        }
+      }
+    }
+  },
+  "vr_proposal_v2": {
+    "source_file": "docs/variation/evidence/package_vr_rectangle_v2/VR_RECTANGLES.json",
+    "source_sha256": "fe0b657403207a7ac6244e6e1a77030f5e0bb585dc6c2a0913b14a6aa4ce01e9",
+    "evidence_kind": "archived_exploration_proposal",
+    "objects": {
+      "box": {
+        "frame": "world",
+        "candidate_rectangle": {
+          "x": [
+            -0.27,
+            -0.07
+          ],
+          "y": [
+            -0.32,
+            -0.11
+          ],
+          "vertices": [
+            [
+              -0.27,
+              -0.32
+            ],
+            [
+              -0.07,
+              -0.32
+            ],
+            [
+              -0.07,
+              -0.11
+            ],
+            [
+              -0.27,
+              -0.11
+            ]
+          ]
+        },
+        "area_cm2": 420.0,
+        "previous_simulation_polygon_area_cm2": 105.0,
+        "area_ratio_to_previous_polygon": 4.0
+      },
+      "plate": {
+        "frame": "world",
+        "candidate_rectangle": {
+          "x": [
+            -0.29,
+            0.03
+          ],
+          "y": [
+            0.23,
+            0.45
+          ],
+          "vertices": [
+            [
+              -0.29,
+              0.23
+            ],
+            [
+              0.03,
+              0.23
+            ],
+            [
+              0.03,
+              0.45
+            ],
+            [
+              -0.29,
+              0.45
+            ]
+          ]
+        },
+        "area_cm2": 704.0,
+        "previous_simulation_polygon_area_cm2": 445.5,
+        "area_ratio_to_previous_polygon": 1.5802469135802468
+      },
+      "apple_local": {
+        "frame": "box_root_local",
+        "candidate_rectangle": {
+          "x": [
+            -0.035,
+            0.045
+          ],
+          "y": [
+            -0.045,
+            0.045
+          ],
+          "vertices": [
+            [
+              -0.035,
+              -0.045
+            ],
+            [
+              0.045,
+              -0.045
+            ],
+            [
+              0.045,
+              0.045
+            ],
+            [
+              -0.035,
+              0.045
+            ]
+          ]
+        },
+        "area_cm2": 72.0,
+        "previous_simulation_polygon_area_cm2": 18.0,
+        "area_ratio_to_previous_polygon": 4.0
+      }
+    }
+  }
+}
